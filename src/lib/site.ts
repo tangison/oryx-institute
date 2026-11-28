@@ -75,7 +75,7 @@ export const site = {
    * enrolment route or approval, and this wording does not assert property
    * control, premises approval or a completed takeover. */
   plannedCampus:
-    "Oryx identifies the Untag Guest House location recorded by the Visit Namibia directory — Omatando Village on the Okatana–Onamutyi Road in Oshana — as a planned future hospitality-focused site. The site is not open. Hospitality, tour guiding, safety and administration are possible future areas only; Oryx does not currently offer courses, enrolment, qualifications or accredited programmes there.",
+    "Oryx identifies the Untag Guest House location recorded by the Visit Namibia directory. The directory places it in Omatando Village on the Okatana–Onamutyi Road in Oshana. Oryx treats it as a planned future hospitality-focused site. The site is not open. Hospitality, tour guiding, safety and administration are possible future areas only. Oryx does not currently offer courses, enrolment, qualifications or accredited programmes there.",
   /** The directory names a guesthouse telephone. It is not an Oryx contact,
    * booking route, ownership statement or confirmation of current operation. */
   plannedCampusDirectoryPhone: "+264 81 351 8982",

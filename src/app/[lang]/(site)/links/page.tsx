@@ -220,7 +220,7 @@ export default async function LinksPage({
               {site.socials.map((channel) => (
                 <a className="link-hub__row" href={channel.href} target="_blank" rel="noopener noreferrer" key={channel.href}>
                   <span className="link-hub__row-title">{channel.label}</span>
-                  <span className="link-hub__row-note">{af ? "Amptelike Oryx-kanaal" : "Official Oryx channel"}</span>
+                  <span className="link-hub__row-note">{af ? "Oryx se amptelike kanaal" : "Official Oryx channel"}</span>
                   <RouteArrowIcon className="link-hub__arrow" />
                 </a>
               ))}
