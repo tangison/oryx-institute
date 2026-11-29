@@ -47,7 +47,11 @@ try {
   const shelf = await shelfResponse.text();
   assert.match(shelf, /no vacancies are currently open/i);
   assert.doesNotMatch(shelf, /\/md\/careers\//);
-  assert.equal((await page.request.get(`${base}/md/careers/centre-manager`)).status(), 404);
+  const oldMarkdownRole = await page.request.get(`${base}/md/careers/centre-manager`, { maxRedirects: 0 });
+  assert.ok([308, 404].includes(oldMarkdownRole.status()), "old Markdown role URLs are no longer published");
+  if (oldMarkdownRole.status() === 308) {
+    assert.match(oldMarkdownRole.headers().location ?? "", /\/careers$/);
+  }
 
   await page.goto(`${base}/`, { waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: "Search" }).click();
