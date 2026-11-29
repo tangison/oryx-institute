@@ -11,6 +11,7 @@ import { resolveSlug, shelfSlugs } from "@/lib/md-shelf";
  */
 
 export const dynamic = "force-static";
+export const revalidate = 60;
 
 export function generateStaticParams(): { slug: string[] }[] {
   return shelfSlugs().map((slug) => ({ slug: slug.split("/") }));
