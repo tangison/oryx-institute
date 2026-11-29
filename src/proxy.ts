@@ -12,13 +12,17 @@ import { NextRequest, NextResponse } from "next/server";
  * 2. The /md shelf remains available as a clean-markdown representation
  *    for agents and readers, but it is noindex and never advertised as
  *    an alternate of an indexable HTML page.
- * 3. The preview guard. Production hosts serve indexable pages; every
+ * 3. Every Vercel deployment hostname redirects permanently to the
+ *    canonical public domain. This prevents a deployment alias from
+ *    becoming a competing public copy in search results.
+ * 4. The preview guard. Production hosts serve indexable pages; every
  *    other deployment or preview host is marked noindex so it cannot
- *    leak into search results. When the production
- *    domain changes, set the PRODUCTION_HOST environment variable.
+ *    leak into search results. When the production domain changes, set
+ *    the PRODUCTION_HOST environment variable.
  */
 
 const LANGS = ["en", "af"];
+const CANONICAL_ORIGIN = "https://www.oryxinstitute.org";
 
 const DEFAULT_PRODUCTION_HOSTS = [
   "oryxinstitute.org",
@@ -31,6 +35,17 @@ export default function proxy(request: NextRequest) {
   /* Locale layer first. Static assets, metadata routes and anything
      with a file extension bypass this via the matcher below. */
   const { pathname } = request.nextUrl;
+  const host = (request.headers.get("host") ?? "").replace(/:\d+$/, "");
+
+  /* A deployment alias must never be a second public copy of the site.
+     Preserve both path and query, then let the canonical host handle any
+     legacy path redirect in the next request. */
+  if (host.endsWith(".vercel.app")) {
+    const target = new URL(pathname, CANONICAL_ORIGIN);
+    target.search = request.nextUrl.search;
+    return NextResponse.redirect(target, 308);
+  }
+
   const first = pathname.split("/")[1];
 
   /* The resource library was discontinued. Keep old public document
@@ -66,7 +81,6 @@ export default function proxy(request: NextRequest) {
     ? [configured, `www.${configured}`, "localhost"]
     : DEFAULT_PRODUCTION_HOSTS;
 
-  const host = (request.headers.get("host") ?? "").replace(/:\d+$/, "");
   const isProduction = hosts.includes(host);
 
   /* The rewrite carries the query string with it: deep links into
