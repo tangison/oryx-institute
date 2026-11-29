@@ -106,6 +106,7 @@ export const site = {
    * Each opens in a new tab; nothing is embedded. */
   socials: [
     { label: "Instagram", href: "https://instagram.com/oryx_institute" },
+    { label: "TikTok", href: "https://www.tiktok.com/@oryx.institute?_r=1&_t=ZS-9BoGG4NGL1I" },
     { label: "Facebook", href: "https://facebook.com/oryxinstitute" },
     {
       label: "LinkedIn",

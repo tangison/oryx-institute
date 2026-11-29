@@ -5,7 +5,7 @@
  * embeds, no third-party requests.
  */
 
-export type SocialName = "Instagram" | "Facebook" | "LinkedIn" | "X" | "Threads" | "Pinterest";
+export type SocialName = "Instagram" | "TikTok" | "Facebook" | "LinkedIn" | "X" | "Threads" | "Pinterest";
 
 export function SocialIcon({
   name,
@@ -31,6 +31,17 @@ export function SocialIcon({
         <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" />
         <circle cx="12" cy="12" r="4.1" />
         <circle cx="17.1" cy="6.9" r="0.4" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+
+  if (name === "TikTok") {
+    return (
+      <svg {...common}>
+        <path
+          d="M16.7 3.1c.6 2.1 2.1 3.8 4.2 4.6v3.5a10.6 10.6 0 0 1-4.2-1.5v6.9a7.2 7.2 0 1 1-7.2-7.2c.4 0 .8 0 1.2.1V13a3.8 3.8 0 1 0 2.6 3.6V2.1h3.2c0 .3.1.7.2 1Z"
+          fill="currentColor"
+        />
       </svg>
     );
   }
