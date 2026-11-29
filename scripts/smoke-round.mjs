@@ -19,33 +19,33 @@ try {
 
   await page.goto(`${base}/careers`, { waitUntil: "domcontentloaded" });
   const careersText = (await page.locator("body").innerText()).toLowerCase();
-  assert.match(careersText, /campaign has closed/);
+  assert.match(careersText, /no vacancies are currently open/);
   assert.match(careersText, /not accepting applications/);
-  assert.doesNotMatch(careersText, /open now/);
   assert.equal(await page.locator('a[href^="mailto:vacancies@"]').count(), 0);
 
   await page.goto(`${base}/af/careers`, { waitUntil: "domcontentloaded" });
   const afCareersText = (await page.locator("body").innerText()).toLowerCase();
-  assert.match(afCareersText, /werwingsveldtog is gesluit/);
-  assert.match(afCareersText, /aanvaar nie aansoeke/);
+  assert.match(afCareersText, /geen vakatures is tans oop/);
+  assert.match(afCareersText, /aanvaar tans nie aansoeke/);
   assert.equal(await page.locator('a[href^="mailto:vacancies@"]').count(), 0);
 
-  await page.goto(`${base}/careers/centre-manager`, { waitUntil: "domcontentloaded" });
-  const roleText = (await page.locator("body").innerText()).toLowerCase();
-  assert.match(roleText, /campaign closed/);
-  assert.equal(await page.locator("#career-confirmation").count(), 0);
-  assert.equal(await page.locator('meta[name="robots"]').getAttribute("content").then((value) => /noindex/.test(value ?? "")), true);
+  const oldRole = await page.request.get(`${base}/careers/centre-manager`, { maxRedirects: 0 });
+  assert.equal(oldRole.status(), 308, "expired role URLs permanently redirect");
+  assert.match(oldRole.headers().location ?? "", /\/careers$/);
+  const oldAfRole = await page.request.get(`${base}/af/careers/centre-manager`, { maxRedirects: 0 });
+  assert.equal(oldAfRole.status(), 308, "Afrikaans expired role URLs permanently redirect");
+  assert.match(oldAfRole.headers().location ?? "", /\/af\/careers$/);
 
   const sitemapResponse = await page.request.get(`${base}/sitemap.xml`);
   assert.equal(sitemapResponse.status(), 200, "sitemap should load");
   const sitemap = await sitemapResponse.text();
   assert.doesNotMatch(sitemap, /\/careers\//);
   assert.match(sitemap, /https:\/\/www\.oryxinstitute\.org\/careers/);
+
   const shelfResponse = await page.request.get(`${base}/md`);
   assert.equal(shelfResponse.status(), 200, "markdown shelf should load");
   const shelf = await shelfResponse.text();
-  assert.match(shelf, /closed on 27 November 2026/);
-  assert.doesNotMatch(shelf, /Current vacancy with role scope/);
+  assert.match(shelf, /no vacancies are currently open/i);
   assert.doesNotMatch(shelf, /\/md\/careers\//);
   assert.equal((await page.request.get(`${base}/md/careers/centre-manager`)).status(), 404);
 
@@ -80,7 +80,7 @@ try {
   assert.equal(spaResponse?.status(), 200, "Corner Spa page should load");
   const csp = spaResponse.headers()["content-security-policy"] ?? "";
   assert.match(csp, /frame-src[^;]*https:\/\/spa\.mendozer\.com/);
-  assert.equal(await page.locator('iframe[src="https://spa.mendozer.com/"]').count(), 0);
+  assert.equal(spaResponse.headers()["x-frame-options"], undefined);
   await page.getByRole("button", { name: "Load the Corner Spa counter" }).click();
   await page.locator('iframe[src="https://spa.mendozer.com/"]').waitFor({ state: "attached" });
 

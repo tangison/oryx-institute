@@ -6,7 +6,13 @@ import type { Lang } from "@/lib/i18n";
  * it is never a claim that Oryx currently offers a course, accreditation,
  * NQF credit, enrolment or a public campus.
  */
+/**
+ * One publication switch controls every recruitment surface.  Keep a closed
+ * campaign out of navigation emphasis, home-page promotion, search and the
+ * sitemap as well as off the careers page itself.
+ */
 export const recruitment = {
+  status: "closed" as "open" | "closed",
   email: "vacancies@oryxinstitute.org",
   location: "Ongwediva, Namibia",
   closesAt: "2026-11-27T23:59:00+02:00",
@@ -14,11 +20,7 @@ export const recruitment = {
   timeZoneLabel: "CAT (UTC+2)",
 } as const;
 
-/** A campaign is open only until its published closing instant. Pass a
- * timestamp explicitly in tests so the boundary stays deterministic. */
-export function isRecruitmentOpen(now: Date = new Date()): boolean {
-  return now.getTime() < Date.parse(recruitment.closesAt);
-}
+export const hasOpenVacancies = recruitment.status === "open";
 
 export type CareerRoleGroup =
   | "operations"

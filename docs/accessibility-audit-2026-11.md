@@ -33,7 +33,7 @@
 
 ## Automated checks and remaining test gaps
 
-- `npm test` covers the recruitment deadline boundary with Node's test runner.
+- `npm test` verifies the explicit closed recruitment switch used by every public vacancy surface.
 - `npm run test:smoke -- http://localhost:3117` runs Playwright against a production server. The GitHub Actions workflow installs Chromium and runs the smoke suite after the production build.
 - The browser smoke suite checks route responses, the closed recruitment state, the enquiry email handoff, security policy and the Corner Spa frame. It is not an automated accessibility audit.
 - Live keyboard, screen-reader, colour-contrast and zoom testing are still required. The Corner Spa is a third-party iframe; Oryx cannot guarantee the embedded site's accessibility without access to its source or an owner-led audit.

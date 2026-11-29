@@ -49,9 +49,9 @@ The current public site is bilingual and uses contextual next steps rather than 
 
 ## Time-bound recruitment campaigns
 
-The campaign closing instant is maintained once in `src/lib/careers.ts` as `recruitment.closesAt`. `isRecruitmentOpen()` is the shared gate for application links, application forms, role-page indexing, the sitemap, on-site search and the Markdown shelf. After the deadline, the careers page becomes an archive notice, detail pages are noindex and contain no application handoff, and role URLs disappear from discoverability feeds. The sitemap and Markdown shelf revalidate every 60 seconds.
+The campaign closing instant is maintained in `src/lib/careers.ts` as `recruitment.closesAt`, and `recruitment.status` is the explicit publication switch. `hasOpenVacancies` gates navigation emphasis, application surfaces, role-page redirects, the sitemap, on-site search and the Markdown shelf. After closure, the careers page states that applications are not being accepted, prior role URLs redirect to Careers, and role URLs are absent from discovery feeds.
 
-Before publishing another campaign, confirm the approved closing instant and notice content, then test both sides of the deadline with `npm test`. Update the campaign copy and dates together; do not extend or reopen a campaign based only on a code change without confirming the public recruitment decision.
+Before publishing another campaign, confirm the approved closing instant and notice content, change the explicit status only when recruitment is approved, then run `npm test`, the browser smoke test and the production build. Do not reopen a campaign based only on a code change without confirming the public recruitment decision.
 
 ## Editorial standard
 

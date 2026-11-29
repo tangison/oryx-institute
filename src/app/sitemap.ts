@@ -2,10 +2,7 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { LANGS, langPath, type Lang } from "@/lib/i18n";
 import { blogPosts } from "@/lib/blog";
-import { careerRoles, isRecruitmentOpen } from "@/lib/careers";
-
-/** Recheck time-bound role URLs shortly after any published closing time. */
-export const revalidate = 60;
+import { careerRoles, hasOpenVacancies } from "@/lib/careers";
 
 type SitemapPage = {
   path: string;
@@ -19,10 +16,13 @@ type SitemapPage = {
 };
 
 function careerRolePaths(): SitemapPage[] {
+  if (!hasOpenVacancies) return [];
+
   return careerRoles.map((role) => ({
     path: `/careers/${role.slug}`,
     priority: 0.7,
     changeFrequency: "monthly",
+    lastModified: "2026-11-13",
   }));
 }
 
@@ -50,8 +50,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     { path: "/register", priority: 0.8, changeFrequency: "monthly" },
     { path: "/apply", priority: 0.8, changeFrequency: "monthly" },
-    { path: "/careers", priority: 0.7, changeFrequency: "monthly" },
-    ...(isRecruitmentOpen() ? careerRolePaths() : []),
+    { path: "/careers", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-11-13" },
+    ...careerRolePaths(),
     { path: "/status", priority: 0.8, changeFrequency: "monthly" },
     /* The long-form brand register has not been translated completely
        into Afrikaans. Its /af utility route remains noindex/canonical

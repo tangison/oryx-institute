@@ -28,10 +28,10 @@ const copy = {
     postal: "Postal correspondence",
     noPhysical: "No physical address or public visiting instructions are published.",
     hubTitle: "Official Oryx links.",
-    hubBody: "The Link Hub brings together enquiries, current work, research, ventures and official social channels.",
+    hubBody: "The Link Hub collects Oryx enquiries and links to current work. It also lists research and ventures. Official social channels appear there too.",
     hubAction: "Open the Link Hub",
     socials: "Official social channels",
-    office: "For current-work, partnership, press and general enquiries, use the public office channels above. Separate public inboxes and opening hours have not been published.",
+    office: "Use the public office channels above for current work, partnerships or press questions. Use them for other general enquiries too. Separate public inboxes and opening hours have not been published.",
     legal: "Public particulars",
   },
   af: {

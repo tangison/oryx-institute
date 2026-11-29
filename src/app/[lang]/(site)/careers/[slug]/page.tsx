@@ -14,7 +14,7 @@ import {
   formatRecruitmentDeadline,
   getCareerRole,
   getCareerRoleRedirect,
-  isRecruitmentOpen,
+  hasOpenVacancies,
   recruitment,
 } from "@/lib/careers";
 import { langFromParams } from "@/lib/i18n";
@@ -22,6 +22,9 @@ import { pageMetadata } from "@/lib/seo";
 import { schemaIds, site } from "@/lib/site";
 
 export function generateStaticParams() {
+  /* The locale layout is statically bounded. Retain the formerly published
+     slugs so a closed campaign returns the permanent redirect below rather
+     than a dead 404. They are intentionally absent from discovery surfaces. */
   return careerRoles.map((role) => ({ slug: role.slug }));
 }
 
@@ -31,11 +34,8 @@ const copy = {
       suffix: "Vacancy",
     },
     openRole: "Open role",
-    closedRole: "Campaign closed · archived notice",
-    closedNotice: "This recruitment campaign closed on 27 November 2026. Oryx is not accepting applications for this role.",
     advertisedLocation: "Advertised location",
     closing: "Applications close",
-    closedClosing: "Campaign closed on",
     campaignSource: "Notice type",
     consolidatedNote:
       "This position is part of the consolidated campaign notice and covers the published scope below.",
@@ -71,11 +71,8 @@ const copy = {
       suffix: "Vakature",
     },
     openRole: "Oop rol",
-    closedRole: "Veldtog gesluit · geargiveerde kennisgewing",
-    closedNotice: "Hierdie werwingsveldtog het op 27 November 2026 gesluit. Oryx aanvaar nie aansoeke vir hierdie rol nie.",
     advertisedLocation: "Geadverteerde ligging",
     closing: "Aansoeke sluit",
-    closedClosing: "Veldtog gesluit op",
     campaignSource: "Kennisgewingtipe",
     consolidatedNote:
       "Hierdie pos vorm deel van die gekonsolideerde veldtogkennisgewing en dek die gepubliseerde omvang hieronder.",
@@ -136,16 +133,7 @@ const metaRoleLabels: Record<"en" | "af", Record<string, string>> = {
   },
 };
 
-function careerMetadataDescription(
-  label: string,
-  lang: "en" | "af",
-  open: boolean
-): string {
-  if (!open) {
-    return lang === "af"
-      ? `Geargiveerde Oryx Instituut-poskennisgewing: ${label.toLowerCase()} in Ongwediva. Die veldtog het op 27 November 2026 gesluit.`
-      : `Archived Oryx Institute position notice: ${label.toLowerCase()} in Ongwediva. The campaign closed on 27 November 2026.`;
-  }
+function careerMetadataDescription(label: string, lang: "en" | "af"): string {
   const deadline = formatRecruitmentDeadline(lang);
   return lang === "af"
     ? `Oryx Instituut-vakature: ${label.toLowerCase()} in Ongwediva. Doen aansoek teen ${deadline}.`
@@ -159,12 +147,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang: requestedLang, slug } = await params;
   const lang = langFromParams({ lang: requestedLang });
+  if (!hasOpenVacancies) return { robots: { index: false, follow: true } };
+
   const role = getCareerRole(slug);
   if (!role) return {};
 
   const title = metaRoleLabels[lang][role.slug] ?? careerRoleName(role);
-  const open = isRecruitmentOpen();
-  const description = careerMetadataDescription(title, lang, open);
+  const description = careerMetadataDescription(title, lang);
 
   return pageMetadata({
     lang,
@@ -173,7 +162,6 @@ export async function generateMetadata({
     description,
     socialTitle: title,
     socialDescription: description,
-    index: open,
     image: { url: "/brand/og/default.png", width: 1200, height: 630, alt: title },
   });
 }
@@ -186,6 +174,12 @@ export default async function CareerRolePage({
   const { lang: requestedLang, slug } = await params;
   const lang = langFromParams({ lang: requestedLang });
   const af = lang === "af";
+
+  /* A closed campaign has no public role detail pages. Keep old URLs useful
+     by taking visitors to the current recruitment status instead of rendering
+     a stale application route. */
+  if (!hasOpenVacancies) permanentRedirect(`${af ? "/af" : ""}/careers`);
+
   const role = getCareerRole(slug);
   if (!role) {
     const target = getCareerRoleRedirect(slug);
@@ -194,7 +188,6 @@ export default async function CareerRolePage({
   }
 
   const t = copy[lang];
-  const open = isRecruitmentOpen();
   const A = (path: string) => (af ? `/af${path}` : path);
   const roleName = careerRoleName(role);
   const deadline = formatRecruitmentDeadline(lang);
@@ -217,7 +210,7 @@ export default async function CareerRolePage({
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <PageHead eyebrow={`${open ? t.openRole : t.closedRole} · ${recruitment.location}`} title={roleName}>
+      <PageHead eyebrow={`${t.openRole} · ${recruitment.location}`} title={roleName}>
         <p>{careerRoleSummary(role, lang)}</p>
       </PageHead>
 
@@ -239,7 +232,7 @@ export default async function CareerRolePage({
             <p className="mt-4 text-[1.1rem] font-[600] text-ink">{recruitment.location}</p>
           </div>
           <div className="bg-ink p-7 text-ivory md:p-9">
-            <p className="eyebrow eyebrow--ivory">{open ? t.closing : t.closedClosing}</p>
+            <p className="eyebrow eyebrow--ivory">{t.closing}</p>
             <p className="mt-4 text-[1.1rem] font-[600] leading-snug">{deadline}</p>
           </div>
           <div className="bg-ivory p-7 md:p-9">
@@ -273,55 +266,42 @@ export default async function CareerRolePage({
         </div>
       </section>
 
-      {open ? (
-        <>
-          <section className="section" data-sc-act="flow">
-            <div className="shell">
-              <div className="panel max-w-[68ch] p-8 md:p-10" data-sc-in>
-                <p className="eyebrow eyebrow--ink">{t.applicationDetails}</p>
-                <p className="mt-5 leading-relaxed text-soft">{t.applicationDetailsBody}</p>
-              </div>
-            </div>
-          </section>
-
-          <section className="section-lg" data-sc-act="flow">
-            <div className="shell grid gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(18rem,.7fr)] lg:items-start">
-              <div className="panel p-6 sm:p-10" data-sc-in>
-                <p className="eyebrow eyebrow--ink">{t.apply}</p>
-                <h2 className="h-sub mt-4">{roleName}</h2>
-                <p className="mt-4 max-w-[62ch] leading-relaxed text-soft">{t.applyBody(recruitment.email)}</p>
-                <div className="mt-8">
-                  <CareerApplicationForm
-                    lang={lang}
-                    roleName={roleName}
-                    email={recruitment.email}
-                    deadline={deadline}
-                  />
-                </div>
-              </div>
-
-              <aside data-sc-in>
-                <p className="eyebrow eyebrow--ink">{t.process}</p>
-                <ul className="mt-6 space-y-5 border-y border-rule py-6 leading-relaxed text-soft">
-                  {t.processPoints.map((point) => <li key={point} className="flex gap-4"><span className="mt-[0.64rem] h-1.5 w-1.5 shrink-0 rounded-full bg-maroon" aria-hidden="true" />{point}</li>)}
-                </ul>
-                <Link href={A("/legal/privacy")} className="btn--quiet mt-7">{t.privacy} <span className="arr" aria-hidden="true">→</span></Link>
-                <br />
-                <Link href={A("/careers")} className="btn--quiet mt-5">{t.back} <span className="arr" aria-hidden="true">→</span></Link>
-              </aside>
-            </div>
-          </section>
-        </>
-      ) : (
-        <section className="section" data-sc-act="flow">
-          <div className="shell">
-            <aside className="panel max-w-[68ch] p-8 md:p-10" role="status">
-              <p className="eyebrow eyebrow--ink">{t.closedRole}</p>
-              <p className="mt-5 leading-relaxed text-soft">{t.closedNotice}</p>
-            </aside>
+      <section className="section" data-sc-act="flow">
+        <div className="shell">
+          <div className="panel max-w-[68ch] p-8 md:p-10" data-sc-in>
+            <p className="eyebrow eyebrow--ink">{t.applicationDetails}</p>
+            <p className="mt-5 leading-relaxed text-soft">{t.applicationDetailsBody}</p>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
+
+      <section className="section-lg" data-sc-act="flow">
+        <div className="shell grid gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(18rem,.7fr)] lg:items-start">
+          <div className="panel p-6 sm:p-10" data-sc-in>
+            <p className="eyebrow eyebrow--ink">{t.apply}</p>
+            <h2 className="h-sub mt-4">{roleName}</h2>
+            <p className="mt-4 max-w-[62ch] leading-relaxed text-soft">{t.applyBody(recruitment.email)}</p>
+            <div className="mt-8">
+              <CareerApplicationForm
+                lang={lang}
+                roleName={roleName}
+                email={recruitment.email}
+                deadline={deadline}
+              />
+            </div>
+          </div>
+
+          <aside data-sc-in>
+            <p className="eyebrow eyebrow--ink">{t.process}</p>
+            <ul className="mt-6 space-y-5 border-y border-rule py-6 leading-relaxed text-soft">
+              {t.processPoints.map((point) => <li key={point} className="flex gap-4"><span className="mt-[0.64rem] h-1.5 w-1.5 shrink-0 rounded-full bg-maroon" aria-hidden="true" />{point}</li>)}
+            </ul>
+            <Link href={A("/legal/privacy")} className="btn--quiet mt-7">{t.privacy} <span className="arr" aria-hidden="true">→</span></Link>
+            <br />
+            <Link href={A("/careers")} className="btn--quiet mt-5">{t.back} <span className="arr" aria-hidden="true">→</span></Link>
+          </aside>
+        </div>
+      </section>
     </>
   );
 }
