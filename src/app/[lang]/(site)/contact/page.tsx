@@ -4,7 +4,6 @@ import { PageHead } from "@/components/site/page-head";
 import { RouteArrowIcon } from "@/components/site/glyphs";
 import { SocialIcon, type SocialName } from "@/components/site/social-icon";
 import { schemaIds, site } from "@/lib/site";
-import { siteAf } from "@/lib/site-af";
 import { langFromParams } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
@@ -25,7 +24,6 @@ const copy = {
     call: "Call",
     whatsapp: "WhatsApp",
     email: "Email",
-    postal: "Postal correspondence",
     noPhysical: "No physical address or public visiting instructions are published.",
     hubTitle: "Official Oryx links.",
     hubBody: "The Link Hub collects Oryx enquiries and links to current work. It also lists research and ventures. Official social channels appear there too.",
@@ -50,7 +48,6 @@ const copy = {
     call: "Bel",
     whatsapp: "WhatsApp",
     email: "E-pos",
-    postal: "Poskorrespondensie",
     noPhysical: "Geen fisiese adres of openbare besoekinligting word gepubliseer nie.",
     hubTitle: "Amptelike Oryx-skakels.",
     hubBody: "Die Skakelhub bring navrae, huidige werk, navorsing, ondernemings en amptelike sosiale kanale bymekaar.",
@@ -88,7 +85,6 @@ export default async function ContactPage({
   const af = lang === "af";
   const t = copy[lang];
   const A = (path: string) => (af ? `/af${path}` : path);
-  const postal = af ? siteAf.postalAddressLine : site.postalAddress.line;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -133,10 +129,6 @@ export default async function ContactPage({
           <aside className="contact-desk__facts" data-sc-in>
             <p className="eyebrow eyebrow--ink">{t.legal}</p>
             <dl>
-              <div>
-                <dt>{t.postal}</dt>
-                <dd>{postal}</dd>
-              </div>
               <div>
                 <dt>Website</dt>
                 <dd><a className="link-type" href={site.url}>{site.webAddress}</a></dd>
