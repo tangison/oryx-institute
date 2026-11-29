@@ -30,6 +30,7 @@ const labels = {
     notSure: "Not sure yet",
     message: "Message, optional",
     messagePlaceholder: "Tell us what you need and any useful context",
+    messageLimit: "Up to 1,200 characters.",
     submit: "Prepare the email",
     submitNote: (email: string) =>
       `Opens your own mail client with the enquiry addressed to ${email}. Nothing is stored on this site.`,
@@ -84,6 +85,7 @@ const labels = {
     notSure: "Nog nie seker nie",
     message: "Boodskap, opsioneel",
     messagePlaceholder: "Vertel ons wat jy benodig en enige nuttige agtergrond",
+    messageLimit: "Maksimum 1 200 karakters.",
     submit: "Stel die e-pos op",
     submitNote: (email: string) =>
       `Maak jou eie e-posprogram oop met die navraag aan ${email}. Niks word op hierdie webwerf gestoor nie.`,
@@ -271,12 +273,15 @@ export function ApplyForm({ lang }: { lang: Lang }) {
           id="af-message"
           name="message"
           rows={5}
+          maxLength={1200}
+          aria-describedby="af-message-limit"
           enterKeyHint="send"
           className="field-textarea"
           placeholder={t.messagePlaceholder}
           value={message}
           onChange={(event) => setMessage(event.target.value)}
         />
+        <p id="af-message-limit" className="mt-2 text-[0.8rem] text-soft">{t.messageLimit}</p>
       </div>
       <div className="flex flex-wrap items-center gap-6">
         <button type="submit" className="btn">

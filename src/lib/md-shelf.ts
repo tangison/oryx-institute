@@ -1,4 +1,4 @@
-import { careerRoleName, careerRoles } from "@/lib/careers";
+import { careerRoleName, careerRoles, isRecruitmentOpen } from "@/lib/careers";
 import { site } from "@/lib/site";
 
 /**
@@ -53,13 +53,8 @@ const PAGES: IndexRow[] = [
   {
     path: "/careers",
     title: "Careers",
-    note: "Current vacancies, closing time and the email-first application process",
+    note: "Recruitment campaign status and published position notices",
   },
-  ...careerRoles.map((role) => ({
-    path: `/careers/${role.slug}`,
-    title: careerRoleName(role),
-    note: "Current vacancy with role scope and an email-first application route",
-  })),
   { path: "/links", title: "Oryx Links", note: "Official contacts and routes" },
   { path: "/contact", title: "Contact Oryx", note: "Official public contact details" },
   { path: "/faq", title: "Questions & Answers", note: "Institutional answers" },
@@ -68,8 +63,30 @@ const PAGES: IndexRow[] = [
   { path: "/blog/corner-spa", title: "Corner Spa", note: "The first operating venture" },
 ];
 
+function currentPages(): IndexRow[] {
+  const open = isRecruitmentOpen();
+  const pages = PAGES.map((row) => row.path === "/careers"
+    ? {
+        ...row,
+        note: open
+          ? "Current vacancies, closing time and the email-first application process"
+          : "Archived position notices from the recruitment campaign that closed on 27 November 2026",
+      }
+    : row);
+
+  if (!open) return pages;
+  return [
+    ...pages,
+    ...careerRoles.map((role) => ({
+      path: `/careers/${role.slug}`,
+      title: careerRoleName(role),
+      note: "Current vacancy with role scope and an email-first application route",
+    })),
+  ];
+}
+
 export function buildIndex(): IndexRow[] {
-  return PAGES;
+  return currentPages();
 }
 
 export function pageToMd(row: IndexRow): string {
@@ -96,7 +113,7 @@ export function pageIndexMd(): string {
     "## Pages",
     "",
   ];
-  for (const row of PAGES) {
+  for (const row of currentPages()) {
     out.push(`- [${row.title}](${site.url}/md${row.path === "/" ? "" : row.path}): ${row.note}`);
   }
   out.push("", site.copyright, "");
@@ -105,10 +122,10 @@ export function pageIndexMd(): string {
 
 export function resolveSlug(slug: string): string | null {
   if (slug === "index") return pageIndexMd();
-  const row = PAGES.find((page) => page.path === `/${slug}`);
+  const row = currentPages().find((page) => page.path === `/${slug}`);
   return row ? pageToMd(row) : null;
 }
 
 export function shelfSlugs(): string[] {
-  return ["index", ...PAGES.map((page) => page.path.replace(/^\//, "")).filter(Boolean)];
+  return ["index", ...currentPages().map((page) => page.path.replace(/^\//, "")).filter(Boolean)];
 }

@@ -14,6 +14,12 @@ export const recruitment = {
   timeZoneLabel: "CAT (UTC+2)",
 } as const;
 
+/** A campaign is open only until its published closing instant. Pass a
+ * timestamp explicitly in tests so the boundary stays deterministic. */
+export function isRecruitmentOpen(now: Date = new Date()): boolean {
+  return now.getTime() < Date.parse(recruitment.closesAt);
+}
+
 export type CareerRoleGroup =
   | "operations"
   | "quality"

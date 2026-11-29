@@ -47,6 +47,12 @@ The current public site is bilingual and uses contextual next steps rather than 
 - **CTA:** Route-specific as listed in the Sitemap table.
 - **Copy blocks:** Evidence or current-work explanation, supporting record and a factual next step.
 
+## Time-bound recruitment campaigns
+
+The campaign closing instant is maintained once in `src/lib/careers.ts` as `recruitment.closesAt`. `isRecruitmentOpen()` is the shared gate for application links, application forms, role-page indexing, the sitemap, on-site search and the Markdown shelf. After the deadline, the careers page becomes an archive notice, detail pages are noindex and contain no application handoff, and role URLs disappear from discoverability feeds. The sitemap and Markdown shelf revalidate every 60 seconds.
+
+Before publishing another campaign, confirm the approved closing instant and notice content, then test both sides of the deadline with `npm test`. Update the campaign copy and dates together; do not extend or reopen a campaign based only on a code change without confirming the public recruitment decision.
+
 ## Editorial standard
 
 All public-facing writing follows [the editorial standard](./editorial-style.md). It requires source-led, specific claims; direct, varied prose; sentence-case headings; and an independent review of the English and Afrikaans factual claims. It also protects required regulatory disclosures and approved brand lines from cosmetic rewrites.

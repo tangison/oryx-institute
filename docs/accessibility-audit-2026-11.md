@@ -31,16 +31,17 @@
 - `src/components/site/apply-form.tsx:232-255` accepts either an email address or telephone number, but always requests an email keyboard and email autocomplete. A single field cannot offer the correct mobile keyboard and autocomplete semantics for both input types.
 - Confirm deep links to every independently meaningful heading at mobile, tablet and desktop sizes. Global `scroll-padding-top` exists, but route-level verification is still required.
 
-## Test gaps
+## Automated checks and remaining test gaps
 
-- There is no automated browser accessibility test in the repository.
-- Playwright is installed as a package, but the Chromium binary is not available in this workspace. The focus implementation was linted, type-checked and source-reviewed; it still needs live keyboard and screen-reader verification in a browser-capable environment.
-- The Corner Spa is a third-party iframe. Oryx can provide a descriptive title, fallback link and reduced-motion loader, but it cannot guarantee the embedded site's accessibility without access to its source or an owner-led audit.
+- `npm test` covers the recruitment deadline boundary with Node's test runner.
+- `npm run test:smoke -- http://localhost:3117` runs Playwright against a production server. The GitHub Actions workflow installs Chromium and runs the smoke suite after the production build.
+- The browser smoke suite checks route responses, the closed recruitment state, the enquiry email handoff, security policy and the Corner Spa frame. It is not an automated accessibility audit.
+- Live keyboard, screen-reader, colour-contrast and zoom testing are still required. The Corner Spa is a third-party iframe; Oryx cannot guarantee the embedded site's accessibility without access to its source or an owner-led audit.
 
 ## Next verification session
 
 1. Test menu and search keyboard behaviour on desktop and mobile-width layouts: initial focus, Tab and Shift+Tab cycling, Escape, return focus and route navigation.
 2. Test the Link Hub, Contact, Status and Register pages at 200 percent zoom and with a screen reader.
 3. Check contrast and non-text focus indicators against the deployed Vercel preview.
-4. Add browser-level accessibility coverage when a browser-capable CI environment is available.
+4. Add focused accessibility assertions to the browser suite after defining stable, user-relevant criteria.
 5. Decide whether to split email and telephone into separate fields before changing the current one-field enquiry flow.

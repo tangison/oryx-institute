@@ -8,6 +8,7 @@ import { pageIndexMd } from "@/lib/md-shelf";
  */
 
 export const dynamic = "force-static";
+export const revalidate = 60;
 
 export async function GET(): Promise<Response> {
   return new Response(pageIndexMd(), {
