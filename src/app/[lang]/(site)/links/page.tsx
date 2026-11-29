@@ -4,7 +4,6 @@ import Link from "next/link";
 import { RouteArrowIcon } from "@/components/site/glyphs";
 import { OryxLogo } from "@/components/site/oryx-logo";
 import { linkHub, schemaIds, site } from "@/lib/site";
-import { siteAf } from "@/lib/site-af";
 import { langFromParams } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
@@ -157,7 +156,6 @@ export default async function LinksPage({
   const af = lang === "af";
   const t = copy[lang];
   const A = (href: string) => (href.startsWith("/") ? (af ? `/af${href}` : href) : href);
-  const postal = af ? siteAf.postalAddressLine : site.postalAddress.line;
   const sections = [
     { id: "direct", links: linkHub.direct },
     { id: "enquiries", links: linkHub.enquiries },
@@ -237,7 +235,6 @@ export default async function LinksPage({
               <Link href={A(link.href)} key={link.id}>{utilityLabels[index]}</Link>
             ))}
           </nav>
-          <p>{postal}</p>
           <p>{site.legalLine}</p>
           <p>{site.copyright}</p>
         </div>

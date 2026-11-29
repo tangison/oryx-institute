@@ -44,7 +44,7 @@ const copy = {
     dataBody:
       "This site has no accounts or enquiry storage. The composer opens a draft in your mail client; the office receives it only if you send it.",
     readerEyebrow: "Where it goes",
-    readerBody: "The Oryx office receives enquiries through the approved public mailbox. No physical address or visiting instructions are published.",
+    readerBody: "The Oryx office receives enquiries through the approved public email address. No physical address or visiting instructions are published.",
   },
   af: {
     head: {
@@ -79,7 +79,7 @@ const copy = {
     dataBody:
       "Hierdie webwerf het geen rekeninge of berging van navrae nie. Die samesteller open ’n konsep in jou e-posprogram; die kantoor ontvang dit eers as jy dit stuur.",
     readerEyebrow: "Waarheen dit gaan",
-    readerBody: "Die Oryx-kantoor ontvang navrae deur die goedgekeurde openbare posbus. Geen fisiese adres of besoekinligting word gepubliseer nie.",
+    readerBody: "Die Oryx-kantoor ontvang navrae deur die goedgekeurde openbare e-posadres. Geen fisiese adres of besoekinligting word gepubliseer nie.",
     enLedger: { paras: [] as string[] },
   },
 } as const;

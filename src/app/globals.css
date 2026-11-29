@@ -1915,30 +1915,10 @@ html.sc-ready [data-sc-reveal].sc-revealed {
 }
 
 /* ==========================================================================
-   The scroll chrome: the reading-progress hairline and the conditional
-   back-to-top control. One listener drives both (scroll-chrome.tsx);
-   CSS owns every transition so neither widget ever snaps.
+   The scroll chrome: a reading-progress ring joined to the conditional
+   back-to-top control. It stays out of the masthead so scrolling does
+   not create a second line below the floating navigation.
    ========================================================================== */
-
-.scroll-progress {
-  position: fixed;
-  top: var(--header-clearance);
-  left: 0;
-  right: 0;
-  height: 2px;
-  /* Without JavaScript the fill holds scaleX(0): rendered, yet empty.
-     The transform is the no-JS state; no class gate is needed. */
-  z-index: 78; /* under the menu panel (80), above the page */
-  pointer-events: none;
-}
-
-.scroll-progress__fill {
-  height: 100%;
-  background: var(--maroon);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  will-change: transform;
-}
 
 .scroll-top {
   position: fixed;
@@ -1955,6 +1935,8 @@ html.sc-ready [data-sc-reveal].sc-revealed {
   border: 1px solid var(--rule);
   box-shadow: 0 1px 3px rgba(24, 23, 19, 0.1);
   cursor: pointer;
+  overflow: visible;
+  isolation: isolate;
   opacity: 0;
   transform: translateY(10px);
   visibility: hidden;
@@ -1966,6 +1948,26 @@ html.sc-ready [data-sc-reveal].sc-revealed {
     background-color var(--dur-short) var(--ease-out),
     color var(--dur-short) var(--ease-out),
     border-color var(--dur-short) var(--ease-out);
+}
+
+.scroll-top__ring {
+  position: absolute;
+  inset: -4px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: conic-gradient(
+    from -90deg,
+    var(--maroon) 0deg var(--scroll-progress-angle, 0deg),
+    var(--rule) var(--scroll-progress-angle, 0deg) 360deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+}
+
+.scroll-top > svg {
+  position: relative;
+  z-index: 1;
 }
 
 .scroll-top.is-shown {
@@ -2011,7 +2013,6 @@ html.sc-ready [data-sc-reveal].sc-revealed {
 }
 
 @media print {
-  .scroll-progress,
   .scroll-top {
     display: none !important;
   }

@@ -51,19 +51,14 @@ export const site = {
    * characters) and led by what the institute is. */
   description:
     "A new polytechnic for Namibia, working through research, practice and ventures.",
-  /** Oryx publishes a postal address only. Future learning sites are not
-   * presented as open campuses or public visiting locations. */
+  /** Future learning sites are not presented as open campuses or public
+   * visiting locations. */
   country: "Namibia",
   areaServed: "Namibia",
   legalLine:
     "Oryx Polytechnic Institute, also trading as Oryx Institute, Close Corporation CC/2026/12517",
   registrationNumber: "CC/2026/12517",
   copyright: "© 2026 Oryx Polytechnic Institute. All rights reserved.",
-  postalAddress: {
-    postOfficeBox: "P.O. Box 1662",
-    addressCountry: "Namibia",
-    line: "P.O. Box 1662, Namibia",
-  },
   webAddress: "oryxinstitute.org",
   linksUrl: "https://www.oryxinstitute.org/links",
   /** The date on which the public regulatory disclosure was last checked.
@@ -411,7 +406,7 @@ export const faqs = [
   },
   {
     q: "Where is the institute?",
-    a: "Oryx works across Namibia and publishes a postal address only: P.O. Box 1662, Namibia. No physical address, public visiting instructions or opening hours are published.",
+    a: "Oryx works across Namibia. No physical address, public visiting instructions or opening hours are published.",
   },
   {
     q: "Is Oryx accredited?",

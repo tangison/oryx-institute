@@ -5,7 +5,6 @@
   legal: Oryx Polytechnic Institute, also trading as Oryx Institute, Close Corporation CC/2026/12517
   site: https://www.oryxinstitute.org
   links: https://www.oryxinstitute.org/links
-  postal: P.O. Box 1662, Namibia
   contact: info@oryxinstitute.org
   telephone: +264 83 676 4338
   whatsapp: https://wa.me/264836764338
