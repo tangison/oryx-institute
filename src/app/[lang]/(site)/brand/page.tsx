@@ -24,7 +24,7 @@ const copy = {
     },
     dlEyebrow: "Assets & downloads",
     dlBody:
-      "The marks as vector files, the press kit for printers, and the transparent PNGs for screens. Take them; keep them intact.",
+      "The marks are supplied as vector files. The press kit is for printers, and the transparent PNGs are for screens. Keep the files intact.",
     download: "Download",
     onRequest: {
       pre: "Embroidery files, signage vectors, co-branding templates and the editable guidelines document are issued on request: ",
@@ -33,14 +33,14 @@ const copy = {
     },
     wordmarkEyebrow: "The wordmark",
     wordmarkA:
-      "Three-part lockup. ORYX and INSTITUTE set in a classic serif, ink #181713; 理工, the characters for science and engineering, stands where Polytechnic sits in the legal name, in maroon #71111F.",
+      "The lockup has three parts. ORYX and INSTITUTE use a classic serif in ink #181713. 理工 means science and engineering. It stands where Polytechnic appears in the legal name and uses maroon #71111F.",
     wordmarkB:
       "理工 aligns to the ORYX baseline in the supplied artwork. The wordmark is immutable: never redraw, restack, substitute, or set it in another typeface. The site renders the supplied vector paths exactly.",
     emblemEyebrow: "The emblem",
     emblemA:
-      "The maroon shield, with its horn-mark knocked through in white. On the business card's reverse the shield stands alone; on the notecard it centres on white; on the envelope it sits at the right of the lockup.",
+      "The maroon shield has its horn-mark knocked through in white. It stands alone on a business card's reverse. It centres on white on a notecard and sits to the right of the lockup on an envelope.",
     emblemB:
-      "The emblem never carries text inside it, never tilts, and never appears in any colour but the maroon or the reverse ivory. On maroon grounds the mark stays ivory; on light grounds it stays\u00A0white.",
+      "The emblem carries no text and never tilts. Its colours are maroon and reverse ivory only. On maroon grounds the mark stays ivory. On light grounds it stays\u00A0white.",
     colourEyebrow: "Colour",
     colourBody:
       "Six codes, sampled from the logo artwork and the register. Tints between them are mixed from these anchors only, and terracotta never touches a button or the mark.",
@@ -48,7 +48,7 @@ const copy = {
     clearspaceA:
       "The wordmark keeps a margin of one X cap-height on every side, marked by the dashed frame. Nothing enters the frame: no type, no rules, no edges of other elements.",
     clearspaceB:
-      "The same margin governs the emblem. When in doubt, double it; the mark is never crowded.",
+      "The same margin governs the emblem. Double it when in doubt. The mark is never crowded.",
     ddEyebrow: "Do / don't",
     ddBody: "Six plates, three of each. The wrong ones are drawn wrong on purpose.",
     do1: "The lockup on paper, ink and maroon, at rest.",
@@ -86,7 +86,7 @@ const copy = {
     },
     dlEyebrow: "Assets & downloads",
     dlBody:
-      "The marks as vector files, the press kit for printers, and the transparent PNGs for screens. Take them; keep them intact.",
+      "The marks are supplied as vector files. The press kit is for printers, and the transparent PNGs are for screens. Keep the files intact.",
     download: "Download",
     onRequest: {
       pre: "Embroidery files, signage vectors, co-branding templates and the editable guidelines document are issued on request: ",
@@ -95,14 +95,14 @@ const copy = {
     },
     wordmarkEyebrow: "The wordmark",
     wordmarkA:
-      "Three-part lockup. ORYX and INSTITUTE set in a classic serif, ink #181713; 理工, the characters for science and engineering, stands where Polytechnic sits in the legal name, in maroon #71111F.",
+      "The lockup has three parts. ORYX and INSTITUTE use a classic serif in ink #181713. 理工 means science and engineering. It stands where Polytechnic appears in the legal name and uses maroon #71111F.",
     wordmarkB:
       "理工 aligns to the ORYX baseline in the supplied artwork. The wordmark is immutable: never redraw, restack, substitute, or set it in another typeface. The site renders the supplied vector paths exactly.",
     emblemEyebrow: "The emblem",
     emblemA:
-      "The maroon shield, with its horn-mark knocked through in white. On the business card's reverse the shield stands alone; on the notecard it centres on white; on the envelope it sits at the right of the lockup.",
+      "The maroon shield has its horn-mark knocked through in white. It stands alone on a business card's reverse. It centres on white on a notecard and sits to the right of the lockup on an envelope.",
     emblemB:
-      "The emblem never carries text inside it, never tilts, and never appears in any colour but the maroon or the reverse ivory. On maroon grounds the mark stays ivory; on light grounds it stays\u00A0white.",
+      "The emblem carries no text and never tilts. Its colours are maroon and reverse ivory only. On maroon grounds the mark stays ivory. On light grounds it stays\u00A0white.",
     colourEyebrow: "Colour",
     colourBody:
       "Six codes, sampled from the logo artwork and the register. Tints between them are mixed from these anchors only, and terracotta never touches a button or the mark.",
@@ -110,7 +110,7 @@ const copy = {
     clearspaceA:
       "The wordmark keeps a margin of one X cap-height on every side, marked by the dashed frame. Nothing enters the frame: no type, no rules, no edges of other elements.",
     clearspaceB:
-      "The same margin governs the emblem. When in doubt, double it; the mark is never crowded.",
+      "The same margin governs the emblem. Double it when in doubt. The mark is never crowded.",
     ddEyebrow: "Do / don't",
     ddBody: "Six plates, three of each. The wrong ones are drawn wrong on purpose.",
     do1: "The lockup on paper, ink and maroon, at rest.",
@@ -185,7 +185,7 @@ function downloads(af: boolean) {
     },
     {
       name: af ? "Emblem / Shield (SVG)" : "Emblem / Shield (SVG)",
-      note: af ? "The maroon shield alone. No text inside it, ever; no tilt, no recolour." : "The maroon shield alone. No text inside it, ever; no tilt, no recolour.",
+      note: af ? "The maroon shield alone. No text inside it. Do not tilt or recolour it." : "The maroon shield alone. No text inside it. Do not tilt or recolour it.",
       href: "/brand/oryx-emblem.svg",
       format: "SVG · vector",
       preview: { src: "/brand/oryx-emblem.svg", w: 106, h: 139, dark: false, wide: false },
