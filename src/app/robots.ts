@@ -9,16 +9,41 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
       {
-        /* The answer engines and AI crawlers, named so the intent is
-         * legible: the institute wants to be read by agents, and the
-         * markdown shelf at /md is theirs. */
+        /* The wildcard above is the effective permission for every
+         * current and future crawler. This explicit list documents the
+         * major web, answer-engine and Chinese discovery agents Oryx
+         * actively welcomes; it does not restrict any other bot. */
         userAgent: [
-          "GPTBot",
-          "ClaudeBot",
-          "PerplexityBot",
-          "CCBot",
+          "Googlebot",
+          "Googlebot-Image",
+          "Googlebot-News",
+          "Googlebot-Video",
+          "GoogleOther",
           "Google-Extended",
+          "Bingbot",
+          "AdIdxBot",
+          "DuckDuckBot",
+          "YandexBot",
+          "Baiduspider",
+          "Bytespider",
+          "Sogou spider",
+          "360Spider",
+          "PetalBot",
+          "Applebot",
           "Applebot-Extended",
+          "GPTBot",
+          "OAI-SearchBot",
+          "ChatGPT-User",
+          "ClaudeBot",
+          "Claude-SearchBot",
+          "PerplexityBot",
+          "Perplexity-User",
+          "CCBot",
+          "Amazonbot",
+          "Meta-ExternalAgent",
+          "Meta-ExternalFetcher",
+          "FacebookBot",
+          "cohere-ai",
         ],
         allow: "/",
       },
