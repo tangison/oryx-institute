@@ -20,6 +20,18 @@ const PAGES: IndexRow[] = [
     note: "Research, practice and ventures for a new Namibian polytechnic",
   },
   {
+    path: "/institutions",
+    title: "Namibian Education Routes",
+    note: "Independent public references to selected Namibian education and training institutions; no affiliation",
+  },
+  { path: "/institutions/unam", title: "University of Namibia (UNAM)", note: "Independent public reference; no affiliation" },
+  { path: "/institutions/nust", title: "Namibia University of Science and Technology (NUST)", note: "Independent public reference; no affiliation" },
+  { path: "/institutions/ium", title: "International University of Management (IUM)", note: "Independent public reference; no affiliation" },
+  { path: "/institutions/nimt", title: "Namibian Institute of Mining and Technology (NIMT)", note: "Independent public reference; no affiliation" },
+  { path: "/institutions/nbs", title: "Namibia Business School (NBS)", note: "Independent public reference; no affiliation" },
+  { path: "/thanks", title: "A Public Thank-you", note: "Independent recognition of visible contributions to Namibia’s education ecosystem; no affiliation" },
+  { path: "/Tangi", title: "Tangi", note: "Founder of Oryx Institute" },
+  {
     path: "/status",
     title: "Institutional Status",
     note: "NTA registration work and the institute's current non-accredited status",

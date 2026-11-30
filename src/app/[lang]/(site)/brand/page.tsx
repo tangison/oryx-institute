@@ -463,7 +463,7 @@ function OverlayMark({ piece }: { piece: (typeof kitPieces)[number] }) {
           className="absolute text-[0.36rem] leading-[1.4] tracking-[0.08em]"
           style={{ left: "9%", right: "9%", bottom: "8%", color: "#181713B3" }}
         >
-          Post: {site.postalAddress.line} · Email: {site.email} · Call or WhatsApp: {site.phoneDisplay} · {site.webAddress}
+          Email: {site.email} · Call or WhatsApp: {site.phoneDisplay} · {site.webAddress}
         </p>
         <p
           className="absolute text-[0.28rem] leading-[1.4] tracking-[0.04em]"

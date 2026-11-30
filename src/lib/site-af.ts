@@ -18,8 +18,6 @@ export const siteAf = {
     "’n Nuwe politegniese instituut vir Namibië wat deur navorsing, praktyk en ondernemings werk.",
   country: "Namibië",
   areaServed: "Namibië",
-  postalAddressBox: "Posbus 1662",
-  postalAddressLine: "Posbus 1662, Namibië",
   plannedCentre:
     "Ongwediva is 'n toekomstige inisiatief. Dit word beplan, is nie oop nie en word nie as 'n openbare kampus aangebied nie.",
   plannedCampus:
@@ -168,7 +166,7 @@ export const faqsAf = [
   },
   {
     q: "Waar is die instituut?",
-    a: "Oryx werk regoor Namibië en publiseer slegs 'n posadres: Posbus 1662, Namibië. Geen fisiese adres, openbare besoekinligting of openingstye word gepubliseer nie.",
+    a: "Oryx werk regoor Namibië. Geen fisiese adres, openbare besoekinligting of openingstye word gepubliseer nie.",
   },
   {
     q: "Is Oryx geakkrediteer?",
@@ -212,6 +210,9 @@ export const navAf = {
     { href: "/corner-spa", label: "Corner Spa" },
     { href: "/register", label: "Die Register" },
     { href: "/about", label: "Oor" },
+    { href: "/institutions", label: "Instellings" },
+    { href: "/thanks", label: "Dankie" },
+    { href: "/Tangi", label: "Tangi" },
     { href: "/status", label: "Status" },
     { href: "/brand", label: "Handelsmerk" },
     { href: "/apply", label: "Doen navraag" },

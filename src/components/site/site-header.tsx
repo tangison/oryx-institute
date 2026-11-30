@@ -6,7 +6,7 @@ import { MenuLang } from "@/components/site/menu-lang";
 import { MenuClock } from "@/components/site/menu-clock";
 import { chrome, langPath, type Lang } from "@/lib/i18n";
 import { navLinks, footerNav, site } from "@/lib/site";
-import { navAf, siteAf } from "@/lib/site-af";
+import { navAf } from "@/lib/site-af";
 
 /**
  * The floating header: a cream bar held clear of the top edge, hairline
@@ -149,9 +149,6 @@ export function SiteHeader({ lang }: { lang: Lang }) {
             >
               {site.phoneDisplay}
             </a>
-            <p className="menu-place">
-              {af ? siteAf.postalAddressBox : site.postalAddress.postOfficeBox}
-            </p>
             <ul className="menu-social" aria-label={af ? "Social channels" : "Social channels"}>
               {site.socials.map((s) => (
                 <li key={s.href}>
