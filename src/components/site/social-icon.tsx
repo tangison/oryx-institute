@@ -5,7 +5,7 @@
  * embeds, no third-party requests.
  */
 
-export type SocialName = "Instagram" | "Facebook" | "LinkedIn" | "X" | "Threads" | "Pinterest";
+export type SocialName = "Instagram" | "Facebook" | "YouTube" | "LinkedIn" | "X" | "Threads" | "Pinterest";
 
 export function SocialIcon({
   name,
@@ -42,6 +42,15 @@ export function SocialIcon({
           d="M13.6 21v-7.1h2.4l.4-2.9h-2.8V9.2c0-.8.3-1.4 1.5-1.4h1.4V5.2c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8.2v2.9h2.4V21h3z"
           fill="currentColor"
         />
+      </svg>
+    );
+  }
+
+  if (name === "YouTube") {
+    return (
+      <svg {...common} stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="2.5" y="5.25" width="19" height="13.5" rx="4" />
+        <path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none" />
       </svg>
     );
   }

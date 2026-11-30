@@ -112,6 +112,7 @@ export const site = {
   socials: [
     { label: "Instagram", href: "https://instagram.com/oryx_institute" },
     { label: "Facebook", href: "https://facebook.com/oryxinstitute" },
+    { label: "YouTube", href: "https://youtube.com/@oryx_institute" },
     {
       label: "LinkedIn",
       href: "https://www.linkedin.com/company/oryx-polytechnic-institute/",
