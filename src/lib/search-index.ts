@@ -4,6 +4,7 @@ import { careerRoleName, careerRoleSummary, careerRoles, hasOpenVacancies } from
 import { offers, faqs, footerNav, navLinks } from "./site";
 import { offersAf, faqsAf, navAf } from "./site-af";
 import { insights } from "./content";
+import { comparisonInstitutions } from "./comparisons";
 
 export type SearchEntry = {
   title: string;
@@ -41,6 +42,9 @@ export function buildIndex(lang: Lang): SearchEntry[] {
         ["Doen navraag", "Bladsye", "Een boodskap aan die Oryx-kantoor begin 'n gesprek.", "/apply"],
         ["Loopbane", "Bladsye", "Werwingsopdaterings; geen vakatures is tans oop nie.", "/careers"],
         ["Oor", "Bladsye", "Wat die instituut is, waar dit staan en hoe dit werk.", "/about"],
+        ["Namibiese onderwysroetes", "Bladsye", "Onafhanklike openbare verwysings na uitgesoekte Namibiese onderwys- en opleidingsinstellings. Geen affiliasie nie.", "/institutions"],
+        ["’n Openbare dankie", "Bladsye", "Onafhanklike erkenning van sigbare bydraes tot Namibië se onderwysekosisteem. Geen affiliasie nie.", "/thanks"],
+        ["Tangi", "Bladsye", "Stigter van Oryx Instituut.", "/Tangi"],
         ["Kontak", "Bladsye", "Bel, WhatsApp of skryf aan info@oryxinstitute.org.", "/contact"],
         ["Vrae", "Bladsye", "Die kantoor se antwoorde op algemene vrae.", "/faq"],
       ]
@@ -53,11 +57,24 @@ export function buildIndex(lang: Lang): SearchEntry[] {
         ["Enquire", "Pages", "One message to the Oryx office starts a conversation.", "/apply"],
         ["Careers", "Pages", "Recruitment updates; no vacancies are currently open.", "/careers"],
         ["About", "Pages", "What the institute is, where it stands and how it works.", "/about"],
+        ["Namibian education routes", "Pages", "Independent public references to selected Namibian education and training institutions. No affiliation.", "/institutions"],
+        ["A public thank-you", "Pages", "Independent recognition of visible contributions to Namibia’s education ecosystem. No affiliation.", "/thanks"],
+        ["Tangi", "Pages", "Founder of Oryx Institute.", "/Tangi"],
         ["Contact", "Pages", "Call, WhatsApp or write to info@oryxinstitute.org.", "/contact"],
         ["FAQ", "Pages", "The office's answers to common questions.", "/faq"],
       ];
 
   for (const [title, group, excerpt, href] of pages) add(title, group, excerpt, path(href));
+
+  for (const institution of comparisonInstitutions) {
+    add(
+      institution.name,
+      af ? "Instellings" : "Institutions",
+      af ? institution.publicWorkAf : institution.publicWork,
+      path(`/institutions/${institution.slug}`),
+      institution.slug
+    );
+  }
 
   const offersList = af ? offersAf : offers;
   for (const offer of offersList) {
