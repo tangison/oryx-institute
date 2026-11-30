@@ -9,17 +9,18 @@ import { schemaIds, site } from "@/lib/site";
 const copy = {
   en: {
     meta: {
-      title: "Tangi | Founder",
-      description: "Tangi is the founder of Oryx Institute, a venture-first Namibian practice for research, practical work and operating ventures.",
+      title: "Tangi Iigonda | Founder",
+      description: "Tangi Iigonda is the founder of Oryx Institute, a venture-first Namibian practice for research, practical work and operating ventures.",
     },
     eyebrow: "Founder",
-    title: "Tangi",
-    lede: "Founder of Oryx Institute.",
+    title: "Tangi Iigonda",
+    lede: "Founder of Oryx Institute; Founder and Director of Tangison Technologies.",
     introTitle: "A practical starting point",
-    intro: "Tangi founded Oryx Institute as a venture-first practice: research, practical work and operating ventures that learn in real conditions. The work is grounded in Namibia, with the long-term intention of building a new polytechnic only through the right public process.",
+    intro: "Tangi Iigonda founded Oryx Institute as a venture-first practice: research, practical work and operating ventures that learn in real conditions. Tangison Technologies identifies him as its Founder and Director; its public company record says the company began as Gemsweb Digital and that he leads strategy, delivery and client relationships from Windhoek.",
     statusTitle: "What Oryx is now",
     status: "Oryx currently conducts research and practice work and operates ventures. It is not presently registered as a training provider with the Namibia Training Authority, and it does not offer accredited programmes, qualifications, applications or enrolment. Future learning activity and registration are planned separately, not promised.",
     linkedin: "Connect on LinkedIn",
+    tangison: "Read Tangison’s company record",
     verseLabel: "A word for the work",
     verse: "And whatsoever ye do, do it heartily, as to the Lord, and not unto men.",
     reference: "Colossians 3:23, King James Version (public domain)",
@@ -28,17 +29,18 @@ const copy = {
   },
   af: {
     meta: {
-      title: "Tangi | Stigter",
-      description: "Tangi is die stigter van Oryx Instituut, ’n onderneming-eerste Namibiese praktyk vir navorsing, praktiese werk en bedryfs-ondernemings.",
+      title: "Tangi Iigonda | Stigter",
+      description: "Tangi Iigonda is die stigter van Oryx Instituut, ’n onderneming-eerste Namibiese praktyk vir navorsing, praktiese werk en bedryfs-ondernemings.",
     },
     eyebrow: "Stigter",
-    title: "Tangi",
-    lede: "Stigter van Oryx Instituut.",
+    title: "Tangi Iigonda",
+    lede: "Stigter van Oryx Instituut; Stigter en Direkteur van Tangison Technologies.",
     introTitle: "’n Praktiese beginpunt",
-    intro: "Tangi het Oryx Instituut as ’n onderneming-eerste praktyk gestig: navorsing, praktiese werk en bedryfs-ondernemings wat in werklike omstandighede leer. Die werk is in Namibië gegrond, met die langtermynvoorneme om slegs deur die regte openbare proses ’n nuwe politegniese instituut te bou.",
+    intro: "Tangi Iigonda het Oryx Instituut as ’n onderneming-eerste praktyk gestig: navorsing, praktiese werk en bedryfs-ondernemings wat in werklike omstandighede leer. Tangison Technologies identifiseer hom as sy Stigter en Direkteur; die openbare maatskappyrekord sê die maatskappy het as Gemsweb Digital begin en dat hy strategie, lewering en kliëntverhoudings vanuit Windhoek lei.",
     statusTitle: "Wat Oryx nou is",
     status: "Oryx doen tans navorsing en praktykwerk en bedryf ondernemings. Dit is nie tans as ’n opleidingsverskaffer by die Namibia Training Authority geregistreer nie en bied nie geakkrediteerde programme, kwalifikasies, aansoeke of inskrywing aan nie. Toekomstige leeraktiwiteit en registrasie word afsonderlik beplan, nie belowe nie.",
     linkedin: "Skakel op LinkedIn",
+    tangison: "Lees Tangison se maatskappyrekord",
     verseLabel: "’n Woord vir die werk",
     verse: "En wat julle ook al doen, doen dit van harte soos vir die Here en nie vir mense nie.",
     reference: "Kolossense 3:23, 1933/1953 Afrikaanse Vertaling (public domain)",
@@ -57,7 +59,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     description: t.meta.description,
     socialTitle: `${t.meta.title} | Oryx Institute`,
     socialDescription: t.meta.description,
-    image: { url: "/images/founder/tangi-founder.jpeg", width: 607, height: 1280, alt: "Tangi, founder of Oryx Institute" },
+    image: { url: "/images/founder/tangi-founder.jpeg", width: 607, height: 1280, alt: "Tangi Iigonda, founder of Oryx Institute" },
   });
 }
 
@@ -74,7 +76,8 @@ export default async function TangiPage({ params }: { params: Promise<{ lang: st
     isPartOf: { "@id": schemaIds.website },
     mainEntity: {
       "@type": "Person",
-      name: "Tangi",
+      name: "Tangi Iigonda",
+      alternateName: "Tangi",
       jobTitle: lang === "af" ? "Stigter" : "Founder",
       worksFor: { "@id": schemaIds.org },
       sameAs: ["https://linkedin.com/in/tangi47"],
@@ -94,7 +97,7 @@ export default async function TangiPage({ params }: { params: Promise<{ lang: st
             <figure className="max-w-[28rem] overflow-hidden bg-[var(--mist)]">
               <Image
                 src="/images/founder/tangi-founder.jpeg"
-                alt="Tangi, founder of Oryx Institute"
+                alt="Tangi Iigonda, founder of Oryx Institute"
                 width={607}
                 height={1280}
                 priority
@@ -105,9 +108,14 @@ export default async function TangiPage({ params }: { params: Promise<{ lang: st
             <div className="lg:pt-4">
               <p className="eyebrow eyebrow--ink">{t.introTitle}</p>
               <p className="lede mt-5">{t.intro}</p>
-              <a href="https://linkedin.com/in/tangi47" target="_blank" rel="noopener noreferrer" className="btn--quiet mt-8 inline-flex">
-                {t.linkedin} <span className="arr" aria-hidden="true">↗</span>
-              </a>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <a href="https://linkedin.com/in/tangi47" target="_blank" rel="noopener noreferrer" className="btn--quiet inline-flex">
+                  {t.linkedin} <span className="arr" aria-hidden="true">↗</span>
+                </a>
+                <a href="https://tangison.com/company" target="_blank" rel="noopener noreferrer" className="btn--quiet inline-flex">
+                  {t.tangison} <span className="arr" aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
           </section>
 
