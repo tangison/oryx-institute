@@ -53,6 +53,7 @@
     font-family: var(--font-body);
     font-size: 1rem;
     line-height: 1.55;
+    overflow-wrap: anywhere;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -619,7 +620,7 @@
 .menu-toggle:checked ~ .menu-panel .menu-meta > * {
   opacity: 1;
   transform: none;
-  transition-delay: calc(140ms + var(--i, 0) * 55ms), calc(140ms + var(--i, 0) * 55ms);
+  transition-delay: calc(140ms + var(--i, 0) * 55ms);
 }
 
 .menu-secondary ul {
@@ -1411,6 +1412,7 @@ body.menu-locked {
   font-family: var(--font-body);
   font-size: 1.1rem;
   line-height: 1;
+  margin-inline-end: 0.35rem;
   color: var(--maroon);
   transition: transform var(--dur-short) var(--ease-out);
 }
