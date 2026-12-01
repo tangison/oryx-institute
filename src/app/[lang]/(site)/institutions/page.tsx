@@ -96,7 +96,7 @@ export default async function InstitutionsPage({ params }: { params: Promise<{ l
                   <p className="eyebrow eyebrow--ink">{institution.slug.toUpperCase()}</p>
                   <h2 className="mt-5 font-[family-name:var(--font-display)] text-[clamp(1.65rem,2.3vw,2.4rem)] leading-[1.02] tracking-[-0.04em]">{institution.name}</h2>
                   <p className="mt-5 max-w-[50ch] text-[1rem] leading-7 text-[var(--ink-muted)]">{lang === "af" ? institution.publicWorkAf : institution.publicWork}</p>
-                  <span className="mt-7 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] group-hover:gap-3">
+                  <span className="mt-7 inline-flex items-center gap-2 text-sm font-medium uppercase tracking-[0.12em] group-hover:gap-3">
                     {t.learn} <RouteArrowIcon className="h-4 w-4" />
                   </span>
                 </Link>

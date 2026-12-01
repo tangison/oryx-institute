@@ -77,7 +77,7 @@ export default async function RootLayout({
       lang={lang}
       className={`${serif.variable} ${sans.variable} ${cjkMark.variable}`}
     >
-      <body className="antialiased bg-paper text-ink min-h-screen flex flex-col">
+      <body className="bg-paper text-ink min-h-screen flex flex-col">
         {children}
       </body>
     </html>
