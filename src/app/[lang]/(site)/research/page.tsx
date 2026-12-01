@@ -229,20 +229,22 @@ export default async function ResearchPage({
             />
           </div>
           <div className="shell research-materials__content">
-            <div className="research-materials__panel" data-sc-rows>
+            <div className="research-materials__panel">
               <p className="eyebrow eyebrow--ink">{t.streamsEyebrow}</p>
-              <article data-sc-row>
-                <h2 className="h-section">{af ? "Notas" : "Notes"}</h2>
-                <p>{t.notesBody}</p>
-              </article>
-              <article data-sc-row>
-                <h2 className="h-section">{af ? "Veldwerk" : "Fieldwork"}</h2>
-                <p>{t.fieldLede}</p>
-              </article>
-              <article data-sc-row>
-                <h2 className="h-section">{af ? "Studie" : "Papers"}</h2>
-                <p>{t.papersLede}</p>
-              </article>
+              <div className="research-materials__rows" data-sc-rows>
+                <article data-sc-row>
+                  <h2 className="h-section research-materials__title">{af ? "Notas" : "Notes"}</h2>
+                  <p>{t.notesBody}</p>
+                </article>
+                <article data-sc-row>
+                  <h2 className="h-section research-materials__title">{af ? "Veldwerk" : "Fieldwork"}</h2>
+                  <p>{t.fieldLede}</p>
+                </article>
+                <article data-sc-row>
+                  <h2 className="h-section research-materials__title">{af ? "Studie" : "Papers"}</h2>
+                  <p>{t.papersLede}</p>
+                </article>
+              </div>
             </div>
           </div>
         </div>

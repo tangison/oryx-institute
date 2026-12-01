@@ -37,6 +37,10 @@
 @layer base {
   html {
     color-scheme: light;
+    /* One root-level smoothing rule keeps the self-hosted faces crisp without
+       allowing component styles to create competing rasterization modes. */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     /* Anchors land below the floating bar with room to breathe. */
     scroll-padding-top: calc(var(--header-clearance) + 3rem);
   }
@@ -53,7 +57,6 @@
     font-family: var(--font-body);
     font-size: 1rem;
     line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
@@ -77,6 +80,11 @@
   svg {
     display: block;
     max-width: 100%;
+  }
+
+  a {
+    text-decoration-thickness: from-font;
+    text-underline-position: from-font;
   }
 
   /* Native disclosure (menu, FAQ): markers off, the summary is a button. */
@@ -134,7 +142,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(2.6rem, 5.6vw + 0.5rem, 4.5rem);
-  line-height: 1.08;
+  line-height: 1.1;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
@@ -143,8 +151,8 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(1.9rem, 3vw + 0.6rem, 2.75rem);
-  line-height: 1.15;
-  letter-spacing: -0.005em;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
@@ -246,7 +254,7 @@
 }
 
 .measure {
-  max-width: 65ch;
+  max-width: 60ch;
 }
 
 .measure-sm {
@@ -1756,9 +1764,9 @@ body.menu-locked {
   color: var(--maroon-deep);
 }
 
-/* Long-form research notes: 65ch, generous leading */
+/* Long-form research notes: a 60ch reading measure and generous leading */
 .article {
-  max-width: 65ch;
+  max-width: 60ch;
 }
 .article > * + * {
   margin-top: 1.4em;
@@ -1767,6 +1775,8 @@ body.menu-locked {
   font-size: 1.125rem;
   line-height: 1.7;
   color: var(--ink);
+  overflow-wrap: break-word;
+  text-wrap: pretty;
 }
 .article .standfirst {
   font-family: var(--font-display);
@@ -2216,13 +2226,13 @@ html.sc-ready [data-sc-reveal].sc-revealed {
 .corner-spa-fail-line {
   margin: 0;
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink);
 }
 
 .corner-spa-fail-link {
   color: var(--terracotta);
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -2283,7 +2293,7 @@ html.sc-ready [data-sc-reveal].sc-revealed {
 
 .prose-oryx strong {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .prose-oryx h2 {
@@ -3231,8 +3241,8 @@ body:has(.page-tone--ink) .site-header .menu-toggle:focus-visible ~ .header-bar 
   font-family: var(--font-display);
   font-size: clamp(3.25rem, 7vw, 7.5rem);
   font-weight: 400;
-  letter-spacing: -0.065em;
-  line-height: 0.9;
+  letter-spacing: -0.018em;
+  line-height: 1.1;
   text-wrap: balance;
 }
 .research-hero__lede {
@@ -3240,7 +3250,10 @@ body:has(.page-tone--ink) .site-header .menu-toggle:focus-visible ~ .header-bar 
   margin-top: 1.5rem;
   color: var(--ink-60);
   font-size: clamp(1rem, 1.3vw, 1.2rem);
+  font-weight: 400;
   line-height: 1.55;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
 }
 .research-question {
   background: var(--paper);
@@ -3277,6 +3290,19 @@ body:has(.page-tone--ink) .site-header .menu-toggle:focus-visible ~ .header-bar 
 .research-question__steps p {
   grid-column: 2;
 }
+/* Paragraphs on this editorial page retain ordinary ragged reading, while
+   pretty wrapping prevents a stranded final word in narrower columns. */
+.research-question .measure,
+.research-question__steps p,
+.research-folio__copy .measure,
+.research-notes__intro .measure,
+.research-note .lede,
+.research-partners .measure,
+.research-partners .ledger-row > div > p,
+.research-reply .measure {
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
 .research-materials {
   position: relative;
 }
@@ -3308,15 +3334,37 @@ body:has(.page-tone--ink) .site-header .menu-toggle:focus-visible ~ .header-bar 
   background: var(--paper);
   border: 1px solid var(--rule);
 }
-.research-materials__panel article {
+/* The eyebrow lives outside the animated row stack. Each cross-faded
+   article therefore starts beneath it instead of occupying the same
+   top edge when ScrollTrigger promotes later rows to absolute layers. */
+.research-materials__rows {
   margin-top: clamp(2.5rem, 5vh, 4rem);
 }
+/* In the readable, unpinned state every article has its own rhythm.
+   Once the motion engine is ready, later articles become layers and
+   must share the first row's content origin exactly. */
+.research-materials__rows > [data-sc-row] + [data-sc-row] {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+html.sc-ready .research-materials__rows > [data-sc-row] + [data-sc-row] {
+  margin-top: 0;
+}
+.research-materials__panel article {
+  margin-bottom: 0;
+}
+.research-materials__title {
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
 .research-materials__panel article p {
-  max-width: 48ch;
+  max-width: 52ch;
   margin-top: 1.2rem;
   color: var(--ink-60);
   font-size: 1.05rem;
+  font-weight: 400;
   line-height: 1.65;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
 }
 .research-folio {
   --research-folio-p: 0;
