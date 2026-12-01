@@ -108,6 +108,7 @@ export const site = {
     { label: "Instagram", href: "https://instagram.com/oryx_institute" },
     { label: "TikTok", href: "https://www.tiktok.com/@oryx.institute?_r=1&_t=ZS-9BoGG4NGL1I" },
     { label: "Facebook", href: "https://facebook.com/oryxinstitute" },
+    { label: "YouTube", href: "https://youtube.com/@oryx_institute" },
     {
       label: "LinkedIn",
       href: "https://www.linkedin.com/company/oryx-polytechnic-institute/",

@@ -1,0 +1,42 @@
+name: Verify
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Run production browser smoke checks
+        run: |
+          ./node_modules/.bin/next start -p 3117 > /tmp/oryx-next.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          node --input-type=module -e '
+            const deadline = Date.now() + 60_000;
+            while (Date.now() < deadline) {
+              try {
+                const response = await fetch("http://127.0.0.1:3117/");
+                if (response.ok) process.exit(0);
+              } catch {}
+              await new Promise((resolve) => setTimeout(resolve, 500));
+            }
+            console.error("Next.js did not start in time");
+            process.exit(1);
+          '
+          npm run test:smoke -- http://127.0.0.1:3117

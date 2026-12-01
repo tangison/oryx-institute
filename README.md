@@ -28,7 +28,7 @@ For the authoritative public position, see [Institutional Status](https://www.or
 
 ## Run locally
 
-Use a current Node.js LTS release and npm.
+Use Node.js 22 or a newer supported LTS release and npm.
 
 ```bash
 npm ci
@@ -40,15 +40,25 @@ The development server listens on [http://localhost:3000](http://localhost:3000)
 ## Check a change
 
 ```bash
+npm test
 npm run lint
 npm run build
 ```
 
-To inspect the production build locally:
+The unit tests use Node's built-in test runner. The production browser smoke test uses Playwright; install its Chromium binary once with `npx playwright install chromium`, then build and run the server in one terminal:
 
 ```bash
-npm run start
+npm run build
+npm run start -- -p 3117
 ```
+
+Run the smoke checks from another terminal:
+
+```bash
+npm run test:smoke -- http://localhost:3117
+```
+
+GitHub Actions runs the unit tests, lint, production build and browser smoke checks on pushes and pull requests. To inspect the production build without running smoke checks, `npm run start` uses port 3000.
 
 ## Content and localisation
 
