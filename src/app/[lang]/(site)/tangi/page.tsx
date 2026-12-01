@@ -94,12 +94,12 @@ export default async function TangiPage({ params }: { params: Promise<{ lang: st
       <div className="section pt-0" data-sc-act="flow">
         <div className="shell">
           <section className="hair-t grid gap-10 py-12 lg:grid-cols-[minmax(14rem,0.8fr)_minmax(0,1.2fr)] lg:items-start lg:gap-16" data-sc-in>
-            <figure className="max-w-[28rem] overflow-hidden bg-[var(--mist)]">
+            <figure className="max-w-[28rem] overflow-hidden bg-[var(--ink)]">
               <Image
-                src="/images/founder/tangi-founder.jpeg"
+                src="/images/founder/tangi-founder-editorial-crop.jpeg"
                 alt="Tangi Iigonda, founder of Oryx Institute"
                 width={607}
-                height={1280}
+                height={720}
                 priority
                 sizes="(min-width: 64rem) 28rem, 100vw"
                 className="h-auto w-full object-cover"
