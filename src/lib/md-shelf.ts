@@ -30,7 +30,7 @@ const PAGES: IndexRow[] = [
   { path: "/institutions/nimt", title: "Namibian Institute of Mining and Technology (NIMT)", note: "Independent public reference; no affiliation" },
   { path: "/institutions/nbs", title: "Namibia Business School (NBS)", note: "Independent public reference; no affiliation" },
   { path: "/thanks", title: "A Public Thank-you", note: "Independent recognition of visible contributions to Namibia’s education ecosystem; no affiliation" },
-  { path: "/Tangi", title: "Tangi", note: "Founder of Oryx Institute" },
+  { path: "/tangi", title: "Tangi", note: "Founder of Oryx Institute" },
   {
     path: "/status",
     title: "Institutional Status",

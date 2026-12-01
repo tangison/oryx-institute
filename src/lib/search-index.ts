@@ -44,7 +44,7 @@ export function buildIndex(lang: Lang): SearchEntry[] {
         ["Oor", "Bladsye", "Wat die instituut is, waar dit staan en hoe dit werk.", "/about"],
         ["Namibiese onderwysroetes", "Bladsye", "Onafhanklike openbare verwysings na uitgesoekte Namibiese onderwys- en opleidingsinstellings. Geen affiliasie nie.", "/institutions"],
         ["’n Openbare dankie", "Bladsye", "Onafhanklike erkenning van sigbare bydraes tot Namibië se onderwysekosisteem. Geen affiliasie nie.", "/thanks"],
-        ["Tangi", "Bladsye", "Stigter van Oryx Instituut.", "/Tangi"],
+        ["Tangi", "Bladsye", "Stigter van Oryx Instituut.", "/tangi"],
         ["Kontak", "Bladsye", "Bel, WhatsApp of skryf aan info@oryxinstitute.org.", "/contact"],
         ["Vrae", "Bladsye", "Die kantoor se antwoorde op algemene vrae.", "/faq"],
       ]
@@ -59,7 +59,7 @@ export function buildIndex(lang: Lang): SearchEntry[] {
         ["About", "Pages", "What the institute is, where it stands and how it works.", "/about"],
         ["Namibian education routes", "Pages", "Independent public references to selected Namibian education and training institutions. No affiliation.", "/institutions"],
         ["A public thank-you", "Pages", "Independent recognition of visible contributions to Namibia’s education ecosystem. No affiliation.", "/thanks"],
-        ["Tangi", "Pages", "Founder of Oryx Institute.", "/Tangi"],
+        ["Tangi", "Pages", "Founder of Oryx Institute.", "/tangi"],
         ["Contact", "Pages", "Call, WhatsApp or write to info@oryxinstitute.org.", "/contact"],
         ["FAQ", "Pages", "The office's answers to common questions.", "/faq"],
       ];

@@ -65,7 +65,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/institutions/nimt", priority: 0.5, changeFrequency: "yearly" },
     { path: "/institutions/nbs", priority: 0.5, changeFrequency: "yearly" },
     { path: "/thanks", priority: 0.5, changeFrequency: "yearly" },
-    { path: "/Tangi", priority: 0.5, changeFrequency: "yearly" },
+    { path: "/tangi", priority: 0.5, changeFrequency: "yearly" },
     { path: "/contact", priority: 0.7, changeFrequency: "monthly" },
     { path: "/links", priority: 0.7, changeFrequency: "monthly" },
     { path: "/faq", priority: 0.7, changeFrequency: "monthly" },
