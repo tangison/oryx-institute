@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const t = copy[lang];
   return pageMetadata({
     lang,
-    path: "/Tangi",
+    path: "/tangi",
     title: t.meta.title,
     description: t.meta.description,
     socialTitle: `${t.meta.title} | Oryx Institute`,
@@ -72,7 +72,7 @@ export default async function TangiPage({ params }: { params: Promise<{ lang: st
     "@type": "ProfilePage",
     name: t.meta.title,
     description: t.meta.description,
-    url: `${site.url}${A("/Tangi")}`,
+    url: `${site.url}${A("/tangi")}`,
     isPartOf: { "@id": schemaIds.website },
     mainEntity: {
       "@type": "Person",

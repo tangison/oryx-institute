@@ -212,7 +212,7 @@ export const navAf = {
     { href: "/about", label: "Oor" },
     { href: "/institutions", label: "Instellings" },
     { href: "/thanks", label: "Dankie" },
-    { href: "/Tangi", label: "Tangi" },
+    { href: "/tangi", label: "Tangi" },
     { href: "/status", label: "Status" },
     { href: "/brand", label: "Handelsmerk" },
     { href: "/apply", label: "Doen navraag" },

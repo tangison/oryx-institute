@@ -46,6 +46,16 @@ export default function proxy(request: NextRequest) {
     return NextResponse.redirect(target, 308);
   }
 
+  /* Public paths are lowercase. Preserve the initially published
+     capitalized founder URL as a permanent redirect, including its
+     locale prefix and query string, so visitors and crawlers reach the
+     one canonical profile route. */
+  if (pathname === "/Tangi" || pathname === "/af/Tangi") {
+    const target = new URL(pathname.replace("Tangi", "tangi"), request.nextUrl.origin);
+    target.search = request.nextUrl.search;
+    return NextResponse.redirect(target, 308);
+  }
+
   const first = pathname.split("/")[1];
 
   /* The resource library was discontinued. Keep old public document

@@ -378,7 +378,7 @@ export const footerNav = [
   { href: "/about", label: "About" },
   { href: "/institutions", label: "Institutions" },
   { href: "/thanks", label: "Thank you" },
-  { href: "/Tangi", label: "Tangi" },
+  { href: "/tangi", label: "Tangi" },
   { href: "/status", label: "Status" },
   { href: "/brand", label: "Brand" },
   { href: "/apply", label: "Enquire" },
