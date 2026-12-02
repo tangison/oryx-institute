@@ -112,7 +112,7 @@ try {
 }
 
 async function assertVisibleText(locator, text) {
-  assert.match(await locator.innerText(), new RegExp(escapeRegExp(text)));
+  assert.match(await locator.textContent(), new RegExp(escapeRegExp(text)));
 }
 
 async function expectPrimaryNavigation(page) {
