@@ -151,6 +151,10 @@ export const partnersAf = [
 
 export const faqsAf = [
   {
+    q: "Wat is Oryx Institute?",
+    a: "Oryx Institute bied opleiding deur ondernemings. In die model leer leerders nasionale kursusse binne ondernemings met werklike kliënte, pryse en probleme wanneer kursusse oop is.",
+  },
+  {
     q: "Watter werk is nou beskikbaar?",
     a: "Oryx neem tans besigheidsadvies deur die Eienaar se Lessenaars en marknavorsing- en ontwikkelingsopdragte aan. Omvang en fooie word deur die Oryx-kantoor vir elke navraag bevestig.",
   },
