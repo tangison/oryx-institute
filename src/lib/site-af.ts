@@ -6,22 +6,24 @@
  */
 
 export const siteAf = {
-  tradingName: "Oryx Institute",
-  legalName: "Oryx Institute",
-  headline: "Oryx Institute.",
-  heroSub: "Opleiding deur ondernemings in Namibië.",
+  tradingName: "Oryx Instituut",
+  legalName: "Oryx Polytechnic Institute",
+  headline: "Oryx Instituut.",
+  heroSub: "’n Nuwe politegniese instituut vir Namibië wat deur navorsing, praktyk en ondernemings werk.",
   closingLine:
     "Goeie werk begin met bewyse en word met sorg voltooi.",
   credentialLine: "Navorsing, praktyk en ondernemings wat op werklike werk gegrond is.",
   tagline: "Goeie werk begin met goeie gereedskap.",
   description:
-    "Oryx Institute gebruik ondernemings, navorsing en praktykkampe om besigheid in Namibië te onderrig.",
+    "’n Nuwe politegniese instituut vir Namibië wat deur navorsing, praktyk en ondernemings werk.",
   country: "Namibië",
   areaServed: "Namibië",
+  postalAddressBox: "Posbus 1662",
+  postalAddressLine: "Posbus 1662, Namibië",
   plannedCentre:
     "Ongwediva is 'n toekomstige inisiatief. Dit word beplan, is nie oop nie en word nie as 'n openbare kampus aangebied nie.",
   plannedCampus:
-    "Oryx identifiseer die Untag Guest House-ligging wat in die Visit Namibia-gids aangeteken is. Die gids plaas dit in Omatando Village aan die Okatana–Onamutyi-pad in Oshana. Oryx behandel dit as ’n beplande toekomstige terrein met ’n gasvryheidsfokus. Die terrein is nie oop nie. Gasvryheid, toerbegeleiding, veiligheid en administrasie is slegs moontlike toekomstige areas. Oryx bied tans geen kursusse, inskrywings, kwalifikasies of geakkrediteerde programme daar aan nie.",
+    "Oryx identifiseer Untag Guesthouse as ’n beplande toekomstige terrein met ’n gasvryheidsfokus. Die terrein is nie oop nie. Gasvryheid, toerbegeleiding, veiligheid en administrasie is slegs moontlike toekomstige areas; Oryx bied tans geen kursusse, inskrywings, kwalifikasies of geakkrediteerde programme daar aan nie.",
 } as const;
 
 export const statusAf = {
@@ -166,7 +168,7 @@ export const faqsAf = [
   },
   {
     q: "Waar is die instituut?",
-    a: "Oryx werk regoor Namibië. Geen fisiese adres, openbare besoekinligting of openingstye word gepubliseer nie.",
+    a: "Oryx werk regoor Namibië en publiseer slegs 'n posadres: Posbus 1662, Namibië. Geen fisiese adres, openbare besoekinligting of openingstye word gepubliseer nie.",
   },
   {
     q: "Is Oryx geakkrediteer?",
@@ -196,15 +198,28 @@ export const faqsAf = [
 
 export const navAf = {
   navLinks: [
-    { href: "/ventures", label: "Ventures" },
-    { href: "/research", label: "Research" },
-    { href: "/practice", label: "Practice" },
-    { href: "/enquire", label: "Enquire" },
+    { href: "/research", label: "Navorsing" },
+    { href: "/practice", label: "Praktyk" },
+    { href: "/ventures", label: "Ondernemings" },
+    { href: "/status", label: "Status" },
+    { href: "/apply", label: "Doen navraag" },
+    { href: "/careers", label: "Loopbane" },
   ],
   footerNav: [
-    { href: "/ventures", label: "Ventures" },
-    { href: "/research", label: "Research" },
-    { href: "/practice", label: "Practice" },
-    { href: "/enquire", label: "Enquire" },
+    { href: "/research", label: "Navorsing" },
+    { href: "/practice", label: "Praktyk" },
+    { href: "/ventures", label: "Ondernemings" },
+    { href: "/corner-spa", label: "Corner Spa" },
+    { href: "/register", label: "Die Register" },
+    { href: "/about", label: "Oor" },
+    { href: "/status", label: "Status" },
+    { href: "/brand", label: "Handelsmerk" },
+    { href: "/apply", label: "Doen navraag" },
+    { href: "/careers", label: "Loopbane" },
+    { href: "/links", label: "Skakels" },
+    { href: "/contact", label: "Kontak" },
+    { href: "/faq", label: "Vrae" },
+    { href: "/legal/privacy", label: "Privaatheid" },
+    { href: "/legal/terms", label: "Voorwaardes" },
   ],
 } as const;

@@ -1,49 +1,53 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { PageHead } from "@/components/site/page-head";
 import { faqs, site } from "@/lib/site";
+import { faqsAf, siteAf } from "@/lib/site-af";
 import { langFromParams } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
-const afFaqs = [
-  {
-    q: "Wat is Oryx Institute?",
-    a: "Oryx Institute bied opleiding deur ondernemings. In die model leer leerders nasionale kursusse binne ondernemings met werklike kliënte, pryse en probleme wanneer kursusse oop is.",
-  },
-  {
-    q: "Waaruit leer Oryx Institute?",
-    a: "Navorsing oor hoe Namibiese besighede prys, aanstel, saamwerk en oorleef, gaan in die lesse in.",
-  },
-  {
-    q: "Wat is Corner Spa?",
-    a: "Corner Spa is ’n bedrywige onderneming in Windhoek met Mendozer Investments. Dit het vier masserings, twee naelbehandelings en ses wasbehandelings. Besprekings is op WhatsApp en pryse is by spa.mendozer.com.",
-  },
-  {
-    q: "Wat is die toerismegerigte skool?",
-    a: "Dit is in aanbou in Oshana. Dit is nie oop nie en daar is nog geen inskrywing nie. Gasvryheid, toerleiding, veiligheid en administrasie is slegs toekomstige areas.",
-  },
-  {
-    q: "Hoe doen ek navraag?",
-    a: "Stuur ’n e-pos aan die Oryx-kantoor of stuur ’n WhatsApp-boodskap.",
-  },
-] as const;
-
 const copy = {
   en: {
-    meta: { title: "Oryx Institute FAQ", description: "Answers about Oryx Institute ventures, research, practice and enquiries." },
-    h1: "Oryx Institute FAQ.",
-    lede: "Short answers about Ventures, Research and Practice.",
-    enquire: "Enquire",
+    meta: {
+      title: "Questions & Answers",
+      description:
+        "Oryx Institute answers on current practice, institutional status, ventures, research and approved public contact routes.",
+      ogTitle: "FAQ | Oryx Institute",
+      ogDescription: "Current practice, institutional status, ventures, research and public contact routes, answered.",
+      ldName: "Frequently asked questions, Oryx Institute",
+    },
+    headTitle: "Questions, answered.",
+    headLede:
+      "Answers to the questions people most often bring to the Oryx office.",
+    writeOffice: "Write to the office",
+    applyNow: "Enquire",
+    contactLink: "Contact the office",
   },
   af: {
-    meta: { title: "Vrae | Oryx Institute", description: "Antwoorde oor Oryx Institute se ondernemings, navorsing, praktyk en navrae." },
-    h1: "Vrae oor Oryx Institute.",
-    lede: "Kort antwoorde oor ondernemings, navorsing en praktyk.",
-    enquire: "Doen navraag",
+    meta: {
+      title: "Vrae en antwoorde",
+      description:
+        "Oryx Instituut antwoord vrae oor huidige praktyk, institusionele status, ondernemings, navorsing en goedgekeurde openbare kontakroetes.",
+      ogTitle: "Vrae | Oryx Instituut",
+      ogDescription: "Huidige praktyk, institusionele status, ondernemings, navorsing en openbare kontakroetes, beantwoord.",
+      ldName: "Gereelde vrae, Oryx Instituut",
+    },
+    headTitle: "Vrae, beantwoord.",
+    headLede:
+      "Antwoorde op die vrae wat mense die meeste aan die Oryx-kantoor vra.",
+    writeOffice: "Skryf aan die kantoor",
+    applyNow: "Doen navraag",
+    contactLink: "Kontak die kantoor",
+    enLedger: { paras: [] as string[] },
   },
 } as const;
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
   const lang = langFromParams(await params);
   const m = copy[lang].meta;
   return pageMetadata({
@@ -51,43 +55,123 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     path: "/faq",
     title: m.title,
     description: m.description,
-    socialTitle: m.title,
-    socialDescription: m.description,
-    image: { url: "/brand/og/faq.png", width: 1200, height: 630, alt: "Oryx Institute FAQ" },
+    socialTitle: m.ogTitle,
+    socialDescription: m.ogDescription,
+    image: { url: "/brand/og/faq.png", width: 1200, height: 630, alt: m.ogTitle },
   });
 }
 
-export default async function FaqPage({ params }: { params: Promise<{ lang: string }> }) {
+export default async function FaqPage({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
   const lang = langFromParams(await params);
+  const af = lang === "af";
   const t = copy[lang];
-  const questions = lang === "af" ? afFaqs : faqs;
-  const A = (path: string) => (lang === "af" ? `/af${path}` : path);
-  const jsonLd = {
+  const plannedSitesFaq = {
+    q: af
+      ? "Waar word toekomstige leerterreine beplan?"
+      : "Where are future learning sites planned?",
+    a: [
+      af ? siteAf.plannedCampus : site.plannedCampus,
+      af ? siteAf.plannedCentre : site.plannedCentre,
+    ].join(" "),
+  };
+  const list = [...(af ? faqsAf : faqs), plannedSitesFaq];
+  const A = (path: string) => (af ? `/af${path}` : path);
+
+  const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: questions.map((faq) => ({ "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a } })),
+    mainEntity: list.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
   };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <PageHead title={t.h1}><p>{t.lede}</p></PageHead>
-      <section className="section" data-sc-act="flow">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+
+      <PageHead title={t.headTitle}>
+        <p>{t.headLede}</p>
+      </PageHead>
+
+      {/* The pencil, small and right-aligned above the questions:
+          marking, answering, editing: the FAQ's own instrument.
+          (Image Bible v6: the regenerated plain graphite.) */}
+      <section className="section-sm" data-sc-act="flow" data-sc-in>
+        <div className="shell flex justify-end">
+          <figure className="faq-plate">
+            <Image
+              src="/images/kinfolk/inner/20-faq-pencil.jpg"
+              alt="A plain unstained dark-graphite carpenter pencil with one wood shaving beside the tip, diagonal on cream"
+              width={1122}
+              height={1402}
+              sizes="(min-width: 1024px) 16rem, min(60vw, 20rem)"
+              className="h-auto w-full"
+              priority
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section className="section-lg">
         <div className="shell">
           <div className="faq-list" data-sc-in data-sc-stagger="40">
-            {questions.map((faq) => (
+            {list.map((faq) => (
+              /* Answers remain in the document for every visitor, but a
+                 compact question-led surface gives this dense page room
+                 to breathe. Native details work without JavaScript. */
               <details key={faq.q}>
-                <summary><span>{faq.q}</span><span className="faq-sign" aria-hidden="true">+</span></summary>
+                <summary>
+                  <span>{faq.q}</span>
+                  <span className="faq-sign" aria-hidden="true">+</span>
+                </summary>
                 <p className="faq-a">{faq.a}</p>
               </details>
             ))}
           </div>
-          <div className="mt-10 flex flex-wrap gap-5">
-            <Link href={A("/enquire")} className="btn">{t.enquire}</Link>
-            <a href={`mailto:${site.email}`} className="btn--quiet">{site.email}</a>
+
+          <p className="measure mt-14 text-soft" data-sc-in>
+            {af ? "As jou vraag nie hier beantwoord is nie, skryf aan die\u00A0kantoor." : "If your question isn't answered here, write to the\u00A0office."}
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-6" data-sc-in>
+            <a href={`mailto:${site.email}`} className="btn">
+              {t.writeOffice}
+            </a>
+            <Link href={A("/apply")} className="btn--quiet">
+              {t.applyNow} <span className="arr" aria-hidden="true">→</span>
+            </Link>
+            {/* The office page, from the page content: one route into
+                /contact that is not the chrome. */}
+            <Link href={A("/contact")} className="btn--quiet">
+              {t.contactLink} <span className="arr" aria-hidden="true">→</span>
+            </Link>
           </div>
         </div>
       </section>
+
+      {/* The English original, printed beneath the Afrikaans page. */}
+      {false && (
+        <section className="section" data-sc-act="flow">
+          <div className="shell">
+            <div className="hair-t pt-14" data-sc-in>
+              <p className="eyebrow eyebrow--ink">Engelse oorspronklike · The English original</p>
+              <div className="measure mt-5 space-y-5 text-soft" lang="en">
+                {copy.af.enLedger.paras.map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
     </>
   );
 }

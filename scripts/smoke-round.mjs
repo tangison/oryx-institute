@@ -33,6 +33,24 @@ try {
     "/af/blog/corner-spa",
     "/faq",
     "/af/faq",
+    "/about",
+    "/af/about",
+    "/apply",
+    "/af/apply",
+    "/careers",
+    "/af/careers",
+    "/contact",
+    "/af/contact",
+    "/register",
+    "/af/register",
+    "/status",
+    "/af/status",
+    "/links",
+    "/af/links",
+    "/legal/privacy",
+    "/af/legal/privacy",
+    "/legal/terms",
+    "/af/legal/terms",
   ];
 
   for (const route of currentRoutes) {
@@ -57,18 +75,8 @@ try {
     await clickMainLinks(page, route);
   }
   const redirects = [
-    ["/apply", "/enquire"],
-    ["/apply/it", "/enquire"],
-    ["/af/apply", "/af/enquire"],
-    ["/af/apply/it", "/af/enquire"],
     ["/corner-spa", "/ventures/corner-spa"],
     ["/af/corner-spa", "/af/ventures/corner-spa"],
-    ["/careers", "/enquire"],
-    ["/af/careers", "/af/enquire"],
-    ["/contact", "/enquire"],
-    ["/af/contact", "/af/enquire"],
-    ["/about", "/"],
-    ["/af/about", "/af"],
     ["/institutions/unam", "/"],
     ["/af/institutions/unam", "/af"],
   ];
@@ -90,8 +98,9 @@ try {
   assert.match(sitemap, /https:\/\/www\.oryxinstitute\.org\/ventures\/corner-spa/);
   assert.match(sitemap, /https:\/\/www\.oryxinstitute\.org\/blog\/corner-spa/);
   assert.match(sitemap, /https:\/\/www\.oryxinstitute\.org\/practice\/safety-officer-course/);
-  assert.doesNotMatch(sitemap, /\/apply(?:<|\/)/);
-  assert.doesNotMatch(sitemap, /\/careers(?:<|\/)/);
+  assert.match(sitemap, /https:\/\/www\.oryxinstitute\.org\/apply/);
+  assert.match(sitemap, /https:\/\/www\.oryxinstitute\.org\/careers/);
+  assert.match(sitemap, /https:\/\/www\.oryxinstitute\.org\/legal\/privacy/);
 
   await page.goto(`${base}/enquire`, { waitUntil: "domcontentloaded" });
   assert.equal(await page.locator("#enquiry-name").count(), 1, "English enquiry name field");

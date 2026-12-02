@@ -13,7 +13,7 @@ type Breadcrumb = {
 const labels = {
   en: {
     about: "About",
-    enquire: "Enquire",
+    apply: "Enquire",
     blog: "Notes from the practice",
     brand: "Brand register",
     careers: "Careers",
@@ -32,7 +32,7 @@ const labels = {
   },
   af: {
     about: "Oor Oryx",
-    enquire: "Enquire",
+    apply: "Doen navraag",
     blog: "Notas uit die praktyk",
     brand: "Handelsmerkregister",
     careers: "Loopbane",
@@ -57,17 +57,24 @@ function pageUrl(lang: Lang, path: string): string {
 
 /**
  * One factual entity graph, rendered once in the shared site layout.
- * It intentionally avoids asserting a public address, campus, founder
- * or founding date.
+ * It intentionally identifies only the published postal address. No
+ * public street address, campus, founder or founding date is asserted.
  */
 export function siteGraph(): JsonLd {
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
+        "@type": "EducationalOrganization",
         "@id": schemaIds.org,
-        name: "Oryx Institute",
+        name: site.legalName,
+        legalName: site.legalName,
+        alternateName: [site.tradingName, site.wordmark.middle],
+        identifier: {
+          "@type": "PropertyValue",
+          propertyID: "Close Corporation registration number",
+          value: site.registrationNumber,
+        },
         url: site.url,
         description: site.description,
         logo: {
@@ -78,13 +85,29 @@ export function siteGraph(): JsonLd {
         },
         email: site.email,
         telephone: site.phoneE164,
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            telephone: site.phoneE164,
+            contactType: "customer service",
+            email: site.email,
+            availableLanguage: ["English", "Afrikaans"],
+          },
+        ],
+        address: {
+          "@type": "PostalAddress",
+          postOfficeBoxNumber: site.postalAddress.postOfficeBox,
+          addressCountry: "NA",
+        },
         areaServed: { "@type": "Country", name: site.country },
+        sameAs: [...site.socials.map((channel) => channel.href), site.googleReviewUrl],
       },
       {
         "@type": "WebSite",
         "@id": schemaIds.website,
         url: site.url,
-        name: "Oryx Institute",
+        name: site.tradingName,
+        alternateName: [site.legalName, "Oryx Instituut"],
         publisher: { "@id": schemaIds.org },
         inLanguage: ["en-NA", "af-NA"],
       },
@@ -102,7 +125,7 @@ function breadcrumbsFor(lang: Lang, path: string): Breadcrumb[] {
 
   switch (segments[0]) {
     case "about": add(t.about, "/about"); break;
-    case "enquire": add(t.enquire, "/enquire"); break;
+    case "apply": add(t.apply, "/apply"); break;
     case "blog": {
       add(t.blog, "/blog");
       if (segments[1]) {

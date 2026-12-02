@@ -1,7 +1,9 @@
 import type { Lang } from "./i18n";
 import { langPath } from "./i18n";
-import { blogPosts } from "./blog";
-import { faqs } from "./site";
+import { careerRoleName, careerRoleSummary, careerRoles } from "./careers";
+import { offers, faqs, footerNav, navLinks } from "./site";
+import { offersAf, faqsAf, navAf } from "./site-af";
+import { insights } from "./content";
 
 export type SearchEntry = {
   title: string;
@@ -12,47 +14,95 @@ export type SearchEntry = {
 };
 
 const trim = (value: string, length = 110) =>
-  value.length <= length ? value : `${value.slice(0, value.lastIndexOf(" ", length - 1)).trimEnd()}…`;
+  value.length <= length ? value : `${value.slice(0, value.lastIndexOf(" ", length - 1)).trimEnd()}...`;
 
-/** Search follows the new public map, including retained off-menu editorial pages. */
+/** The static on-site index follows the published site, not retired
+ * material. Search never exposes removed resource-library documents. */
 export function buildIndex(lang: Lang): SearchEntry[] {
+  const af = lang === "af";
   const path = (href: string) => langPath(lang, href);
-  const pages: [string, string, string, string][] = [
-    ["Ventures", "Pages", "Real businesses used as classrooms, including Corner Spa.", "/ventures"],
-    ["Research", "Pages", "Research on how Namibian businesses price, hire, cooperate and survive.", "/research"],
-    ["Practice", "Pages", "Practice camps where learners do the work.", "/practice"],
-    ["Enquire", "Pages", "Send one enquiry to the Oryx office.", "/enquire"],
-    ["Corner Spa", "Ventures", "An operating venture in Windhoek with Mendozer Investments.", "/ventures/corner-spa"],
-    ["FAQ", "Off-menu", "Answers about Oryx Institute.", "/faq"],
-  ];
-  const entries = pages.map(([title, group, excerpt, href]) => ({
-    title,
-    group,
-    excerpt,
-    href: path(href),
-    words: `${title} ${excerpt}`.toLowerCase(),
-  }));
+  const out: SearchEntry[] = [];
+  const add = (title: string, group: string, excerpt: string, href: string, extra = "") =>
+    out.push({
+      title,
+      group,
+      excerpt: trim(excerpt),
+      href,
+      words: `${title} ${excerpt} ${extra}`.toLowerCase(),
+    });
 
-  for (const post of blogPosts) {
-    const title = lang === "af" ? post.titleAf : post.title;
-    const excerpt = lang === "af" ? post.descriptionAf : post.description;
-    entries.push({ title, group: "Off-menu notes", excerpt: trim(excerpt), href: path(`/blog/${post.slug}`), words: `${title} ${excerpt}`.toLowerCase() });
+  const pages: [string, string, string, string][] = af
+    ? [
+        ["Navorsing", "Bladsye", "Marknavorsing, gepubliseerde navorsingsnotas en werk in ontwikkeling.", "/research"],
+        ["Praktyk", "Bladsye", "Besigheidsadvies, marknavorsing en praktiese ondersteuning.", "/practice"],
+        ["Ondernemings", "Bladsye", "Klein bedryfsmaatskappye. Corner Spa is die eerste.", "/ventures"],
+        ["Institusionele status", "Bladsye", "NTA-registrasiewerk en Oryx se huidige ongeakkrediteerde status.", "/status"],
+        ["Die register", "Bladsye", "Elke openbare stap wat die instituut geneem het, gedateer.", "/register"],
+        ["Doen navraag", "Bladsye", "Een boodskap aan die Oryx-kantoor begin 'n gesprek.", "/apply"],
+        ["Loopbane", "Bladsye", "Huidige vakatures en e-pos-eerste aansoeke.", "/careers"],
+        ["Oor", "Bladsye", "Wat die instituut is, waar dit staan en hoe dit werk.", "/about"],
+        ["Kontak", "Bladsye", "Bel, WhatsApp of skryf aan info@oryxinstitute.org.", "/contact"],
+        ["Vrae", "Bladsye", "Die kantoor se antwoorde op algemene vrae.", "/faq"],
+      ]
+    : [
+        ["Research", "Pages", "Market research, published research notes and work in development.", "/research"],
+        ["Practice", "Pages", "Business counselling, market research and practical support.", "/practice"],
+        ["Ventures", "Pages", "Small operating companies. Corner Spa is the first.", "/ventures"],
+        ["Institutional status", "Pages", "NTA registration work and Oryx's current non-accredited status.", "/status"],
+        ["The register", "Pages", "Every public step the institute has taken, dated as it was said.", "/register"],
+        ["Enquire", "Pages", "One message to the Oryx office starts a conversation.", "/apply"],
+        ["Careers", "Pages", "Current vacancies and email-first applications.", "/careers"],
+        ["About", "Pages", "What the institute is, where it stands and how it works.", "/about"],
+        ["Contact", "Pages", "Call, WhatsApp or write to info@oryxinstitute.org.", "/contact"],
+        ["FAQ", "Pages", "The office's answers to common questions.", "/faq"],
+      ];
+
+  for (const [title, group, excerpt, href] of pages) add(title, group, excerpt, path(href));
+
+  const offersList = af ? offersAf : offers;
+  for (const offer of offersList) {
+    add(offer.name, af ? "Werk" : "Work", offer.line, path(`/practice#${offer.id}`));
   }
-  for (const faq of faqs) {
-    entries.push({ title: faq.q, group: "FAQ", excerpt: trim(faq.a), href: path("/faq"), words: `${faq.q} ${faq.a}`.toLowerCase() });
+
+  for (const role of careerRoles) {
+    add(
+      careerRoleName(role),
+      af ? "Loopbane" : "Careers",
+      careerRoleSummary(role, lang),
+      path(`/careers/${role.slug}`),
+      role.specialism ?? ""
+    );
   }
-  return entries;
+
+  for (const note of insights) {
+    add(note.title, af ? "Navorsingsnotas" : "Research notes", note.dek, path(`/research#note-${note.id}`), note.no);
+  }
+
+  for (const faq of af ? faqsAf : faqs) add(faq.q, af ? "Antwoorde" : "Answers", faq.a, path("/faq"));
+
+  const nav = af ? navAf : { navLinks, footerNav };
+  const seen = new Set(out.map((entry) => entry.href));
+  for (const link of [...nav.navLinks, ...nav.footerNav]) {
+    const href = path(link.href);
+    if (!seen.has(href)) add(link.label, af ? "Bladsye" : "Pages", "", href);
+  }
+
+  return out;
 }
 
 export function searchIndex(index: SearchEntry[], query: string): SearchEntry[] {
-  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  if (terms.length === 0 || query.trim().length < 2) return [];
+  const queryText = query.trim().toLowerCase();
+  if (queryText.length < 2) return [];
+  const terms = queryText.split(/\s+/).filter(Boolean);
+
   return index
     .map((entry) => {
       let score = 0;
+      const title = entry.title.toLowerCase();
       for (const term of terms) {
-        if (entry.title.toLowerCase() === term) score += 12;
-        else if (entry.title.toLowerCase().startsWith(term)) score += 8;
+        if (title === term) score += 12;
+        else if (title.startsWith(term)) score += 8;
+        else if (title.includes(term)) score += 5;
         else if (entry.words.includes(term)) score += 2;
         else return { entry, score: -1 };
       }

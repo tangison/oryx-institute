@@ -3,11 +3,17 @@ import { OryxLogo } from "@/components/site/oryx-logo";
 import { MenuBehaviour } from "@/components/site/menu-behaviour";
 import { MenuLang } from "@/components/site/menu-lang";
 import { chrome, langPath, type Lang } from "@/lib/i18n";
-import { navLinks, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 /** The whole primary navigation is deliberately four links. */
 export function SiteHeader({ lang }: { lang: Lang }) {
   const t = chrome[lang];
+  const primaryLinks = [
+    { href: "/ventures" as const },
+    { href: "/research" as const },
+    { href: "/practice" as const },
+    { href: "/enquire" as const },
+  ];
 
   return (
     <header className="site-header" data-nosnippet>
@@ -44,7 +50,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
 
         <nav aria-label={t.primaryNav} className="nav-links">
           <ul className="flex items-center gap-9">
-            {navLinks.map((link) => (
+            {primaryLinks.map((link) => (
               <li key={link.href}>
                 <Link href={langPath(lang, link.href)} className="nav-link">
                   {t.navigation[link.href]}
@@ -67,7 +73,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
         <div className="menu-inner">
           <nav aria-label={t.primaryNav} className="menu-primary">
             <ul>
-              {navLinks.map((link, index) => (
+              {primaryLinks.map((link, index) => (
                 <li key={link.href} style={{ "--i": index } as React.CSSProperties}>
                   <Link href={langPath(lang, link.href)} data-menu-first={index === 0 ? "" : undefined}>
                     <span className="menu-link-text">{t.navigation[link.href]}</span>

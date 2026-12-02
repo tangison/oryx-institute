@@ -1,150 +1,271 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { site } from "@/lib/site";
+import { offers, site } from "@/lib/site";
+import { offersAf } from "@/lib/site-af";
 import type { Lang } from "@/lib/i18n";
 
-type ContactMethod = "email" | "phone";
 type Errors = { name?: string; contact?: string };
 
-const copy = {
+const labels = {
   en: {
     name: "Name",
-    namePlaceholder: "Your name",
-    nameError: "Add your name.",
-    replyMethod: "Reply by",
-    email: "Email",
-    phone: "Phone",
-    contact: (method: ContactMethod) => (method === "email" ? "Email address" : "Phone number"),
-    contactPlaceholder: (method: ContactMethod) => (method === "email" ? "name@example.com" : "+264 81 234 5678"),
-    contactError: "Add a way for the Oryx office to reply.",
-    topic: "What is this about?",
-    topics: ["Ventures", "Research", "Practice", "Corner Spa", "Something else"],
-    message: "Message",
-    messagePlaceholder: "What would you like to ask?",
-    submit: "Prepare email",
-    subject: (topic: string) => `Oryx Institute enquiry: ${topic}`,
-    body: (name: string, contact: string, topic: string, message: string) =>
-      ["Hello Oryx Institute,", "", `Name: ${name}`, `Reply to: ${contact}`, `Topic: ${topic}`, message ? `Message: ${message}` : null]
+    namePlaceholder: "Your full name",
+    nameError: "Please tell us your name so we know who is enquiring.",
+    contact: "Email for the reply",
+    contactErrorEmpty:
+      "Add one way to reach you: an email address, or a phone number if you prefer a call.",
+    contactErrorBad:
+      "That does not look complete. Use an email address (name@example.com) or a phone number with its country code.",
+    field: "Field of interest",
+    notSure: "Not sure yet",
+    message: "Message, optional",
+    messagePlaceholder:
+      "Tell us what you need and any useful context",
+    submit: "Prepare the email",
+    submitNote: (email: string) =>
+      `Opens your own mail client with the enquiry addressed to ${email}. Nothing is stored on this site.`,
+    noScript: (email: string) => (
+      <>
+        The composer needs JavaScript. Without it, write the same enquiry
+        by hand:{" "}
+        <a href={`mailto:${email}`} className="link-type">
+          {email}
+        </a>
+      </>
+    ),
+    subject: (name: string, discipline: string) =>
+      `Enquiry: ${name} · ${discipline}`,
+    body: (
+      name: string,
+      contact: string,
+      discipline: string,
+      message: string
+    ) =>
+      [
+        `Hello Oryx Institute,`,
+        ``,
+        `Name: ${name}`,
+        `Reply to: ${contact}`,
+        `Field of interest: ${discipline}`,
+        message ? `Message: ${message}` : null,
+      ]
         .filter(Boolean)
         .join("\n"),
   },
   af: {
     name: "Naam",
-    namePlaceholder: "Jou naam",
-    nameError: "Voeg jou naam by.",
-    replyMethod: "Antwoord deur",
-    email: "E-pos",
-    phone: "Telefoon",
-    contact: (method: ContactMethod) => (method === "email" ? "E-posadres" : "Telefoonnommer"),
-    contactPlaceholder: (method: ContactMethod) => (method === "email" ? "naam@voorbeeld.com" : "+264 81 234 5678"),
-    contactError: "Voeg ’n manier by waarop die Oryx-kantoor kan antwoord.",
-    topic: "Waaroor gaan dit?",
-    topics: ["Ondernemings", "Navorsing", "Praktyk", "Corner Spa", "Iets anders"],
-    message: "Boodskap",
-    messagePlaceholder: "Wat wil jy vra?",
-    submit: "Berei e-pos voor",
-    subject: (topic: string) => `Oryx Institute-navraag: ${topic}`,
-    body: (name: string, contact: string, topic: string, message: string) =>
-      ["Hallo Oryx Institute,", "", `Naam: ${name}`, `Antwoord aan: ${contact}`, `Onderwerp: ${topic}`, message ? `Boodskap: ${message}` : null]
+    namePlaceholder: "Jou volle naam",
+    nameError: "Vertel ons jou naam sodat ons weet wie navraag doen.",
+    contact: "E-posadres vir die antwoord",
+    contactErrorEmpty: "Voeg een manier by om jou te bereik: 'n e-posadres of telefoonnommer.",
+    contactErrorBad:
+      "Dit lyk nie volledig nie. Gebruik 'n e-posadres (name@example.com) of 'n telefoonnommer met 'n landkode.",
+    field: "Belangstellingsveld",
+    notSure: "Nog nie seker nie",
+    message: "Boodskap, opsioneel",
+    messagePlaceholder: "Vertel ons wat jy benodig en enige nuttige agtergrond",
+    submit: "Stel die e-pos op",
+    submitNote: (email: string) =>
+      `Maak jou eie e-posprogram oop met die navraag aan ${email}. Niks word op hierdie webwerf gestoor nie.`,
+    noScript: (email: string) => (
+      <>
+        Die samesteller vereis JavaScript. Daarsonder kan jy dieselfde navraag met die hand skryf:{" "}
+        <a href={`mailto:${email}`} className="link-type">
+          {email}
+        </a>
+      </>
+    ),
+    subject: (name: string, discipline: string) =>
+      `Navraag: ${name} · ${discipline}`,
+    body: (
+      name: string,
+      contact: string,
+      discipline: string,
+      message: string
+    ) =>
+      [
+        `Hallo Oryx Instituut,`,
+        ``,
+        `Naam: ${name}`,
+        `Antwoord aan: ${contact}`,
+        `Belangstellingsveld: ${discipline}`,
+        message ? `Boodskap: ${message}` : null,
+      ]
         .filter(Boolean)
         .join("\n"),
   },
-};
+} as const;
 
+/**
+ * Email-first enquiry composer. The form builds a prefilled email to the
+ * Oryx office and hands off to the visitor's own mail client. No data is
+ * stored on this site; nothing is sent until the visitor presses send.
+ */
 export function ApplyForm({ lang }: { lang: Lang }) {
-  const t = copy[lang];
+  const t = labels[lang];
+  const offerList = lang === "af" ? offersAf : offers;
   const [name, setName] = useState("");
-  const [contactMethod, setContactMethod] = useState<ContactMethod>("email");
   const [contact, setContact] = useState("");
-  const [topic, setTopic] = useState(t.topics[0]);
+  /* The select names current work only; it does not construct a
+     programme catalogue or an enrolment pathway. */
+  const [discipline, setDiscipline] = useState<string>(offerList[0].name);
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const nameRef = useRef<HTMLInputElement>(null);
   const contactRef = useRef<HTMLInputElement>(null);
 
-  function submit(event: React.FormEvent) {
-    event.preventDefault();
+  function validate(): Errors {
     const next: Errors = {};
-    if (!name.trim()) next.name = t.nameError;
-    if (!contact.trim()) next.contact = t.contactError;
+    if (!name.trim()) {
+      next.name = t.nameError;
+    }
+    const c = contact.trim();
+    const looksEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c);
+    const looksPhone = /^[+\d][\d\s()-]{5,}$/.test(c);
+    if (!c) {
+      next.contact = t.contactErrorEmpty;
+    } else if (!looksEmail && !looksPhone) {
+      next.contact = t.contactErrorBad;
+    }
+    return next;
+  }
+
+  function handleSubmit(event: React.FormEvent) {
+    event.preventDefault();
+    const next = validate();
     setErrors(next);
-    if (Object.keys(next).length) {
-      if (next.name) nameRef.current?.focus();
-      else contactRef.current?.focus();
+    if (Object.keys(next).length > 0) {
+      requestAnimationFrame(() => {
+        if (next.name) nameRef.current?.focus();
+        else if (next.contact) contactRef.current?.focus();
+      });
       return;
     }
-    const href = `mailto:${site.email}?subject=${encodeURIComponent(t.subject(topic))}&body=${encodeURIComponent(t.body(name.trim(), contact.trim(), topic, message.trim()))}`;
-    window.location.href = href;
+
+    const subject = t.subject(name.trim(), discipline);
+    const body = t.body(name.trim(), contact.trim(), discipline, message.trim());
+
+    /* Hand off to the visitor's own mail client. A real anchor click
+       is the one handoff every desktop and mobile client honours;
+       window.location is not, in several of them. The anchor carries
+       the built URL, so it can be read back after the click. */
+    const url = `mailto:${site.email}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+    const link = document.createElement("a");
+    link.href = url;
+    link.dataset.mailto = "prepared";
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    window.setTimeout(() => link.remove(), 8000);
   }
 
   return (
-    <form onSubmit={submit} noValidate className="grid gap-7">
-      <div className="grid gap-7 md:grid-cols-2">
+    <form onSubmit={handleSubmit} noValidate className="grid gap-7">
+      <div className="grid gap-7 md:grid-cols-2 md:gap-8">
         <div>
-          <label htmlFor="enquiry-name" className="field-label">{t.name}</label>
+          <label htmlFor="af-name" className="field-label">
+            {t.name}
+          </label>
           <input
             ref={nameRef}
-            id="enquiry-name"
+            id="af-name"
             name="name"
             type="text"
             autoComplete="name"
+            enterKeyHint="next"
             className="field-input"
             placeholder={t.namePlaceholder}
             value={name}
-            onChange={(event) => setName(event.target.value)}
+            onChange={(e) => setName(e.target.value)}
             aria-invalid={errors.name ? true : undefined}
+            aria-describedby={errors.name ? "af-name-error" : undefined}
           />
-          {errors.name && <p className="field-error" role="alert">{errors.name}</p>}
+          <p
+            id="af-name-error"
+            className="field-error"
+            role={errors.name ? "alert" : undefined}
+          >
+            {errors.name ?? ""}
+          </p>
         </div>
         <div>
-          <label htmlFor="enquiry-reply" className="field-label">{t.replyMethod}</label>
-          <select
-            id="enquiry-reply"
-            className="field-select"
-            value={contactMethod}
-            onChange={(event) => setContactMethod(event.target.value as ContactMethod)}
+          <label htmlFor="af-contact" className="field-label">
+            {t.contact}
+          </label>
+          <input
+            ref={contactRef}
+            id="af-contact"
+            name="contact"
+            /* Text, not email: the office takes a mailbox or a phone
+               number here, and the form runs its own validation. The
+               email keyboard still comes up via inputMode. */
+            type="text"
+            inputMode="email"
+            autoComplete="email"
+            enterKeyHint="next"
+            className="field-input"
+            placeholder="name@example.com"
+            value={contact}
+            onChange={(e) => setContact(e.target.value)}
+            aria-invalid={errors.contact ? true : undefined}
+            aria-describedby={errors.contact ? "af-contact-error" : undefined}
+          />
+          <p
+            id="af-contact-error"
+            className="field-error"
+            role={errors.contact ? "alert" : undefined}
           >
-            <option value="email">{t.email}</option>
-            <option value="phone">{t.phone}</option>
+            {errors.contact ?? ""}
+          </p>
+        </div>
+        <div className="md:col-span-2">
+          <label htmlFor="af-discipline" className="field-label">
+            {t.field}
+          </label>
+          <select
+            id="af-discipline"
+            name="discipline"
+            className="field-select"
+            value={discipline}
+            onChange={(e) => setDiscipline(e.target.value)}
+          >
+            {offerList.map((o) => (
+              <option key={o.id} value={o.name}>
+                {o.name}
+              </option>
+            ))}
+            <option value={t.notSure}>{t.notSure}</option>
           </select>
         </div>
       </div>
       <div>
-        <label htmlFor="enquiry-contact" className="field-label">{t.contact(contactMethod)}</label>
-        <input
-          ref={contactRef}
-          id="enquiry-contact"
-          name="contact"
-          type={contactMethod === "email" ? "email" : "tel"}
-          inputMode={contactMethod === "email" ? "email" : "tel"}
-          className="field-input"
-          placeholder={t.contactPlaceholder(contactMethod)}
-          value={contact}
-          onChange={(event) => setContact(event.target.value)}
-          aria-invalid={errors.contact ? true : undefined}
-        />
-        {errors.contact && <p className="field-error" role="alert">{errors.contact}</p>}
-      </div>
-      <div>
-        <label htmlFor="enquiry-topic" className="field-label">{t.topic}</label>
-        <select id="enquiry-topic" className="field-select" value={topic} onChange={(event) => setTopic(event.target.value)}>
-          {t.topics.map((item) => <option key={item}>{item}</option>)}
-        </select>
-      </div>
-      <div>
-        <label htmlFor="enquiry-message" className="field-label">{t.message}</label>
+        <label htmlFor="af-message" className="field-label">
+          {t.message}
+        </label>
         <textarea
-          id="enquiry-message"
+          id="af-message"
+          name="message"
           rows={5}
-          maxLength={1200}
+          enterKeyHint="send"
           className="field-textarea"
           placeholder={t.messagePlaceholder}
           value={message}
-          onChange={(event) => setMessage(event.target.value)}
+          onChange={(e) => setMessage(e.target.value)}
         />
       </div>
-      <button type="submit" className="btn">{t.submit}</button>
+      <div className="flex flex-wrap items-center gap-6">
+        <button type="submit" className="btn">
+          {t.submit}
+        </button>
+        <p className="text-[0.85rem] text-soft">{t.submitNote(site.email)}</p>
+      </div>
+      {/* With JavaScript off, the public mailbox remains available. */}
+      <noscript>
+        <p className="field-error">{t.noScript(site.email)}</p>
+      </noscript>
     </form>
   );
 }

@@ -1,11 +1,17 @@
 import Link from "next/link";
 import { OryxLogo } from "@/components/site/oryx-logo";
 import { chrome, langPath, type Lang } from "@/lib/i18n";
-import { navLinks, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 /** One factual footer, repeated on every site page. */
 export function SiteFooter({ lang }: { lang: Lang }) {
   const t = chrome[lang];
+  const primaryLinks = [
+    { href: "/ventures" as const },
+    { href: "/research" as const },
+    { href: "/practice" as const },
+    { href: "/enquire" as const },
+  ];
 
   return (
     <footer className="site-footer" data-nosnippet>
@@ -29,7 +35,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
 
           <nav aria-label={t.footerNav} className="foot-nav-wrap">
             <ul className="foot-nav">
-              {navLinks.map((link) => (
+              {primaryLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={langPath(lang, link.href)} prefetch={false}>{t.navigation[link.href]}</Link>
                 </li>
