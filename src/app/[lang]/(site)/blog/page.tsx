@@ -13,10 +13,10 @@ const copy = {
     read: "Read the note",
   },
   af: {
-    meta: { title: "Notas | Oryx Institute", description: "Behoue notas van Oryx Institute-ventures en navorsing." },
-    h1: "Oryx Institute-notas.",
-    lede: "Word buite die hoofkieslys vir lesers en soek behou.",
-    read: "Read the note",
+    meta: { title: "Notas | Oryx Institute", description: "Behoue notas van Oryx Institute se ondernemings en navorsing." },
+    h1: "Notas van Oryx Institute.",
+    lede: "Vir lesers en soek behou, buite die hoofkieslys.",
+    read: "Lees die nota",
   },
 } as const;
 
@@ -46,7 +46,6 @@ export default async function BlogIndexPage({ params }: { params: Promise<{ lang
         <div className="shell">
           {blogPosts.map((post) => (
             <article className="border-t border-rule py-8" key={post.slug} data-sc-in>
-              <p className="meta">{lang === "af" ? post.dateHumanAf : post.dateHuman}</p>
               <h2 className="h-section mt-3">{lang === "af" ? post.titleAf : post.title}</h2>
               <p className="measure mt-4 text-soft">{lang === "af" ? post.descriptionAf : post.description}</p>
               <Link href={A(`/blog/${post.slug}`)} className="btn--quiet mt-6">{t.read} <span className="arr" aria-hidden="true">→</span></Link>

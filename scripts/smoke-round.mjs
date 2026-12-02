@@ -21,6 +21,8 @@ try {
     "/af/research",
     "/practice",
     "/af/practice",
+    "/practice/safety-officer-course",
+    "/af/practice/safety-officer-course",
     "/enquire",
     "/af/enquire",
     "/ventures/corner-spa",
@@ -36,6 +38,7 @@ try {
   for (const route of currentRoutes) {
     const response = await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded" });
     assert.equal(response?.status(), 200, `${route} should load`);
+    await assertFooter(page.locator(".site-footer"));
   }
 
   await page.goto(`${base}/`, { waitUntil: "domcontentloaded" });
@@ -44,15 +47,6 @@ try {
     await page.locator("h1").innerText(),
     "Oryx Institute. Learn in a real business, not just about one."
   );
-  const footer = page.locator(".site-footer");
-  await assertVisibleText(footer, "Oryx Institute");
-  await assertVisibleText(footer, "Windhoek, Namibia");
-  await assertVisibleText(
-    footer,
-    "Oryx is working toward NTA registration. We do not offer accredited qualifications yet."
-  );
-  assert.equal(await footer.locator('a[href="mailto:info@oryxinstitute.org"]').count(), 1);
-  assert.equal(await footer.locator('a[href="https://wa.me/264836764338"]').count(), 1);
 
   const redirects = [
     ["/apply", "/enquire"],
@@ -65,6 +59,10 @@ try {
     ["/af/careers", "/af/enquire"],
     ["/contact", "/enquire"],
     ["/af/contact", "/af/enquire"],
+    ["/about", "/"],
+    ["/af/about", "/af"],
+    ["/institutions/unam", "/"],
+    ["/af/institutions/unam", "/af"],
   ];
   for (const [route, destination] of redirects) {
     const response = await page.request.get(`${base}${route}`, { maxRedirects: 0 });
@@ -72,7 +70,7 @@ try {
     assert.equal(response.headers().location, destination, `${route} destination`);
   }
 
-  for (const route of ["/md", "/md/about", "/resources", "/practice/safety-officer-course"]) {
+  for (const route of ["/md", "/md/about", "/resources", "/about/staff"]) {
     const response = await page.request.get(`${base}${route}`, { maxRedirects: 0 });
     assert.equal(response.status(), 410, `${route} should remain retired`);
   }
@@ -83,6 +81,7 @@ try {
   assert.match(sitemap, /https:\/\/www\.oryxinstitute\.org\/enquire/);
   assert.match(sitemap, /https:\/\/www\.oryxinstitute\.org\/ventures\/corner-spa/);
   assert.match(sitemap, /https:\/\/www\.oryxinstitute\.org\/blog\/corner-spa/);
+  assert.match(sitemap, /https:\/\/www\.oryxinstitute\.org\/practice\/safety-officer-course/);
   assert.doesNotMatch(sitemap, /\/apply(?:<|\/)/);
   assert.doesNotMatch(sitemap, /\/careers(?:<|\/)/);
 
@@ -91,15 +90,42 @@ try {
   assert.equal(await page.locator("#enquiry-contact").count(), 1);
   assert.equal(await page.locator("#enquiry-topic").count(), 1);
   assert.equal(await page.locator("#enquiry-message").getAttribute("maxlength"), "1200");
-  await page.locator("#enquiry-name").fill("Test Visitor");
-  await page.locator("#enquiry-contact").fill("visitor@example.com");
-  await page.locator("#enquiry-message").fill("Please send information about practice camps.");
+  await assertVisibleText(page.locator("main"), "The form prepares an email. You choose whether to send it.");
+
+  await page.goto(`${base}/af/enquire`, { waitUntil: "domcontentloaded" });
+  await assertVisibleText(page.locator("main"), "Die vorm berei ’n e-pos voor. Jy kies of jy dit stuur.");
+  await assertVisibleText(page.locator("main"), "Berei e-pos voor");
+
+  await page.goto(`${base}/practice`, { waitUntil: "domcontentloaded" });
+  await assertVisibleText(page.locator("main"), "You leave with the decision written down: what was decided, why, and what happens next.");
+  await assertVisibleText(page.locator("main"), "National courses will give the theory when courses open.");
+
+  await page.goto(`${base}/research`, { waitUntil: "domcontentloaded" });
+  await assertVisibleText(page.locator("main"), "National courses will give the theory when courses open.");
+
+  await page.goto(`${base}/practice/safety-officer-course`, { waitUntil: "domcontentloaded" });
+  await assertVisibleText(page.locator("main"), "Not open / No enrolment yet");
+
+  await page.goto(`${base}/af/faq`, { waitUntil: "domcontentloaded" });
+  await assertVisibleText(page.locator("main"), "Wat is Oryx Institute?");
+  await assertVisibleText(page.locator("main"), "Hoe doen ek navraag?");
+  assert.doesNotMatch(await page.locator("main").textContent(), /What is Oryx Institute\?|How do I enquire\?/);
+
+  await page.goto(`${base}/blog/corner-spa`, { waitUntil: "domcontentloaded" });
+  assert.equal((await page.locator("main").textContent()).match(/Corner Spa is an operating Oryx Institute venture/g)?.length, 1);
+
+  await page.goto(`${base}/af/blog/corner-spa`, { waitUntil: "domcontentloaded" });
+  assert.equal((await page.locator("main").textContent()).match(/Corner Spa is ’n bedrywige onderneming van Oryx Institute/g)?.length, 1);
 
   await page.goto(`${base}/ventures/corner-spa`, { waitUntil: "domcontentloaded" });
   await assertVisibleText(page.locator("main"), "The menu has four massages, two nail treatments and six waxing services.");
   const spaLink = page.getByRole("link", { name: /Open Corner Spa/ });
   assert.equal(await spaLink.getAttribute("href"), "https://spa.mendozer.com");
   assert.equal(await spaLink.getAttribute("target"), "_blank");
+
+  const notFound = await page.goto(`${base}/does-not-exist`, { waitUntil: "domcontentloaded" });
+  assert.equal(notFound?.status(), 404, "unknown paths should return 404");
+  await assertFooter(page.locator(".error-screen__footer"));
 
   assert.deepEqual(errors, [], "no uncaught browser errors");
   console.log("Browser smoke checks passed.");
@@ -111,6 +137,14 @@ try {
   await browser.close();
 }
 
+async function assertFooter(locator) {
+  await assertVisibleText(locator, "Oryx Institute");
+  await assertVisibleText(locator, "Windhoek, Namibia");
+  await assertVisibleText(locator, "Oryx is working toward NTA registration. We do not offer accredited qualifications yet.");
+  assert.equal(await locator.locator('a[href="mailto:info@oryxinstitute.org"]').count(), 1);
+  assert.equal(await locator.locator('a[href="https://wa.me/264836764338"]').count(), 1);
+}
+
 async function assertVisibleText(locator, text) {
   assert.match(await locator.textContent(), new RegExp(escapeRegExp(text)));
 }
@@ -118,6 +152,8 @@ async function assertVisibleText(locator, text) {
 async function expectPrimaryNavigation(page) {
   const labels = await page.locator(".nav-links a").allTextContents();
   assert.deepEqual(labels.map((label) => label.trim()), ["Ventures", "Research", "Practice", "Enquire"]);
+  assert.equal(await page.locator('.nav-links a[href="/blog"]').count(), 0);
+  assert.equal(await page.locator('.nav-links a[href="/faq"]').count(), 0);
 }
 
 function escapeRegExp(value) {

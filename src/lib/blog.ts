@@ -14,9 +14,6 @@ export type BlogPost = {
   titleAf: string;
   description: string;
   descriptionAf: string;
-  dateISO: string;
-  dateHuman: string;
-  dateHumanAf: string;
   ogImage: string;
   ogImageAlt: string;
   images: Record<string, BlogImageMeta>;
@@ -30,28 +27,21 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "corner-spa",
     title: "Corner Spa: an Oryx Institute venture",
-    titleAf: "Corner Spa: ’n Oryx Institute-venture",
+    titleAf: "Corner Spa: ’n onderneming van Oryx Institute",
     description:
       "Corner Spa is an operating Oryx Institute venture in Windhoek with Mendozer Investments.",
     descriptionAf:
-      "Corner Spa is ’n bedrywige Oryx Institute-venture in Windhoek met Mendozer Investments.",
-    dateISO: "2026-11-05",
-    dateHuman: "5 November 2026",
-    dateHumanAf: "5 November 2026",
+      "Corner Spa is ’n bedrywige onderneming van Oryx Institute in Windhoek met Mendozer Investments.",
     ogImage: "/corner-spa/hero-wide.jpg",
     ogImageAlt: "Corner Spa",
     images: {},
     bodyEn: `
 # Corner Spa: an Oryx Institute venture
 
-Corner Spa is an operating Oryx Institute venture in Windhoek with Mendozer Investments. It has real customers, real prices and real problems.
-
 The menu has four massages, two nail treatments and six waxing services. Bookings are on WhatsApp. Prices are live at [spa.mendozer.com](https://spa.mendozer.com).
 `,
     bodyAf: `
-# Corner Spa: ’n Oryx Institute-venture
-
-Corner Spa is ’n bedrywige Oryx Institute-venture in Windhoek met Mendozer Investments. Dit het werklike kliënte, werklike pryse en werklike probleme.
+# Corner Spa: ’n onderneming van Oryx Institute
 
 Die spyskaart het vier masserings, twee naelbehandelings en ses wasbehandelings. Besprekings is op WhatsApp. Pryse is by [spa.mendozer.com](https://spa.mendozer.com).
 `,

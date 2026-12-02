@@ -40,10 +40,10 @@ const copy = {
     contactPlaceholder: (method: ContactMethod) => (method === "email" ? "naam@voorbeeld.com" : "+264 81 234 5678"),
     contactError: "Voeg ’n manier by waarop die Oryx-kantoor kan antwoord.",
     topic: "Waaroor gaan dit?",
-    topics: ["Ventures", "Research", "Practice", "Corner Spa", "Iets anders"],
+    topics: ["Ondernemings", "Navorsing", "Praktyk", "Corner Spa", "Iets anders"],
     message: "Boodskap",
     messagePlaceholder: "Wat wil jy vra?",
-    submit: "Prepare email",
+    submit: "Berei e-pos voor",
     subject: (topic: string) => `Oryx Institute-navraag: ${topic}`,
     body: (name: string, contact: string, topic: string, message: string) =>
       ["Hallo Oryx Institute,", "", `Naam: ${name}`, `Antwoord aan: ${contact}`, `Onderwerp: ${topic}`, message ? `Boodskap: ${message}` : null]

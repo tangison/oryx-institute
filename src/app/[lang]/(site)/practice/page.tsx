@@ -7,13 +7,15 @@ const copy = {
   en: {
     meta: {
       title: "Oryx Institute Practice Camps",
-      description: "Practice camps at Oryx Institute put national course work, research and business acumen into real work.",
+      description: "Practice camps at Oryx Institute put research and business acumen into real work.",
     },
+    eyebrow: "Practice",
     h1: "Practice camps at Oryx Institute.",
     lede: "You do the work. You do not just read about it.",
     desk: "Owner's Desk",
+    outcome: "You leave with the decision written down: what was decided, why, and what happens next.",
     decision: ["What decision?", "Bring the business decision that needs work."],
-    get: ["What do you get?", "A place to work through it with national course work, research and business acumen."],
+    get: ["What do you get?", "A place to work through it with research, business acumen and the national-course model."],
     how: [
       "Choose the real decision.",
       "Do the work in a practice camp.",
@@ -21,32 +23,34 @@ const copy = {
     ],
     theoryTitle: "The theory has a job to do.",
     theoryBody:
-      "National courses give the theory. Research shows how Namibian businesses work. Practice camps make learners use both.",
+      "National courses will give the theory when courses open. Research shows how Namibian businesses work. Practice camps make learners use both.",
     ventures: "See Ventures",
     research: "See Research",
     enquire: "Enquire",
   },
   af: {
     meta: {
-      title: "Practice Camps in Namibië | Oryx Institute",
-      description: "Practice camps by Oryx Institute sit nasionale kursuswerk, navorsing en besigheidsvernuf in werklike werk.",
+      title: "Praktykkampe in Namibië | Oryx Institute",
+      description: "Praktykkampe by Oryx Institute sit navorsing en besigheidsvernuf in werklike werk.",
     },
-    h1: "Practice camps by Oryx Institute.",
+    eyebrow: "Praktyk",
+    h1: "Praktykkampe by Oryx Institute.",
     lede: "Jy doen die werk. Jy lees nie net daaroor nie.",
-    desk: "Owner's Desk",
+    desk: "Eienaarstafel",
+    outcome: "Jy vertrek met die besluit neergeskryf: wat besluit is, waarom, en wat volgende gebeur.",
     decision: ["Watter besluit?", "Bring die besigheidsbesluit wat werk nodig het."],
-    get: ["Wat kry jy?", "’n Plek om dit met nasionale kursuswerk, navorsing en besigheidsvernuf deur te werk."],
+    get: ["Wat kry jy?", "’n Plek om dit met navorsing, besigheidsvernuf en die model vir nasionale kursusse deur te werk."],
     how: [
       "Kies die werklike besluit.",
-      "Doen die werk in ’n practice camp.",
-      "Gebruik wat jy in die venture en in jou eie werk leer.",
+      "Doen die werk in ’n praktykkamp.",
+      "Gebruik wat jy in die onderneming en in jou eie werk leer.",
     ],
     theoryTitle: "Die teorie het ’n werk om te doen.",
     theoryBody:
-      "Nasionale kursusse gee die teorie. Research wys hoe Namibiese besighede werk. Practice camps laat leerders albei gebruik.",
-    ventures: "See Ventures",
-    research: "See Research",
-    enquire: "Enquire",
+      "Nasionale kursusse sal die teorie gee wanneer kursusse oop is. Navorsing wys hoe Namibiese besighede werk. Praktykkampe laat leerders albei gebruik.",
+    ventures: "Sien ondernemings",
+    research: "Sien navorsing",
+    enquire: "Doen navraag",
   },
 } as const;
 
@@ -73,7 +77,7 @@ export default async function PracticePage({ params }: { params: Promise<{ lang:
     <>
       <section className="section-lg screen-intro" data-sc-act="flow">
         <div className="shell">
-          <p className="eyebrow eyebrow--ink">Practice</p>
+          <p className="eyebrow eyebrow--ink">{t.eyebrow}</p>
           <h1 className="h-display mt-5 max-w-[18ch]">{t.h1}</h1>
           <p className="lede measure mt-6 text-soft">{t.lede}</p>
         </div>
@@ -82,6 +86,7 @@ export default async function PracticePage({ params }: { params: Promise<{ lang:
       <section className="section" data-sc-act="flow">
         <div className="shell">
           <p className="eyebrow eyebrow--ink">{t.desk}</p>
+          <p className="measure mt-5 text-soft">{t.outcome}</p>
           <div className="mt-6 grid gap-8 md:grid-cols-2">
             {[t.decision, t.get].map(([title, body]) => (
               <article key={title} className="border-t border-rule pt-7" data-sc-in>

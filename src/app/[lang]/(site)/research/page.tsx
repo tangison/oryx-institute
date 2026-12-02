@@ -9,6 +9,7 @@ const copy = {
       title: "Oryx Institute Research",
       description: "Oryx Institute researches how Namibian businesses work and uses it in teaching.",
     },
+    eyebrow: "Research",
     h1: "Research for real Namibian business.",
     lede: "Research is what Oryx Institute teaches from.",
     researchTitle: "What we research.",
@@ -16,7 +17,7 @@ const copy = {
       "How a small business prices, hires, cooperates and survives. The work stays close to the decisions a business has to make.",
     lessonTitle: "How it enters the lesson.",
     lessonBody:
-      "National courses provide the theory. Business acumen gives learners a way to use it for themselves. Research makes both answer the conditions of real work.",
+      "National courses will give the theory when courses open. Business acumen gives learners a way to use it for themselves. Research makes both answer the conditions of real work.",
     practiceTitle: "Then it goes into practice.",
     practiceBody: "Practice camps put the research and course work inside a real problem.",
     ventures: "See Ventures",
@@ -25,22 +26,23 @@ const copy = {
   },
   af: {
     meta: {
-      title: "Research in Namibië | Oryx Institute",
+      title: "Navorsing in Namibië | Oryx Institute",
       description: "Oryx Institute ondersoek hoe Namibiese besighede werk en gebruik dit in onderrig.",
     },
-    h1: "Research vir werklike Namibiese besigheid.",
-    lede: "Research is waaruit Oryx Institute leer.",
+    eyebrow: "Navorsing",
+    h1: "Navorsing vir werklike Namibiese besigheid.",
+    lede: "Navorsing is waaruit Oryx Institute leer.",
     researchTitle: "Wat ons ondersoek.",
     researchBody:
       "Hoe ’n klein besigheid prys, aanstel, saamwerk en oorleef. Die werk bly naby aan die besluite wat ’n besigheid moet neem.",
     lessonTitle: "Hoe dit in die les kom.",
     lessonBody:
-      "Nasionale kursusse gee die teorie. Besigheidsvernuf wys leerders hoe om dit vir hulself te gebruik. Research laat albei op werklike werksomstandighede antwoord.",
-    practiceTitle: "Dan gaan dit in Practice in.",
-    practiceBody: "Practice camps sit die navorsing en kursuswerk binne ’n werklike probleem.",
-    ventures: "See Ventures",
-    practice: "See Practice",
-    enquire: "Enquire",
+      "Nasionale kursusse sal die teorie gee wanneer kursusse oop is. Besigheidsvernuf wys leerders hoe om dit vir hulself te gebruik. Navorsing laat albei op werklike werksomstandighede antwoord.",
+    practiceTitle: "Dan gaan dit in die praktyk in.",
+    practiceBody: "Praktykkampe plaas die navorsing en kursuswerk binne ’n werklike probleem.",
+    ventures: "Sien ondernemings",
+    practice: "Sien praktyk",
+    enquire: "Doen navraag",
   },
 } as const;
 
@@ -67,7 +69,7 @@ export default async function ResearchPage({ params }: { params: Promise<{ lang:
     <>
       <section className="section-lg screen-intro" data-sc-act="flow">
         <div className="shell">
-          <p className="eyebrow eyebrow--ink">Research</p>
+          <p className="eyebrow eyebrow--ink">{t.eyebrow}</p>
           <h1 className="h-display mt-5 max-w-[17ch]">{t.h1}</h1>
           <p className="lede measure mt-6 text-soft">{t.lede}</p>
         </div>

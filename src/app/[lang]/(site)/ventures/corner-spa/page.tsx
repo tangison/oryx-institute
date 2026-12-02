@@ -9,6 +9,7 @@ const copy = {
       title: "Corner Spa | Oryx Institute Venture",
       description: "Corner Spa is an operating Oryx Institute venture in Windhoek with Mendozer Investments.",
     },
+    eyebrow: "Ventures · Operating now",
     h1: "Corner Spa.",
     lede: "An operating venture in Windhoek with Mendozer Investments.",
     body: [
@@ -24,6 +25,7 @@ const copy = {
       title: "Corner Spa in Windhoek | Oryx Institute",
       description: "Corner Spa is ’n bedrywige Oryx Institute-onderneming in Windhoek met Mendozer Investments.",
     },
+    eyebrow: "Ondernemings · Werk nou",
     h1: "Corner Spa in Windhoek.",
     lede: "’n Bedrywige onderneming met Mendozer Investments.",
     body: [
@@ -31,8 +33,8 @@ const copy = {
       "Die spyskaart het vier masserings, twee naelbehandelings en ses wasbehandelings.",
       "Besprekings is op WhatsApp. Pryse is by spa.mendozer.com.",
     ],
-    open: "Open Corner Spa",
-    ventures: "Back to Ventures",
+    open: "Maak Corner Spa oop",
+    ventures: "Terug na ondernemings",
   },
 } as const;
 
@@ -58,7 +60,7 @@ export default async function CornerSpaPage({ params }: { params: Promise<{ lang
   return (
     <section className="section-lg screen-intro" data-sc-act="flow">
       <div className="shell">
-        <p className="eyebrow eyebrow--ink">Ventures · Operating now</p>
+        <p className="eyebrow eyebrow--ink">{t.eyebrow}</p>
         <h1 className="h-display mt-5">{t.h1}</h1>
         <p className="lede measure mt-6 text-soft">{t.lede}</p>
         <div className="mt-12 max-w-[56ch] border-y border-rule py-7">

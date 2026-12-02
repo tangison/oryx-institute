@@ -9,6 +9,7 @@ const copy = {
       title: "Oryx Institute Ventures",
       description: "See the real businesses Oryx Institute uses as classrooms in Namibia.",
     },
+    eyebrow: "Ventures",
     h1: "Ventures at Oryx Institute.",
     lede: "Ventures are where you learn. Oryx Institute runs real businesses as classrooms.",
     spaTitle: "Corner Spa",
@@ -23,20 +24,21 @@ const copy = {
   },
   af: {
     meta: {
-      title: "Ventures in Namibië | Oryx Institute",
+      title: "Ondernemings in Namibië | Oryx Institute",
       description: "Sien die werklike besighede wat Oryx Institute as klaskamers in Namibië gebruik.",
     },
-    h1: "Ventures by Oryx Institute.",
-    lede: "Ventures is waar jy leer. Oryx Institute bedryf werklike besighede as klaskamers.",
+    eyebrow: "Ondernemings",
+    h1: "Ondernemings by Oryx Institute.",
+    lede: "Ondernemings is waar jy leer. Oryx Institute bedryf werklike besighede as klaskamers.",
     spaTitle: "Corner Spa",
     spaStatus: "Werk nou · Windhoek · met Mendozer Investments",
     spaBody:
       "Corner Spa is ’n werklike kliëntebesigheid. Die kort spyskaart het vier masserings, twee naelbehandelings en ses wasbehandelings. Besprekings is op WhatsApp. Pryse is by spa.mendozer.com.",
-    spaCta: "Open Corner Spa",
-    schoolTitle: "Toerisme-eerste skool",
-    schoolStatus: "Not open · No enrolment yet · In aanbou · Oshana",
+    spaCta: "Maak Corner Spa oop",
+    schoolTitle: "Toerismegerigte skool",
+    schoolStatus: "Nie oop nie · Nog geen inskrywing nie · In aanbou · Oshana",
     schoolBody: "Slegs toekomstige areas: gasvryheid, toerleiding, veiligheid en administrasie.",
-    enquire: "Enquire",
+    enquire: "Doen navraag",
   },
 } as const;
 
@@ -63,7 +65,7 @@ export default async function VenturesPage({ params }: { params: Promise<{ lang:
     <>
       <section className="section-lg screen-intro" data-sc-act="flow">
         <div className="shell">
-          <p className="eyebrow eyebrow--ink">Ventures</p>
+          <p className="eyebrow eyebrow--ink">{t.eyebrow}</p>
           <h1 className="h-display mt-5 max-w-[16ch]">{t.h1}</h1>
           <p className="lede measure mt-6 text-soft">{t.lede}</p>
         </div>

@@ -9,13 +9,13 @@ export const siteAf = {
   tradingName: "Oryx Institute",
   legalName: "Oryx Institute",
   headline: "Oryx Institute.",
-  heroSub: "Venture-first training in Namibia.",
+  heroSub: "Opleiding deur ondernemings in Namibië.",
   closingLine:
     "Goeie werk begin met bewyse en word met sorg voltooi.",
   credentialLine: "Navorsing, praktyk en ondernemings wat op werklike werk gegrond is.",
   tagline: "Goeie werk begin met goeie gereedskap.",
   description:
-    "Oryx Institute uses ventures, research and practice camps to teach business in Namibia.",
+    "Oryx Institute gebruik ondernemings, navorsing en praktykkampe om besigheid in Namibië te onderrig.",
   country: "Namibië",
   areaServed: "Namibië",
   plannedCentre:

@@ -10,6 +10,7 @@ const copy = {
       description:
         "Oryx Institute teaches through ventures, research and practice camps in Namibia.",
     },
+    eyebrow: "Venture-first training",
     h1: "Oryx Institute. Learn in a real business, not just about one.",
     pillars: [
       ["Ventures", "Where you learn. Oryx runs real businesses as classrooms."],
@@ -31,28 +32,29 @@ const copy = {
   },
   af: {
     meta: {
-      title: "Oryx Institute | Opleiding in ondernemings",
+      title: "Opleiding deur ondernemings | Oryx Institute",
       description:
         "Oryx Institute leer deur ondernemings, navorsing en praktykkampe in Namibië.",
     },
+    eyebrow: "Opleiding deur ondernemings",
     h1: "Oryx Institute. Leer in ’n werklike besigheid, nie net daarvan nie.",
     pillars: [
-      ["Ventures", "Waar jy leer. Oryx Institute bedryf werklike besighede as klaskamers."],
-      ["Research", "Waaruit ons leer. Ons bestudeer hoe Namibiese besighede prys, aanstel, saamwerk en oorleef."],
-      ["Practice", "Hoe jy leer. Praktykkampe sit die werk in jou hande."],
+      ["Ondernemings", "Waar jy leer. Oryx Institute bedryf werklike besighede as klaskamers."],
+      ["Navorsing", "Waaruit ons leer. Ons bestudeer hoe Namibiese besighede prys, aanstel, saamwerk en oorleef."],
+      ["Praktyk", "Hoe jy leer. Praktykkampe sit die werk in jou hande."],
     ],
     spa: [
       "Corner Spa werk nou in Windhoek saam met Mendozer Investments.",
       "Vier masserings. Twee naelbehandelings. Ses wasbehandelings.",
       "Besprekings is op WhatsApp. Pryse is by spa.mendozer.com.",
     ],
-    enquire: "Enquire",
+    enquire: "Doen navraag",
     learnerTitle: "Vir leerders wat albei wil hê.",
     learnerBody:
       "’n Nasionale kwalifikasie. En die besigheidsvernuf om vir jouself te werk wanneer jy klaar is.",
-    ventureLink: "See Ventures",
-    researchLink: "See Research",
-    practiceLink: "See Practice",
+    ventureLink: "Sien ondernemings",
+    researchLink: "Sien navorsing",
+    practiceLink: "Sien praktyk",
   },
 } as const;
 
@@ -81,7 +83,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
     <>
       <section className="section-lg screen-intro" data-sc-act="flow">
         <div className="shell">
-          <p className="eyebrow eyebrow--ink">Venture-first training</p>
+          <p className="eyebrow eyebrow--ink">{t.eyebrow}</p>
           <h1 className="h-display mt-5 max-w-[18ch]">{t.h1}</h1>
 
           <div className="mt-12 max-w-[62ch] border-y border-rule" data-sc-in data-sc-stagger="70">

@@ -131,7 +131,7 @@ export const footerNav = navLinks;
 export const faqs = [
   {
     q: "What is Oryx Institute?",
-    a: "Oryx Institute is venture-first training. Learners study national courses inside ventures with real customers, real prices and real problems.",
+    a: "Oryx Institute is venture-first training. In the model, learners will study national courses inside ventures with real customers, real prices and real problems when courses open."
   },
   {
     q: "What does Oryx Institute teach from?",

@@ -5,8 +5,8 @@ import { NextRequest, NextResponse } from "next/server";
  *
  * 1. Locale routing, next-intl style, without the library. English is
  *    the default and keeps clean public URLs; Afrikaans lives at /af/.
- * 2. Retired resource-library, markdown-shelf and discontinued-course
- *    URLs return 410 rather than preserving a competing public archive.
+ * 2. Retired resource-library, markdown-shelf and staff-library URLs
+ *    return 410 rather than preserving a competing public archive.
  * 3. Every Vercel deployment hostname redirects permanently to the
  *    canonical public domain. This prevents a deployment alias from
  *    becoming a competing public copy in search results.
@@ -56,7 +56,7 @@ export default function proxy(request: NextRequest) {
   /* The resource library was discontinued. Keep old public document
      URLs decisively gone rather than redirecting visitors into unrelated
      material or preserving a public archive. */
-  const retiredSurface = /^\/(?:af\/)?(?:resources(?:\/|$)|md(?:\/|$)|about\/staff(?:\/|$)|practice\/safety-officer-course(?:\/|$))/.test(pathname);
+  const retiredSurface = /^\/(?:af\/)?(?:resources(?:\/|$)|md(?:\/|$)|about\/staff(?:\/|$))/.test(pathname);
   if (retiredSurface) {
     return new NextResponse(null, {
       status: 410,

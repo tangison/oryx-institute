@@ -9,8 +9,8 @@ const copy = {
     description: "Send one enquiry to Oryx Institute about Ventures, Research or Practice.",
   },
   af: {
-    title: "Enquire in Namibië | Oryx Institute",
-    description: "Stuur een navraag aan Oryx Institute oor Ventures, Research of Practice.",
+    title: "Doen navraag in Namibië | Oryx Institute",
+    description: "Stuur een navraag aan Oryx Institute oor ondernemings, navorsing of praktyk.",
   },
 } as const;
 
