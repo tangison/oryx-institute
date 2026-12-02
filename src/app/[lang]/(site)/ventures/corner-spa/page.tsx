@@ -262,10 +262,10 @@ export default async function CornerSpaPage({
             <p className="measure mt-6 text-soft">{t.statusBody}</p>
             <p className="measure mt-4 text-soft">{t.liveNote}</p>
             <div className="mt-8 flex flex-wrap items-center gap-5">
-              <Link href={A("/corner-spa")} className="btn">
-                {af ? "Maak Corner Spa volskerm oop" : "Open Corner Spa full screen"}{" "}
+              <a href={SPA_COUNTER} target="_blank" rel="noopener noreferrer" className="btn">
+                {af ? "Maak Corner Spa oop" : "Open Corner Spa"}{" "}
                 <span className="arr" aria-hidden="true">→</span>
-              </Link>
+              </a>
               <Link href={A("/blog/corner-spa")} className="btn--quiet">
                 {af ? "Lees die blognota" : "Read the blog note"}{" "}
                 <span className="arr" aria-hidden="true">→</span>
