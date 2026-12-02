@@ -41,9 +41,10 @@ const copy = {
       post: ". Nothing is stored on this site; nothing is sent until you press send in your own mail\u00A0client.",
     }),
     dataEyebrow: "Your message stays with you until you send it",
-    dataBody: "The form prepares an email. You choose whether to send it.",
+    dataBody:
+      "This site has no accounts or enquiry storage. The composer opens a draft in your mail client; the office receives it only if you send it.",
     readerEyebrow: "Where it goes",
-    readerBody: "The Oryx office receives enquiries through the approved public mailbox. No physical address or visiting instructions are published.",
+    readerBody: "The Oryx office receives enquiries through the approved public email address. No physical address or visiting instructions are published.",
   },
   af: {
     head: {
@@ -75,9 +76,10 @@ const copy = {
       post: ". Niks word op hierdie webwerf gestoor nie; niks word gestuur voordat jy in jou eie e-posprogram stuur nie.",
     }),
     dataEyebrow: "Jou boodskap bly by jou totdat jy dit stuur",
-    dataBody: "Die vorm berei ’n e-pos voor. Jy kies of jy dit stuur.",
+    dataBody:
+      "Hierdie webwerf het geen rekeninge of berging van navrae nie. Die samesteller open ’n konsep in jou e-posprogram; die kantoor ontvang dit eers as jy dit stuur.",
     readerEyebrow: "Waarheen dit gaan",
-    readerBody: "Die Oryx-kantoor ontvang navrae deur die goedgekeurde openbare posbus. Geen fisiese adres of besoekinligting word gepubliseer nie.",
+    readerBody: "Die Oryx-kantoor ontvang navrae deur die goedgekeurde openbare e-posadres. Geen fisiese adres of besoekinligting word gepubliseer nie.",
     enLedger: { paras: [] as string[] },
   },
 } as const;
@@ -180,8 +182,7 @@ export function ApplyBody({ lang }: { lang: Lang }) {
                 height={848}
                 sizes="(min-width: 1024px) 15rem, 60vw"
                 className="h-auto w-full"
-                loading="eager"
-              />
+                />
             </figure>
             <div className="hair-t pt-8">
               <p className="eyebrow eyebrow--ink">{t.dataEyebrow}</p>

@@ -4,29 +4,27 @@ import { useEffect, useRef, useState } from "react";
 import { chrome, type Lang } from "@/lib/i18n";
 
 /**
- * The two scroll widgets, one listener between them.
+ * The scroll widget, driven by one listener.
  *
- * The progress hairline sits under the header bar and fills left to
- * right as the page is read; the top button waits in the corner and
- * only steps forward once the visitor is a viewport and a half down,
- * and steps back the moment they are near the top. Neither ever
- * appears "out of the blue": both arrive on the page's own ease, and
- * both leave the flow to keyboard and screen readers when hidden.
+ * Reading progress lives in the ring around the back-to-top control,
+ * never beneath the header. The control appears only once the visitor
+ * is a viewport and a half down, and leaves again near the top. This
+ * keeps the masthead clear while keeping the page-position cue inside
+ * the action it supports.
  *
- * With JavaScript off both stay display:none. Reduced motion gets the
- * same hairline and an instant (unsmoothed) scroll to the top; only
- * the travel smoothing is removed, never the control.
+ * With JavaScript off the control is hidden. Reduced motion removes
+ * only travel smoothing; the control remains available.
  */
 
 const SHOW_AFTER = 640; /* px of scroll before the button steps out */
 
 export function ScrollChrome({ lang }: { lang: Lang }) {
   const [show, setShow] = useState(false);
-  const bar = useRef<HTMLDivElement>(null);
+  const ring = useRef<HTMLSpanElement>(null);
   const raf = useRef(0);
 
   useEffect(() => {
-    const progress = bar.current;
+    const progress = ring.current;
     let mounted = true;
 
     const paint = () => {
@@ -37,7 +35,7 @@ export function ScrollChrome({ lang }: { lang: Lang }) {
       const y = window.scrollY;
       if (progress) {
         const p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
-        progress.style.transform = `scaleX(${p})`;
+        progress.style.setProperty("--scroll-progress-angle", `${p * 360}deg`);
       }
       setShow(y > SHOW_AFTER);
     };
@@ -65,30 +63,26 @@ export function ScrollChrome({ lang }: { lang: Lang }) {
   const label = chrome[lang].toTop;
 
   return (
-    <>
-      <div className="scroll-progress" aria-hidden="true">
-        <div className="scroll-progress__fill" ref={bar} />
-      </div>
-      <button
-        type="button"
-        className={show ? "scroll-top is-shown" : "scroll-top"}
-        onClick={toTop}
-        tabIndex={show ? 0 : -1}
-        aria-hidden={show ? undefined : true}
-        aria-label={label}
-        title={label}
-      >
-        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
-          <path
-            d="M8 13.5V2.5M8 2.5L3.5 7M8 2.5L12.5 7"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </button>
-    </>
+    <button
+      type="button"
+      className={show ? "scroll-top is-shown" : "scroll-top"}
+      onClick={toTop}
+      tabIndex={show ? 0 : -1}
+      aria-hidden={show ? undefined : true}
+      aria-label={label}
+      title={label}
+    >
+      <span className="scroll-top__ring" ref={ring} aria-hidden="true" />
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+        <path
+          d="M8 13.5V2.5M8 2.5L3.5 7M8 2.5L12.5 7"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </button>
   );
 }

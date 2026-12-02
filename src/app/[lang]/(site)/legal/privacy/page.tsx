@@ -19,16 +19,19 @@ function sections(lang: "en" | "af"): LegalSection[] {
         body: [
           "Die navraagvorm stoor niks op hierdie webwerf nie. Wanneer jy stuur, open jou eie e-posprogram ’n boodskap aan die kantoor. Daarna bestaan dit slegs in die gesprek wat jy begin het.",
           "As jy per e-pos skryf, ontvang ons net wat jy kies om te gee: jou naam, kontakbesonderhede, belangstellingsveld en die inhoud van jou boodskap.",
-          `As jy vir ’n vakature aansoek doen, open die vorm ’n konsep in jou eie e-posprogram aan ${recruitment.email}. Die webwerf ontvang nie die vorm nie. Wanneer jy die e-pos stuur, kan die werwingspan jou naam, kontakbesonderhede, CV en enige inligting wat jy kies om in te sluit ontvang.`,
+          `As Oryx ’n toekomstige werwingsveldtog open, kan die vorm ’n konsep in jou eie e-posprogram aan ${recruitment.email} oopmaak. Die webwerf ontvang nie die vorm nie. Wanneer jy die e-pos stuur, kan die werwingspan jou naam, kontakbesonderhede, CV en enige inligting wat jy kies om in te sluit ontvang.`,
         ],
       },
       {
         h: "Waarom ons dit gebruik",
-        body: ["Om jou navraag te lees en te beantwoord, die volgende stap te reël, en rekords te hou waar dit nodig is. Vir werwing gebruik ons aansoek-inligting om die rolpasvorm te oorweeg, die proses te bestuur en met jou te kommunikeer. Ons verkoop, verhuur of verhandel nie persoonlike inligting nie. Hierdie webwerf gebruik nie advertensie- of derdeparty-nasporing nie."],
+        body: [
+          "Ons gebruik jou inligting om jou navraag te lees en te beantwoord, die volgende stap te reël en rekords te hou waar dit nodig is. Wanneer werwing oop is, gebruik ons aansoek-inligting om die rolpasvorm te oorweeg, die proses te bestuur en met jou te kommunikeer. Ons verkoop, verhuur of verhandel nie persoonlike inligting nie. Die Oryx-webwerf gebruik nie advertensie- of derdeparty-nasporing in sy eie bladsye nie.",
+          "Corner Spa se toonbank is ’n afsonderlike diens wat deur Mendozer by spa.mendozer.com bedien word. Dit laai eers wanneer jy kies om dit oop te maak. Sodra jy dit oopmaak, geld daardie diens se eie hantering van inligting.",
+        ],
       },
       {
         h: "Wie dit sien",
-        body: ["Niemand buite die kantoor wat die navraag moet hanteer nie, tensy jy vra of die wet dit vereis. Vir ’n werwingsaansoek beteken dit mense wat die betrokke rol en keuring moet hanteer. Die webwerf stel geen advertensiekoekies nie en bou geen profiele nie."],
+        body: ["Niemand buite die kantoor wat die navraag moet hanteer nie, tensy jy vra of die wet dit vereis. Wanneer werwing oop is, beteken dit vir ’n werwingsaansoek mense wat die betrokke rol en keuring moet hanteer. Die webwerf stel geen advertensiekoekies nie en bou geen profiele nie."],
       },
       {
         h: "Hoe lank dit bly",
@@ -59,16 +62,19 @@ function sections(lang: "en" | "af"): LegalSection[] {
       body: [
         "The enquiry composer stores nothing on this site. When you send, your own mail client opens a message to the office. From then on, it exists only in the conversation you started.",
         "If you write by email, we receive only what you choose to give: your name, contact details, field of interest and the content of your message.",
-        `If you apply for a vacancy, the form opens a draft in your own mail client addressed to ${recruitment.email}. The website does not receive the form. Once you send the email, the recruitment team may receive your name, contact details, CV and anything else you choose to include.`,
+        `If Oryx opens a future recruitment campaign, its form may open a draft in your own mail client addressed to ${recruitment.email}. The website does not receive the form. Once you send the email, the recruitment team may receive your name, contact details, CV and anything else you choose to include.`,
       ],
     },
     {
       h: "Why we use it",
-      body: ["To read and answer your enquiry, arrange what follows, and keep records where that is required. For recruitment, we use application information to consider role fit, administer the process and communicate with you. We do not sell, rent or trade personal information. This site runs no advertising or third-party tracking."],
+      body: [
+        "We use your information to read and answer your enquiry, arrange what follows and keep records where that is required. When recruitment is open, we use application information to consider role fit, administer the process and communicate with you. We do not sell, rent or trade personal information. The Oryx website runs no advertising or third-party tracking on its own pages.",
+        "The Corner Spa counter is a separate service served by Mendozer at spa.mendozer.com. It loads only when you choose to open it. Once opened, that service applies its own information handling.",
+      ],
     },
     {
       h: "Who sees it",
-      body: ["Nobody outside the office that needs to handle your enquiry, unless you ask us to or the law requires it. For a recruitment application, that means people who need to handle the relevant role and selection process. The site sets no advertising cookies and builds no profiles."],
+      body: ["Nobody outside the office that needs to handle your enquiry, unless you ask us to or the law requires it. When recruitment is open, a recruitment application is seen by people who need to handle the relevant role and selection process. The site sets no advertising cookies and builds no profiles."],
     },
     {
       h: "How long it stays",

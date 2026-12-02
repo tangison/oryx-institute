@@ -39,9 +39,9 @@ const oryxDesertDivider = "/images/kinfolk/core/07-oryx-desert-divider.jpg";
 const copy = {
   en: {
     meta: {
-      title: "Oryx Institute | Venture-First Training",
+      title: "Oryx Institute: Research, Practice and Ventures in Namibia",
       description:
-        "Oryx Institute teaches through ventures, research and practice camps in Namibia.",
+        "Oryx Institute is a new Namibian polytechnic with applied research, business practice and ventures. Explore current work or write to the office.",
     },
     positioning:
       "Oryx is a new polytechnic for Namibia, working toward NTA registration. Its current status and confirmed updates are recorded on the public register.",
@@ -90,9 +90,9 @@ const copy = {
   },
   af: {
     meta: {
-      title: "Opleiding deur ondernemings | Oryx Institute",
+      title: "Oryx Instituut: Navorsing, Praktyk en Ondernemings",
       description:
-        "Oryx Institute leer deur ondernemings, navorsing en praktykkampe in Namibië.",
+        "Oryx Instituut is ’n nuwe Namibiese politegnikum met toegepaste navorsing, besigheidspraktyk en ondernemings. Verken huidige werk of skryf aan die kantoor.",
     },
     positioning:
       "Oryx is ’n nuwe politegniese instituut vir Namibië en werk aan NTA-registrasie. Die openbare register bevat die huidige status en bevestigde opdaterings.",
@@ -170,14 +170,14 @@ export default async function HomePage({
   const t = copy[lang];
   const s = af
     ? {
-        headline: "Oryx Institute. Leer in ’n werklike besigheid, nie net daarvan nie.",
+        headline: siteAf.headline,
         heroSub: siteAf.heroSub,
         offers: offersAf,
         register: registerAf,
         ventures: venturesAf,
       }
     : {
-        headline: "Oryx Institute. Learn in a real business, not just about one.",
+        headline: site.headline,
         heroSub: site.heroSub,
         offers,
         register,
@@ -363,7 +363,6 @@ export default async function HomePage({
               height={768}
               sizes="100vw"
               className="absolute inset-0 h-full w-full object-cover"
-              loading="eager"
             />
           </div>
           <div className="peak-scrim" data-sc-scrim>
@@ -384,7 +383,6 @@ export default async function HomePage({
               height={848}
               sizes="(min-width: 768px) 24rem, 88vw"
               className="h-auto w-full"
-              loading="eager"
             />
           </figure>
           <div>
@@ -431,7 +429,6 @@ export default async function HomePage({
               height={1000}
               sizes="(min-width: 768px) 24rem, 88vw"
               className="h-auto w-full"
-              loading="eager"
             />
           </figure>
           <div className="md:order-1">

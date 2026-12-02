@@ -9,8 +9,9 @@ import { pageMetadata } from "@/lib/seo";
 const copy = {
   en: {
     meta: {
-      title: "Oryx Institute Ventures",
-      description: "See the real businesses Oryx Institute uses as classrooms in Namibia.",
+      title: "Oryx Ventures and Corner Spa in Namibia",
+      description:
+        "See how Oryx Institute uses operating ventures to learn from real customer work in Namibia, beginning with Corner Spa and Mendozer Investments.",
       ogTitle: "Oryx ventures in Namibia",
       ogDescription:
         "Operating ventures help Oryx learn from real customer work, beginning with Corner Spa.",
@@ -36,8 +37,9 @@ const copy = {
   },
   af: {
     meta: {
-      title: "Ondernemings in Namibië | Oryx Institute",
-      description: "Sien die werklike besighede wat Oryx Institute as klaskamers in Namibië gebruik.",
+      title: "Oryx Ondernemings en Corner Spa in Namibië",
+      description:
+        "Sien hoe Oryx Instituut bedrywighede gebruik om uit werklike kliëntwerk in Namibië te leer, begin met Corner Spa en Mendozer Investments.",
       ogTitle: "Oryx-ondernemings in Namibië",
       ogDescription:
         "Bedrywige ondernemings help Oryx om uit werklike kliëntwerk te leer, begin met Corner Spa.",
@@ -121,7 +123,7 @@ export default async function VenturesPage({
       <section className="section screen-intro" data-sc-act="scrub">
         <div className="shell grid items-center gap-12 md:grid-cols-[1fr_minmax(0,26rem)] md:gap-16 lg:gap-24">
           <div data-sc-in>
-            <h1 className="h-display max-w-[16ch]">{af ? "Ondernemings by Oryx Institute." : "Ventures at Oryx Institute."}</h1>
+            <h1 className="h-display max-w-[16ch]">{v.lead}</h1>
             <p className="measure mt-6 text-soft">{v.body}</p>
           </div>
           <figure className="plate-fig" data-sc-parallax="0.15">
