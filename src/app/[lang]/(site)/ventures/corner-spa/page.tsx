@@ -59,7 +59,7 @@ const copy = {
     counterNote:
       "The counter is served by Mendozer. If it has not loaded here, the spa's own address is",
     statusEyebrow: "Status",
-    liveNote: "The spa\u2019s own site, spa.mendozer.com, carries the menu and the prices; bookings run on WhatsApp. The full note with the price list is on the blog.",
+    liveNote: "The menu has four massages, two nail treatments and six waxing services. The spa\u2019s own site, spa.mendozer.com, carries the menu and the prices; bookings run on WhatsApp. The full note with the price list is on the blog.",
     statusLede:
       "Corner Spa is Oryx's first operating venture, run with Mendozer Investments. It is an operating setting for practical business and service work.",
     statusBody:
