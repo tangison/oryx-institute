@@ -102,6 +102,10 @@ try {
 
   assert.deepEqual(errors, [], "no uncaught browser errors");
   console.log("Browser smoke checks passed.");
+} catch (error) {
+  const message = error instanceof Error ? error.message : String(error);
+  console.error(`::error file=scripts/smoke-round.mjs,line=1::${message}`);
+  throw error;
 } finally {
   await browser.close();
 }
