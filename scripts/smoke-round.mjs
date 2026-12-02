@@ -168,7 +168,8 @@ async function assertFooter(locator, lang) {
 }
 
 async function assertVisibleText(locator, text) {
-  assert.match(await locator.innerText(), new RegExp(escapeRegExp(text)));
+  const actual = await locator.innerText();
+  assert.match(actual, new RegExp(escapeRegExp(text)), `visible text: ${text}`);
 }
 
 async function expectPrimaryNavigation(page, expectedLabels) {
