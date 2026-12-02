@@ -7,18 +7,15 @@ import { NextRequest, NextResponse } from "next/server";
  *    the default and keeps clean public URLs; Afrikaans lives at /af/.
  * 2. Retired resource-library, markdown-shelf and staff-library URLs
  *    return 410 rather than preserving a competing public archive.
- * 3. Every Vercel deployment hostname redirects permanently to the
- *    canonical public domain. This prevents a deployment alias from
- *    becoming a competing public copy in search results.
- * 4. The preview guard. Production hosts serve indexable pages; every
- *    other deployment or preview host is marked noindex so it cannot
- *    leak into search results. When the production domain changes, set
+ * 3. The preview guard. Production hosts serve indexable pages; every
+ *    other deployment or preview host serves the staged build with
+ *    noindex so it cannot leak into search results. This keeps the
+ *    deployed preview available for release checks without creating a
+ *    competing public copy. When the production domain changes, set
  *    the PRODUCTION_HOST environment variable.
  */
 
 const LANGS = ["en", "af"];
-const CANONICAL_ORIGIN = "https://www.oryxinstitute.org";
-
 const DEFAULT_PRODUCTION_HOSTS = [
   "oryxinstitute.org",
   "www.oryxinstitute.org",
@@ -31,15 +28,6 @@ export default function proxy(request: NextRequest) {
      with a file extension bypass this via the matcher below. */
   const { pathname } = request.nextUrl;
   const host = (request.headers.get("host") ?? "").replace(/:\d+$/, "");
-
-  /* A deployment alias must never be a second public copy of the site.
-     Preserve both path and query, then let the canonical host handle any
-     legacy path redirect in the next request. */
-  if (host.endsWith(".vercel.app")) {
-    const target = new URL(pathname, CANONICAL_ORIGIN);
-    target.search = request.nextUrl.search;
-    return NextResponse.redirect(target, 308);
-  }
 
   /* Public paths are lowercase. Preserve the initially published
      capitalized founder URL as a permanent redirect, including its
