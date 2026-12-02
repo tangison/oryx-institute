@@ -45,7 +45,8 @@ try {
     "Oryx Institute. Learn in a real business, not just about one."
   );
   const footer = page.locator(".site-footer");
-  await assertVisibleText(footer, "Oryx Institute · Windhoek, Namibia");
+  await assertVisibleText(footer, "Oryx Institute");
+  await assertVisibleText(footer, "Windhoek, Namibia");
   await assertVisibleText(
     footer,
     "Oryx is working toward NTA registration. We do not offer accredited qualifications yet."
