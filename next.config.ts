@@ -66,41 +66,74 @@ const nextConfig: NextConfig = {
     },
   ],
   redirects: () => [
-    /* Afrikaans is live at /af. Legacy /zh links move permanently
-       to their equivalent English URLs. */
-    { source: "/zh", destination: "/", permanent: true },
-    { source: "/zh/:path*", destination: "/:path*", permanent: true },
-    /* Retired sections land only where their public work remains.
-       The discontinued resource library itself is handled as 410 Gone
-       in the edge proxy. */
+    /* One public funnel: Enquire. */
+    { source: "/apply", destination: "/enquire", permanent: true },
+    { source: "/apply/:path*", destination: "/enquire", permanent: true },
+    { source: "/af/apply", destination: "/af/enquire", permanent: true },
+    { source: "/af/apply/:path*", destination: "/af/enquire", permanent: true },
+
+    /* One Corner Spa explanation; the live prices and booking stay on the spa. */
+    { source: "/corner-spa", destination: "/ventures/corner-spa", permanent: true },
+    { source: "/corner-spa/", destination: "/ventures/corner-spa", permanent: true },
+    { source: "/spa", destination: "/ventures/corner-spa", permanent: true },
+    { source: "/cornerspa", destination: "/ventures/corner-spa", permanent: true },
+    { source: "/af/corner-spa", destination: "/af/ventures/corner-spa", permanent: true },
+    { source: "/af/corner-spa/", destination: "/af/ventures/corner-spa", permanent: true },
+    { source: "/af/spa", destination: "/af/ventures/corner-spa", permanent: true },
+    { source: "/af/cornerspa", destination: "/af/ventures/corner-spa", permanent: true },
+
+    /* Retained editorial routes now point to the pages that own their subject. */
+    { source: "/news", destination: "/blog", permanent: true },
+    { source: "/announcements", destination: "/blog", permanent: true },
+    { source: "/bulletin", destination: "/research", permanent: true },
+    { source: "/tools", destination: "/research", permanent: true },
     { source: "/programmes", destination: "/practice", permanent: true },
     { source: "/compare", destination: "/practice", permanent: true },
     { source: "/schools", destination: "/practice", permanent: true },
-    { source: "/news", destination: "/status", permanent: true },
-    { source: "/announcements", destination: "/status", permanent: true },
-    { source: "/tools", destination: "/research", permanent: true },
-    { source: "/af/news", destination: "/af/status", permanent: true },
-    { source: "/af/announcements", destination: "/af/status", permanent: true },
+    { source: "/af/news", destination: "/af/blog", permanent: true },
+    { source: "/af/announcements", destination: "/af/blog", permanent: true },
+    { source: "/af/bulletin", destination: "/af/research", permanent: true },
     { source: "/af/tools", destination: "/af/research", permanent: true },
-    { source: "/people", destination: "/about", permanent: true },
-    { source: "/disclaimer", destination: "/about", permanent: true },
-    { source: "/thank-you", destination: "/apply", permanent: true },
-    /* Corner Spa entry points: permanent (308), mirrored under /af/.
-       The trailing-slash variant keeps the embed address canonical. */
-    { source: "/spa", destination: "/corner-spa", permanent: true },
-    { source: "/cornerspa", destination: "/corner-spa", permanent: true },
-    { source: "/corner-spa/", destination: "/corner-spa", permanent: true },
-    { source: "/af/spa", destination: "/af/corner-spa", permanent: true },
-    { source: "/af/cornerspa", destination: "/af/corner-spa", permanent: true },
-    { source: "/af/corner-spa/", destination: "/af/corner-spa", permanent: true },
-    /* Retained published essays now live with Research Notes. */
-    { source: "/bulletin", destination: "/research#notes", permanent: true },
-    { source: "/af/bulletin", destination: "/af/research#notes", permanent: true },
-    /* Legal pages live under /legal; the launch URLs still resolve. */
-    { source: "/privacy", destination: "/legal/privacy", permanent: true },
-    { source: "/terms", destination: "/legal/terms", permanent: true },
-    { source: "/af/privacy", destination: "/af/legal/privacy", permanent: true },
-    { source: "/af/terms", destination: "/af/legal/terms", permanent: true },
+    { source: "/af/programmes", destination: "/af/practice", permanent: true },
+    { source: "/af/compare", destination: "/af/practice", permanent: true },
+    { source: "/af/schools", destination: "/af/practice", permanent: true },
+
+    /* Removed duplicate or unsupported pages. */
+    { source: "/about", destination: "/", permanent: true },
+    { source: "/brand", destination: "/", permanent: true },
+    { source: "/status", destination: "/", permanent: true },
+    { source: "/register", destination: "/", permanent: true },
+    { source: "/thanks", destination: "/", permanent: true },
+    { source: "/tangi", destination: "/", permanent: true },
+    { source: "/institutions/:path*", destination: "/", permanent: true },
+    { source: "/careers/:path*", destination: "/enquire", permanent: true },
+    { source: "/contact", destination: "/enquire", permanent: true },
+    { source: "/links", destination: "/enquire", permanent: true },
+    { source: "/legal/:path*", destination: "/enquire", permanent: true },
+    { source: "/privacy", destination: "/enquire", permanent: true },
+    { source: "/terms", destination: "/enquire", permanent: true },
+    { source: "/people", destination: "/", permanent: true },
+    { source: "/disclaimer", destination: "/", permanent: true },
+    { source: "/thank-you", destination: "/enquire", permanent: true },
+    { source: "/af/about", destination: "/af", permanent: true },
+    { source: "/af/brand", destination: "/af", permanent: true },
+    { source: "/af/status", destination: "/af", permanent: true },
+    { source: "/af/register", destination: "/af", permanent: true },
+    { source: "/af/thanks", destination: "/af", permanent: true },
+    { source: "/af/tangi", destination: "/af", permanent: true },
+    { source: "/af/institutions/:path*", destination: "/af", permanent: true },
+    { source: "/af/careers/:path*", destination: "/af/enquire", permanent: true },
+    { source: "/af/contact", destination: "/af/enquire", permanent: true },
+    { source: "/af/links", destination: "/af/enquire", permanent: true },
+    { source: "/af/legal/:path*", destination: "/af/enquire", permanent: true },
+    { source: "/af/privacy", destination: "/af/enquire", permanent: true },
+    { source: "/af/terms", destination: "/af/enquire", permanent: true },
+    { source: "/af/people", destination: "/af", permanent: true },
+    { source: "/af/disclaimer", destination: "/af", permanent: true },
+    { source: "/af/thank-you", destination: "/af/enquire", permanent: true },
+
+    { source: "/zh", destination: "/", permanent: true },
+    { source: "/zh/:path*", destination: "/:path*", permanent: true },
   ],
 };
 

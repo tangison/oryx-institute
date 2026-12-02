@@ -38,8 +38,8 @@ const cjkMark = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.oryxinstitute.org"),
   title: {
-    default: "Oryx Institute | A New Polytechnic for Namibia",
-    template: "%s | Oryx Institute",
+    default: "Oryx Institute | Venture-First Training",
+    template: "%s",
   },
   /* Icons sit at the root so every route carries them, including the
      bare Corner Spa frame route, which renders outside the (site)

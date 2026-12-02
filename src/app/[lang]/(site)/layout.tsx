@@ -25,34 +25,25 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const lang = langFromParams(await params);
   const af = lang === "af";
-  const name = af ? siteAf.tradingName : site.tradingName;
+  const name = "Oryx Institute";
   const description = af ? siteAf.description : site.description;
 
   return {
     metadataBase: new URL(site.url),
     title: {
-      default: af
-        ? "Oryx Instituut | 'n Nuwe Politegniese Instituut vir Namibië"
-        : "Oryx Institute | A New Polytechnic for Namibia",
-      /* Each locale uses one clear title pattern and the English-only
-         wordmark remains consistent across both language routes. */
-      template: af ? `%s | ${name}` : "%s | Oryx Institute",
+      default: "Oryx Institute | Venture-First Training",
+      template: "%s",
     },
     description,
     applicationName: site.tradingName,
     authors: [{ name: site.legalName }],
     keywords: [
       "Oryx Institute",
-      "Oryx Polytechnic Institute",
-      "polytechnic Namibia",
-      "business counselling Namibia",
-      "market research Namibia",
-      "Namibia market intelligence",
-      "feasibility research Namibia",
-      "route to market Namibia",
-      "venture research Namibia",
-      "NTA training provider registration",
-      "research notes Namibia",
+      "venture-first training Namibia",
+      "Oryx Institute ventures",
+      "Namibian business research",
+      "practice camps Namibia",
+      "Corner Spa Windhoek",
     ],
     icons: {
       icon: [
@@ -75,7 +66,7 @@ export async function generateMetadata({
           url: "/brand/og/default.png",
           width: 1200,
           height: 630,
-          alt: af ? "Oryx Institute: a new polytechnic for Namibia" : "Oryx Institute: a new polytechnic for Namibia",
+          alt: "Oryx Institute: venture-first training",
         },
       ],
     },

@@ -6,16 +6,16 @@
  */
 
 export const siteAf = {
-  tradingName: "Oryx Instituut",
-  legalName: "Oryx Polytechnic Institute",
-  headline: "Oryx Instituut.",
-  heroSub: "’n Nuwe politegniese instituut vir Namibië wat deur navorsing, praktyk en ondernemings werk.",
+  tradingName: "Oryx Institute",
+  legalName: "Oryx Institute",
+  headline: "Oryx Institute.",
+  heroSub: "Venture-first training in Namibia.",
   closingLine:
     "Goeie werk begin met bewyse en word met sorg voltooi.",
   credentialLine: "Navorsing, praktyk en ondernemings wat op werklike werk gegrond is.",
   tagline: "Goeie werk begin met goeie gereedskap.",
   description:
-    "’n Nuwe politegniese instituut vir Namibië wat deur navorsing, praktyk en ondernemings werk.",
+    "Oryx Institute uses ventures, research and practice camps to teach business in Namibia.",
   country: "Namibië",
   areaServed: "Namibië",
   plannedCentre:
@@ -196,31 +196,15 @@ export const faqsAf = [
 
 export const navAf = {
   navLinks: [
-    { href: "/research", label: "Navorsing" },
-    { href: "/practice", label: "Praktyk" },
-    { href: "/ventures", label: "Ondernemings" },
-    { href: "/status", label: "Status" },
-    { href: "/apply", label: "Doen navraag" },
-    { href: "/careers", label: "Loopbane" },
+    { href: "/ventures", label: "Ventures" },
+    { href: "/research", label: "Research" },
+    { href: "/practice", label: "Practice" },
+    { href: "/enquire", label: "Enquire" },
   ],
   footerNav: [
-    { href: "/research", label: "Navorsing" },
-    { href: "/practice", label: "Praktyk" },
-    { href: "/ventures", label: "Ondernemings" },
-    { href: "/corner-spa", label: "Corner Spa" },
-    { href: "/register", label: "Die Register" },
-    { href: "/about", label: "Oor" },
-    { href: "/institutions", label: "Instellings" },
-    { href: "/thanks", label: "Dankie" },
-    { href: "/tangi", label: "Tangi" },
-    { href: "/status", label: "Status" },
-    { href: "/brand", label: "Handelsmerk" },
-    { href: "/apply", label: "Doen navraag" },
-    { href: "/careers", label: "Loopbane" },
-    { href: "/links", label: "Skakels" },
-    { href: "/contact", label: "Kontak" },
-    { href: "/faq", label: "Vrae" },
-    { href: "/legal/privacy", label: "Privaatheid" },
-    { href: "/legal/terms", label: "Voorwaardes" },
+    { href: "/ventures", label: "Ventures" },
+    { href: "/research", label: "Research" },
+    { href: "/practice", label: "Practice" },
+    { href: "/enquire", label: "Enquire" },
   ],
 } as const;

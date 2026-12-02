@@ -1,17 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 
 /**
- * The edge proxy does three jobs, in order.
+ * The edge proxy does four jobs, in order.
  *
  * 1. Locale routing, next-intl style, without the library. English is
- *    the default and keeps the clean URLs the site launched with: the
- *    proxy rewrites /practice to /en/practice internally, so no
- *    existing link, sitemap entry or search result ever breaks.
- *    Afrikaans lives at /af/... physically; anything that already
- *    carries a language prefix passes straight through.
- * 2. The /md shelf remains available as a clean-markdown representation
- *    for agents and readers, but it is noindex and never advertised as
- *    an alternate of an indexable HTML page.
+ *    the default and keeps clean public URLs; Afrikaans lives at /af/.
+ * 2. Retired resource-library, markdown-shelf and discontinued-course
+ *    URLs return 410 rather than preserving a competing public archive.
  * 3. Every Vercel deployment hostname redirects permanently to the
  *    canonical public domain. This prevents a deployment alias from
  *    becoming a competing public copy in search results.
@@ -61,7 +56,7 @@ export default function proxy(request: NextRequest) {
   /* The resource library was discontinued. Keep old public document
      URLs decisively gone rather than redirecting visitors into unrelated
      material or preserving a public archive. */
-  const retiredSurface = /^\/(?:af\/)?(?:resources(?:\/|$)|about\/staff(?:\/|$)|practice\/safety-officer-course(?:\/|$)|apply\/[^/]+(?:\/|$))/.test(pathname);
+  const retiredSurface = /^\/(?:af\/)?(?:resources(?:\/|$)|md(?:\/|$)|about\/staff(?:\/|$)|practice\/safety-officer-course(?:\/|$))/.test(pathname);
   if (retiredSurface) {
     return new NextResponse(null, {
       status: 410,
@@ -83,8 +78,7 @@ export default function proxy(request: NextRequest) {
     return NextResponse.redirect(target, 308);
   }
 
-  const markdownShelf = first === "md";
-  const needsRewrite = !LANGS.includes(first) && !markdownShelf;
+  const needsRewrite = !LANGS.includes(first);
 
   const configured = process.env.PRODUCTION_HOST;
   const hosts = configured
@@ -121,11 +115,6 @@ export default function proxy(request: NextRequest) {
 
   if (!isProduction) {
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
-  } else if (markdownShelf) {
-    /* The markdown shelf makes pages easier for agents to read, but it
-       is not a second search corpus. The canonical HTML remains the
-       indexable representation. */
-    response.headers.set("X-Robots-Tag", "noindex, follow");
   }
   return response;
 }

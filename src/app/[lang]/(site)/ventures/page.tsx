@@ -1,76 +1,46 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { ventures, site, schemaIds } from "@/lib/site";
-import { venturesAf } from "@/lib/site-af";
 import { langFromParams } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
 const copy = {
   en: {
     meta: {
-      title: "Oryx Ventures and Corner Spa in Namibia",
-      description:
-        "See how Oryx Institute uses operating ventures to learn from real customer work in Namibia, beginning with Corner Spa and Mendozer Investments.",
-      ogTitle: "Oryx ventures in Namibia",
-      ogDescription:
-        "Operating ventures help Oryx learn from real customer work, beginning with Corner Spa.",
-      ldName: "Ventures",
-      ldDescription:
-        "Operating companies through which Oryx Institute learns about sectors, starting with Corner Spa.",
+      title: "Oryx Institute Ventures",
+      description: "See the real businesses Oryx Institute uses as classrooms in Namibia.",
     },
-    howEyebrow: "How ventures work",
-    lessonEyebrow: "The work on the floor",
-    lessonBody:
-      "Corner Spa is Oryx's first operating venture, run with Mendozer Investments. It is an operating setting for practical business and service work. Booking and service details stay on the spa's own site.",
-    exitLede:
-      "A venture gives the institute direct experience of serving customers in a sector.",
-    exitBody:
-      "Oryx records ventures as operating work and describes their status publicly.",
-    nextEyebrow: "Next",
-    readRegister: "Read the register",
-    briefUs: "Brief the Market R&D desk",
-    followSpa: "Explore Corner Spa",
-    venturePage: "The venture page",
-    futureNote:
-      "Future ventures will be added to the register when they open.",
+    h1: "Ventures at Oryx Institute.",
+    lede: "Ventures are where you learn. Oryx Institute runs real businesses as classrooms.",
+    spaTitle: "Corner Spa",
+    spaStatus: "Operating now · Windhoek · with Mendozer Investments",
+    spaBody:
+      "Corner Spa is a real customer business. Its short menu has four massages, two nail treatments and six waxing services. Bookings are on WhatsApp. Prices are live at spa.mendozer.com.",
+    spaCta: "Open Corner Spa",
+    schoolTitle: "Tourism-first school",
+    schoolStatus: "Not open · No enrolment yet · Under construction · Oshana",
+    schoolBody: "Future areas only: hospitality, tour guiding, safety and administration.",
+    enquire: "Enquire",
   },
   af: {
     meta: {
-      title: "Oryx Ondernemings en Corner Spa in Namibië",
-      description:
-        "Sien hoe Oryx Instituut bedrywighede gebruik om uit werklike kliëntwerk in Namibië te leer, begin met Corner Spa en Mendozer Investments.",
-      ogTitle: "Oryx-ondernemings in Namibië",
-      ogDescription:
-        "Bedrywige ondernemings help Oryx om uit werklike kliëntwerk te leer, begin met Corner Spa.",
-      ldName: "Ondernemings",
-      ldDescription:
-        "Bedrywighede waardeur Oryx Instituut sektore leer ken, begin met Corner Spa.",
+      title: "Ventures in Namibië | Oryx Institute",
+      description: "Sien die werklike besighede wat Oryx Institute as klaskamers in Namibië gebruik.",
     },
-    howEyebrow: "Hoe ondernemings werk",
-    lessonEyebrow: "Die werk op die vloer",
-    lessonBody:
-      "Corner Spa is Oryx se eerste bedrywige onderneming, saam met Mendozer Investments bedryf. Dit is ’n bedrywige omgewing vir praktiese besigheids- en dienswerk. Besprekings- en diensbesonderhede bly op die spa se eie webwerf.",
-    exitLede:
-      "’n Onderneming gee die instituut direkte ervaring van diens aan kliënte in ’n sektor.",
-    exitBody:
-      "Oryx teken ondernemings as bedrywige werk aan en beskryf hul status in die openbaar.",
-    nextEyebrow: "Volgende",
-    readRegister: "Lees die register",
-    briefUs: "Gee die Marknavorsing- en Ontwikkelingslessenaar opdrag",
-    followSpa: "Verken Corner Spa",
-    venturePage: "Die ondernemingsblad",
-    futureNote:
-      "Toekomstige ondernemings sal by die register gevoeg word wanneer hulle open.",
-    enLedger: { paras: [] as string[] },
+    h1: "Ventures by Oryx Institute.",
+    lede: "Ventures is waar jy leer. Oryx Institute bedryf werklike besighede as klaskamers.",
+    spaTitle: "Corner Spa",
+    spaStatus: "Werk nou · Windhoek · met Mendozer Investments",
+    spaBody:
+      "Corner Spa is ’n werklike kliëntebesigheid. Die kort spyskaart het vier masserings, twee naelbehandelings en ses wasbehandelings. Besprekings is op WhatsApp. Pryse is by spa.mendozer.com.",
+    spaCta: "Open Corner Spa",
+    schoolTitle: "Toerisme-eerste skool",
+    schoolStatus: "Not open · No enrolment yet · In aanbou · Oshana",
+    schoolBody: "Slegs toekomstige areas: gasvryheid, toerleiding, veiligheid en administrasie.",
+    enquire: "Enquire",
   },
 } as const;
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const lang = langFromParams(await params);
   const m = copy[lang].meta;
   return pageMetadata({
@@ -78,193 +48,48 @@ export async function generateMetadata({
     path: "/ventures",
     title: m.title,
     description: m.description,
-    socialTitle: m.ogTitle,
-    socialDescription: m.ogDescription,
-    image: { url: "/brand/og/ventures.png", width: 1200, height: 630, alt: m.ogTitle },
+    socialTitle: m.title,
+    socialDescription: m.description,
+    image: { url: "/brand/og/ventures.png", width: 1200, height: 630, alt: "Oryx Institute ventures" },
   });
 }
 
-export default async function VenturesPage({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}) {
+export default async function VenturesPage({ params }: { params: Promise<{ lang: string }> }) {
   const lang = langFromParams(await params);
-  const af = lang === "af";
   const t = copy[lang];
-  const v = af ? venturesAf : ventures;
-  const A = (path: string) => (af ? `/af${path}` : path);
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: t.meta.ldName,
-    url: `${site.url}${A("/ventures")}`,
-    description: t.meta.ldDescription,
-    isPartOf: { "@type": "WebSite", "@id": schemaIds.website },
-    about: {
-      "@type": "EducationalOrganization",
-      "@id": schemaIds.org,
-    },
-  };
+  const A = (path: string) => (lang === "af" ? `/af${path}` : path);
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-
-      {/* The hero, a reverse-zigzag under scrub: the proposition on the
-          left, the spa's own treatment scene drifting at its own rate
-          on the right. (The spa dish stays on the homepage; this is
-          the corner-spa towel: a real treatment scene, not an
-          object.) */}
-      <section className="section screen-intro" data-sc-act="scrub">
-        <div className="shell grid items-center gap-12 md:grid-cols-[1fr_minmax(0,26rem)] md:gap-16 lg:gap-24">
-          <div data-sc-in>
-            <h1 className="h-display max-w-[16ch]">{v.lead}</h1>
-            <p className="measure mt-6 text-soft">{v.body}</p>
-          </div>
-          <figure className="plate-fig" data-sc-parallax="0.15">
-            <Image
-              src="/images/kinfolk/texture/36-corner-spa-towel.jpg"
-              alt="A terracotta tile with folded linen and a sprig of herbs, a corner-spa treatment scene"
-              width={1254}
-              height={1254}
-              sizes="(min-width: 768px) 26rem, 88vw"
-              className="h-auto w-full"
-              priority
-            />
-          </figure>
-        </div>
-      </section>
-
-      {/* How ventures work, wiped in from the left. */}
-      <section className="section" data-sc-act="flow">
+      <section className="section-lg screen-intro" data-sc-act="flow">
         <div className="shell">
-          <div className="hair-t pt-14">
-            <p className="eyebrow eyebrow--ink">{t.howEyebrow}</p>
-            <div data-sc-reveal>
-              <p className="lede measure mt-6">{t.exitLede}</p>
-            </div>
-            <p className="measure mt-6 text-soft" data-sc-in>
-              {t.exitBody}
-            </p>
-          </div>
-          <div className="hair-t mt-12 pt-12">
-            <p className="eyebrow eyebrow--ink">{t.lessonEyebrow}</p>
-            <p className="measure mt-6 text-soft" data-sc-in>
-              {t.lessonBody}
-            </p>
-          </div>
+          <p className="eyebrow eyebrow--ink">Ventures</p>
+          <h1 className="h-display mt-5 max-w-[16ch]">{t.h1}</h1>
+          <p className="lede measure mt-6 text-soft">{t.lede}</p>
         </div>
       </section>
 
-      {/* The peak: Corner Spa, named on its own sand ground: the
-          venture's own palette, type and colour only, the treatment
-          scene already seen above. Pinned for two viewports. */}
-      <section className="peak" data-sc-act="pin" data-sc-span="2">
-        <div className="sc-stage" data-sc-stage>
-          <div
-            className="absolute inset-0 grid place-items-center p-8 md:p-16"
-            style={{ background: "var(--sand)" }}
-            data-sc-scale
-          >
-            <div className="peak-scrim" data-sc-scrim>
-              <p className="offer-tag">{v.cornerSpa.status}</p>
-              <h2 className="h-section mt-3">{v.cornerSpa.name}</h2>
-              <p className="peak-line">{v.cornerSpa.line}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* The full story of the first venture, on cream. */}
       <section className="section" data-sc-act="flow">
-        <div className="shell" data-sc-in>
-          <p className="measure text-soft">{v.cornerSpa.body}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-5">
-            <Link href={A("/corner-spa")} className="btn--quiet">
-              {t.followSpa} <span className="arr" aria-hidden="true">→</span>
+        <div className="shell grid gap-10 md:grid-cols-2">
+          <article className="border-t border-rule pt-8" data-sc-in>
+            <p className="meta">{t.spaStatus}</p>
+            <h2 className="h-section mt-4">{t.spaTitle}</h2>
+            <p className="measure mt-6 text-soft">{t.spaBody}</p>
+            <a href="https://spa.mendozer.com" target="_blank" rel="noopener noreferrer" className="btn mt-8">
+              {t.spaCta} <span className="arr" aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article className="border-t border-rule pt-8" data-sc-in>
+            <p className="meta">{t.schoolStatus}</p>
+            <h2 className="h-section mt-4">{t.schoolTitle}</h2>
+            <p className="measure mt-6 text-soft">{t.schoolBody}</p>
+            <Link href={A("/enquire")} className="btn--quiet mt-8">
+              {t.enquire} <span className="arr" aria-hidden="true">→</span>
             </Link>
-            {/* Contextual link to the venture's own page, so the detail
-                route is never an orphan: the spa's counter, the classroom
-                rows and the register row live there. */}
-            <Link href={A("/ventures/corner-spa")} className="link-type">
-              {t.venturePage} <span className="arr" aria-hidden="true">→</span>
-            </Link>
-          </div>
+          </article>
         </div>
       </section>
-
-      {/* A dust trail leaves the scrim: ventures starting, motion
-          leaving. Silent, full-bleed, no text. */}
-      <div
-        className="divider divider--full overflow-hidden"
-        data-sc-act="flow"
-        aria-hidden="true"
-      >
-        <div className="absolute inset-[-10%]" data-sc-parallax="0.7">
-          <Image
-            src="/images/kinfolk/texture/33-dust-trail.jpg"
-            alt=""
-            width={1402}
-            height={1122}
-            sizes="100vw"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-        </div>
-      </div>
-
-      {/* What comes next: silent, small. */}
-      <section className="section" data-sc-act="flow">
-        <div className="shell grid gap-12 md:grid-cols-2">
-          <div className="hair-t pt-14" data-sc-in>
-            <p className="eyebrow eyebrow--ink">{t.nextEyebrow}</p>
-            <p className="lede measure mt-5">{v.futureLine}</p>
-            <p className="measure mt-6 text-soft">{t.futureNote}</p>
-            <div className="mt-8">
-              <Link href={A("/register")} className="btn--quiet">
-                {t.readRegister} <span className="arr" aria-hidden="true">→</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* The dust-trail divider above carries the breath before
-              the close. */}
-          <div className="hair-t pt-14" data-sc-in>
-            <h2 className="h-section max-w-[20ch]">
-              {af ? "’n Sektor wat jy dink Oryx behoort te toets?" : "A sector you think Oryx should test?"}
-            </h2>
-            <div className="mt-8 flex flex-wrap items-center gap-5">
-              <Link href={A("/apply")} className="btn">
-                {t.briefUs}
-              </Link>
-              <a href={`mailto:${site.email}`} className="btn--quiet">
-                {af ? "Skryf aan die kantoor" : "Write to the office"}{" "}
-                <span className="arr" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* The English original, printed beneath the Afrikaans page. */}
-      {false && (
-        <section className="section" data-sc-act="flow">
-          <div className="shell">
-            <div className="hair-t pt-14" data-sc-in>
-              <p className="eyebrow eyebrow--ink">Engelse oorspronklike · The English original</p>
-              <div className="measure mt-5 space-y-5 text-soft" lang="en">
-                {copy.af.enLedger.paras.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
     </>
   );
 }

@@ -13,7 +13,7 @@ type Breadcrumb = {
 const labels = {
   en: {
     about: "About",
-    apply: "Enquire",
+    enquire: "Enquire",
     blog: "Notes from the practice",
     brand: "Brand register",
     careers: "Careers",
@@ -32,7 +32,7 @@ const labels = {
   },
   af: {
     about: "Oor Oryx",
-    apply: "Doen navraag",
+    enquire: "Enquire",
     blog: "Notas uit die praktyk",
     brand: "Handelsmerkregister",
     careers: "Loopbane",
@@ -65,16 +65,9 @@ export function siteGraph(): JsonLd {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "EducationalOrganization",
+        "@type": "Organization",
         "@id": schemaIds.org,
-        name: site.legalName,
-        legalName: site.legalName,
-        alternateName: [site.tradingName, site.wordmark.middle],
-        identifier: {
-          "@type": "PropertyValue",
-          propertyID: "Close Corporation registration number",
-          value: site.registrationNumber,
-        },
+        name: "Oryx Institute",
         url: site.url,
         description: site.description,
         logo: {
@@ -85,24 +78,13 @@ export function siteGraph(): JsonLd {
         },
         email: site.email,
         telephone: site.phoneE164,
-        contactPoint: [
-          {
-            "@type": "ContactPoint",
-            telephone: site.phoneE164,
-            contactType: "customer service",
-            email: site.email,
-            availableLanguage: ["English", "Afrikaans"],
-          },
-        ],
         areaServed: { "@type": "Country", name: site.country },
-        sameAs: [...site.socials.map((channel) => channel.href), site.googleReviewUrl],
       },
       {
         "@type": "WebSite",
         "@id": schemaIds.website,
         url: site.url,
-        name: site.tradingName,
-        alternateName: [site.legalName, "Oryx Instituut"],
+        name: "Oryx Institute",
         publisher: { "@id": schemaIds.org },
         inLanguage: ["en-NA", "af-NA"],
       },
@@ -120,7 +102,7 @@ function breadcrumbsFor(lang: Lang, path: string): Breadcrumb[] {
 
   switch (segments[0]) {
     case "about": add(t.about, "/about"); break;
-    case "apply": add(t.apply, "/apply"); break;
+    case "enquire": add(t.enquire, "/enquire"); break;
     case "blog": {
       add(t.blog, "/blog");
       if (segments[1]) {
