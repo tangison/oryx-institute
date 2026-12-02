@@ -95,7 +95,7 @@ try {
   await page.locator("#enquiry-message").fill("Please send information about practice camps.");
 
   await page.goto(`${base}/ventures/corner-spa`, { waitUntil: "domcontentloaded" });
-  await assertVisibleText(page.locator("main"), "Four massages. Two nail treatments. Six waxing services.");
+  await assertVisibleText(page.locator("main"), "The menu has four massages, two nail treatments and six waxing services.");
   const spaLink = page.getByRole("link", { name: /Open Corner Spa/ });
   assert.equal(await spaLink.getAttribute("href"), "https://spa.mendozer.com");
   assert.equal(await spaLink.getAttribute("target"), "_blank");
