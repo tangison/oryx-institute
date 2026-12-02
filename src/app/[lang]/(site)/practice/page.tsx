@@ -13,27 +13,25 @@ import { pageMetadata } from "@/lib/seo";
 const copy = {
   en: {
     meta: {
-      title: "Business Counselling and Market Research",
-      description:
-        "Work with Oryx on business counselling or market research in Namibia. Scope and fees are confirmed through the office, with a written outcome.",
+      title: "Oryx Institute Practice Camps",
+      description: "Practice camps at Oryx Institute put research and business acumen into real work.",
       ogTitle: "Business counselling and market research",
       ogDescription:
         "Oryx offers business counselling and market research in Namibia, with a defined scope and written outcome.",
     },
-    heroLine: "Practice.",
+    heroLine: "Practice camps at Oryx Institute.",
     heroSub: "Business counselling and market research with a defined scope and written outcome.",
     runsTitle: "What the practice runs.",
     holdsTitle: "The outcome is written down.",
     holdsBody: [
-      "Counselling sessions end with a written record of the decision and the next step. Research engagements end with findings, options and the decision they support.",
-      "The Oryx office confirms fees and scope when you enquire.",
+      "You leave with the decision written down: what was decided, why, and what happens next.",
     ],
     kitEyebrow: "How the work is kept",
     kitBody:
       "The practice uses ordinary, named tools: a metre rule, a bench, a published office stack and notebooks kept by the institute.",
     standsEyebrow: "Where the practice stands",
     standsBody:
-      "The current practice is fee-for-service business counselling and market research. Oryx is working toward NTA training-provider registration. Formal vocational learning will be published after the relevant approvals are confirmed.",
+      "The current practice is fee-for-service business counselling and market research. National courses will give the theory when courses open. Oryx is working toward NTA training-provider registration; formal vocational learning will be published after the relevant approvals are confirmed.",
     apprenticeship:
       "Future learning remains in development.",
     enquire: "Enquire about the Practice",
@@ -42,27 +40,25 @@ const copy = {
   },
   af: {
     meta: {
-      title: "Besigheidsadvies en Marknavorsing",
-      description:
-        "Werk met Oryx aan besigheidsadvies of marknavorsing in Namibië. Die kantoor bevestig omvang en fooie, met ’n skriftelike uitkoms.",
+      title: "Praktykkampe in Namibië | Oryx Institute",
+      description: "Praktykkampe by Oryx Institute sit navorsing en besigheidsvernuf in werklike werk.",
       ogTitle: "Besigheidsadvies en marknavorsing",
       ogDescription:
         "Oryx bied besigheidsadvies en marknavorsing in Namibië, met ’n duidelike omvang en skriftelike uitkoms.",
     },
-    heroLine: "Praktyk.",
+    heroLine: "Praktykkampe by Oryx Institute.",
     heroSub: "Besigheidsadvies en marknavorsing met ’n duidelike omvang en skriftelike uitkoms.",
     runsTitle: "Wat die praktyk doen.",
     holdsTitle: "Die uitkoms word neergeskryf.",
     holdsBody: [
-      "Adviesgesprekke eindig met ’n skriftelike rekord van die besluit en die volgende stap. Navorsingsopdragte eindig met bevindings, opsies en die besluit wat dit ondersteun.",
-      "Die Oryx-kantoor bevestig fooie en omvang wanneer jy navraag doen.",
+      "Jy vertrek met die besluit neergeskryf: wat besluit is, waarom, en wat volgende gebeur.",
     ],
     kitEyebrow: "Hoe die werk gehou word",
     kitBody:
       "Die praktyk gebruik gewone, benoemde gereedskap: ’n meterliniaal, ’n bank, ’n gepubliseerde kantoorstapel en notaboeke wat deur die instituut gehou word.",
     standsEyebrow: "Waar die praktyk staan",
     standsBody:
-      "Die huidige praktyk is besigheidsadvies en marknavorsing teen vergoeding. Oryx werk aan NTA-opleidingsverskafferregistrasie. Formele beroepsleer sal gepubliseer word nadat die toepaslike goedkeurings bevestig is.",
+      "Die huidige praktyk is besigheidsadvies en marknavorsing teen vergoeding. Nasionale kursusse sal die teorie gee wanneer kursusse oop is. Oryx werk aan NTA-opleidingsverskafferregistrasie; formele beroepsleer sal gepubliseer word nadat die toepaslike goedkeurings bevestig is.",
     apprenticeship:
       "Toekomstige leer bly in ontwikkeling.",
     enquire: "Doen navraag oor die praktyk",

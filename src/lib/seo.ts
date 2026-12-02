@@ -56,7 +56,7 @@ export function pageMetadata(input: PageMetadataInput): Metadata {
   const canonicalLang = input.canonicalLang ?? input.lang;
   const canonical = publicUrl(canonicalLang, canonicalPath);
   const image = absoluteImage(input.image);
-  const brand = input.lang === "af" ? "Oryx Instituut" : site.tradingName;
+  const brand = "Oryx Institute";
   const fullTitle = input.title.includes(brand) ? input.title : `${input.title} | ${brand}`;
   const socialTitle = input.socialTitle ?? fullTitle;
   const socialDescription = input.socialDescription ?? input.description;
@@ -84,7 +84,7 @@ export function pageMetadata(input: PageMetadataInput): Metadata {
       : alternates(input.lang, canonicalPath, site.url),
     openGraph: {
       type: input.type ?? "website",
-      siteName: input.lang === "af" ? "Oryx Instituut" : site.tradingName,
+      siteName: "Oryx Institute",
       locale,
       alternateLocale,
       title: socialTitle,

@@ -37,12 +37,8 @@
 @layer base {
   html {
     color-scheme: light;
-    /* One root-level smoothing rule keeps the self-hosted faces crisp without
-       allowing component styles to create competing rasterization modes. */
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
     /* Anchors land below the floating bar with room to breathe. */
-    scroll-padding-top: calc(var(--header-clearance) + 3rem);
+    scroll-padding-top: calc(var(--header-h) + 3rem);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -57,7 +53,7 @@
     font-family: var(--font-body);
     font-size: 1rem;
     line-height: 1.55;
-    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
@@ -81,11 +77,6 @@
   svg {
     display: block;
     max-width: 100%;
-  }
-
-  a {
-    text-decoration-thickness: from-font;
-    text-underline-position: from-font;
   }
 
   /* Native disclosure (menu, FAQ): markers off, the summary is a button. */
@@ -143,7 +134,7 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(2.6rem, 5.6vw + 0.5rem, 4.5rem);
-  line-height: 1.1;
+  line-height: 1.08;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
@@ -152,8 +143,8 @@
   font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(1.9rem, 3vw + 0.6rem, 2.75rem);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
   text-wrap: balance;
 }
 
@@ -255,7 +246,7 @@
 }
 
 .measure {
-  max-width: 60ch;
+  max-width: 65ch;
 }
 
 .measure-sm {
@@ -410,7 +401,7 @@
   /* Above the search dim (95): the bar stays live while search is
      open, so one tap on the menu opens it as the search closes. */
   z-index: 96;
-  padding: var(--header-top-gap) clamp(0.75rem, 2vw, 1.5rem) 0;
+  padding-inline: clamp(0.75rem, 2vw, 1.5rem);
   pointer-events: none;
 }
 
@@ -424,11 +415,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-width: 0;
   gap: 1.25rem;
   background: var(--paper);
   border: 1px solid var(--rule);
-  box-shadow: 0 0.5rem 1.5rem rgba(24, 23, 19, 0.11);
   padding-inline: clamp(1rem, 2.5vw, 1.9rem);
 }
 
@@ -457,10 +446,28 @@
 .nav-link[aria-current="page"] {
   color: var(--maroon);
 }
+/* Apply is the one button on the bar: maroon ground, cream word,
+   hairline radius. It reads as a button without shouting. */
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  background: var(--maroon);
+  color: var(--ivory);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.62rem 1.1rem;
+  transition: background var(--dur-short) var(--ease-out);
+}
+.nav-cta:hover {
+  background: var(--maroon-deep);
+  color: var(--ivory);
+}
+
 .header-tools {
   display: flex;
   align-items: center;
-  flex: none;
   gap: clamp(0.9rem, 2vw, 1.5rem);
 }
 
@@ -553,7 +560,7 @@
      through around the bar; the panel must take them back or every
      link inside it is click-transparent and the page beneath wins. */
   pointer-events: auto;
-  padding: calc(var(--header-clearance) + 2.6rem) var(--gutter) 3rem;
+  padding: calc(var(--header-h) + 2.6rem) var(--gutter) 3rem;
   transform: translateY(-102%);
   visibility: hidden;
   transition: transform 520ms var(--ease-out), visibility 0s linear 520ms;
@@ -628,7 +635,7 @@
 .menu-toggle:checked ~ .menu-panel .menu-meta > * {
   opacity: 1;
   transform: none;
-  transition-delay: calc(140ms + var(--i, 0) * 55ms);
+  transition-delay: calc(140ms + var(--i, 0) * 55ms), calc(140ms + var(--i, 0) * 55ms);
 }
 
 .menu-secondary ul {
@@ -1367,7 +1374,7 @@ body.menu-locked {
   /* The floating bar rides over the page; the head carries its own
      clearance instead of a global padding, so full-bleed photography
      (the home hero) can run behind the bar to the top edge. */
-  padding-block: calc(var(--header-clearance) + clamp(2.75rem, 7vh, 5rem))
+  padding-block: calc(var(--header-h) + clamp(2.75rem, 7vh, 5rem))
     clamp(2.5rem, 5vh, 4rem);
   border-bottom: 1px solid var(--rule);
 }
@@ -1420,7 +1427,6 @@ body.menu-locked {
   font-family: var(--font-body);
   font-size: 1.1rem;
   line-height: 1;
-  margin-inline-end: 0.35rem;
   color: var(--maroon);
   transition: transform var(--dur-short) var(--ease-out);
 }
@@ -1766,9 +1772,9 @@ body.menu-locked {
   color: var(--maroon-deep);
 }
 
-/* Long-form research notes: a 60ch reading measure and generous leading */
+/* Long-form research notes: 65ch, generous leading */
 .article {
-  max-width: 60ch;
+  max-width: 65ch;
 }
 .article > * + * {
   margin-top: 1.4em;
@@ -1777,8 +1783,6 @@ body.menu-locked {
   font-size: 1.125rem;
   line-height: 1.7;
   color: var(--ink);
-  overflow-wrap: break-word;
-  text-wrap: pretty;
 }
 .article .standfirst {
   font-family: var(--font-display);
@@ -1927,10 +1931,30 @@ html.sc-ready [data-sc-reveal].sc-revealed {
 }
 
 /* ==========================================================================
-   The scroll chrome: a reading-progress ring joined to the conditional
-   back-to-top control. It stays out of the masthead so scrolling does
-   not create a second line below the floating navigation.
+   The scroll chrome: the reading-progress hairline and the conditional
+   back-to-top control. One listener drives both (scroll-chrome.tsx);
+   CSS owns every transition so neither widget ever snaps.
    ========================================================================== */
+
+.scroll-progress {
+  position: fixed;
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  height: 2px;
+  /* Without JavaScript the fill holds scaleX(0): rendered, yet empty.
+     The transform is the no-JS state; no class gate is needed. */
+  z-index: 78; /* under the menu panel (80), above the page */
+  pointer-events: none;
+}
+
+.scroll-progress__fill {
+  height: 100%;
+  background: var(--maroon);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
+}
 
 .scroll-top {
   position: fixed;
@@ -1947,8 +1971,6 @@ html.sc-ready [data-sc-reveal].sc-revealed {
   border: 1px solid var(--rule);
   box-shadow: 0 1px 3px rgba(24, 23, 19, 0.1);
   cursor: pointer;
-  overflow: visible;
-  isolation: isolate;
   opacity: 0;
   transform: translateY(10px);
   visibility: hidden;
@@ -1960,26 +1982,6 @@ html.sc-ready [data-sc-reveal].sc-revealed {
     background-color var(--dur-short) var(--ease-out),
     color var(--dur-short) var(--ease-out),
     border-color var(--dur-short) var(--ease-out);
-}
-
-.scroll-top__ring {
-  position: absolute;
-  inset: -4px;
-  z-index: 0;
-  pointer-events: none;
-  border-radius: inherit;
-  background: conic-gradient(
-    from -90deg,
-    var(--maroon) 0deg var(--scroll-progress-angle, 0deg),
-    var(--rule) var(--scroll-progress-angle, 0deg) 360deg
-  );
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
-}
-
-.scroll-top > svg {
-  position: relative;
-  z-index: 1;
 }
 
 .scroll-top.is-shown {
@@ -2025,6 +2027,7 @@ html.sc-ready [data-sc-reveal].sc-revealed {
 }
 
 @media print {
+  .scroll-progress,
   .scroll-top {
     display: none !important;
   }
@@ -2046,45 +2049,6 @@ html.sc-ready [data-sc-reveal].sc-revealed {
   height: 100%;
   border: 0;
   background: var(--paper-2);
-}
-
-/* Corner Spa is a separate service. The frame does not exist until a
-   visitor chooses to load it; the same clear boundary appears on the
-   full-screen and inline entries. */
-.corner-spa-gate {
-  position: fixed;
-  inset: 0;
-  z-index: 4;
-  display: grid;
-  place-items: center;
-  padding: var(--gutter);
-  background: var(--paper);
-}
-.corner-spa-gate--inline {
-  position: static;
-  min-height: inherit;
-  height: 100%;
-  padding: clamp(1.5rem, 5vw, 4rem);
-  background: var(--paper-2);
-}
-.corner-spa-gate__content {
-  width: min(100%, 38rem);
-  padding: clamp(1.5rem, 4vw, 3rem);
-  border: 1px solid var(--rule);
-  background: var(--ivory);
-}
-.corner-spa-gate__note {
-  max-width: 48ch;
-  margin-top: 1rem;
-  color: var(--ink-60);
-  line-height: 1.6;
-}
-.corner-spa-gate__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.25rem;
-  margin-top: 1.75rem;
 }
 
 /* -------------------------------------------------------------- */
@@ -2228,13 +2192,13 @@ html.sc-ready [data-sc-reveal].sc-revealed {
 .corner-spa-fail-line {
   margin: 0;
   font-size: 1.05rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--ink);
 }
 
 .corner-spa-fail-link {
   color: var(--terracotta);
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -2295,7 +2259,7 @@ html.sc-ready [data-sc-reveal].sc-revealed {
 
 .prose-oryx strong {
   color: var(--ink);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .prose-oryx h2 {
@@ -2385,7 +2349,7 @@ html.sc-ready [data-sc-reveal].sc-revealed {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-block: calc(var(--header-clearance) + clamp(4rem, 11vh, 8rem))
+  padding-block: calc(var(--header-h) + clamp(4rem, 11vh, 8rem))
     clamp(3rem, 9vh, 6rem);
   background:
     linear-gradient(116deg, transparent 0 68%, rgba(181, 83, 58, 0.09) 68% 68.12%, transparent 68.12%),
@@ -2407,7 +2371,7 @@ html.sc-ready [data-sc-reveal].sc-revealed {
 
 .screen-intro {
   align-items: end;
-  padding-top: calc(var(--header-clearance) + clamp(4rem, 9vh, 7rem));
+  padding-top: calc(var(--header-h) + clamp(4rem, 9vh, 7rem));
   padding-bottom: clamp(3rem, 8vh, 6rem);
   border-bottom: 1px solid var(--rule);
 }
@@ -2461,7 +2425,7 @@ html.sc-ready [data-sc-reveal].sc-revealed {
     min-height: min(78svh, 44rem);
   }
   .page-head--screen {
-    padding-top: calc(var(--header-clearance) + 3.5rem);
+    padding-top: calc(var(--header-h) + 3.5rem);
   }
 }
 
@@ -2638,7 +2602,7 @@ body:has(.page-tone--ink) .site-header .menu-toggle:focus-visible ~ .header-bar 
 .about-hero__copy {
   position: relative;
   z-index: 1;
-  padding-top: calc(var(--header-clearance) + 4rem);
+  padding-top: calc(var(--header-h) + 4rem);
   padding-bottom: clamp(3.5rem, 9vh, 7rem);
 }
 .about-hero__title {
@@ -2825,7 +2789,7 @@ body:has(.page-tone--ink) .site-header .menu-toggle:focus-visible ~ .header-bar 
   }
   .reading-page__aside {
     position: sticky;
-    top: calc(var(--header-clearance) + 2rem);
+    top: calc(var(--header-h) + 2rem);
   }
   .legal-disclosures__verb {
     display: inline;
@@ -3005,7 +2969,7 @@ body:has(.page-tone--ink) .site-header .menu-toggle:focus-visible ~ .header-bar 
 }
 .link-hub__hero {
   border-bottom: 1px solid var(--rule-ink);
-  padding-top: calc(var(--header-clearance) + clamp(3.5rem, 9vh, 7rem));
+  padding-top: calc(var(--header-h) + clamp(3.5rem, 9vh, 7rem));
   padding-bottom: clamp(3rem, 8vh, 6.5rem);
 }
 .link-hub__hero-grid {
@@ -3172,320 +3136,5 @@ body:has(.page-tone--ink) .site-header .menu-toggle:focus-visible ~ .header-bar 
 @media (min-width: 64rem) {
   .link-hub__main .shell {
     max-width: 66rem;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   Research proof folio · `/research`
-   A page-specific editorial sequence: a field table, held material rows,
-   an opening proof sheet, continuous notes and a final reply slip.
-   -------------------------------------------------------------------------- */
-
-.research-hero {
-  position: relative;
-  isolation: isolate;
-  min-height: max(42rem, 100svh);
-  overflow: clip;
-  display: grid;
-  align-items: end;
-  padding-block: calc(var(--header-clearance) + 2rem) clamp(3rem, 7vh, 6rem);
-  background: var(--ink);
-}
-.research-hero__field,
-.research-hero__ledger,
-.research-hero__folio {
-  position: absolute;
-  pointer-events: none;
-  overflow: hidden;
-}
-.research-hero__field {
-  z-index: -3;
-  inset: -7%;
-  opacity: 0.83;
-}
-.research-hero__field::after,
-.research-reply__media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgb(20 21 16 / 0.47), rgb(20 21 16 / 0.06) 72%);
-}
-.research-hero__ledger {
-  z-index: -2;
-  top: 7%;
-  right: clamp(1rem, 7vw, 9rem);
-  width: min(35vw, 30rem);
-  height: min(48vh, 35rem);
-  border: 1px solid rgb(246 240 230 / 0.7);
-  opacity: 0.88;
-}
-.research-hero__folio {
-  z-index: -1;
-  right: clamp(-2rem, 4vw, 5rem);
-  bottom: clamp(2rem, 7vh, 7rem);
-  width: min(31vw, 27rem);
-  aspect-ratio: 1.34;
-  border: 1px solid rgb(246 240 230 / 0.86);
-}
-.research-hero__content {
-  position: relative;
-  z-index: 1;
-}
-.research-hero__paper {
-  width: min(100%, 38rem);
-  padding: clamp(1.5rem, 4vw, 3.5rem);
-  background: var(--paper);
-  border: 1px solid var(--rule);
-}
-.research-hero__title {
-  max-width: 11ch;
-  margin-top: 0.7rem;
-  font-family: var(--font-display);
-  font-size: clamp(3.25rem, 7vw, 7.5rem);
-  font-weight: 400;
-  letter-spacing: -0.018em;
-  line-height: 1.1;
-  text-wrap: balance;
-}
-.research-hero__lede {
-  max-width: 34ch;
-  margin-top: 1.5rem;
-  color: var(--ink-60);
-  font-size: clamp(1rem, 1.3vw, 1.2rem);
-  font-weight: 400;
-  line-height: 1.55;
-  overflow-wrap: break-word;
-  text-wrap: pretty;
-}
-.research-question {
-  background: var(--paper);
-}
-.research-question__grid {
-  display: grid;
-  gap: clamp(2.5rem, 7vw, 7rem);
-}
-.research-question__steps {
-  counter-reset: research-steps;
-  border-top: 1px solid var(--rule);
-}
-.research-question__steps li {
-  display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr);
-  gap: 0.85rem;
-  border-bottom: 1px solid var(--rule);
-  padding-block: 1.35rem;
-  color: var(--ink-60);
-  line-height: 1.6;
-}
-.research-question__steps li::before {
-  counter-increment: research-steps;
-  content: "0" counter(research-steps);
-  color: var(--maroon);
-  font-family: var(--font-display);
-  font-size: 1.15rem;
-}
-.research-question__steps span {
-  grid-column: 2;
-  color: var(--ink);
-  font-weight: 500;
-}
-.research-question__steps p {
-  grid-column: 2;
-}
-/* Paragraphs on this editorial page retain ordinary ragged reading, while
-   pretty wrapping prevents a stranded final word in narrower columns. */
-.research-question .measure,
-.research-question__steps p,
-.research-folio__copy .measure,
-.research-notes__intro .measure,
-.research-note .lede,
-.research-partners .measure,
-.research-partners .ledger-row > div > p,
-.research-reply .measure {
-  overflow-wrap: break-word;
-  text-wrap: pretty;
-}
-.research-materials {
-  position: relative;
-}
-.research-materials__media,
-.research-reply__media {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-.research-materials__media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgb(23 21 18 / 0.42);
-}
-.research-materials__content,
-.research-reply__content {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  min-height: 100%;
-  align-items: center;
-}
-.research-materials__panel {
-  position: relative;
-  width: min(100%, 42rem);
-  min-height: 19rem;
-  padding: clamp(1.5rem, 4vw, 3.5rem);
-  background: var(--paper);
-  border: 1px solid var(--rule);
-}
-/* The eyebrow lives outside the animated row stack. Each cross-faded
-   article therefore starts beneath it instead of occupying the same
-   top edge when ScrollTrigger promotes later rows to absolute layers. */
-.research-materials__rows {
-  margin-top: clamp(2.5rem, 5vh, 4rem);
-}
-/* In the readable, unpinned state every article has its own rhythm.
-   Once the motion engine is ready, later articles become layers and
-   must share the first row's content origin exactly. */
-.research-materials__rows > [data-sc-row] + [data-sc-row] {
-  margin-top: clamp(2rem, 4vw, 3rem);
-}
-html.sc-ready .research-materials__rows > [data-sc-row] + [data-sc-row] {
-  margin-top: 0;
-}
-.research-materials__panel article {
-  margin-bottom: 0;
-}
-.research-materials__title {
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-}
-.research-materials__panel article p {
-  max-width: 52ch;
-  margin-top: 1.2rem;
-  color: var(--ink-60);
-  font-size: 1.05rem;
-  font-weight: 400;
-  line-height: 1.65;
-  overflow-wrap: break-word;
-  text-wrap: pretty;
-}
-.research-folio {
-  --research-folio-p: 0;
-  overflow: clip;
-  background: var(--paper-2);
-}
-.research-folio__grid {
-  display: grid;
-  gap: clamp(2.5rem, 8vw, 9rem);
-  align-items: center;
-}
-.research-folio__figure {
-  margin: 0;
-}
-.research-folio__paper {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--rule);
-  background: var(--white);
-}
-.research-folio__image {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.research-folio__leaf {
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  bottom: 0;
-  width: 50.5%;
-  background: linear-gradient(90deg, var(--paper) 0%, var(--white) 62%, var(--paper-2) 100%);
-  pointer-events: none;
-  transition: transform 100ms linear;
-}
-.research-folio__leaf--left {
-  left: 0;
-  transform: translateX(calc(var(--research-folio-p) * -102%));
-  border-right: 1px solid rgb(207 196 178 / 0.9);
-}
-.research-folio__leaf--right {
-  right: 0;
-  transform: translateX(calc(var(--research-folio-p) * 102%));
-  background: linear-gradient(90deg, var(--paper-2) 0%, var(--white) 38%, var(--paper) 100%);
-  border-left: 1px solid rgb(207 196 178 / 0.9);
-}
-.research-folio__copy {
-  max-width: 36rem;
-}
-.research-divider {
-  height: clamp(14rem, 31vw, 28rem);
-}
-.research-notes {
-  background: var(--paper);
-}
-.research-note:first-child {
-  border-top: 1px solid var(--rule);
-}
-.research-partners {
-  background: var(--paper-2);
-}
-.research-reply {
-  position: relative;
-}
-.research-reply__content {
-  justify-content: end;
-}
-.research-reply__slip {
-  width: min(100%, 38rem);
-  padding: clamp(1.5rem, 4vw, 3.5rem);
-  background: var(--paper);
-  border: 1px solid var(--rule);
-}
-
-@media (min-width: 48rem) {
-  .research-question__grid {
-    grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr);
-    align-items: start;
-  }
-  .research-folio__grid {
-    grid-template-columns: minmax(0, 1.05fr) minmax(16rem, 0.7fr);
-  }
-}
-
-@media (max-width: 47.99rem) {
-  .research-hero {
-    min-height: 43rem;
-  }
-  .research-hero__field {
-    inset: -3%;
-  }
-  .research-hero__ledger {
-    display: none;
-  }
-  .research-hero__folio {
-    right: -2.5rem;
-    bottom: 2rem;
-    width: min(64vw, 21rem);
-    opacity: 0.65;
-  }
-  .research-hero__paper {
-    padding: 1.5rem;
-  }
-  .research-hero__title {
-    font-size: clamp(3rem, 15vw, 4.75rem);
-  }
-  .research-materials .sc-stage,
-  .research-reply .sc-stage {
-    height: auto;
-    min-height: 38rem;
-    padding-block: 5rem;
-  }
-  .research-folio__leaf {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .research-folio__leaf {
-    display: none;
   }
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CornerSpaInlineFrame } from "@/components/site/corner-spa-embed";
 import { RouteArrowIcon } from "@/components/site/glyphs";
 import { site, schemaIds } from "@/lib/site";
 import { langFromParams } from "@/lib/i18n";
@@ -60,7 +59,7 @@ const copy = {
     counterNote:
       "The counter is served by Mendozer. If it has not loaded here, the spa's own address is",
     statusEyebrow: "Status",
-    liveNote: "The spa\u2019s own site, spa.mendozer.com, carries the menu and the prices; bookings run on WhatsApp. The full note with the price list is on the blog.",
+    liveNote: "The menu has four massages, two nail treatments and six waxing services. The spa\u2019s own site, spa.mendozer.com, carries the menu and the prices; bookings run on WhatsApp. The full note with the price list is on the blog.",
     statusLede:
       "Corner Spa is Oryx's first operating venture, run with Mendozer Investments. It is an operating setting for practical business and service work.",
     statusBody:
@@ -108,7 +107,7 @@ const copy = {
     counterNote:
       "Die toonbank word deur Mendozer bedien. Indien dit nie hier gelaai het nie, is die spa se eie adres",
     statusEyebrow: "Status",
-    liveNote: "Die spa se eie webwerf, spa.mendozer.com, bevat die spyskaart en pryse; besprekings loop op WhatsApp. Die volledige nota met die pryslys is op die blog.",
+    liveNote: "Die spyskaart het vier masserings, twee naelbehandelings en ses wasbehandelings. Die spa se eie webwerf, spa.mendozer.com, bevat die spyskaart en pryse; besprekings loop op WhatsApp. Die volledige nota met die pryslys is op die blog.",
     statusLede:
       "Corner Spa is Oryx se eerste bedrywige onderneming, saam met Mendozer Investments bedryf. Dit is ’n bedrywige omgewing vir praktiese besigheids- en dienswerk.",
     statusBody:
@@ -229,8 +228,15 @@ export default async function CornerSpaPage({
               {t.counterTitle}
             </p>
           </div>
-          <div className="mt-10" data-sc-in>
-            <CornerSpaInlineFrame lang={lang} title={t.counterTitle} />
+          <div className="spa-frame mt-10" data-sc-in>
+            <iframe
+              src={SPA_COUNTER}
+              title={t.counterTitle}
+              width={1200}
+              height={800}
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
           </div>
           <p className="measure mt-5 text-sm text-soft">
             {t.counterNote}{" "}
@@ -256,10 +262,10 @@ export default async function CornerSpaPage({
             <p className="measure mt-6 text-soft">{t.statusBody}</p>
             <p className="measure mt-4 text-soft">{t.liveNote}</p>
             <div className="mt-8 flex flex-wrap items-center gap-5">
-              <Link href={A("/corner-spa")} className="btn">
-                {af ? "Maak Corner Spa volskerm oop" : "Open Corner Spa full screen"}{" "}
+              <a href={SPA_COUNTER} target="_blank" rel="noopener noreferrer" className="btn">
+                {af ? "Maak Corner Spa oop" : "Open Corner Spa"}{" "}
                 <span className="arr" aria-hidden="true">→</span>
-              </Link>
+              </a>
               <Link href={A("/blog/corner-spa")} className="btn--quiet">
                 {af ? "Lees die blognota" : "Read the blog note"}{" "}
                 <span className="arr" aria-hidden="true">→</span>

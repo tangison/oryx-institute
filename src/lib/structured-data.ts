@@ -57,8 +57,8 @@ function pageUrl(lang: Lang, path: string): string {
 
 /**
  * One factual entity graph, rendered once in the shared site layout.
- * It intentionally avoids asserting a public address, campus, founder
- * or founding date.
+ * It intentionally identifies only the published postal address. No
+ * public street address, campus, founder or founding date is asserted.
  */
 export function siteGraph(): JsonLd {
   return {
@@ -94,6 +94,11 @@ export function siteGraph(): JsonLd {
             availableLanguage: ["English", "Afrikaans"],
           },
         ],
+        address: {
+          "@type": "PostalAddress",
+          postOfficeBoxNumber: site.postalAddress.postOfficeBox,
+          addressCountry: "NA",
+        },
         areaServed: { "@type": "Country", name: site.country },
         sameAs: [...site.socials.map((channel) => channel.href), site.googleReviewUrl],
       },

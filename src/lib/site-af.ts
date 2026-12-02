@@ -18,10 +18,12 @@ export const siteAf = {
     "’n Nuwe politegniese instituut vir Namibië wat deur navorsing, praktyk en ondernemings werk.",
   country: "Namibië",
   areaServed: "Namibië",
+  postalAddressBox: "Posbus 1662",
+  postalAddressLine: "Posbus 1662, Namibië",
   plannedCentre:
     "Ongwediva is 'n toekomstige inisiatief. Dit word beplan, is nie oop nie en word nie as 'n openbare kampus aangebied nie.",
   plannedCampus:
-    "Oryx identifiseer die Untag Guest House-ligging wat in die Visit Namibia-gids aangeteken is. Die gids plaas dit in Omatando Village aan die Okatana–Onamutyi-pad in Oshana. Oryx behandel dit as ’n beplande toekomstige terrein met ’n gasvryheidsfokus. Die terrein is nie oop nie. Gasvryheid, toerbegeleiding, veiligheid en administrasie is slegs moontlike toekomstige areas. Oryx bied tans geen kursusse, inskrywings, kwalifikasies of geakkrediteerde programme daar aan nie.",
+    "Oryx identifiseer Untag Guesthouse as ’n beplande toekomstige terrein met ’n gasvryheidsfokus. Die terrein is nie oop nie. Gasvryheid, toerbegeleiding, veiligheid en administrasie is slegs moontlike toekomstige areas; Oryx bied tans geen kursusse, inskrywings, kwalifikasies of geakkrediteerde programme daar aan nie.",
 } as const;
 
 export const statusAf = {
@@ -149,6 +151,10 @@ export const partnersAf = [
 
 export const faqsAf = [
   {
+    q: "Wat is Oryx Institute?",
+    a: "Oryx Institute bied opleiding deur ondernemings. In die model leer leerders nasionale kursusse binne ondernemings met werklike kliënte, pryse en probleme wanneer kursusse oop is.",
+  },
+  {
     q: "Watter werk is nou beskikbaar?",
     a: "Oryx neem tans besigheidsadvies deur die Eienaar se Lessenaars en marknavorsing- en ontwikkelingsopdragte aan. Omvang en fooie word deur die Oryx-kantoor vir elke navraag bevestig.",
   },
@@ -166,7 +172,7 @@ export const faqsAf = [
   },
   {
     q: "Waar is die instituut?",
-    a: "Oryx werk regoor Namibië. Geen fisiese adres, openbare besoekinligting of openingstye word gepubliseer nie.",
+    a: "Oryx werk regoor Namibië en publiseer slegs 'n posadres: Posbus 1662, Namibië. Geen fisiese adres, openbare besoekinligting of openingstye word gepubliseer nie.",
   },
   {
     q: "Is Oryx geakkrediteer?",
@@ -210,9 +216,6 @@ export const navAf = {
     { href: "/corner-spa", label: "Corner Spa" },
     { href: "/register", label: "Die Register" },
     { href: "/about", label: "Oor" },
-    { href: "/institutions", label: "Instellings" },
-    { href: "/thanks", label: "Dankie" },
-    { href: "/tangi", label: "Tangi" },
     { href: "/status", label: "Status" },
     { href: "/brand", label: "Handelsmerk" },
     { href: "/apply", label: "Doen navraag" },

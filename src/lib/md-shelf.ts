@@ -1,4 +1,4 @@
-import { careerRoleName, careerRoles, hasOpenVacancies } from "@/lib/careers";
+import { careerRoleName, careerRoles } from "@/lib/careers";
 import { site } from "@/lib/site";
 
 /**
@@ -19,18 +19,6 @@ const PAGES: IndexRow[] = [
     title: "About Oryx Institute",
     note: "Research, practice and ventures for a new Namibian polytechnic",
   },
-  {
-    path: "/institutions",
-    title: "Namibian Education Routes",
-    note: "Independent public references to selected Namibian education and training institutions; no affiliation",
-  },
-  { path: "/institutions/unam", title: "University of Namibia (UNAM)", note: "Independent public reference; no affiliation" },
-  { path: "/institutions/nust", title: "Namibia University of Science and Technology (NUST)", note: "Independent public reference; no affiliation" },
-  { path: "/institutions/ium", title: "International University of Management (IUM)", note: "Independent public reference; no affiliation" },
-  { path: "/institutions/nimt", title: "Namibian Institute of Mining and Technology (NIMT)", note: "Independent public reference; no affiliation" },
-  { path: "/institutions/nbs", title: "Namibia Business School (NBS)", note: "Independent public reference; no affiliation" },
-  { path: "/thanks", title: "A Public Thank-you", note: "Independent recognition of visible contributions to Namibia’s education ecosystem; no affiliation" },
-  { path: "/tangi", title: "Tangi", note: "Founder of Oryx Institute" },
   {
     path: "/status",
     title: "Institutional Status",
@@ -65,15 +53,13 @@ const PAGES: IndexRow[] = [
   {
     path: "/careers",
     title: "Careers",
-    note: "Recruitment updates; no vacancies are currently open",
+    note: "Current vacancies, closing time and the email-first application process",
   },
-  ...(hasOpenVacancies
-    ? careerRoles.map((role) => ({
-        path: `/careers/${role.slug}`,
-        title: careerRoleName(role),
-        note: "Current vacancy with role scope and an email-first application route",
-      }))
-    : []),
+  ...careerRoles.map((role) => ({
+    path: `/careers/${role.slug}`,
+    title: careerRoleName(role),
+    note: "Current vacancy with role scope and an email-first application route",
+  })),
   { path: "/links", title: "Oryx Links", note: "Official contacts and routes" },
   { path: "/contact", title: "Contact Oryx", note: "Official public contact details" },
   { path: "/faq", title: "Questions & Answers", note: "Institutional answers" },

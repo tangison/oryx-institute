@@ -66,37 +66,41 @@ const nextConfig: NextConfig = {
     },
   ],
   redirects: () => [
-    /* Afrikaans is live at /af. Legacy /zh links move permanently
-       to their equivalent English URLs. */
+    /* Keep legacy language and retired-comparison routes stable without
+       hiding restored public pages. */
     { source: "/zh", destination: "/", permanent: true },
     { source: "/zh/:path*", destination: "/:path*", permanent: true },
-    /* Retired sections land only where their public work remains.
-       The discontinued resource library itself is handled as 410 Gone
-       in the edge proxy. */
     { source: "/programmes", destination: "/practice", permanent: true },
     { source: "/compare", destination: "/practice", permanent: true },
     { source: "/schools", destination: "/practice", permanent: true },
+    { source: "/af/programmes", destination: "/af/practice", permanent: true },
+    { source: "/af/compare", destination: "/af/practice", permanent: true },
+    { source: "/af/schools", destination: "/af/practice", permanent: true },
+
+    /* Institution-comparison material remains retired as requested. */
+    { source: "/institutions/:path*", destination: "/", permanent: true },
+    { source: "/af/institutions/:path*", destination: "/af", permanent: true },
+
+    /* Preserve historic aliases while keeping their canonical restored pages live. */
+    { source: "/spa", destination: "/ventures/corner-spa", permanent: true },
+    { source: "/cornerspa", destination: "/ventures/corner-spa", permanent: true },
+    { source: "/corner-spa", destination: "/ventures/corner-spa", permanent: true },
+    { source: "/corner-spa/", destination: "/ventures/corner-spa", permanent: true },
+    { source: "/af/spa", destination: "/af/ventures/corner-spa", permanent: true },
+    { source: "/af/cornerspa", destination: "/af/ventures/corner-spa", permanent: true },
+    { source: "/af/corner-spa", destination: "/af/ventures/corner-spa", permanent: true },
+    { source: "/af/corner-spa/", destination: "/af/ventures/corner-spa", permanent: true },
     { source: "/news", destination: "/status", permanent: true },
     { source: "/announcements", destination: "/status", permanent: true },
-    { source: "/tools", destination: "/research", permanent: true },
     { source: "/af/news", destination: "/af/status", permanent: true },
     { source: "/af/announcements", destination: "/af/status", permanent: true },
+    { source: "/bulletin", destination: "/research#notes", permanent: true },
+    { source: "/af/bulletin", destination: "/af/research#notes", permanent: true },
+    { source: "/tools", destination: "/research", permanent: true },
     { source: "/af/tools", destination: "/af/research", permanent: true },
     { source: "/people", destination: "/about", permanent: true },
     { source: "/disclaimer", destination: "/about", permanent: true },
     { source: "/thank-you", destination: "/apply", permanent: true },
-    /* Corner Spa entry points: permanent (308), mirrored under /af/.
-       The trailing-slash variant keeps the embed address canonical. */
-    { source: "/spa", destination: "/corner-spa", permanent: true },
-    { source: "/cornerspa", destination: "/corner-spa", permanent: true },
-    { source: "/corner-spa/", destination: "/corner-spa", permanent: true },
-    { source: "/af/spa", destination: "/af/corner-spa", permanent: true },
-    { source: "/af/cornerspa", destination: "/af/corner-spa", permanent: true },
-    { source: "/af/corner-spa/", destination: "/af/corner-spa", permanent: true },
-    /* Retained published essays now live with Research Notes. */
-    { source: "/bulletin", destination: "/research#notes", permanent: true },
-    { source: "/af/bulletin", destination: "/af/research#notes", permanent: true },
-    /* Legal pages live under /legal; the launch URLs still resolve. */
     { source: "/privacy", destination: "/legal/privacy", permanent: true },
     { source: "/terms", destination: "/legal/terms", permanent: true },
     { source: "/af/privacy", destination: "/af/legal/privacy", permanent: true },

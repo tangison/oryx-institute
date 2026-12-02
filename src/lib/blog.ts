@@ -82,28 +82,26 @@ export const cornerSpaImages: Record<string, BlogImageMeta> = {
 export const blogPosts: BlogPost[] = [
   {
     slug: "corner-spa",
-    title: "Corner Spa, Oryx's first operating venture",
-    titleAf: "Corner Spa, Oryx se eerste bedrywige onderneming",
+    title: "Corner Spa: an Oryx Institute venture",
+    titleAf: "Corner Spa: ’n onderneming van Oryx Institute",
     description:
-      "Corner Spa is Oryx's first operating venture, run with Mendozer Investments. See the current service menu and how to book.",
+      "Corner Spa operates in Windhoek as an Oryx Institute venture with Mendozer Investments.",
     descriptionAf:
-      "Corner Spa is Oryx se eerste bedrywige onderneming, saam met Mendozer Investments bedryf. Sien die huidige dienslys en hoe om te bespreek.",
+      "Corner Spa werk in Windhoek as ’n onderneming van Oryx Institute saam met Mendozer Investments.",
     dateISO: "2026-11-05",
     dateHuman: "5 November 2026",
     dateHumanAf: "5 November 2026",
     ogImage: "/corner-spa/hero-wide.jpg",
     ogImageAlt: "Smooth wet stones and soft light at Corner Spa",
-    /* The Afrikaans draft remains incomplete. Keep the public article
-       English-primary until its service, price and booking sections are
-       reviewed in full rather than exposing a mixed-language duplicate. */
-    languages: ["en"],
+    // The complete Afrikaans article is published with its English counterpart.
+    languages: ["en", "af"],
     images: cornerSpaImages,
     bodyEn: `
 # Corner Spa, Oryx's first operating venture
 
 ![Smooth wet stones and soft light at Corner Spa](/corner-spa/hero-wide.webp)
 
-Corner Spa is Oryx's first operating venture, run with Mendozer Investments. It is an operating setting for practical business and service work in Windhoek. This post explains what it offers, how to book, and where to find it online.
+Corner Spa is an operating Oryx Institute venture in Windhoek with Mendozer Investments. This post explains what it offers, how to book, and where to find it online.
 
 ## What you can book
 
@@ -143,7 +141,7 @@ You can also call or message on **+264 81 623 4788**.
 
 ## Who is behind it
 
-Corner Spa is Oryx's first operating venture, run with Mendozer Investments. It is an operating setting for practical business and service work.
+Mendozer Investments operates Corner Spa with Oryx. The venture gives practical business and service work an active setting in Windhoek.
 
 ## One site, two addresses
 
@@ -167,7 +165,7 @@ For questions about Oryx Institute itself, call or message **083\u00A0676\u00A04
 
 ![Gladde nat klippe en sagte lig by Corner Spa](/corner-spa/hero-wide.webp)
 
-Corner Spa is Oryx se eerste bedrywige onderneming, saam met Mendozer Investments bedryf. Dit is ’n bedrywige omgewing vir praktiese besigheids- en dienswerk in Windhoek. Hierdie nota verduidelik die behandelings, hoe om te bespreek en waar om dit aanlyn te vind.
+Corner Spa is ’n bedrywige onderneming van Oryx Institute in Windhoek met Mendozer Investments. Hierdie nota verduidelik die behandelings, hoe om te bespreek en waar om dit aanlyn te vind.
 
 ## Wat jy kan bespreek
 
@@ -207,7 +205,7 @@ Jy kan ook bel of ’n boodskap stuur na **+264 81 623 4788**.
 
 ## Wie daaragter staan
 
-Corner Spa is Oryx se eerste bedrywige onderneming, saam met Mendozer Investments bedryf. Dit is ’n bedrywige omgewing vir praktiese besigheids- en dienswerk.
+Mendozer Investments bedryf Corner Spa saam met Oryx. Die onderneming gee praktiese besigheids- en dienswerk ’n aktiewe omgewing in Windhoek.
 
 ## Een webwerf, twee adresse
 

@@ -63,7 +63,7 @@ export function OryxLogo({
   loading?: "lazy" | "eager";
 }) {
   const [w, h] = BOX[variant];
-  const alt = title ?? "Oryx Polytechnic Institute logo";
+  const alt = title ?? "Oryx Institute logo";
   return (
     <img
       src={SRC[variant][tone]}
