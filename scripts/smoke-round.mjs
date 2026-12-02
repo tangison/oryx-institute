@@ -168,7 +168,7 @@ async function assertFooter(locator, lang, route) {
 }
 
 async function assertVisibleText(locator, text, context = "page") {
-  const actual = await locator.innerText();
+  const actual = await locator.textContent();
   assert.match(actual, new RegExp(escapeRegExp(text)), `${context} visible text: ${text}`);
 }
 
