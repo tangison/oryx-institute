@@ -117,13 +117,13 @@ try {
   await page.goto(`${base}/af/faq`, { waitUntil: "domcontentloaded" });
   await assertVisibleText(page.locator("main"), "Wat is Oryx Institute?");
   await assertVisibleText(page.locator("main"), "Hoe doen ek navraag?");
-  assert.doesNotMatch(await page.locator("main").textContent(), /What is Oryx Institute\?|How do I enquire\?/);
+  assert.doesNotMatch(await page.locator("main").innerText(), /What is Oryx Institute\?|How do I enquire\?/);
 
   await page.goto(`${base}/blog/corner-spa`, { waitUntil: "domcontentloaded" });
-  assert.equal((await page.locator("main").textContent()).match(/Corner Spa is an operating Oryx Institute venture/g)?.length, 1, "English Corner Spa introduction appears once");
+  assert.equal((await page.locator("main").innerText()).match(/Corner Spa is an operating Oryx Institute venture/g)?.length, 1, "English Corner Spa introduction appears once");
 
   await page.goto(`${base}/af/blog/corner-spa`, { waitUntil: "domcontentloaded" });
-  assert.equal((await page.locator("main").textContent()).match(/Corner Spa is ’n bedrywige onderneming van Oryx Institute/g)?.length, 1, "Afrikaans Corner Spa introduction appears once");
+  assert.equal((await page.locator("main").innerText()).match(/Corner Spa is ’n bedrywige onderneming van Oryx Institute/g)?.length, 1, "Afrikaans Corner Spa introduction appears once");
 
   await page.goto(`${base}/ventures/corner-spa`, { waitUntil: "domcontentloaded" });
   await assertVisibleText(page.locator("main"), "The menu has four massages, two nail treatments and six waxing services.");
@@ -168,7 +168,7 @@ async function assertFooter(locator, lang) {
 }
 
 async function assertVisibleText(locator, text) {
-  assert.match(await locator.textContent(), new RegExp(escapeRegExp(text)));
+  assert.match(await locator.innerText(), new RegExp(escapeRegExp(text)));
 }
 
 async function expectPrimaryNavigation(page, expectedLabels) {
