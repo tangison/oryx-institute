@@ -65,7 +65,7 @@ const labels = {
     notSure: "Nog nie seker nie",
     message: "Boodskap, opsioneel",
     messagePlaceholder: "Vertel ons wat jy benodig en enige nuttige agtergrond",
-    submit: "Stel die e-pos op",
+    submit: "Berei e-pos voor",
     submitNote: (email: string) =>
       `Maak jou eie e-posprogram oop met die navraag aan ${email}. Niks word op hierdie webwerf gestoor nie.`,
     noScript: (email: string) => (
@@ -166,12 +166,12 @@ export function ApplyForm({ lang }: { lang: Lang }) {
     <form onSubmit={handleSubmit} noValidate className="grid gap-7">
       <div className="grid gap-7 md:grid-cols-2 md:gap-8">
         <div>
-          <label htmlFor="af-name" className="field-label">
+          <label htmlFor="enquiry-name" className="field-label">
             {t.name}
           </label>
           <input
             ref={nameRef}
-            id="af-name"
+            id="enquiry-name"
             name="name"
             type="text"
             autoComplete="name"
@@ -181,10 +181,10 @@ export function ApplyForm({ lang }: { lang: Lang }) {
             value={name}
             onChange={(e) => setName(e.target.value)}
             aria-invalid={errors.name ? true : undefined}
-            aria-describedby={errors.name ? "af-name-error" : undefined}
+            aria-describedby={errors.name ? "enquiry-name-error" : undefined}
           />
           <p
-            id="af-name-error"
+            id="enquiry-name-error"
             className="field-error"
             role={errors.name ? "alert" : undefined}
           >
@@ -192,12 +192,12 @@ export function ApplyForm({ lang }: { lang: Lang }) {
           </p>
         </div>
         <div>
-          <label htmlFor="af-contact" className="field-label">
+          <label htmlFor="enquiry-contact" className="field-label">
             {t.contact}
           </label>
           <input
             ref={contactRef}
-            id="af-contact"
+            id="enquiry-contact"
             name="contact"
             /* Text, not email: the office takes a mailbox or a phone
                number here, and the form runs its own validation. The
@@ -211,10 +211,10 @@ export function ApplyForm({ lang }: { lang: Lang }) {
             value={contact}
             onChange={(e) => setContact(e.target.value)}
             aria-invalid={errors.contact ? true : undefined}
-            aria-describedby={errors.contact ? "af-contact-error" : undefined}
+            aria-describedby={errors.contact ? "enquiry-contact-error" : undefined}
           />
           <p
-            id="af-contact-error"
+            id="enquiry-contact-error"
             className="field-error"
             role={errors.contact ? "alert" : undefined}
           >
@@ -222,11 +222,11 @@ export function ApplyForm({ lang }: { lang: Lang }) {
           </p>
         </div>
         <div className="md:col-span-2">
-          <label htmlFor="af-discipline" className="field-label">
+          <label htmlFor="enquiry-topic" className="field-label">
             {t.field}
           </label>
           <select
-            id="af-discipline"
+            id="enquiry-topic"
             name="discipline"
             className="field-select"
             value={discipline}
@@ -242,13 +242,14 @@ export function ApplyForm({ lang }: { lang: Lang }) {
         </div>
       </div>
       <div>
-        <label htmlFor="af-message" className="field-label">
+        <label htmlFor="enquiry-message" className="field-label">
           {t.message}
         </label>
         <textarea
-          id="af-message"
+          id="enquiry-message"
           name="message"
           rows={5}
+          maxLength={1200}
           enterKeyHint="send"
           className="field-textarea"
           placeholder={t.messagePlaceholder}
