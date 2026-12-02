@@ -94,10 +94,10 @@ try {
   assert.doesNotMatch(sitemap, /\/careers(?:<|\/)/);
 
   await page.goto(`${base}/enquire`, { waitUntil: "domcontentloaded" });
-  assert.equal(await page.locator("#enquiry-name").count(), 1);
-  assert.equal(await page.locator("#enquiry-contact").count(), 1);
-  assert.equal(await page.locator("#enquiry-topic").count(), 1);
-  assert.equal(await page.locator("#enquiry-message").getAttribute("maxlength"), "1200");
+  assert.equal(await page.locator("#enquiry-name").count(), 1, "English enquiry name field");
+  assert.equal(await page.locator("#enquiry-contact").count(), 1, "English enquiry contact field");
+  assert.equal(await page.locator("#enquiry-topic").count(), 1, "English enquiry topic field");
+  assert.equal(await page.locator("#enquiry-message").getAttribute("maxlength"), "1200", "English enquiry message character limit");
   await assertVisibleText(page.locator("main"), "The form prepares an email. You choose whether to send it.");
 
   await page.goto(`${base}/af/enquire`, { waitUntil: "domcontentloaded" });
@@ -120,16 +120,16 @@ try {
   assert.doesNotMatch(await page.locator("main").textContent(), /What is Oryx Institute\?|How do I enquire\?/);
 
   await page.goto(`${base}/blog/corner-spa`, { waitUntil: "domcontentloaded" });
-  assert.equal((await page.locator("main").textContent()).match(/Corner Spa is an operating Oryx Institute venture/g)?.length, 1);
+  assert.equal((await page.locator("main").textContent()).match(/Corner Spa is an operating Oryx Institute venture/g)?.length, 1, "English Corner Spa introduction appears once");
 
   await page.goto(`${base}/af/blog/corner-spa`, { waitUntil: "domcontentloaded" });
-  assert.equal((await page.locator("main").textContent()).match(/Corner Spa is ’n bedrywige onderneming van Oryx Institute/g)?.length, 1);
+  assert.equal((await page.locator("main").textContent()).match(/Corner Spa is ’n bedrywige onderneming van Oryx Institute/g)?.length, 1, "Afrikaans Corner Spa introduction appears once");
 
   await page.goto(`${base}/ventures/corner-spa`, { waitUntil: "domcontentloaded" });
   await assertVisibleText(page.locator("main"), "The menu has four massages, two nail treatments and six waxing services.");
   const spaLink = page.getByRole("link", { name: /Open Corner Spa/ });
-  assert.equal(await spaLink.getAttribute("href"), "https://spa.mendozer.com");
-  assert.equal(await spaLink.getAttribute("target"), "_blank");
+  assert.equal(await spaLink.getAttribute("href"), "https://spa.mendozer.com", "Corner Spa external CTA target");
+  assert.equal(await spaLink.getAttribute("target"), "_blank", "Corner Spa external CTA opens separately");
 
   const notFound = await page.goto(`${base}/does-not-exist`, { waitUntil: "domcontentloaded" });
   assert.equal(notFound?.status(), 404, "unknown paths should return 404");
@@ -163,8 +163,8 @@ async function assertFooter(locator, lang) {
   await assertVisibleText(locator, "Oryx Institute");
   await assertVisibleText(locator, copy.place);
   await assertVisibleText(locator, copy.status);
-  assert.equal(await locator.locator('a[href="mailto:info@oryxinstitute.org"]').count(), 1);
-  assert.equal(await locator.locator('a[href="https://wa.me/264836764338"]').count(), 1);
+  assert.equal(await locator.locator('a[href="mailto:info@oryxinstitute.org"]').count(), 1, "footer email link");
+  assert.equal(await locator.locator('a[href="https://wa.me/264836764338"]').count(), 1, "footer WhatsApp link");
 }
 
 async function assertVisibleText(locator, text) {
