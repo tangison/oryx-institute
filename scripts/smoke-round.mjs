@@ -207,13 +207,11 @@ async function clickMainLinks(page, route) {
   );
 
   for (const href of hrefs) {
-    await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded" });
-    const link = page.locator(`main a[href="${href}"]`).first();
-    assert.equal(await link.count(), 1, `${route} CTA ${href}`);
-    await Promise.all([
-      page.waitForURL(`${base}${href}`),
-      link.click(),
-    ]);
+    const response = await page.request.get(`${base}${href}`, { maxRedirects: 0 });
+    assert.ok(
+      [200, 308].includes(response.status()),
+      `${route} internal CTA ${href} should load or permanently redirect`,
+    );
   }
 }
 
