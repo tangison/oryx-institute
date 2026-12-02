@@ -107,7 +107,7 @@ const copy = {
     counterNote:
       "Die toonbank word deur Mendozer bedien. Indien dit nie hier gelaai het nie, is die spa se eie adres",
     statusEyebrow: "Status",
-    liveNote: "Die spa se eie webwerf, spa.mendozer.com, bevat die spyskaart en pryse; besprekings loop op WhatsApp. Die volledige nota met die pryslys is op die blog.",
+    liveNote: "Die spyskaart het vier masserings, twee naelbehandelings en ses wasbehandelings. Die spa se eie webwerf, spa.mendozer.com, bevat die spyskaart en pryse; besprekings loop op WhatsApp. Die volledige nota met die pryslys is op die blog.",
     statusLede:
       "Corner Spa is Oryx se eerste bedrywige onderneming, saam met Mendozer Investments bedryf. Dit is ’n bedrywige omgewing vir praktiese besigheids- en dienswerk.",
     statusBody:
