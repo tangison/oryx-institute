@@ -38,7 +38,7 @@ try {
   for (const route of currentRoutes) {
     const response = await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded" });
     assert.equal(response?.status(), 200, `${route} should load`);
-    await assertFooter(page.locator(".site-footer"), route.startsWith("/af") ? "af" : "en");
+    await assertFooter(page.locator(".site-footer"), route.startsWith("/af") ? "af" : "en", route);
   }
 
   await page.goto(`${base}/`, { waitUntil: "domcontentloaded" });
@@ -133,11 +133,11 @@ try {
 
   const notFound = await page.goto(`${base}/does-not-exist`, { waitUntil: "domcontentloaded" });
   assert.equal(notFound?.status(), 404, "unknown paths should return 404");
-  await assertFooter(page.locator(".error-screen__footer"), "en");
+  await assertFooter(page.locator(".error-screen__footer"), "en", "/does-not-exist");
 
   const afNotFound = await page.goto(`${base}/af/does-not-exist`, { waitUntil: "domcontentloaded" });
   assert.equal(afNotFound?.status(), 404, "unknown Afrikaans paths should return 404");
-  await assertFooter(page.locator(".error-screen__footer"), "af");
+  await assertFooter(page.locator(".error-screen__footer"), "af", "/af/does-not-exist");
   assert.doesNotMatch(await page.locator(".error-screen").textContent(), /This page is not here\.|Windhoek, Namibia|Oryx is working toward/);
 
   assert.deepEqual(errors, [], "no uncaught browser errors");
@@ -150,7 +150,7 @@ try {
   await browser.close();
 }
 
-async function assertFooter(locator, lang) {
+async function assertFooter(locator, lang, route) {
   const copy = lang === "af"
     ? {
         place: "Oryx Institute · Windhoek, Namibië",
@@ -160,16 +160,16 @@ async function assertFooter(locator, lang) {
         place: "Oryx Institute · Windhoek, Namibia",
         status: "Oryx is working toward NTA registration. We do not offer accredited qualifications yet.",
       };
-  await assertVisibleText(locator, "Oryx Institute");
-  await assertVisibleText(locator, copy.place);
-  await assertVisibleText(locator, copy.status);
+  await assertVisibleText(locator, "Oryx Institute", `${route} footer`);
+  await assertVisibleText(locator, copy.place, `${route} footer`);
+  await assertVisibleText(locator, copy.status, `${route} footer`);
   assert.equal(await locator.locator('a[href="mailto:info@oryxinstitute.org"]').count(), 1, "footer email link");
   assert.equal(await locator.locator('a[href="https://wa.me/264836764338"]').count(), 1, "footer WhatsApp link");
 }
 
-async function assertVisibleText(locator, text) {
+async function assertVisibleText(locator, text, context = "page") {
   const actual = await locator.innerText();
-  assert.match(actual, new RegExp(escapeRegExp(text)), `visible text: ${text}`);
+  assert.match(actual, new RegExp(escapeRegExp(text)), `${context} visible text: ${text}`);
 }
 
 async function expectPrimaryNavigation(page, expectedLabels) {
