@@ -13,13 +13,11 @@ const copy = {
   en: {
     home: "Back to the front page",
     office: "Write to the office",
-    whatsappLabel: "WhatsApp",
+    phoneLabel: "Call or WhatsApp",
     again: "Try again",
     apply: "Enquire",
     back: "Back",
     footerAria: "Oryx Institute, home",
-    footerPlace: "Oryx Institute · Windhoek, Namibia",
-    footerStatus: "Oryx is working toward NTA registration. We do not offer accredited qualifications yet.",
     variants: {
       404: {
         title: "This page is not here.",
@@ -51,13 +49,11 @@ const copy = {
   af: {
     home: "Terug na die tuisblad",
     office: "Skryf aan die kantoor",
-    whatsappLabel: "WhatsApp",
+    phoneLabel: "Bel of WhatsApp",
     again: "Probeer weer",
     apply: "Doen navraag",
     back: "Terug",
-    footerAria: "Oryx Institute, tuis",
-    footerPlace: "Oryx Institute · Windhoek, Namibië",
-    footerStatus: "Oryx werk aan NTA-registrasie. Ons bied nog nie geakkrediteerde kwalifikasies aan nie.",
+    footerAria: "Oryx Instituut, tuis",
     variants: {
       404: {
         title: "Hier is geen blad nie.",
@@ -130,7 +126,7 @@ export function ErrorScreen({
         );
       case "apply":
         return (
-          <Link href={`${p}/enquire`} className="btn--quiet">
+          <Link href={`${p}/apply`} className="btn--quiet">
             {t.apply} <span className="arr" aria-hidden="true">→</span>
           </Link>
         );
@@ -174,19 +170,15 @@ export function ErrorScreen({
       </main>
 
       <footer className="shell error-screen__footer py-5">
-        <p className="meta">{t.footerPlace}</p>
-        <p className="meta mt-1">{t.footerStatus}</p>
+        <p className="meta">oryxinstitute.org</p>
         <p className="meta mt-1">
-          <a href={`mailto:${site.email}`} className="link-type">{site.email}</a>
-          {" · "}
+          {t.phoneLabel}{" "}
           <a
-            href={site.whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={site.phoneHref}
             className="link-type whitespace-nowrap"
-            aria-label={`${t.whatsappLabel} ${site.tradingName} ${lang === "af" ? "by" : "on"} ${site.phoneDisplay}`}
+            aria-label={`Call ${site.tradingName} on ${site.phoneDisplay}`}
           >
-            {t.whatsappLabel} · {site.phoneDisplay}
+            {site.phoneDisplay}
           </a>
         </p>
       </footer>

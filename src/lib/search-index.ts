@@ -1,9 +1,10 @@
 import type { Lang } from "./i18n";
 import { langPath } from "./i18n";
-import { careerRoleName, careerRoleSummary, careerRoles } from "./careers";
+import { careerRoleName, careerRoleSummary, careerRoles, hasOpenVacancies } from "./careers";
 import { offers, faqs, footerNav, navLinks } from "./site";
 import { offersAf, faqsAf, navAf } from "./site-af";
 import { insights } from "./content";
+import { comparisonInstitutions } from "./comparisons";
 
 export type SearchEntry = {
   title: string;
@@ -39,8 +40,11 @@ export function buildIndex(lang: Lang): SearchEntry[] {
         ["Institusionele status", "Bladsye", "NTA-registrasiewerk en Oryx se huidige ongeakkrediteerde status.", "/status"],
         ["Die register", "Bladsye", "Elke openbare stap wat die instituut geneem het, gedateer.", "/register"],
         ["Doen navraag", "Bladsye", "Een boodskap aan die Oryx-kantoor begin 'n gesprek.", "/apply"],
-        ["Loopbane", "Bladsye", "Huidige vakatures en e-pos-eerste aansoeke.", "/careers"],
+        ["Loopbane", "Bladsye", "Werwingsopdaterings; geen vakatures is tans oop nie.", "/careers"],
         ["Oor", "Bladsye", "Wat die instituut is, waar dit staan en hoe dit werk.", "/about"],
+        ["Namibiese onderwysroetes", "Bladsye", "Onafhanklike openbare verwysings na uitgesoekte Namibiese onderwys- en opleidingsinstellings. Geen affiliasie nie.", "/institutions"],
+        ["’n Openbare dankie", "Bladsye", "Onafhanklike erkenning van sigbare bydraes tot Namibië se onderwysekosisteem. Geen affiliasie nie.", "/thanks"],
+        ["Tangi", "Bladsye", "Stigter van Oryx Instituut.", "/tangi"],
         ["Kontak", "Bladsye", "Bel, WhatsApp of skryf aan info@oryxinstitute.org.", "/contact"],
         ["Vrae", "Bladsye", "Die kantoor se antwoorde op algemene vrae.", "/faq"],
       ]
@@ -51,27 +55,42 @@ export function buildIndex(lang: Lang): SearchEntry[] {
         ["Institutional status", "Pages", "NTA registration work and Oryx's current non-accredited status.", "/status"],
         ["The register", "Pages", "Every public step the institute has taken, dated as it was said.", "/register"],
         ["Enquire", "Pages", "One message to the Oryx office starts a conversation.", "/apply"],
-        ["Careers", "Pages", "Current vacancies and email-first applications.", "/careers"],
+        ["Careers", "Pages", "Recruitment updates; no vacancies are currently open.", "/careers"],
         ["About", "Pages", "What the institute is, where it stands and how it works.", "/about"],
+        ["Namibian education routes", "Pages", "Independent public references to selected Namibian education and training institutions. No affiliation.", "/institutions"],
+        ["A public thank-you", "Pages", "Independent recognition of visible contributions to Namibia’s education ecosystem. No affiliation.", "/thanks"],
+        ["Tangi", "Pages", "Founder of Oryx Institute.", "/tangi"],
         ["Contact", "Pages", "Call, WhatsApp or write to info@oryxinstitute.org.", "/contact"],
         ["FAQ", "Pages", "The office's answers to common questions.", "/faq"],
       ];
 
   for (const [title, group, excerpt, href] of pages) add(title, group, excerpt, path(href));
 
+  for (const institution of comparisonInstitutions) {
+    add(
+      institution.name,
+      af ? "Instellings" : "Institutions",
+      af ? institution.publicWorkAf : institution.publicWork,
+      path(`/institutions/${institution.slug}`),
+      institution.slug
+    );
+  }
+
   const offersList = af ? offersAf : offers;
   for (const offer of offersList) {
     add(offer.name, af ? "Werk" : "Work", offer.line, path(`/practice#${offer.id}`));
   }
 
-  for (const role of careerRoles) {
-    add(
-      careerRoleName(role),
-      af ? "Loopbane" : "Careers",
-      careerRoleSummary(role, lang),
-      path(`/careers/${role.slug}`),
-      role.specialism ?? ""
-    );
+  if (hasOpenVacancies) {
+    for (const role of careerRoles) {
+      add(
+        careerRoleName(role),
+        af ? "Loopbane" : "Careers",
+        careerRoleSummary(role, lang),
+        path(`/careers/${role.slug}`),
+        role.specialism ?? ""
+      );
+    }
   }
 
   for (const note of insights) {

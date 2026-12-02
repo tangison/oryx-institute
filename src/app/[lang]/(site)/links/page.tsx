@@ -4,7 +4,6 @@ import Link from "next/link";
 import { RouteArrowIcon } from "@/components/site/glyphs";
 import { OryxLogo } from "@/components/site/oryx-logo";
 import { linkHub, schemaIds, site } from "@/lib/site";
-import { siteAf } from "@/lib/site-af";
 import { langFromParams } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
@@ -31,14 +30,14 @@ const copy = {
       call: ["Call", "083 676 4338"],
       whatsapp: ["WhatsApp", "083 676 4338"],
       email: ["Email", "info@oryxinstitute.org"],
-      careers: ["Careers", "Current vacancies and email-first applications"],
+      careers: ["Careers", "Recruitment updates; no vacancies are currently open"],
       apply: ["Enquire", "Write to the Oryx office"],
       research: ["Research", "Published work on Namibia's working realities"],
       practice: ["Practice", "Business counselling and market research"],
       ventures: ["Ventures", "Small companies, real customers"],
       "corner-spa": ["Corner Spa", "The first operating venture"],
       register: ["The Register", "Dated public institutional updates"],
-      "planned-campus-site": ["Untag Guesthouse campus site", "Future site. Not open for courses or enrolment."],
+      "planned-campus-site": ["Untag Guest House directory record", "Omatando Village, Okatana–Onamutyi Road, Oshana. Planned future Oryx site; not open for courses or enrolment."],
       "google-review": ["Leave a Google review", "Verified Google Business Profile review form"],
     } as Record<string, [string, string]>,
     footer: {
@@ -73,14 +72,14 @@ const copy = {
       call: ["Bel", "083 676 4338"],
       whatsapp: ["WhatsApp", "083 676 4338"],
       email: ["E-pos", "info@oryxinstitute.org"],
-      careers: ["Loopbane", "Huidige vakatures en e-pos-eerste aansoeke"],
+      careers: ["Loopbane", "Werwingsopdaterings; geen vakatures is tans oop nie"],
       apply: ["Doen navraag", "Skryf aan die Oryx-kantoor"],
       research: ["Navorsing", "Gepubliseerde werk oor Namibië se werkswerklikhede"],
       practice: ["Praktyk", "Besigheidsadvies en marknavorsing"],
       ventures: ["Ondernemings", "Klein maatskappye, werklike kliënte"],
       "corner-spa": ["Corner Spa", "Die eerste bedrywige onderneming"],
       register: ["Die Register", "Gedateerde openbare institusionele opdaterings"],
-      "planned-campus-site": ["Untag Guesthouse-kampusterrein", "Toekomstige terrein. Nie oop vir kursusse of inskrywings nie."],
+      "planned-campus-site": ["Untag Guest House-gidsrekord", "Omatando Village, Okatana–Onamutyi-pad, Oshana. Beplande toekomstige Oryx-terrein; nie oop vir kursusse of inskrywings nie."],
       "google-review": ["Laat ’n Google-resensie", "Geverifieerde Google Besigheidsprofiel-resensievorm"],
     } as Record<string, [string, string]>,
     footer: {
@@ -157,7 +156,6 @@ export default async function LinksPage({
   const af = lang === "af";
   const t = copy[lang];
   const A = (href: string) => (href.startsWith("/") ? (af ? `/af${href}` : href) : href);
-  const postal = af ? siteAf.postalAddressLine : site.postalAddress.line;
   const sections = [
     { id: "direct", links: linkHub.direct },
     { id: "enquiries", links: linkHub.enquiries },
@@ -220,7 +218,7 @@ export default async function LinksPage({
               {site.socials.map((channel) => (
                 <a className="link-hub__row" href={channel.href} target="_blank" rel="noopener noreferrer" key={channel.href}>
                   <span className="link-hub__row-title">{channel.label}</span>
-                  <span className="link-hub__row-note">{af ? "Amptelike Oryx-kanaal" : "Official Oryx channel"}</span>
+                  <span className="link-hub__row-note">{af ? "Oryx se amptelike kanaal" : "Official Oryx channel"}</span>
                   <RouteArrowIcon className="link-hub__arrow" />
                 </a>
               ))}
@@ -237,7 +235,6 @@ export default async function LinksPage({
               <Link href={A(link.href)} key={link.id}>{utilityLabels[index]}</Link>
             ))}
           </nav>
-          <p>{postal}</p>
           <p>{site.legalLine}</p>
           <p>{site.copyright}</p>
         </div>

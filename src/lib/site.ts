@@ -51,19 +51,14 @@ export const site = {
    * characters) and led by what the institute is. */
   description:
     "A new polytechnic for Namibia, working through research, practice and ventures.",
-  /** Oryx publishes a postal address only. Future learning sites are not
-   * presented as open campuses or public visiting locations. */
+  /** Future learning sites are not presented as open campuses or public
+   * visiting locations. */
   country: "Namibia",
   areaServed: "Namibia",
   legalLine:
     "Oryx Polytechnic Institute, also trading as Oryx Institute, Close Corporation CC/2026/12517",
   registrationNumber: "CC/2026/12517",
   copyright: "© 2026 Oryx Polytechnic Institute. All rights reserved.",
-  postalAddress: {
-    postOfficeBox: "P.O. Box 1662",
-    addressCountry: "Namibia",
-    line: "P.O. Box 1662, Namibia",
-  },
   webAddress: "oryxinstitute.org",
   linksUrl: "https://www.oryxinstitute.org/links",
   /** The date on which the public regulatory disclosure was last checked.
@@ -75,8 +70,13 @@ export const site = {
    * enrolment route or approval, and this wording does not assert property
    * control, premises approval or a completed takeover. */
   plannedCampus:
-    "Oryx identifies Untag Guesthouse as a planned future hospitality-focused site. The site is not open. Hospitality, tour guiding, safety and administration are possible future areas only; Oryx does not currently offer courses, enrolment, qualifications or accredited programmes there.",
-  plannedCampusMapUrl: "https://maps.app.goo.gl/Uvvtp4Ymcv6Vbr1G7?g_st=ic",
+    "Oryx identifies the Untag Guest House location recorded by the Visit Namibia directory. The directory places it in Omatando Village on the Okatana–Onamutyi Road in Oshana. Oryx treats it as a planned future hospitality-focused site. The site is not open. Hospitality, tour guiding, safety and administration are possible future areas only. Oryx does not currently offer courses, enrolment, qualifications or accredited programmes there.",
+  /** The directory names a guesthouse telephone. It is not an Oryx contact,
+   * booking route, ownership statement or confirmation of current operation. */
+  plannedCampusDirectoryPhone: "+264 81 351 8982",
+  plannedCampusDirectoryUrl: "https://visitnamibia.com.na/directory/untag_guest_house/",
+  plannedCampusMapUrl:
+    "https://www.google.com/maps/search/?api=1&query=Untag%20Guest%20House%2C%20Omatando%20Village%2C%20Okatana-Onamutyi%20Road%2C%20Oshana%2C%20Namibia",
   /** The one public mailbox. Enquiries, partnerships and press
      * correspondence start here unless a dedicated public channel is
      * published later. */
@@ -106,7 +106,9 @@ export const site = {
    * Each opens in a new tab; nothing is embedded. */
   socials: [
     { label: "Instagram", href: "https://instagram.com/oryx_institute" },
+    { label: "TikTok", href: "https://www.tiktok.com/@oryx.institute?_r=1&_t=ZS-9BoGG4NGL1I" },
     { label: "Facebook", href: "https://facebook.com/oryxinstitute" },
+    { label: "YouTube", href: "https://youtube.com/@oryx_institute" },
     {
       label: "LinkedIn",
       href: "https://www.linkedin.com/company/oryx-polytechnic-institute/",
@@ -167,7 +169,7 @@ export const linkHub = {
     { id: "ventures", href: "/ventures" },
     { id: "corner-spa", href: "/corner-spa" },
     { id: "register", href: "/register" },
-    { id: "planned-campus-site", href: site.plannedCampusMapUrl, external: true },
+    { id: "planned-campus-site", href: site.plannedCampusDirectoryUrl, external: true },
   ],
   utility: [
     { id: "about", href: "/about" },
@@ -374,6 +376,9 @@ export const footerNav = [
   { href: "/corner-spa", label: "Corner Spa" },
   { href: "/register", label: "The Register" },
   { href: "/about", label: "About" },
+  { href: "/institutions", label: "Institutions" },
+  { href: "/thanks", label: "Thank you" },
+  { href: "/tangi", label: "Tangi" },
   { href: "/status", label: "Status" },
   { href: "/brand", label: "Brand" },
   { href: "/apply", label: "Enquire" },
@@ -406,7 +411,7 @@ export const faqs = [
   },
   {
     q: "Where is the institute?",
-    a: "Oryx works across Namibia and publishes a postal address only: P.O. Box 1662, Namibia. No physical address, public visiting instructions or opening hours are published.",
+    a: "Oryx works across Namibia. No physical address, public visiting instructions or opening hours are published.",
   },
   {
     q: "Is Oryx accredited?",

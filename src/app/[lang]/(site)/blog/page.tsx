@@ -16,7 +16,7 @@ const copy = {
     },
     head: {
       eyebrow: "Blog",
-      title: "Oryx Institute notes.",
+      title: "Notes from the practice.",
       lede: "Published notes on current work, collaborations and ventures. Each is dated when it is published.",
     },
     read: "Read the note",
@@ -33,7 +33,7 @@ const copy = {
     },
     head: {
       eyebrow: "Blog",
-      title: "Notas van Oryx Institute.",
+      title: "Notas uit die praktyk.",
       lede: "Gepubliseerde notas oor huidige werk, samewerking en ondernemings. Elke nota word gedateer wanneer dit gepubliseer word.",
     },
     read: "Lees die nota",
