@@ -18,6 +18,8 @@ const copy = {
     apply: "Enquire",
     back: "Back",
     footerAria: "Oryx Institute, home",
+    footerPlace: "Oryx Institute · Windhoek, Namibia",
+    footerStatus: "Oryx is working toward NTA registration. We do not offer accredited qualifications yet.",
     variants: {
       404: {
         title: "This page is not here.",
@@ -54,6 +56,8 @@ const copy = {
     apply: "Doen navraag",
     back: "Terug",
     footerAria: "Oryx Institute, tuis",
+    footerPlace: "Oryx Institute · Windhoek, Namibië",
+    footerStatus: "Oryx werk aan NTA-registrasie. Ons bied nog nie geakkrediteerde kwalifikasies aan nie.",
     variants: {
       404: {
         title: "Hier is geen blad nie.",
@@ -170,8 +174,8 @@ export function ErrorScreen({
       </main>
 
       <footer className="shell error-screen__footer py-5">
-        <p className="meta">Oryx Institute · Windhoek, Namibia</p>
-        <p className="meta mt-1">Oryx is working toward NTA registration. We do not offer accredited qualifications yet.</p>
+        <p className="meta">{t.footerPlace}</p>
+        <p className="meta mt-1">{t.footerStatus}</p>
         <p className="meta mt-1">
           <a href={`mailto:${site.email}`} className="link-type">{site.email}</a>
           {" · "}
@@ -180,7 +184,7 @@ export function ErrorScreen({
             target="_blank"
             rel="noopener noreferrer"
             className="link-type whitespace-nowrap"
-            aria-label={`WhatsApp ${site.tradingName} on ${site.phoneDisplay}`}
+            aria-label={`${t.whatsappLabel} ${site.tradingName} ${lang === "af" ? "by" : "on"} ${site.phoneDisplay}`}
           >
             {t.whatsappLabel} · {site.phoneDisplay}
           </a>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { OryxLogo } from "@/components/site/oryx-logo";
 import { chrome, langPath, type Lang } from "@/lib/i18n";
-import { footerNav, site } from "@/lib/site";
+import { navLinks, site } from "@/lib/site";
 
 /** One factual footer, repeated on every site page. */
 export function SiteFooter({ lang }: { lang: Lang }) {
@@ -16,22 +16,22 @@ export function SiteFooter({ lang }: { lang: Lang }) {
               <OryxLogo
                 variant="lockup"
                 tone="reverse"
-                title="Oryx Institute logo"
+                title={lang === "af" ? "Oryx Institute-logo" : "Oryx Institute logo"}
                 loading="lazy"
                 className="h-auto w-full max-w-none"
               />
             </Link>
-            <p className="foot-place mt-6">Oryx Institute · Windhoek, Namibia</p>
+            <p className="foot-place mt-6">{t.footerPlace}</p>
             <p className="mt-4 max-w-[34ch] text-sm leading-relaxed text-[var(--ivory-80)]">
-              Oryx is working toward NTA registration. We do not offer accredited qualifications yet.
+              {t.footerStatus}
             </p>
           </div>
 
           <nav aria-label={t.footerNav} className="foot-nav-wrap">
             <ul className="foot-nav">
-              {footerNav.map((link) => (
+              {navLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={langPath(lang, link.href)} prefetch={false}>{link.label}</Link>
+                  <Link href={langPath(lang, link.href)} prefetch={false}>{t.navigation[link.href]}</Link>
                 </li>
               ))}
             </ul>

@@ -38,16 +38,24 @@ try {
   for (const route of currentRoutes) {
     const response = await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded" });
     assert.equal(response?.status(), 200, `${route} should load`);
-    await assertFooter(page.locator(".site-footer"));
+    await assertFooter(page.locator(".site-footer"), route.startsWith("/af") ? "af" : "en");
   }
 
   await page.goto(`${base}/`, { waitUntil: "domcontentloaded" });
-  await expectPrimaryNavigation(page);
+  await expectPrimaryNavigation(page, ["Ventures", "Research", "Practice", "Enquire"]);
   assert.equal(
     await page.locator("h1").innerText(),
-    "Oryx Institute. Learn in a real business, not just about one."
+    "Oryx Institute. Learn in a real business, not just about one.",
+    "English home H1",
   );
+  await clickPrimaryNavigation(page, "/", ["/ventures", "/research", "/practice", "/enquire"]);
+  await page.goto(`${base}/af`, { waitUntil: "domcontentloaded" });
+  await expectPrimaryNavigation(page, ["Ondernemings", "Navorsing", "Praktyk", "Doen navraag"]);
+  await clickPrimaryNavigation(page, "/af", ["/af/ventures", "/af/research", "/af/practice", "/af/enquire"]);
 
+  for (const route of currentRoutes) {
+    await clickMainLinks(page, route);
+  }
   const redirects = [
     ["/apply", "/enquire"],
     ["/apply/it", "/enquire"],
@@ -125,7 +133,12 @@ try {
 
   const notFound = await page.goto(`${base}/does-not-exist`, { waitUntil: "domcontentloaded" });
   assert.equal(notFound?.status(), 404, "unknown paths should return 404");
-  await assertFooter(page.locator(".error-screen__footer"));
+  await assertFooter(page.locator(".error-screen__footer"), "en");
+
+  const afNotFound = await page.goto(`${base}/af/does-not-exist`, { waitUntil: "domcontentloaded" });
+  assert.equal(afNotFound?.status(), 404, "unknown Afrikaans paths should return 404");
+  await assertFooter(page.locator(".error-screen__footer"), "af");
+  assert.doesNotMatch(await page.locator(".error-screen").textContent(), /This page is not here\.|Windhoek, Namibia|Oryx is working toward/);
 
   assert.deepEqual(errors, [], "no uncaught browser errors");
   console.log("Browser smoke checks passed.");
@@ -137,10 +150,19 @@ try {
   await browser.close();
 }
 
-async function assertFooter(locator) {
+async function assertFooter(locator, lang) {
+  const copy = lang === "af"
+    ? {
+        place: "Oryx Institute · Windhoek, Namibië",
+        status: "Oryx werk aan NTA-registrasie. Ons bied nog nie geakkrediteerde kwalifikasies aan nie.",
+      }
+    : {
+        place: "Oryx Institute · Windhoek, Namibia",
+        status: "Oryx is working toward NTA registration. We do not offer accredited qualifications yet.",
+      };
   await assertVisibleText(locator, "Oryx Institute");
-  await assertVisibleText(locator, "Windhoek, Namibia");
-  await assertVisibleText(locator, "Oryx is working toward NTA registration. We do not offer accredited qualifications yet.");
+  await assertVisibleText(locator, copy.place);
+  await assertVisibleText(locator, copy.status);
   assert.equal(await locator.locator('a[href="mailto:info@oryxinstitute.org"]').count(), 1);
   assert.equal(await locator.locator('a[href="https://wa.me/264836764338"]').count(), 1);
 }
@@ -149,11 +171,40 @@ async function assertVisibleText(locator, text) {
   assert.match(await locator.textContent(), new RegExp(escapeRegExp(text)));
 }
 
-async function expectPrimaryNavigation(page) {
+async function expectPrimaryNavigation(page, expectedLabels) {
   const labels = await page.locator(".nav-links a").allTextContents();
-  assert.deepEqual(labels.map((label) => label.trim()), ["Ventures", "Research", "Practice", "Enquire"]);
-  assert.equal(await page.locator('.nav-links a[href="/blog"]').count(), 0);
-  assert.equal(await page.locator('.nav-links a[href="/faq"]').count(), 0);
+  assert.deepEqual(labels.map((label) => label.trim()), expectedLabels, "primary navigation labels");
+  assert.equal(await page.locator('.nav-links a[href="/blog"]').count(), 0, "Blog must stay off the main navigation");
+  assert.equal(await page.locator('.nav-links a[href="/faq"]').count(), 0, "FAQ must stay off the main navigation");
+}
+
+async function clickPrimaryNavigation(page, origin, destinations) {
+  for (const destination of destinations) {
+    await page.goto(`${base}${origin}`, { waitUntil: "domcontentloaded" });
+    const link = page.locator(`.nav-links a[href="${destination}"]`);
+    assert.equal(await link.count(), 1, `primary navigation link ${destination}`);
+    await Promise.all([
+      page.waitForURL(`${base}${destination}`),
+      link.click(),
+    ]);
+  }
+}
+
+async function clickMainLinks(page, route) {
+  await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded" });
+  const hrefs = await page.locator("main a[href^='/']").evaluateAll((links) =>
+    [...new Set(links.map((link) => link.getAttribute("href")).filter((href) => href && !href.includes("#")))],
+  );
+
+  for (const href of hrefs) {
+    await page.goto(`${base}${route}`, { waitUntil: "domcontentloaded" });
+    const link = page.locator(`main a[href="${href}"]`).first();
+    assert.equal(await link.count(), 1, `${route} CTA ${href}`);
+    await Promise.all([
+      page.waitForURL(`${base}${href}`),
+      link.click(),
+    ]);
+  }
 }
 
 function escapeRegExp(value) {

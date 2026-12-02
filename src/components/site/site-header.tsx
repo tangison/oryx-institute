@@ -28,7 +28,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
             <OryxLogo
               variant="lockup"
               tone="brand"
-              title="Oryx Institute logo"
+              title={lang === "af" ? "Oryx Institute-logo" : "Oryx Institute logo"}
               className="h-[2rem] w-auto min-[48rem]:h-[2.25rem]"
             />
           </span>
@@ -36,7 +36,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
             <OryxLogo
               variant="lockup"
               tone="reverse"
-              title="Oryx Institute logo"
+              title={lang === "af" ? "Oryx Institute-logo" : "Oryx Institute logo"}
               className="h-[2rem] w-auto min-[48rem]:h-[2.25rem]"
             />
           </span>
@@ -47,7 +47,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
             {navLinks.map((link) => (
               <li key={link.href}>
                 <Link href={langPath(lang, link.href)} className="nav-link">
-                  {link.label}
+                  {t.navigation[link.href]}
                 </Link>
               </li>
             ))}
@@ -70,7 +70,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
               {navLinks.map((link, index) => (
                 <li key={link.href} style={{ "--i": index } as React.CSSProperties}>
                   <Link href={langPath(lang, link.href)} data-menu-first={index === 0 ? "" : undefined}>
-                    <span className="menu-link-text">{link.label}</span>
+                    <span className="menu-link-text">{t.navigation[link.href]}</span>
                     <span className="menu-arr" aria-hidden="true">→</span>
                   </Link>
                 </li>
