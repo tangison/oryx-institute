@@ -2,7 +2,7 @@
 
 ## Phase 2 UX heuristic audit
 
-- **Status:** Severity-2 findings (UX-01, UX-02, UX-03) and Hallmark Floor rules remediated in source.
+- **Status:** All five UX heuristic findings (UX-01 through UX-05) and Hallmark Floor rules remediated in source.
 - **Reviewed:** 3 December 2026
 - **Scope:** Source-level qualitative review of the bilingual public site: all route templates under `src/app/[lang]/(site)`, the shared header, off-canvas menu, search dialog, enquiry composer and the route/action model in `docs/WEBSITE.md`.
 - **Method:** The installed `ux-heuristics` skill (Krug's Trunk Test, Nielsen's heuristics, a task walkthrough and the 0 to 4 severity scale) and the Hallmark Floor specification.
@@ -119,4 +119,4 @@ Priority below is driven by heuristic severity and implementation dependency, no
 ## Decision record
 
 - Phase 1 remains **awaiting evidence**. Nothing in this qualitative audit is evidence of a blocked conversion path, visitor objection, traffic level or outcome.
-- UX-01 (`aria-current="page"` in `src/components/site/site-header.tsx`), UX-02 (primary `.btn` and secondary `.btn--cream` hero hierarchy in `src/app/[lang]/(site)/page.tsx`), UX-03 (reply-channel `inputMode`, `autoComplete`, and E.164 phone validation in `src/components/site/apply-form.tsx` and `src/components/site/career-application-form.tsx`), and Hallmark Floor rules in `src/app/tokens.css` and `src/app/globals.css` are implemented and verified.
+- UX-01 (`aria-current="page"` in `src/components/site/site-header.tsx`), UX-02 (primary `.btn` and secondary `.btn--cream` hero hierarchy in `src/app/[lang]/(site)/page.tsx`), UX-03 (reply-channel `inputMode`, `autoComplete`, and E.164 phone validation in `src/components/site/apply-form.tsx` and `src/components/site/career-application-form.tsx`), UX-04 (always-visible `.search-trigger` in `src/app/globals.css`), UX-05 (polite loading status and cleared stale results in `src/components/site/search-dialog.tsx`), and Hallmark Floor rules in `src/app/tokens.css` and `src/app/globals.css` are implemented and verified.

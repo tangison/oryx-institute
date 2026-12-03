@@ -24,6 +24,7 @@ export function SearchControl({ lang }: { lang: Lang }) {
   const t = chrome[lang];
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<SearchEntry[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -46,9 +47,16 @@ export function SearchControl({ lang }: { lang: Lang }) {
 
   const runSearch = useCallback(
     async (value: string) => {
+      if (value.trim().length < 2) {
+        setResults([]);
+        setLoading(false);
+        return;
+      }
+      if (!indexRef.current) setLoading(true);
       const mod = await import("@/lib/search-index");
       if (!indexRef.current) indexRef.current = mod.buildIndex(lang);
       setResults(mod.searchIndex(indexRef.current, value));
+      setLoading(false);
     },
     [lang]
   );
@@ -226,7 +234,11 @@ export function SearchControl({ lang }: { lang: Lang }) {
             </div>
 
             {query.trim().length >= 2 ? (
-              results.length > 0 ? (
+              loading ? (
+                <p className="search-empty" role="status" aria-live="polite">
+                  {lang === "af" ? "Soek tans..." : "Searching..."}
+                </p>
+              ) : results.length > 0 ? (
                 <ul id="search-results" className="search-results" aria-label={t.search}>
                   {results.map((result, index) => (
                     <li key={`${result.href}-${index}`}>
@@ -241,7 +253,7 @@ export function SearchControl({ lang }: { lang: Lang }) {
                   ))}
                 </ul>
               ) : (
-                <p className="search-empty">{t.searchEmpty}</p>
+                <p className="search-empty" role="status" aria-live="polite">{t.searchEmpty}</p>
               )
             ) : (
               <p className="search-empty search-hint">{t.searchHint}</p>
