@@ -119,7 +119,7 @@ export default async function BlogPostPage({
         <div className="shell">
           <header className="hair-t pt-14" data-sc-in>
             <p className="eyebrow eyebrow--ink tnum">
-              {t.kicker} · {af ? post.dateHumanAf : post.dateHuman}
+              {t.kicker}, {af ? post.dateHumanAf : post.dateHuman}
             </p>
             <h1 className="h-display mt-5 max-w-[24ch]">
               {af ? post.titleAf : post.title}
@@ -140,7 +140,7 @@ export default async function BlogPostPage({
             <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.next}</h2>
             <div className="mt-6 flex flex-wrap items-center gap-5">
               <Link href={A("/corner-spa")} className="btn--quiet">
-                {t.openSpa} <span className="arr" aria-hidden="true">→</span>
+                {t.openSpa}
               </Link>
               <a
                 href="https://spa.mendozer.com"

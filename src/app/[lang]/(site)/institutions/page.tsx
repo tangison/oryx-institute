@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/site/page-head";
-import { RouteArrowIcon } from "@/components/site/glyphs";
 import { comparisonInstitutions } from "@/lib/comparisons";
 import { langFromParams } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
@@ -98,8 +97,8 @@ export default async function InstitutionsPage({ params }: { params: Promise<{ l
                     <span className="text-base font-sans font-normal tracking-normal text-[var(--muted)]">({institution.slug.toUpperCase()})</span>
                   </h3>
                   <p className="mt-5 max-w-[50ch] text-[1rem] leading-7 text-[var(--muted)]">{lang === "af" ? institution.publicWorkAf : institution.publicWork}</p>
-                  <span className="mt-7 inline-flex items-center gap-2 text-sm font-medium uppercase tracking-[0.12em] group-hover:gap-3">
-                    {t.learn} <RouteArrowIcon className="h-4 w-4" />
+                  <span className="mt-7 inline-flex items-center gap-2 text-sm font-medium">
+                    {t.learn}
                   </span>
                 </Link>
               ))}
@@ -111,8 +110,8 @@ export default async function InstitutionsPage({ params }: { params: Promise<{ l
             <div>
               <p className="lede">{t.boundary}</p>
               <div className="mt-7 flex flex-wrap gap-x-7 gap-y-4">
-                <Link href={A("/status")} className="link-type">{t.status} <span aria-hidden="true">→</span></Link>
-                <Link href={A("/thanks")} className="link-type">{t.thanks} <span aria-hidden="true">→</span></Link>
+                <Link href={A("/status")} className="link-type">{t.status}</Link>
+                <Link href={A("/thanks")} className="link-type">{t.thanks}</Link>
               </div>
             </div>
           </section>

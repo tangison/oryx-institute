@@ -68,7 +68,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
               rel="noopener noreferrer"
               className="foot-review link-type"
             >
-              {reviewLabel} <span className="arr" aria-hidden="true">→</span>
+              {reviewLabel}
             </a>
             <p className="foot-phone">
               <a

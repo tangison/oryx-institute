@@ -229,7 +229,7 @@ export default async function HomePage({
                 {t.apply}
               </Link>
               <a href="#what-runs" className="btn--quiet btn--quiet--ivory">
-                {t.seeWhatRuns} <span className="arr" aria-hidden="true">→</span>
+                {t.seeWhatRuns}
               </a>
             </div>
           </div>
@@ -246,7 +246,7 @@ export default async function HomePage({
             href={af ? "/af/about" : "/about"}
             className="link-type mt-6 inline-block"
           >
-            {t.aboutLink} <span className="arr" aria-hidden="true">→</span>
+            {t.aboutLink}
           </Link>
           <p className="meta mt-10">
             <Link href={af ? "/" : "/af"} className="link-type">
@@ -303,9 +303,6 @@ export default async function HomePage({
                       aria-label={af ? `${e.link}${e.name}` : `${e.link} ${e.name}`}
                     >
                       {e.link}{" "}
-                      <span className="arr" aria-hidden="true">
-                        →
-                      </span>
                     </Link>
                   </div>
                 </article>
@@ -338,7 +335,6 @@ export default async function HomePage({
                       aria-label={af ? `${o.name}，${o.cta.label}` : `${o.cta.label} ${o.name}`}
                     >
                       {o.cta.label}{" "}
-                      <span className="arr" aria-hidden="true">→</span>
                     </Link>
                   </p>
                 </div>
@@ -407,7 +403,6 @@ export default async function HomePage({
                 className="btn--quiet mt-6"
               >
                 {af ? "Lees die navorsingsnotas" : "Read the research notes"}{" "}
-                <span className="arr" aria-hidden="true">→</span>
               </Link>
             </div>
             <p className="lede measure mt-10 text-ink">{t.researchLine}</p>
@@ -444,7 +439,6 @@ export default async function HomePage({
                   className="btn--quiet"
                 >
                   {af ? "Lees oor Corner Spa" : "Read about Corner Spa"}{" "}
-                  <span className="arr" aria-hidden="true">→</span>
                 </Link>
                 <Link
                   href={af ? "/af/blog/corner-spa" : "/blog/corner-spa"}

@@ -127,13 +127,13 @@ export function ErrorScreen({
       case "apply":
         return (
           <Link href={`${p}/apply`} className="btn--quiet">
-            {t.apply} <span className="arr" aria-hidden="true">→</span>
+            {t.apply}
           </Link>
         );
       case "office":
         return (
           <a href={`mailto:${site.email}`} className="btn--quiet">
-            {t.office} <span className="arr" aria-hidden="true">→</span>
+            {t.office}
           </a>
         );
       case "back":

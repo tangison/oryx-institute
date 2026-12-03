@@ -32,7 +32,7 @@ const copy = {
       ldDescription:
         "Corner Spa is Oryx Institute's first operating venture, run with Mendozer Investments in Windhoek.",
     },
-    eyebrow: "Ventures · operating",
+    eyebrow: "Ventures, operating",
     partnerTag: "Operating with Mendozer",
     h1: "Corner Spa",
     lede: "Oryx's first operating venture, run with Mendozer Investments in Windhoek.",
@@ -80,7 +80,7 @@ const copy = {
       ldDescription:
         "Corner Spa is Oryx Instituut se eerste bedrywige onderneming, saam met Mendozer Investments in Windhoek bedryf.",
     },
-    eyebrow: "Ondernemings · in bedryf",
+    eyebrow: "Ondernemings, in bedryf",
     partnerTag: "In bedryf saam met Mendozer",
     h1: "Corner Spa",
     lede: "Oryx se eerste bedrywige onderneming, saam met Mendozer Investments in Windhoek bedryf.",
@@ -257,11 +257,9 @@ export default async function CornerSpaPage({
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <Link href={A("/corner-spa")} className="btn">
                 {af ? "Maak Corner Spa volskerm oop" : "Open Corner Spa full screen"}{" "}
-                <span className="arr" aria-hidden="true">→</span>
               </Link>
               <Link href={A("/blog/corner-spa")} className="btn--quiet">
                 {af ? "Lees die blognota" : "Read the blog note"}{" "}
-                <span className="arr" aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
@@ -275,7 +273,6 @@ export default async function CornerSpaPage({
               </Link>
               <Link href={A("/ventures")} className="btn--quiet">
                 {af ? "Terug na ondernemings" : "Back to ventures"}{" "}
-                <span className="arr" aria-hidden="true">→</span>
               </Link>
             </div>
           </div>

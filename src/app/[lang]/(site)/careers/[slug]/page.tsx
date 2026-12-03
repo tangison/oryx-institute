@@ -210,7 +210,7 @@ export default async function CareerRolePage({
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <PageHead eyebrow={`${t.openRole} · ${recruitment.location}`} title={roleName}>
+      <PageHead eyebrow={`${t.openRole}, ${recruitment.location}`} title={roleName}>
         <p>{careerRoleSummary(role, lang)}</p>
       </PageHead>
 
@@ -296,9 +296,9 @@ export default async function CareerRolePage({
             <ul className="mt-6 space-y-5 border-y border-rule py-6 leading-relaxed text-soft">
               {t.processPoints.map((point) => <li key={point} className="border-l border-rule pl-4">{point}</li>)}
             </ul>
-            <Link href={A("/legal/privacy")} className="btn--quiet mt-7">{t.privacy} <span className="arr" aria-hidden="true">→</span></Link>
+            <Link href={A("/legal/privacy")} className="btn--quiet mt-7">{t.privacy}</Link>
             <br />
-            <Link href={A("/careers")} className="btn--quiet mt-5">{t.back} <span className="arr" aria-hidden="true">→</span></Link>
+            <Link href={A("/careers")} className="btn--quiet mt-5">{t.back}</Link>
           </aside>
         </div>
       </section>

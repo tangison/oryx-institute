@@ -147,7 +147,7 @@ export default async function TermsPage({
             <p className="eyebrow eyebrow--ivory">{t.summary}</p>
             <p className="pull mt-5">{t.summaryBody}</p>
             <a href={`mailto:${site.email}`} className="btn--quiet mt-8">
-              {site.email} <span className="arr" aria-hidden="true">→</span>
+              {site.email}
             </a>
           </aside>
 

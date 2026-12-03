@@ -145,12 +145,12 @@ export default async function FaqPage({
               {t.writeOffice}
             </a>
             <Link href={A("/apply")} className="btn--quiet">
-              {t.applyNow} <span className="arr" aria-hidden="true">→</span>
+              {t.applyNow}
             </Link>
             {/* The office page, from the page content: one route into
                 /contact that is not the chrome. */}
             <Link href={A("/contact")} className="btn--quiet">
-              {t.contactLink} <span className="arr" aria-hidden="true">→</span>
+              {t.contactLink}
             </Link>
           </div>
         </div>

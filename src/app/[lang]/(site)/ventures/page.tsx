@@ -185,13 +185,13 @@ export default async function VenturesPage({
           <p className="measure text-soft">{v.cornerSpa.body}</p>
           <div className="mt-8 flex flex-wrap items-center gap-5">
             <Link href={A("/corner-spa")} className="btn--quiet">
-              {t.followSpa} <span className="arr" aria-hidden="true">→</span>
+              {t.followSpa}
             </Link>
             {/* Contextual link to the venture's own page, so the detail
                 route is never an orphan: the spa's counter, the classroom
                 rows and the register row live there. */}
             <Link href={A("/ventures/corner-spa")} className="link-type">
-              {t.venturePage} <span className="arr" aria-hidden="true">→</span>
+              {t.venturePage}
             </Link>
           </div>
         </div>
@@ -225,7 +225,7 @@ export default async function VenturesPage({
             <p className="measure mt-6 text-soft">{t.futureNote}</p>
             <div className="mt-8">
               <Link href={A("/register")} className="btn--quiet">
-                {t.readRegister} <span className="arr" aria-hidden="true">→</span>
+                {t.readRegister}
               </Link>
             </div>
           </div>
@@ -242,7 +242,6 @@ export default async function VenturesPage({
               </Link>
               <a href={`mailto:${site.email}`} className="btn--quiet">
                 {af ? "Stuur e-pos aan info@oryxinstitute.org" : "Email info@oryxinstitute.org"}{" "}
-                <span className="arr" aria-hidden="true">→</span>
               </a>
             </div>
           </div>

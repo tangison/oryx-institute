@@ -9,7 +9,7 @@ import { schemaIds, site } from "@/lib/site";
 
 const copy = {
   en: {
-    eyebrow: "Public reference · no affiliation",
+    eyebrow: "Public reference, no affiliation",
     role: "What the institution publicly presents",
     source: "Official public source",
     boundaryTitle: "How this relates to Oryx",
@@ -22,7 +22,7 @@ const copy = {
     current: "Programmes, admissions, accreditation, fees, delivery and availability can change. Use the official institution source for current information.",
   },
   af: {
-    eyebrow: "Openbare verwysing · geen affiliasie nie",
+    eyebrow: "Openbare verwysing, geen affiliasie nie",
     role: "Wat die instelling openbaar aanbied",
     source: "Amptelike openbare bron",
     boundaryTitle: "Hoe dit met Oryx verband hou",
@@ -93,7 +93,7 @@ export default async function InstitutionReferencePage({ params }: { params: Pro
             <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.source}</h2>
             <div>
               <a href={institution.officialUrl} target="_blank" rel="noopener noreferrer" className="link-type text-lg">
-                {lang === "af" ? institution.sourceLabelAf : institution.sourceLabel} <span aria-hidden="true">↗</span>
+                {lang === "af" ? institution.sourceLabelAf : institution.sourceLabel}
               </a>
               <p className="mt-4 text-sm leading-6 text-[var(--muted)]">{institution.officialUrl}</p>
             </div>
@@ -104,7 +104,7 @@ export default async function InstitutionReferencePage({ params }: { params: Pro
             <div className="space-y-5">
               <p className="lede">{t.boundary}</p>
               <p className="text-[1.05rem] leading-8 text-[var(--muted)]">{t.distinct}</p>
-              <Link href={A("/status")} className="link-type inline-block">{t.status} <span aria-hidden="true">→</span></Link>
+              <Link href={A("/status")} className="link-type inline-block">{t.status}</Link>
             </div>
           </section>
 
@@ -115,7 +115,7 @@ export default async function InstitutionReferencePage({ params }: { params: Pro
 
           <nav className="flex flex-wrap gap-x-7 gap-y-4 py-9" aria-label="Institution reference navigation">
             <Link href={A("/institutions")} className="link-type">← {t.all}</Link>
-            <a href={institution.officialUrl} target="_blank" rel="noopener noreferrer" className="link-type">{t.official} <span aria-hidden="true">↗</span></a>
+            <a href={institution.officialUrl} target="_blank" rel="noopener noreferrer" className="link-type">{t.official}</a>
           </nav>
         </div>
       </div>

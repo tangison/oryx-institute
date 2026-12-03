@@ -126,9 +126,6 @@ export function SiteHeader({ lang }: { lang: Lang }) {
                     data-menu-first={i === 0 ? "" : undefined}
                   >
                     <span className="menu-link-text">{l.label}</span>
-                    <span className="menu-arr" aria-hidden="true">
-                      →
-                    </span>
                   </Link>
                 </li>
               ))}

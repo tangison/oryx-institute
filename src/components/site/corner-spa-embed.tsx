@@ -53,7 +53,7 @@ function FrameGate({ lang, title, onOpen, inline = false }: FrameGateProps) {
             rel="noopener noreferrer"
             className="btn--quiet"
           >
-            {t.open} <span className="arr" aria-hidden="true">→</span>
+            {t.open}
           </a>
         </div>
       </div>

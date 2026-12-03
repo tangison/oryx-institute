@@ -110,10 +110,10 @@ export default async function TangiPage({ params }: { params: Promise<{ lang: st
               <p className="lede mt-5">{t.intro}</p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <a href="https://linkedin.com/in/tangi47" target="_blank" rel="noopener noreferrer" className="btn--quiet inline-flex">
-                  {t.linkedin} <span className="arr" aria-hidden="true">↗</span>
+                  {t.linkedin}
                 </a>
                 <a href="https://tangison.com/company" target="_blank" rel="noopener noreferrer" className="btn--quiet inline-flex">
-                  {t.tangison} <span className="arr" aria-hidden="true">↗</span>
+                  {t.tangison}
                 </a>
               </div>
             </div>
@@ -127,12 +127,12 @@ export default async function TangiPage({ params }: { params: Promise<{ lang: st
           <aside className="border-y border-[var(--ink)] py-10 text-center" data-sc-in>
             <h2 className="font-serif text-[clamp(1.25rem,1.7vw,1.5rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.verseLabel}</h2>
             <blockquote className="mx-auto mt-5 max-w-[26ch] pb-1 font-[family-name:var(--font-display)] text-[clamp(2rem,4vw,4.15rem)] leading-[1.12] tracking-[-0.045em]">“{t.verse}”</blockquote>
-            <p className="mt-5 text-sm tracking-[0.08em] text-[var(--muted)]">{t.reference}</p>
+            <p className="mt-5 text-sm text-[var(--muted)]">{t.reference}</p>
           </aside>
 
           <nav className="flex flex-wrap gap-x-7 gap-y-4 py-9" aria-label="Founder page navigation">
-            <Link href={A("/about")} className="link-type">{t.work} <span aria-hidden="true">→</span></Link>
-            <Link href={A("/status")} className="link-type">{t.statusLink} <span aria-hidden="true">→</span></Link>
+            <Link href={A("/about")} className="link-type">{t.work}</Link>
+            <Link href={A("/status")} className="link-type">{t.statusLink}</Link>
           </nav>
         </div>
       </div>

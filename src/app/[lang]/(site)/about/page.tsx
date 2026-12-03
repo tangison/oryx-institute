@@ -20,7 +20,7 @@ const copy = {
       ogDescription: "A new Namibian polytechnic working through research, practice and ventures.",
     },
     hero: {
-      eyebrow: "Oryx Institute · Namibia",
+      eyebrow: "Oryx Institute, Namibia",
       title: "Made for Namibia.\nBuilt to travel.",
       lede: "Oryx connects questions, tools and practical work for people who need to use them.",
     },
@@ -48,7 +48,7 @@ const copy = {
       now: "Working now",
       next: "In development",
       noSite: "Future sites are not open campuses. Details are published only when they are formally confirmed.",
-      plannedCampus: "Untag Guest House · a planned future hospitality-focused site",
+      plannedCampus: "Untag Guest House, a planned future hospitality-focused site",
       plannedCampusLocation: "Directory location: Omatando Village, Okatana-Onamutyi Road, Oshana Region.",
       plannedCampusTelephone: "Directory-listed telephone: +264 81 351 8982. It is not an Oryx contact or booking route.",
       plannedCampusDirectory: "View Visit Namibia directory record",
@@ -80,7 +80,7 @@ const copy = {
       ogDescription: "’n Nuwe Namibiese politegniese instituut met navorsing, praktyk en ondernemings.",
     },
     hero: {
-      eyebrow: "Oryx Instituut · Namibië",
+      eyebrow: "Oryx Instituut, Namibië",
       title: "Vir Namibië gemaak.\nGebou om te reis.",
       lede: "Oryx verbind vrae, gereedskap en praktiese werk vir mense wat dit moet gebruik.",
     },
@@ -108,7 +108,7 @@ const copy = {
       now: "Werk nou",
       next: "In ontwikkeling",
       noSite: "Toekomstige terreine is nie oop kampusse nie. Besonderhede word eers gepubliseer wanneer dit formeel bevestig is.",
-      plannedCampus: "Untag Guest House · ’n beplande toekomstige terrein met ’n gasvryheidsfokus",
+      plannedCampus: "Untag Guest House, ’n beplande toekomstige terrein met ’n gasvryheidsfokus",
       plannedCampusLocation: "Gidsligging: Omatando Village, Okatana-Onamutyi-pad, Oshana-streek.",
       plannedCampusTelephone: "Telefoon in die gids: +264 81 351 8982. Dit is nie ’n Oryx-kontak- of besprekingsroete nie.",
       plannedCampusDirectory: "Bekyk Visit Namibia se gidsrekord",
@@ -200,7 +200,7 @@ export default async function AboutPage({
           <div className="mt-9 flex flex-wrap gap-5">
             <Link href={A("/apply")} className="btn--cream btn">{t.apply}</Link>
             <Link href={A("/research")} className="btn--quiet btn--quiet--ivory">
-              {t.readWork} <span className="arr" aria-hidden="true">→</span>
+              {t.readWork}
             </Link>
           </div>
         </div>
@@ -280,7 +280,7 @@ export default async function AboutPage({
                       rel="noopener noreferrer"
                       className="link-type"
                     >
-                      {t.nowNext.plannedCampusDirectory} <span className="arr" aria-hidden="true">→</span>
+                      {t.nowNext.plannedCampusDirectory}
                     </a>
                     <a
                       href={site.plannedCampusMapUrl}
@@ -288,7 +288,7 @@ export default async function AboutPage({
                       rel="noopener noreferrer"
                       className="link-type"
                     >
-                      {t.nowNext.plannedCampusMap} <span className="arr" aria-hidden="true">→</span>
+                      {t.nowNext.plannedCampusMap}
                     </a>
                   </div>
                 </div>
@@ -336,7 +336,7 @@ export default async function AboutPage({
                 rel="noopener noreferrer"
                 className="btn--quiet"
               >
-                {t.close.review} <span className="arr" aria-hidden="true">→</span>
+                {t.close.review}
               </a>
             </div>
           </div>
