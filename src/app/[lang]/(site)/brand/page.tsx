@@ -12,7 +12,7 @@ const copy = {
     meta: {
       title: "The Brand Register",
       description:
-        "The Oryx Institute brand: the ORYX · 理工 · INSTITUTE lockup, the maroon shield, the exact colour codes, the print kit, the voice, and the downloads.",
+        "The Oryx Institute brand: the ORYX / 理工 / INSTITUTE lockup, the maroon shield, the exact colour codes, the print kit, the voice, and the downloads.",
       ogTitle: "The Brand Register | Oryx Institute",
       ogDescription:
         "The wordmark, the emblem, the codes, the voice: documented, with the asset downloads.",
@@ -74,7 +74,7 @@ const copy = {
     meta: {
       title: "The Brand Register",
       description:
-        "The Oryx Institute brand: the ORYX · 理工 · INSTITUTE lockup, the maroon shield, the exact colour codes, the print kit, the voice, and the downloads.",
+        "The Oryx Institute brand: the ORYX / 理工 / INSTITUTE lockup, the maroon shield, the exact colour codes, the print kit, the voice, and the downloads.",
       ogTitle: "The Brand Register | Oryx Institute",
       ogDescription:
         "The wordmark, the emblem, the codes, the voice: documented, with the asset downloads.",
@@ -131,7 +131,6 @@ const copy = {
     approvedEyebrow: "Approved lines",
     do: "Do",
     dont: "Don't",
-    enLedger: { paras: [] as string[] },
   },
 } as const;
 
@@ -171,37 +170,37 @@ function downloads(af: boolean) {
   return [
     {
       name: af ? "Wordmark (SVG)" : "Wordmark (SVG)",
-      note: "ORYX · 理工 · INSTITUTE, ink letters with 理工 in maroon. Transparent, vector, print-ready.",
+      note: "ORYX / 理工 / INSTITUTE, ink letters with 理工 in maroon. Transparent, vector, print-ready.",
       href: "/brand/oryx-wordmark.svg",
-      format: "SVG · vector",
+      format: "SVG (vector)",
       preview: { src: "/brand/oryx-wordmark.svg", w: 300, h: 144, dark: false, wide: true },
     },
     {
       name: af ? "Wordmark, reverse (SVG)" : "Wordmark, reverse (SVG)",
       note: af ? "All elements in ivory, for dark grounds. Same geometry, no other change." : "All elements in ivory, for dark grounds. Same geometry, no other change.",
       href: "/brand/oryx-wordmark-ivory.svg",
-      format: "SVG · vector",
+      format: "SVG (vector)",
       preview: { src: "/brand/oryx-wordmark-ivory.svg", w: 300, h: 144, dark: true, wide: true },
     },
     {
       name: af ? "Emblem / Shield (SVG)" : "Emblem / Shield (SVG)",
       note: af ? "The maroon shield alone. No text inside it. Do not tilt or recolour it." : "The maroon shield alone. No text inside it. Do not tilt or recolour it.",
       href: "/brand/oryx-emblem.svg",
-      format: "SVG · vector",
+      format: "SVG (vector)",
       preview: { src: "/brand/oryx-emblem.svg", w: 106, h: 139, dark: false, wide: false },
     },
     {
       name: af ? "Emblem, reverse (SVG)" : "Emblem, reverse (SVG)",
       note: af ? "The shield in ivory, for ink and maroon grounds." : "The shield in ivory, for ink and maroon grounds.",
       href: "/brand/oryx-emblem-ivory.svg",
-      format: "SVG · vector",
+      format: "SVG (vector)",
       preview: { src: "/brand/oryx-emblem-ivory.svg", w: 106, h: 139, dark: true, wide: false },
     },
     {
       name: af ? "PNG pack (ZIP)" : "PNG pack (ZIP)",
       note: af ? "Wordmark and emblem, transparent backgrounds, at 256, 512, 1024 and 2048 px." : "Wordmark and emblem, transparent backgrounds, at 256, 512, 1024 and 2048 px.",
       href: "/brand/oryx-png-pack.zip",
-      format: "ZIP · PNG",
+      format: "ZIP (PNG)",
       preview: { src: "/brand/oryx-emblem.svg", w: 106, h: 139, dark: false, wide: false },
     },
   ];
@@ -463,7 +462,7 @@ function OverlayMark({ piece }: { piece: (typeof kitPieces)[number] }) {
           className="absolute text-[0.36rem] leading-[1.4] tracking-[0.08em]"
           style={{ left: "9%", right: "9%", bottom: "8%", color: "#181713B3" }}
         >
-          Email: {site.email} · Call or WhatsApp: {site.phoneDisplay} · {site.webAddress}
+          Email: {site.email}, Call or WhatsApp: {site.phoneDisplay} · {site.webAddress}
         </p>
         <p
           className="absolute text-[0.28rem] leading-[1.4] tracking-[0.04em]"
@@ -824,12 +823,8 @@ export default async function BrandPage({
               {voiceText.rules.map((r) => (
                 <li
                   key={r}
-                  className="flex gap-3 text-[1.0rem] leading-relaxed text-soft"
+                  className="border-l border-rule pl-4 text-[1.0rem] leading-relaxed text-soft"
                 >
-                  <span
-                    className="mt-[0.55em] h-[5px] w-[5px] shrink-0 bg-maroon"
-                    aria-hidden="true"
-                  />
                   {r}
                 </li>
               ))}
@@ -848,22 +843,6 @@ export default async function BrandPage({
           </div>
         </div>
       </section>
-
-      {/* The English original, printed beneath the Afrikaans page. */}
-      {false && (
-        <section className="section" data-sc-act="flow">
-          <div className="shell">
-            <div className="hair-t pt-14" data-sc-in>
-              <p className="eyebrow eyebrow--ink">Engelse oorspronklike · The English original</p>
-              <div className="measure mt-5 space-y-5 text-soft" lang="en">
-                {copy.af.enLedger.paras.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
     </>
   );
 }

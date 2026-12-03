@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { offers, schemaIds, site } from "@/lib/site";
-import { offersAf, siteAf } from "@/lib/site-af";
+import { offersAf } from "@/lib/site-af";
 import { langFromParams } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
@@ -36,8 +36,8 @@ const copy = {
       "The current practice is fee-for-service business counselling and market research. Oryx is working toward NTA training-provider registration. Formal vocational learning will be published after the relevant approvals are confirmed.",
     apprenticeship:
       "Future learning remains in development.",
-    enquire: "Enquire about the Practice",
-    writeOffice: "Write to the office",
+    enquire: "Enquire",
+    writeOffice: "Email info@oryxinstitute.org",
     readFaq: "Read the FAQ",
   },
   af: {
@@ -65,10 +65,9 @@ const copy = {
       "Die huidige praktyk is besigheidsadvies en marknavorsing teen vergoeding. Oryx werk aan NTA-opleidingsverskafferregistrasie. Formele beroepsleer sal gepubliseer word nadat die toepaslike goedkeurings bevestig is.",
     apprenticeship:
       "Toekomstige leer bly in ontwikkeling.",
-    enquire: "Doen navraag oor die praktyk",
-    writeOffice: "Skryf aan die kantoor",
+    enquire: "Doen navraag",
+    writeOffice: "Stuur e-pos aan info@oryxinstitute.org",
     readFaq: "Lees die vrae",
-    enLedger: { paras: [] as string[] },
   },
 } as const;
 
@@ -244,22 +243,6 @@ export default async function PracticePage({
           </div>
         </div>
       </section>
-
-      {/* The English original, printed beneath the Afrikaans page. */}
-      {false && (
-        <section className="section" data-sc-act="flow">
-          <div className="shell">
-            <div className="hair-t pt-14" data-sc-in>
-              <p className="eyebrow eyebrow--ink">Engelse oorspronklike · The English original</p>
-              <div className="measure mt-5 space-y-5 text-soft" lang="en">
-                {copy.af.enLedger.paras.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
     </>
   );
 }

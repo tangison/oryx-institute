@@ -40,7 +40,6 @@ const copy = {
     readEnglish: "Lees die Engelse nota",
     contactLine: "Vrae oor enigiets wat hier geskryf staan, gaan na die kantoor:",
     callOr: "of bel of WhatsApp",
-    enLedger: { paras: [] as string[] },
   },
 } as const;
 

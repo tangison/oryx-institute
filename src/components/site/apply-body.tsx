@@ -36,7 +36,7 @@ const copy = {
     offersTitle: "Current work.",
     offersNote:
       "The current services are listed below. For future learning, write to the office for the current position.",
-    composerBody: (email: string) => ({
+    composerBody: (_email: string) => ({
       pre: "Fill it in and it opens as an email addressed to ",
       post: ". Nothing is stored on this site; nothing is sent until you press send in your own mail\u00A0client.",
     }),
@@ -71,7 +71,7 @@ const copy = {
     offersTitle: "Huidige werk.",
     offersNote:
       "Die huidige dienste word hieronder gelys. Skryf aan die kantoor oor toekomstige leer vir die huidige posisie.",
-    composerBody: (email: string) => ({
+    composerBody: (_email: string) => ({
       pre: "Vul dit in en dit open as 'n e-pos aan ",
       post: ". Niks word op hierdie webwerf gestoor nie; niks word gestuur voordat jy in jou eie e-posprogram stuur nie.",
     }),
@@ -80,7 +80,6 @@ const copy = {
       "Hierdie webwerf het geen rekeninge of berging van navrae nie. Die samesteller open ’n konsep in jou e-posprogram; die kantoor ontvang dit eers as jy dit stuur.",
     readerEyebrow: "Waarheen dit gaan",
     readerBody: "Die Oryx-kantoor ontvang navrae deur die goedgekeurde openbare e-posadres. Geen fisiese adres of besoekinligting word gepubliseer nie.",
-    enLedger: { paras: [] as string[] },
   },
 } as const;
 
@@ -185,7 +184,7 @@ export function ApplyBody({ lang }: { lang: Lang }) {
                 />
             </figure>
             <div className="hair-t pt-8">
-              <p className="eyebrow eyebrow--ink">{t.dataEyebrow}</p>
+              <h3 className="font-serif text-[clamp(1.2rem,1.6vw,1.45rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.dataEyebrow}</h3>
               <p className="mt-3 text-[0.95rem] leading-relaxed text-soft">
                 {t.dataBody}
               </p>
@@ -198,22 +197,6 @@ export function ApplyBody({ lang }: { lang: Lang }) {
           </div>
         </div>
       </section>
-
-      {/* The English original, printed beneath the Afrikaans page. */}
-      {false && (
-        <section className="section" data-sc-act="flow">
-          <div className="shell">
-            <div className="hair-t pt-14" data-sc-in>
-              <p className="eyebrow eyebrow--ink">Engelse oorspronklike · The English original</p>
-              <div className="measure mt-5 space-y-5 text-soft" lang="en">
-                {copy.af.enLedger.paras.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
     </>
   );
 }

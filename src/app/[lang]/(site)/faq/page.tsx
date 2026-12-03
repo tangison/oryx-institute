@@ -20,7 +20,7 @@ const copy = {
     headTitle: "Questions, answered.",
     headLede:
       "Answers to the questions people most often bring to the Oryx office.",
-    writeOffice: "Write to the office",
+    writeOffice: "Email info@oryxinstitute.org",
     applyNow: "Enquire",
     contactLink: "Contact the office",
   },
@@ -36,10 +36,9 @@ const copy = {
     headTitle: "Vrae, beantwoord.",
     headLede:
       "Antwoorde op die vrae wat mense die meeste aan die Oryx-kantoor vra.",
-    writeOffice: "Skryf aan die kantoor",
+    writeOffice: "Stuur e-pos aan info@oryxinstitute.org",
     applyNow: "Doen navraag",
     contactLink: "Kontak die kantoor",
-    enLedger: { paras: [] as string[] },
   },
 } as const;
 
@@ -156,22 +155,6 @@ export default async function FaqPage({
           </div>
         </div>
       </section>
-
-      {/* The English original, printed beneath the Afrikaans page. */}
-      {false && (
-        <section className="section" data-sc-act="flow">
-          <div className="shell">
-            <div className="hair-t pt-14" data-sc-in>
-              <p className="eyebrow eyebrow--ink">Engelse oorspronklike · The English original</p>
-              <div className="measure mt-5 space-y-5 text-soft" lang="en">
-                {copy.af.enLedger.paras.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
     </>
   );
 }

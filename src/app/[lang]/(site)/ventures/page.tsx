@@ -29,7 +29,7 @@ const copy = {
       "Oryx records ventures as operating work and describes their status publicly.",
     nextEyebrow: "Next",
     readRegister: "Read the register",
-    briefUs: "Brief the Market R&D desk",
+    briefUs: "Enquire",
     followSpa: "Explore Corner Spa",
     venturePage: "The venture page",
     futureNote:
@@ -57,12 +57,11 @@ const copy = {
       "Oryx teken ondernemings as bedrywige werk aan en beskryf hul status in die openbaar.",
     nextEyebrow: "Volgende",
     readRegister: "Lees die register",
-    briefUs: "Gee die Marknavorsing- en Ontwikkelingslessenaar opdrag",
+    briefUs: "Doen navraag",
     followSpa: "Verken Corner Spa",
     venturePage: "Die ondernemingsblad",
     futureNote:
       "Toekomstige ondernemings sal by die register gevoeg word wanneer hulle open.",
-    enLedger: { paras: [] as string[] },
   },
 } as const;
 
@@ -153,7 +152,7 @@ export default async function VenturesPage({
             </p>
           </div>
           <div className="hair-t mt-12 pt-12">
-            <p className="eyebrow eyebrow--ink">{t.lessonEyebrow}</p>
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.lessonEyebrow}</h2>
             <p className="measure mt-6 text-soft" data-sc-in>
               {t.lessonBody}
             </p>
@@ -242,29 +241,13 @@ export default async function VenturesPage({
                 {t.briefUs}
               </Link>
               <a href={`mailto:${site.email}`} className="btn--quiet">
-                {af ? "Skryf aan die kantoor" : "Write to the office"}{" "}
+                {af ? "Stuur e-pos aan info@oryxinstitute.org" : "Email info@oryxinstitute.org"}{" "}
                 <span className="arr" aria-hidden="true">→</span>
               </a>
             </div>
           </div>
         </div>
       </section>
-
-      {/* The English original, printed beneath the Afrikaans page. */}
-      {false && (
-        <section className="section" data-sc-act="flow">
-          <div className="shell">
-            <div className="hair-t pt-14" data-sc-in>
-              <p className="eyebrow eyebrow--ink">Engelse oorspronklike · The English original</p>
-              <div className="measure mt-5 space-y-5 text-soft" lang="en">
-                {copy.af.enLedger.paras.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
     </>
   );
 }

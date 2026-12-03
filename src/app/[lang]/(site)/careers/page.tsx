@@ -35,7 +35,7 @@ const copy = {
     enquiries: "General enquiries",
     enquiriesBody:
       "For a non-recruitment enquiry, write to the Oryx office. The office cannot accept an application while recruitment is closed.",
-    officeAction: "Contact the Oryx office",
+    officeAction: "Enquire",
   },
   af: {
     meta: {
@@ -66,7 +66,7 @@ const copy = {
     enquiries: "Algemene navrae",
     enquiriesBody:
       "Skryf aan die Oryx-kantoor vir ’n nie-werwingsnavraag. Die kantoor kan nie ’n aansoek aanvaar terwyl werwing gesluit is nie.",
-    officeAction: "Kontak die Oryx-kantoor",
+    officeAction: "Doen navraag",
   },
 } as const;
 
@@ -118,17 +118,17 @@ export default async function CareersPage({
       <section className="section" data-sc-act="flow">
         <div className="shell" data-sc-in>
           <div className="grid gap-px border border-rule bg-rule lg:grid-cols-3">
-            <div className="bg-ink p-8 text-ivory md:p-10">
-              <p className="eyebrow eyebrow--ivory">{t.status}</p>
-              <p className="mt-5 text-[clamp(1.6rem,3vw,2.2rem)] font-[600] leading-[1.1]">{t.statusValue}</p>
-              <p className="mt-5 leading-relaxed text-[var(--ivory-80)]">{t.statusBody}</p>
+            <div className="bg-ivory p-8 text-ink md:p-10">
+              <h2 className="font-serif text-[clamp(1.25rem,1.7vw,1.5rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.status}</h2>
+              <p className="mt-5 text-[clamp(1.6rem,3vw,2.2rem)] font-[600] leading-[1.1] text-maroon">{t.statusValue}</p>
+              <p className="mt-5 leading-relaxed text-soft">{t.statusBody}</p>
             </div>
             <div className="bg-ivory p-8 md:p-10">
-              <p className="eyebrow eyebrow--ink">{t.future}</p>
+              <h2 className="font-serif text-[clamp(1.25rem,1.7vw,1.5rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.future}</h2>
               <p className="mt-5 leading-relaxed text-soft">{t.futureBody}</p>
             </div>
             <div className="bg-ivory p-8 md:p-10">
-              <p className="eyebrow eyebrow--ink">{t.enquiries}</p>
+              <h2 className="font-serif text-[clamp(1.25rem,1.7vw,1.5rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.enquiries}</h2>
               <p className="mt-5 leading-relaxed text-soft">{t.enquiriesBody}</p>
               <Link href={A("/apply")} className="btn--quiet mt-7">
                 {t.officeAction} <span className="arr" aria-hidden="true">→</span>
@@ -140,10 +140,10 @@ export default async function CareersPage({
 
       <section className="section-lg" data-sc-act="flow">
         <div className="shell">
-          <aside className="bg-ink p-8 text-ivory md:p-10" data-sc-in>
-            <p className="eyebrow eyebrow--ivory">{t.institute}</p>
-            <p className="mt-5 max-w-[68ch] leading-relaxed text-[var(--ivory-80)]">{t.instituteBody}</p>
-            <Link href={A("/status")} className="btn--quiet btn--quiet--ivory mt-7">
+          <aside className="panel p-8 text-ink md:p-10" data-sc-in>
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.institute}</h2>
+            <p className="mt-5 max-w-[68ch] leading-relaxed text-soft">{t.instituteBody}</p>
+            <Link href={A("/status")} className="btn--quiet mt-7">
               {t.instituteAction} <span className="arr" aria-hidden="true">→</span>
             </Link>
           </aside>

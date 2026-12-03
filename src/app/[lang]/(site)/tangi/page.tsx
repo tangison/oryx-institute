@@ -106,7 +106,7 @@ export default async function TangiPage({ params }: { params: Promise<{ lang: st
               />
             </figure>
             <div className="lg:pt-4">
-              <p className="eyebrow eyebrow--ink">{t.introTitle}</p>
+              <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.introTitle}</h2>
               <p className="lede mt-5">{t.intro}</p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <a href="https://linkedin.com/in/tangi47" target="_blank" rel="noopener noreferrer" className="btn--quiet inline-flex">
@@ -120,14 +120,14 @@ export default async function TangiPage({ params }: { params: Promise<{ lang: st
           </section>
 
           <section className="hair-t grid gap-8 py-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16" data-sc-in>
-            <p className="eyebrow eyebrow--ink">{t.statusTitle}</p>
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.statusTitle}</h2>
             <p className="lede">{t.status}</p>
           </section>
 
           <aside className="border-y border-[var(--ink)] py-10 text-center" data-sc-in>
-            <p className="eyebrow eyebrow--ink">{t.verseLabel}</p>
-            <blockquote className="mx-auto mt-5 max-w-[26ch] font-[family-name:var(--font-display)] text-[clamp(2rem,4vw,4.15rem)] leading-[0.98] tracking-[-0.045em]">“{t.verse}”</blockquote>
-            <p className="mt-5 text-sm tracking-[0.08em] text-[var(--ink-muted)]">{t.reference}</p>
+            <h2 className="font-serif text-[clamp(1.25rem,1.7vw,1.5rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.verseLabel}</h2>
+            <blockquote className="mx-auto mt-5 max-w-[26ch] pb-1 font-[family-name:var(--font-display)] text-[clamp(2rem,4vw,4.15rem)] leading-[1.12] tracking-[-0.045em]">“{t.verse}”</blockquote>
+            <p className="mt-5 text-sm tracking-[0.08em] text-[var(--muted)]">{t.reference}</p>
           </aside>
 
           <nav className="flex flex-wrap gap-x-7 gap-y-4 py-9" aria-label="Founder page navigation">

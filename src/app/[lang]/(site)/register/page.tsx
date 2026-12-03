@@ -65,7 +65,6 @@ const copy = {
     sourceEyebrow: "Waar die rye vandaan kom",
     sourceBody:
       "Elke rekord is op 'n regsrekord, indiening, skriftelike ooreenkoms of bevestigde publikasie gegrond. Waar 'n verhouding genoem word, word dit volgens die werklike omvang daarvan gestel. Skryf aan die Oryx-kantoor met 'n vraag oor 'n genoemde feit.",
-    enLedger: { paras: [] as string[] },
   },
 } as const;
 
@@ -152,7 +151,7 @@ export default async function RegisterPage({
                 <p className="ledger-date">
                   {r.date
                     ? dateFmt.format(new Date(`${r.date}T00:00:00Z`))
-                    : af ? "Date to be confirmed" : "Date to be confirmed"}
+                    : af ? "Datum moet bevestig word" : "Date to be confirmed"}
                 </p>
                 <p className="max-w-[62ch]">{r.entry}</p>
               </div>
@@ -165,11 +164,11 @@ export default async function RegisterPage({
             <p className="measure mt-5 text-soft">{t.readingBody}</p>
           </div>
           <div className="hair-t mt-12 pt-12">
-            <p className="eyebrow eyebrow--ink">{t.ruleEyebrow}</p>
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.ruleEyebrow}</h2>
             <p className="measure mt-5 text-soft">{t.ruleBody}</p>
           </div>
           <div className="hair-t mt-12 pt-12">
-            <p className="eyebrow eyebrow--ink">{t.sourceEyebrow}</p>
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.sourceEyebrow}</h2>
             <p className="measure mt-5 text-soft">{t.sourceBody}</p>
           </div>
           <p className="measure mt-12 text-soft">{t.closing}</p>
@@ -178,22 +177,6 @@ export default async function RegisterPage({
           </Link>
         </div>
       </section>
-
-      {/* The English original, printed beneath the Afrikaans page. */}
-      {false && (
-        <section className="section" data-sc-act="flow">
-          <div className="shell">
-            <div className="hair-t pt-14" data-sc-in>
-              <p className="eyebrow eyebrow--ink">Engelse oorspronklike · The English original</p>
-              <div className="measure mt-5 space-y-5 text-soft" lang="en">
-                {copy.af.enLedger.paras.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
     </>
   );
 }

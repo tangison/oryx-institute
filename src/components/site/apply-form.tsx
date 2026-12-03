@@ -145,10 +145,11 @@ export function ApplyForm({ lang }: { lang: Lang }) {
     if (!name.trim()) next.name = t.nameError;
 
     const value = contact.trim();
+    const digitsOnly = value.replace(/[\s()-]/g, "");
     const valid =
       contactMethod === "email"
         ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
-        : /^[+\d][\d\s()-]{5,}$/.test(value);
+        : /^\+[\d\s()-]+$/.test(value) && /^\+[1-9]\d{7,14}$/.test(digitsOnly);
     if (!value) next.contact = t.contactErrorEmpty(contactMethod);
     else if (!valid) next.contact = t.contactErrorBad(contactMethod);
     return next;

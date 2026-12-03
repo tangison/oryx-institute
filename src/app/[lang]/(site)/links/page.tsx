@@ -37,7 +37,7 @@ const copy = {
       ventures: ["Ventures", "Small companies, real customers"],
       "corner-spa": ["Corner Spa", "The first operating venture"],
       register: ["The Register", "Dated public institutional updates"],
-      "planned-campus-site": ["Untag Guest House directory record", "Omatando Village, Okatana–Onamutyi Road, Oshana. Planned future Oryx site; not open for courses or enrolment."],
+      "planned-campus-site": ["Untag Guest House directory record", "Omatando Village, Okatana-Onamutyi Road, Oshana. Planned future Oryx site; not open for courses or enrolment."],
       "google-review": ["Leave a Google review", "Verified Google Business Profile review form"],
     } as Record<string, [string, string]>,
     footer: {
@@ -79,7 +79,7 @@ const copy = {
       ventures: ["Ondernemings", "Klein maatskappye, werklike kliënte"],
       "corner-spa": ["Corner Spa", "Die eerste bedrywige onderneming"],
       register: ["Die Register", "Gedateerde openbare institusionele opdaterings"],
-      "planned-campus-site": ["Untag Guest House-gidsrekord", "Omatando Village, Okatana–Onamutyi-pad, Oshana. Beplande toekomstige Oryx-terrein; nie oop vir kursusse of inskrywings nie."],
+      "planned-campus-site": ["Untag Guest House-gidsrekord", "Omatando Village, Okatana-Onamutyi-pad, Oshana. Beplande toekomstige Oryx-terrein; nie oop vir kursusse of inskrywings nie."],
       "google-review": ["Laat ’n Google-resensie", "Geverifieerde Google Besigheidsprofiel-resensievorm"],
     } as Record<string, [string, string]>,
     footer: {
@@ -203,7 +203,7 @@ export default async function LinksPage({
         <div className="shell">
           {sections.map((section) => (
             <section className="link-hub__section" key={section.id} data-sc-act="flow">
-              <p className="eyebrow eyebrow--ivory">{t.groups[section.id]}</p>
+              <h2 className="font-serif text-[clamp(1.25rem,1.7vw,1.5rem)] leading-[1.15] tracking-[-0.02em] text-ivory">{t.groups[section.id]}</h2>
               <div className="link-hub__rows" data-sc-in data-sc-stagger="35">
                 {section.links.map((link) => (
                   <HubRow key={link.id} link={link} label={t.links[link.id]} path={A} />
@@ -213,7 +213,7 @@ export default async function LinksPage({
           ))}
 
           <section className="link-hub__section" data-sc-act="flow">
-            <p className="eyebrow eyebrow--ivory">{t.groups.social}</p>
+            <h2 className="font-serif text-[clamp(1.25rem,1.7vw,1.5rem)] leading-[1.15] tracking-[-0.02em] text-ivory">{t.groups.social}</h2>
             <div className="link-hub__rows" data-sc-in data-sc-stagger="35">
               {site.socials.map((channel) => (
                 <a className="link-hub__row" href={channel.href} target="_blank" rel="noopener noreferrer" key={channel.href}>

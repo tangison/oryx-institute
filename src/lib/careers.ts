@@ -95,7 +95,7 @@ export const careerRoles: readonly CareerRole[] = [
   },
   leadInstructor(
     "occupational-health-and-safety",
-    "Occupational Health, Safety and Fire Safety (NQF 4–5 and short-course scope)",
+    "Occupational Health, Safety and Fire Safety (NQF 4-5 and short-course scope)",
     [
       "Certificate in Occupational Health and Safety (NQF 4)",
       "National Vocational Diploma in Occupational Health and Safety (NQF 5)",
@@ -105,7 +105,7 @@ export const careerRoles: readonly CareerRole[] = [
   ),
   leadInstructor(
     "business-services-and-administration",
-    "Business Services and Administration (Office Administration L1–L3)",
+    "Business Services and Administration (Office Administration L1-L3)",
     [
       "Business Services: Office Administration L1",
       "Business Services: Office Administration L2",
@@ -115,7 +115,7 @@ export const careerRoles: readonly CareerRole[] = [
   ),
   leadInstructor(
     "hospitality-tourism-and-local-guiding",
-    "Hospitality, Tourism and Local Guiding (L1–L3)",
+    "Hospitality, Tourism and Local Guiding (L1-L3)",
     [
       "Hospitality and Tourism L2, Strand A: Front Office / Housekeeping",
       "Hospitality and Tourism L2, Strand B: Commercial Cookery / Food and Beverage",
@@ -127,7 +127,7 @@ export const careerRoles: readonly CareerRole[] = [
   ),
   leadInstructor(
     "cosmetology-hairdressing",
-    "Cosmetology (Hairdressing) (L2–L3)",
+    "Cosmetology (Hairdressing) (L2-L3)",
     [
       "Cosmetology (Hairdressing) L2",
       "Cosmetology (Hairdressing) L3",
@@ -269,7 +269,7 @@ export function careerRoleSummary(role: CareerRole, lang: Lang): string {
       case "learner-records-administrator":
         return "’n Rekordgerigte pos binne die sentrumvestigingswerwing.";
       case "occupational-health-and-safety":
-        return "Een Lead Instructor-rol vir die NQF 4–5- en kortkursusomvang in beroepsgesondheid, veiligheid en brandveiligheid.";
+        return "Een Lead Instructor-rol vir die NQF 4-5- en kortkursusomvang in beroepsgesondheid, veiligheid en brandveiligheid.";
       case "business-services-and-administration":
         return "Een Lead Instructor-rol wat Office Administration-vlakke 1 tot 3 en die verwante kortkursusse dek.";
       case "hospitality-tourism-and-local-guiding":
@@ -292,7 +292,7 @@ export function careerRoleSummary(role: CareerRole, lang: Lang): string {
     case "learner-records-administrator":
       return "A records-focused post within the centre-establishment recruitment.";
     case "occupational-health-and-safety":
-      return "One Lead Instructor role for the NQF 4–5 and short-course scope in occupational health, safety and fire safety.";
+      return "One Lead Instructor role for the NQF 4-5 and short-course scope in occupational health, safety and fire safety.";
     case "business-services-and-administration":
       return "One Lead Instructor role covering Office Administration Levels 1 to 3 and the related short courses.";
     case "hospitality-tourism-and-local-guiding":

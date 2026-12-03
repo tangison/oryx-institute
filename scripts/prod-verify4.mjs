@@ -70,7 +70,5 @@ const afMotion = await page.evaluate(() => ({
 }));
 console.log("af:", JSON.stringify(afMotion));
 
-/* reduced motion: nothing hidden */
-const rm = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--x") || "n/a");
 console.log("console errors:", errors.length, errors.slice(0, 2));
 await browser.close();

@@ -7,10 +7,14 @@ The current public site is bilingual and uses contextual next steps rather than 
 | Route group | Purpose | Primary action | Transitional action |
 |---|---|---|---|
 | Home | State the institute, its current work and its evidence-led position. | Enquire about current work. | Understand current status. |
-| About | Explain the institutional model without presenting named leadership. | Read research or current work. | Write to the office. |
+| About | Explain the institutional model while keeping founder accountability on `/tangi`. | Read research or current work. | Write to the office. |
+| Institutions (`/institutions`, `/institutions/[slug]`) | Publish factual comparison notes on polytechnics and universities of technology that inform Oryx. | Read institutional reference notes. | Understand current status. |
+| Thanks (`/thanks`) | Record gratitude for the institutional traditions that shaped Oryx's direction. | Inspect institutional reference notes. | Read current status. |
+| Tangi (`/tangi`) | State founder accountability and public institutional context for Tangi Iigonda. | Inspect institutional status or LinkedIn profile. | Contact the office. |
 | Research and Research Notes | Publish evidence-led work. | Read Research Notes. | Enquire about relevant current work. |
 | Practice | Describe currently available business counselling and market research. | Enquire with the Oryx office. | Read the FAQ. |
 | Ventures and Corner Spa | State confirmed venture activity accurately. | View confirmed venture information. | Contact Oryx where relevant. |
+| Careers (`/careers`) | Publish time-bound recruitment updates and role notices when open. | Inspect current recruitment status. | Read the Register or contact the office. |
 | Institutional Status | State the current regulatory disclosure. | Understand the disclosure. | Read the dated Register. |
 | Register | Record confirmed public institutional facts. | Inspect the dated record. | Read current Institutional Status. |
 | Links and Contact | Collect approved public contact and social routes. | Choose an official office channel. | Open the Link Hub or enquiry route. |

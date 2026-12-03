@@ -106,7 +106,7 @@ export default async function ContactPage({
       <section className="contact-desk section-lg" data-sc-act="flow">
         <div className="shell contact-desk__grid">
           <div data-sc-in>
-            <p className="eyebrow eyebrow--ink">{t.direct}</p>
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.direct}</h2>
             <div className="contact-desk__actions mt-6">
               <a href={site.phoneHref} className="contact-desk__action">
                 <span>{t.call}</span>
@@ -127,7 +127,7 @@ export default async function ContactPage({
           </div>
 
           <aside className="contact-desk__facts" data-sc-in>
-            <p className="eyebrow eyebrow--ink">{t.legal}</p>
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.legal}</h2>
             <dl>
               <div>
                 <dt>Website</dt>
@@ -143,15 +143,15 @@ export default async function ContactPage({
         </div>
       </section>
 
-      <section className="contact-hub-callout section-lg on-ink" data-sc-act="flow">
+      <section className="contact-hub-callout section-lg" data-sc-act="flow">
         <div className="shell contact-hub-callout__grid" data-sc-in>
           <div>
-            <p className="eyebrow eyebrow--ivory">Oryx Links</p>
+            <p className="eyebrow eyebrow--ink">Oryx Links</p>
             <h2 className="h-section mt-5 max-w-[16ch]">{t.hubTitle}</h2>
           </div>
           <div>
-            <p className="measure text-[var(--ivory-80)]">{t.hubBody}</p>
-            <Link href={A("/links")} className="btn--cream btn mt-8">{t.hubAction}</Link>
+            <p className="measure text-soft">{t.hubBody}</p>
+            <Link href={A("/links")} className="btn mt-8">{t.hubAction}</Link>
           </div>
         </div>
       </section>
@@ -159,7 +159,7 @@ export default async function ContactPage({
       <section className="section-lg" data-sc-act="flow">
         <div className="shell contact-socials">
           <div data-sc-in>
-            <p className="eyebrow eyebrow--ink">{t.socials}</p>
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.socials}</h2>
             <p className="measure mt-5 text-soft">{t.office}</p>
           </div>
           <ul data-sc-in data-sc-stagger="45">

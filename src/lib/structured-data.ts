@@ -1,11 +1,12 @@
 import { getPost } from "@/lib/blog";
 import { getCareerRole, careerRoleName } from "@/lib/careers";
+import { getComparisonInstitution } from "@/lib/comparisons";
 import { langPath, type Lang } from "@/lib/i18n";
 import { schemaIds, site } from "@/lib/site";
 
 type JsonLd = Record<string, unknown>;
 
-type Breadcrumb = {
+export type Breadcrumb = {
   name: string;
   path: string;
 };
@@ -19,7 +20,7 @@ const labels = {
     careers: "Careers",
     contact: "Contact",
     faq: "Questions and answers",
-    legal: "Legal",
+    institutions: "Namibian education routes",
     privacy: "Privacy notice",
     terms: "Terms of service",
     links: "Oryx links",
@@ -27,6 +28,8 @@ const labels = {
     register: "Public register",
     research: "Research and development",
     status: "Institutional status",
+    tangi: "Tangi Iigonda",
+    thanks: "A public thank-you",
     ventures: "Ventures",
     cornerSpa: "Corner Spa",
   },
@@ -38,7 +41,7 @@ const labels = {
     careers: "Loopbane",
     contact: "Kontak",
     faq: "Vrae en antwoorde",
-    legal: "Regsaangeleenthede",
+    institutions: "Namibiese onderwysroetes",
     privacy: "Privaatheidskennisgewing",
     terms: "Diensvoorwaardes",
     links: "Oryx-skakels",
@@ -46,6 +49,8 @@ const labels = {
     register: "Openbare register",
     research: "Navorsing en ontwikkeling",
     status: "Institusionele status",
+    tangi: "Tangi Iigonda",
+    thanks: "’n Openbare dankie",
     ventures: "Ondernemings",
     cornerSpa: "Corner Spa",
   },
@@ -110,9 +115,9 @@ export function siteGraph(): JsonLd {
   };
 }
 
-function breadcrumbsFor(lang: Lang, path: string): Breadcrumb[] {
+export function breadcrumbsFor(lang: Lang, path: string): Breadcrumb[] {
   const t = labels[lang];
-  const normalized = path.replace(/^\/(?:af\/)?/, "").replace(/\/$/, "");
+  const normalized = path.replace(/^\/(?:(?:en|af)(?:\/|$))?/, "").replace(/\/$/, "");
   if (!normalized) return [];
   const segments = normalized.split("/");
   const items: Breadcrumb[] = [];
@@ -125,7 +130,9 @@ function breadcrumbsFor(lang: Lang, path: string): Breadcrumb[] {
       add(t.blog, "/blog");
       if (segments[1]) {
         const post = getPost(segments[1]);
-        add(lang === "af" ? post?.titleAf ?? segments[1] : post?.title ?? segments[1], `/blog/${segments[1]}`);
+        if (post) {
+          add(lang === "af" ? post.titleAf : post.title, `/blog/${post.slug}`);
+        }
       }
       break;
     }
@@ -134,24 +141,39 @@ function breadcrumbsFor(lang: Lang, path: string): Breadcrumb[] {
       add(t.careers, "/careers");
       if (segments[1]) {
         const role = getCareerRole(segments[1]);
-        add(role ? careerRoleName(role) : segments[1], `/careers/${segments[1]}`);
+        if (role) {
+          add(careerRoleName(role), `/careers/${role.slug}`);
+        }
       }
       break;
     }
     case "contact": add(t.contact, "/contact"); break;
     case "faq": add(t.faq, "/faq"); break;
+    case "institutions": {
+      add(t.institutions, "/institutions");
+      if (segments[1]) {
+        const inst = getComparisonInstitution(segments[1]);
+        if (inst) {
+          add(inst.name, `/institutions/${inst.slug}`);
+        }
+      }
+      break;
+    }
     case "links": add(t.links, "/links"); break;
     case "practice": add(t.practice, "/practice"); break;
     case "register": add(t.register, "/register"); break;
     case "research": add(t.research, "/research"); break;
     case "status": add(t.status, "/status"); break;
+    case "tangi": add(t.tangi, "/tangi"); break;
+    case "thanks": add(t.thanks, "/thanks"); break;
     case "ventures": {
       add(t.ventures, "/ventures");
       if (segments[1] === "corner-spa") add(t.cornerSpa, "/ventures/corner-spa");
       break;
     }
     case "legal": {
-      add(t.legal, "/legal");
+      /* /legal itself is not an indexable route (404), so only emit the
+         resolved legal document leaf under Home. */
       if (segments[1] === "privacy") add(t.privacy, "/legal/privacy");
       if (segments[1] === "terms") add(t.terms, "/legal/terms");
       break;

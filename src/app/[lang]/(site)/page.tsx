@@ -81,7 +81,7 @@ const copy = {
     closeTitle: "One email starts it.",
     closeBody:
       "Write to the Oryx office about current work, research, partnerships or press. The reply will set out what is available.",
-    writeOffice: "Write to the office",
+    writeOffice: "Enquire",
     readFaq: "Read the FAQ",
     seeWhatRuns: "See what runs now",
     apply: "Enquire",
@@ -132,13 +132,12 @@ const copy = {
     closeTitle: "Een e-pos begin dit.",
     closeBody:
       "Skryf aan die Oryx-kantoor oor huidige werk, navorsing, vennootskappe of media. Die antwoord sal stel wat beskikbaar is.",
-    writeOffice: "Skryf aan die kantoor",
+    writeOffice: "Doen navraag",
     readFaq: "Lees die vrae",
     seeWhatRuns: "Sien wat nou werk",
     apply: "Doen navraag",
     read: "Lees",
     dateTbc: "Datum moet bevestig word",
-    enLedger: { paras: [] as string[] },
   },
 } as const;
 
@@ -222,16 +221,16 @@ export default async function HomePage({
           </div>
           <div className="mt-6" data-sc-parallax="0.08">
             <p className="hero-sub max-w-[44ch]">{s.heroSub}</p>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <a href="#what-runs" className="btn btn--cream">
-                {t.seeWhatRuns}
-              </a>
+            <div className="mt-9 flex flex-wrap items-center gap-6">
               <Link
                 href={af ? "/af/apply" : "/apply"}
                 className="btn btn--cream"
               >
                 {t.apply}
               </Link>
+              <a href="#what-runs" className="btn--quiet btn--quiet--ivory">
+                {t.seeWhatRuns} <span className="arr" aria-hidden="true">→</span>
+              </a>
             </div>
           </div>
         </div>
@@ -277,11 +276,10 @@ export default async function HomePage({
       </div>
 
       {/* The three kinds of work, pinned: one row at a time,
-          cross-faded. Ink ground, no cards, each row answers with its
-          own page. */}
+          cross-faded. Cream paper-2 ground, no cards, each row answers
+          with its own page. */}
       <section
-        className="on-ink"
-        style={{ background: "var(--ink)", color: "var(--ivory)" }}
+        className="hair-y bg-paper-2 text-ink"
         data-sc-act="pin"
         data-sc-span="2.5"
       >
@@ -296,12 +294,12 @@ export default async function HomePage({
                   </div>
                   <div className="engine-row-body">
                     <h3 className="engine-row-name">{e.name}</h3>
-                    <p className="mt-5 max-w-[46ch] body-lg leading-relaxed">
+                    <p className="mt-5 max-w-[46ch] body-lg leading-relaxed text-soft">
                       {e.body}
                     </p>
                     <Link
                       href={kindHref[e.key]}
-                      className="btn--quiet btn--quiet--ivory mt-7"
+                      className="btn--quiet mt-7"
                       aria-label={af ? `${e.link}${e.name}` : `${e.link} ${e.name}`}
                     >
                       {e.link}{" "}
@@ -504,24 +502,6 @@ export default async function HomePage({
           </div>
         </div>
       </section>
-
-      {/* The English original, printed beneath the Afrikaans page: the
-          institute is bilingual by declaration, and this is the text
-          the rest of the site quotes. */}
-      {false && (
-        <section className="section" data-sc-act="flow">
-          <div className="shell">
-            <div className="hair-t pt-14" data-sc-in>
-              <p className="eyebrow eyebrow--ink">Engelse oorspronklike · The English original</p>
-              <div className="measure mt-5 space-y-5 text-soft" lang="en">
-                {copy.af.enLedger.paras.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* Close: a distinct correspondence plate, pinned for two viewports.
           One email starts it, on a small cream block, maroon button. */}

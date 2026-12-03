@@ -1,4 +1,3 @@
-import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 
 const configuredProductionHost = process.env.PRODUCTION_HOST;
@@ -13,16 +12,15 @@ const productionHostPattern = productionHosts
 /**
  * Oryx Institute · rebuild-hbr (Kinfolk / HBR register).
  *
- * - MDX compiles the /news feed (content/news/*.mdx); nothing else.
  * - Images: AVIF + WebP variants at quality 62, 75 or 80, chosen per visual role.
  * - Redirects keep every URL printed since the first site stable:
- *   /announcements moved into /news, /compare folded into /programmes,
+ *   /announcements and /news moved to /status, /compare folded into /practice,
  *   /people and the imagery disclaimer folded into /about, and the old
  *   form thank-you folded into /apply (the enquiry composer is mailto now).
  */
 
 const nextConfig: NextConfig = {
-  pageExtensions: ["ts", "tsx", "md", "mdx"],
+  pageExtensions: ["ts", "tsx"],
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1920, 2048],
@@ -104,10 +102,4 @@ const nextConfig: NextConfig = {
   ],
 };
 
-const withMDX = createMDX({
-  // The news MDX files are prose: no remark/rehype plugins are needed,
-  // and none are added — the compile step stays build-time only.
-  options: {},
-});
-
-export default withMDX(nextConfig);
+export default nextConfig;

@@ -1,9 +1,11 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { OryxLogo } from "@/components/site/oryx-logo";
 import { SearchControl } from "@/components/site/search-dialog";
 import { MenuBehaviour } from "@/components/site/menu-behaviour";
 import { MenuLang } from "@/components/site/menu-lang";
-import { MenuClock } from "@/components/site/menu-clock";
 import { chrome, langPath, type Lang } from "@/lib/i18n";
 import { navLinks, footerNav, site } from "@/lib/site";
 import { navAf } from "@/lib/site-af";
@@ -16,13 +18,16 @@ import { navAf } from "@/lib/site-af";
  *
  * The menu is a native <details>-style checkbox disclosure: a
  * full-screen cream slideover, the primary links in the brand serif,
- * the language switch and the rest of the sitemap beneath, the office
- * line and a compact local time at the bottom. It opens, navigates and
- * closes with JavaScript off.
+ * the language switch and the rest of the sitemap beneath, and the office
+ * line at the bottom. It opens, navigates and closes with JavaScript off.
  */
 export function SiteHeader({ lang }: { lang: Lang }) {
   const t = chrome[lang];
   const af = lang === "af";
+  const pathname = usePathname();
+  const barePath = (pathname ?? "/").replace(/^\/(en|af)(?=\/|$)/, "") || "/";
+  const isCurrent = (href: string) => barePath === href;
+
   const links = af ? navAf.navLinks : navLinks;
   const sitemap = af ? navAf.footerNav : footerNav;
   const secondary = sitemap.filter(
@@ -51,6 +56,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
         <Link
           href={langPath(lang, "/")}
           aria-label={t.home}
+          aria-current={isCurrent("/") ? "page" : undefined}
           className="flex items-center shrink-0"
         >
           <span className="site-header__logo site-header__logo--brand">
@@ -80,6 +86,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
               <li key={l.href}>
                 <Link
                   href={langPath(lang, l.href)}
+                  aria-current={isCurrent(l.href) ? "page" : undefined}
                   className="nav-link"
                 >
                   {l.label}
@@ -113,7 +120,11 @@ export function SiteHeader({ lang }: { lang: Lang }) {
             <ul>
               {links.map((l, i) => (
                 <li key={l.href} style={{ "--i": i } as React.CSSProperties}>
-                  <Link href={langPath(lang, l.href)} data-menu-first={i === 0 ? "" : undefined}>
+                  <Link
+                    href={langPath(lang, l.href)}
+                    aria-current={isCurrent(l.href) ? "page" : undefined}
+                    data-menu-first={i === 0 ? "" : undefined}
+                  >
                     <span className="menu-link-text">{l.label}</span>
                     <span className="menu-arr" aria-hidden="true">
                       →
@@ -128,7 +139,12 @@ export function SiteHeader({ lang }: { lang: Lang }) {
             <ul>
               {secondary.map((l) => (
                 <li key={l.href}>
-                  <Link href={langPath(lang, l.href)}>{l.label}</Link>
+                  <Link
+                    href={langPath(lang, l.href)}
+                    aria-current={isCurrent(l.href) ? "page" : undefined}
+                  >
+                    {l.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -137,7 +153,6 @@ export function SiteHeader({ lang }: { lang: Lang }) {
           <MenuLang lang={lang} />
 
           <div className="menu-meta">
-            <MenuClock />
             <a href={`mailto:${site.email}`} className="menu-mail">
               {site.email}
             </a>

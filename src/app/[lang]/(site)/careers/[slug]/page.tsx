@@ -228,15 +228,15 @@ export default async function CareerRolePage({
       <section className="section" data-sc-act="flow">
         <div className="shell grid gap-px border border-rule bg-rule md:grid-cols-3" data-sc-in>
           <div className="bg-ivory p-7 md:p-9">
-            <p className="eyebrow eyebrow--ink">{t.advertisedLocation}</p>
+            <h2 className="font-serif text-[clamp(1.15rem,1.5vw,1.35rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.advertisedLocation}</h2>
             <p className="mt-4 text-[1.1rem] font-[600] text-ink">{recruitment.location}</p>
           </div>
-          <div className="bg-ink p-7 text-ivory md:p-9">
-            <p className="eyebrow eyebrow--ivory">{t.closing}</p>
-            <p className="mt-4 text-[1.1rem] font-[600] leading-snug">{deadline}</p>
+          <div className="bg-ivory p-7 text-ink md:p-9">
+            <h2 className="font-serif text-[clamp(1.15rem,1.5vw,1.35rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.closing}</h2>
+            <p className="mt-4 text-[1.1rem] font-[600] leading-snug text-maroon">{deadline}</p>
           </div>
           <div className="bg-ivory p-7 md:p-9">
-            <p className="eyebrow eyebrow--ink">{t.campaignSource}</p>
+            <h2 className="font-serif text-[clamp(1.15rem,1.5vw,1.35rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.campaignSource}</h2>
             <p className="mt-4 text-[1.1rem] font-[600] text-ink">{source}</p>
           </div>
         </div>
@@ -245,11 +245,11 @@ export default async function CareerRolePage({
       <section className="section" data-sc-act="flow">
         <div className="shell grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,.75fr)]">
           <div data-sc-in>
-            <p className="eyebrow eyebrow--ink">{t.overview}</p>
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.overview}</h2>
             <p className="mt-5 max-w-[64ch] text-[1.08rem] leading-relaxed text-soft">{careerRoleOverview(role, lang)}</p>
             {scope.length > 0 && (
               <div className="mt-8 max-w-[64ch] border-y border-rule py-6">
-                <p className="eyebrow eyebrow--ink">{t.scope}</p>
+                <h3 className="font-serif text-[clamp(1.2rem,1.6vw,1.45rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.scope}</h3>
                 <p className="mt-3 leading-relaxed text-soft">{t.scopeBody}</p>
                 <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                   {scope.map((item) => <li key={item} className="border-l-2 border-maroon pl-4 text-sm leading-relaxed text-soft">{item}</li>)}
@@ -259,7 +259,7 @@ export default async function CareerRolePage({
             {role.noticeType === "consolidated-campaign-notice" && <p className="mt-5 max-w-[64ch] border-l-2 border-maroon pl-5 leading-relaxed text-soft">{t.consolidatedNote}</p>}
           </div>
           <aside className="border-y border-rule py-7" data-sc-in>
-            <p className="eyebrow eyebrow--ink">{role.kind === "lead-instructor" ? t.sourceTitle : t.individualSourceTitle}</p>
+            <h2 className="font-serif text-[clamp(1.25rem,1.7vw,1.5rem)] leading-[1.15] tracking-[-0.02em] text-ink">{role.kind === "lead-instructor" ? t.sourceTitle : t.individualSourceTitle}</h2>
             <p className="mt-4 leading-relaxed text-soft">{role.kind === "lead-instructor" ? t.sourceBody : t.individualSourceBody}</p>
             <p className="mt-5 text-sm leading-relaxed text-soft">{t.statusNote}</p>
           </aside>
@@ -269,7 +269,7 @@ export default async function CareerRolePage({
       <section className="section" data-sc-act="flow">
         <div className="shell">
           <div className="panel max-w-[68ch] p-8 md:p-10" data-sc-in>
-            <p className="eyebrow eyebrow--ink">{t.applicationDetails}</p>
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.applicationDetails}</h2>
             <p className="mt-5 leading-relaxed text-soft">{t.applicationDetailsBody}</p>
           </div>
         </div>
@@ -292,9 +292,9 @@ export default async function CareerRolePage({
           </div>
 
           <aside data-sc-in>
-            <p className="eyebrow eyebrow--ink">{t.process}</p>
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.process}</h2>
             <ul className="mt-6 space-y-5 border-y border-rule py-6 leading-relaxed text-soft">
-              {t.processPoints.map((point) => <li key={point} className="flex gap-4"><span className="mt-[0.64rem] h-1.5 w-1.5 shrink-0 rounded-full bg-maroon" aria-hidden="true" />{point}</li>)}
+              {t.processPoints.map((point) => <li key={point} className="border-l border-rule pl-4">{point}</li>)}
             </ul>
             <Link href={A("/legal/privacy")} className="btn--quiet mt-7">{t.privacy} <span className="arr" aria-hidden="true">→</span></Link>
             <br />
