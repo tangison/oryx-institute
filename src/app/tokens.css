@@ -5,6 +5,11 @@
 :root {
   /* Grounds */
   --paper: #F4EEE4;
+  --paper-96: rgba(244, 238, 228, 0.96);
+  --paper-90: rgba(244, 238, 228, 0.9);
+  --paper-78: rgba(244, 238, 228, 0.78);
+  --paper-38: rgba(244, 238, 228, 0.38);
+  --paper-00: rgba(244, 238, 228, 0);
   --paper-2: #EDE5D6;
   --ink: #181713;
   --ivory: #FFF8EE;

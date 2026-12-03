@@ -120,9 +120,21 @@ export default async function PracticePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* The head, on cream: the proposition in type, stated plainly. */}
-      <section className="section-lg screen-intro" data-sc-act="flow">
-        <div className="shell">
+      {/* The head, over the workbench still life: the proposition in type, stated plainly. */}
+      <section className="section-lg screen-intro page-head--media" data-sc-act="scrub">
+        <div className="page-head__media" data-sc-parallax="0.18" aria-hidden="true">
+          <Image
+            src="/images/editorial/hero-practice-bench.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+            style={{ objectPosition: "76% 58%" }}
+          />
+        </div>
+        <div className="page-head__scrim" aria-hidden="true" />
+        <div className="shell" data-sc-in>
           <h1 className="h-display max-w-[14ch]">{t.heroLine}</h1>
           <p className="lede measure mt-6 text-soft">{t.heroSub}</p>
         </div>

@@ -2428,13 +2428,68 @@ html.sc-ready [data-sc-reveal].sc-revealed {
 }
 .page-head--screen .page-head__inner {
   width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.page-head--media {
+  background: var(--paper);
+}
+.page-head--media::before {
+  z-index: 2;
+}
+.page-head__media {
+  position: absolute;
+  inset: -6%;
+  z-index: 0;
+  pointer-events: none;
+}
+.page-head__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      var(--paper-96) 0%,
+      var(--paper-90) 40%,
+      var(--paper-38) 70%,
+      var(--paper-00) 100%
+    ),
+    linear-gradient(
+      180deg,
+      var(--paper-78) 0%,
+      var(--paper-00) 28%,
+      var(--paper-00) 76%,
+      var(--paper-90) 100%
+    );
+}
+@media (max-width: 63.99rem) {
+  .page-head__scrim {
+    background:
+      linear-gradient(
+        180deg,
+        var(--paper-78) 0%,
+        var(--paper-38) 38%,
+        var(--paper-90) 72%,
+        var(--paper-96) 100%
+      );
+  }
 }
 
 .screen-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   align-items: end;
   padding-top: calc(var(--header-clearance) + clamp(4rem, 9vh, 7rem));
   padding-bottom: clamp(3rem, 8vh, 6rem);
   border-bottom: 1px solid var(--rule);
+}
+.screen-intro > .shell {
+  position: relative;
+  z-index: 2;
 }
 
 .appointment-card {

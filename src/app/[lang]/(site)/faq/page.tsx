@@ -97,7 +97,11 @@ export default async function FaqPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      <PageHead title={t.headTitle}>
+      <PageHead
+        title={t.headTitle}
+        imageSrc="/images/editorial/hero-practice-bench.jpg"
+        imagePosition="74% 56%"
+      >
         <p>{t.headLede}</p>
       </PageHead>
 

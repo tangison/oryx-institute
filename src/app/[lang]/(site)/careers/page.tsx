@@ -111,7 +111,12 @@ export default async function CareersPage({
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <PageHead eyebrow={t.head.eyebrow} title={t.head.title}>
+      <PageHead
+        eyebrow={t.head.eyebrow}
+        title={t.head.title}
+        imageSrc="/images/editorial/hero-careers-study.jpg"
+        imagePosition="72% 52%"
+      >
         <p>{t.head.lede}</p>
       </PageHead>
 

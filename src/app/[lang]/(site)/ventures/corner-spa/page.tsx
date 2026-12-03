@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { CornerSpaInlineFrame } from "@/components/site/corner-spa-embed";
 import { RouteArrowIcon } from "@/components/site/glyphs";
@@ -166,10 +167,20 @@ export default async function CornerSpaPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* The hero: the venture's own sand, type only: the treatment
-          photographs stay on /ventures, and the counter below is this
-          page's image. */}
-      <section className="section screen-intro" data-sc-act="scrub">
+      {/* The hero: the venture's treatment still life behind the paper scrim. */}
+      <section className="section screen-intro page-head--media" data-sc-act="scrub">
+        <div className="page-head__media" data-sc-parallax="0.18" aria-hidden="true">
+          <Image
+            src="/images/kinfolk/texture/36-corner-spa-towel.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+            style={{ objectPosition: "72% 52%" }}
+          />
+        </div>
+        <div className="page-head__scrim" aria-hidden="true" />
         <div className="shell">
           <div data-sc-in>
             <p className="eyebrow eyebrow--ink">{t.eyebrow}</p>

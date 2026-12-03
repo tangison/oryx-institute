@@ -139,7 +139,11 @@ export default async function StatusPage({
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <PageHead title={t.head.title}>
+      <PageHead
+        title={t.head.title}
+        imageSrc="/images/editorial/hero-status-ledger.jpg"
+        imagePosition="74% 58%"
+      >
         <p>{t.head.lede}</p>
         <p className="mt-5 text-[0.85rem] font-[500] text-ink">
           {t.asAt}: <time dateTime={site.statusAsOf}>{statusDate}</time>

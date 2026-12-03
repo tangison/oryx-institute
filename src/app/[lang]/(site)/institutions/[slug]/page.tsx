@@ -79,7 +79,12 @@ export default async function InstitutionReferencePage({ params }: { params: Pro
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <PageHead eyebrow={t.eyebrow} title={institution.name}>
+      <PageHead
+        eyebrow={t.eyebrow}
+        title={institution.name}
+        imageSrc="/images/editorial/hero-namibia-horizon.jpg"
+        imagePosition="58% 48%"
+      >
         <p>{publicWork}</p>
       </PageHead>
       <div className="section pt-0" data-sc-act="flow">
