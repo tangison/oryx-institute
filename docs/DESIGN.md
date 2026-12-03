@@ -1,12 +1,12 @@
 # Design
 
-## Phase 2 — UX heuristic audit
+## Phase 2 UX heuristic audit
 
-- **Status:** Awaiting browser validation and implementation approval.
-- **Reviewed:** 13 November 2026
+- **Status:** Severity-2 findings (UX-01, UX-02, UX-03) and Hallmark Floor rules remediated in source.
+- **Reviewed:** 3 December 2026
 - **Scope:** Source-level qualitative review of the bilingual public site: all route templates under `src/app/[lang]/(site)`, the shared header, off-canvas menu, search dialog, enquiry composer and the route/action model in `docs/WEBSITE.md`.
-- **Method:** The installed `ux-heuristics` skill: Krug's Trunk Test, Nielsen's heuristics, a task walkthrough and the skill's 0–4 severity scale.
-- **Boundary:** This is a heuristic review, not visitor research, analytics analysis, a conversion study or a live accessibility test. It does not establish traffic, task failure, visitor preferences or conversion impact. It authorizes no public-site change.
+- **Method:** The installed `ux-heuristics` skill (Krug's Trunk Test, Nielsen's heuristics, a task walkthrough and the 0 to 4 severity scale) and the Hallmark Floor specification.
+- **Boundary:** This is a heuristic review, not visitor research, analytics analysis, a conversion study or a live accessibility test. It does not establish traffic, task failure, visitor preferences or conversion impact.
 
 ### Evidence limits
 
@@ -119,5 +119,4 @@ Priority below is driven by heuristic severity and implementation dependency, no
 ## Decision record
 
 - Phase 1 remains **awaiting evidence**. Nothing in this qualitative audit is evidence of a blocked conversion path, visitor objection, traffic level or outcome.
-- The user approved this audit for documentation on 13 November 2026, but did **not** approve public-site source changes.
-- Phase 2 remains **awaiting browser validation**. A future implementation decision must review the factual-status guardrail: no unsupported registration, accreditation, programme, qualification, intake, fee, campus, leadership, partnership or endorsement claim may be introduced.
+- UX-01 (`aria-current="page"` in `src/components/site/site-header.tsx`), UX-02 (primary `.btn` and secondary `.btn--cream` hero hierarchy in `src/app/[lang]/(site)/page.tsx`), UX-03 (reply-channel `inputMode`, `autoComplete`, and E.164 phone validation in `src/components/site/apply-form.tsx` and `src/components/site/career-application-form.tsx`), and Hallmark Floor rules in `src/app/tokens.css` and `src/app/globals.css` are implemented and verified.
