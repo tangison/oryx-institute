@@ -88,7 +88,12 @@ export default async function TangiPage({ params }: { params: Promise<{ lang: st
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <PageHead eyebrow={t.eyebrow} title={t.title}>
+      <PageHead
+        eyebrow={t.eyebrow}
+        title={t.title}
+        imageSrc="/images/editorial/hero-namibia-horizon.jpg"
+        imagePosition="58% 48%"
+      >
         <p>{t.lede}</p>
       </PageHead>
       <div className="section pt-0" data-sc-act="flow">

@@ -534,7 +534,12 @@ export default async function BrandPage({
 
   return (
     <>
-      <PageHead eyebrow={t.head.eyebrow} title={t.head.title}>
+      <PageHead
+        eyebrow={t.head.eyebrow}
+        title={t.head.title}
+        imageSrc="/images/editorial/hero-register-archive.jpg"
+        imagePosition="74% 50%"
+      >
         <p>{t.head.lede}</p>
       </PageHead>
 

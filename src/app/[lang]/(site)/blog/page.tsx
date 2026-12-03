@@ -74,7 +74,11 @@ export default async function BlogIndexPage({
 
   return (
     <>
-      <PageHead title={t.head.title}>
+      <PageHead
+        title={t.head.title}
+        imageSrc="/images/editorial/hero-status-ledger.jpg"
+        imagePosition="74% 58%"
+      >
         <p>{t.head.lede}</p>
       </PageHead>
 

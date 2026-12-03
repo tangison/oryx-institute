@@ -120,7 +120,11 @@ export default async function RegisterPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <PageHead title={t.head.title}>
+      <PageHead
+        title={t.head.title}
+        imageSrc="/images/editorial/hero-register-archive.jpg"
+        imagePosition="74% 50%"
+      >
         <p>{t.head.lede}</p>
       </PageHead>
 
