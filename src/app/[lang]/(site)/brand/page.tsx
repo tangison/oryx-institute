@@ -63,7 +63,7 @@ const copy = {
     specimensEyebrow: "Specimens",
     specimensBody:
       "The objects the identity is built from, one per plate, on cream and terracotta. Replaced with real Namibian objects as they are collected.",
-    shieldCaption: "Specimen · the shield",
+    shieldCaption: "Specimen, the shield",
     specimenWord: "Specimen",
     voiceEyebrow: "The voice, with a bar",
     approvedEyebrow: "Approved lines",
@@ -125,7 +125,7 @@ const copy = {
     specimensEyebrow: "Specimens",
     specimensBody:
       "The objects the identity is built from, one per plate, on cream and terracotta. Replaced with real Namibian objects as they are collected.",
-    shieldCaption: "Specimen · the shield",
+    shieldCaption: "Specimen, the shield",
     specimenWord: "Specimen",
     voiceEyebrow: "The voice, with a bar",
     approvedEyebrow: "Approved lines",
@@ -459,16 +459,16 @@ function OverlayMark({ piece }: { piece: (typeof kitPieces)[number] }) {
           }}
         />
         <p
-          className="absolute text-[0.36rem] leading-[1.4] tracking-[0.08em]"
-          style={{ left: "9%", right: "9%", bottom: "8%", color: "#181713B3" }}
+          className="absolute text-[0.36rem] leading-[1.4]"
+          style={{ left: "9%", right: "9%", bottom: "8%", color: "var(--muted)" }}
         >
-          Email: {site.email}, Call or WhatsApp: {site.phoneDisplay} · {site.webAddress}
+          Email: {site.email}, Call or WhatsApp: {site.phoneDisplay}, {site.webAddress}
         </p>
         <p
-          className="absolute text-[0.28rem] leading-[1.4] tracking-[0.04em]"
-          style={{ left: "9%", right: "9%", bottom: "4.6%", color: "#18171399" }}
+          className="absolute text-[0.28rem] leading-[1.4]"
+          style={{ left: "9%", right: "9%", bottom: "4.6%", color: "var(--muted)" }}
         >
-          {site.legalLine} · {site.copyright}
+          {site.legalLine}, {site.copyright}
         </p>
       </div>
     );
@@ -584,7 +584,7 @@ export default async function BrandPage({
                 <span className="dl-name">{d.name}</span>
                 <span className="dl-note">{d.note}</span>
                 <span className="meta">
-                  {d.format} · {t.download}
+                  {d.format}, {t.download}
                 </span>
               </a>
             ))}
@@ -807,7 +807,7 @@ export default async function BrandPage({
               quality={62}
             />
             <p className="caption">
-              {t.specimenWord} · {af ? s.caption.af : s.caption.en}
+              {t.specimenWord}, {af ? s.caption.af : s.caption.en}
             </p>
           </div>
         ))}
@@ -835,7 +835,7 @@ export default async function BrandPage({
               <ul className="mt-5 grid max-w-3xl gap-3 text-[0.95rem] leading-relaxed text-soft">
                 {lines.map((l) => (
                   <li key={l.line}>
-                    &ldquo;{l.line}&rdquo; · {l.source}
+                    &ldquo;{l.line}&rdquo;, {l.source}
                   </li>
                 ))}
               </ul>

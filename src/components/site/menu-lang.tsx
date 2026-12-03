@@ -22,9 +22,6 @@ export function MenuLang({ lang }: { lang: Lang }) {
         className="menu-lang-link"
       >
         {tSwap}
-        <span className="menu-arr" aria-hidden="true">
-          →
-        </span>
       </Link>
     </div>
   );

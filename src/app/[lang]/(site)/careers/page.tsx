@@ -131,7 +131,7 @@ export default async function CareersPage({
               <h2 className="font-serif text-[clamp(1.25rem,1.7vw,1.5rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.enquiries}</h2>
               <p className="mt-5 leading-relaxed text-soft">{t.enquiriesBody}</p>
               <Link href={A("/apply")} className="btn--quiet mt-7">
-                {t.officeAction} <span className="arr" aria-hidden="true">→</span>
+                {t.officeAction}
               </Link>
             </div>
           </div>
@@ -144,7 +144,7 @@ export default async function CareersPage({
             <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.institute}</h2>
             <p className="mt-5 max-w-[68ch] leading-relaxed text-soft">{t.instituteBody}</p>
             <Link href={A("/status")} className="btn--quiet mt-7">
-              {t.instituteAction} <span className="arr" aria-hidden="true">→</span>
+              {t.instituteAction}
             </Link>
           </aside>
         </div>

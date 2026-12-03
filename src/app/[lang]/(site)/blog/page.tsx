@@ -91,7 +91,7 @@ export default async function BlogIndexPage({
                     hrefLang={translated && af ? "af" : "en"}
                   >
                     <p className="eyebrow eyebrow--ink mt-8 tnum">
-                      {af ? post.dateHumanAf : post.dateHuman} · Blog
+                      {af ? post.dateHumanAf : post.dateHuman}, Blog
                     </p>
                     <h2 className="h-sub mt-3 max-w-[30ch]">
                       {af ? post.titleAf : post.title}
@@ -100,7 +100,7 @@ export default async function BlogIndexPage({
                       {af ? post.descriptionAf : post.description}
                     </p>
                     <p className="mt-4 inline-flex items-center gap-2 text-[0.9rem] font-medium text-ink">
-                      {translated ? t.read : t.readEnglish} <span className="arr" aria-hidden="true">→</span>
+                      {translated ? t.read : t.readEnglish}
                     </p>
                   </Link>
                 </div>

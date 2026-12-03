@@ -101,7 +101,7 @@ export default async function ThanksPage({ params }: { params: Promise<{ lang: s
           <aside className="border-y border-[var(--ink)] py-10 text-center" data-sc-in>
             <h2 className="font-serif text-[clamp(1.25rem,1.7vw,1.5rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.verseLabel}</h2>
             <blockquote className="mx-auto mt-5 max-w-[26ch] pb-1 font-[family-name:var(--font-display)] text-[clamp(2rem,4vw,4.15rem)] leading-[1.12] tracking-[-0.045em]">“{t.verse}”</blockquote>
-            <p className="mt-5 text-sm tracking-[0.08em] text-[var(--muted)]">{t.reference}</p>
+            <p className="mt-5 text-sm text-[var(--muted)]">{t.reference}</p>
           </aside>
 
           <section className="grid gap-8 py-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16" data-sc-in>
@@ -109,8 +109,8 @@ export default async function ThanksPage({ params }: { params: Promise<{ lang: s
             <div>
               <p className="lede">{t.closing}</p>
               <div className="mt-7 flex flex-wrap gap-x-7 gap-y-4">
-                <Link href={A("/status")} className="link-type">{t.status} <span aria-hidden="true">→</span></Link>
-                <Link href={A("/institutions")} className="link-type">{t.references} <span aria-hidden="true">→</span></Link>
+                <Link href={A("/status")} className="link-type">{t.status}</Link>
+                <Link href={A("/institutions")} className="link-type">{t.references}</Link>
               </div>
             </div>
           </section>

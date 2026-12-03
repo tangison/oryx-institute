@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/site/page-head";
-import { RouteArrowIcon } from "@/components/site/glyphs";
 import { langFromParams } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { schemaIds, site } from "@/lib/site";
@@ -142,7 +141,7 @@ export default async function StatusPage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PageHead title={t.head.title}>
         <p>{t.head.lede}</p>
-        <p className="mt-5 text-[0.78rem] font-[600] uppercase tracking-[0.12em] text-ink">
+        <p className="mt-5 text-[0.85rem] font-[500] text-ink">
           {t.asAt}: <time dateTime={site.statusAsOf}>{statusDate}</time>
         </p>
       </PageHead>
@@ -172,10 +171,10 @@ export default async function StatusPage({
               target="_blank"
               rel="noopener noreferrer"
             >
-              <p className="text-[0.72rem] font-[600] uppercase tracking-[0.15em] text-maroon">{t.nta.label}</p>
+              <p className="text-[0.85rem] font-[600] text-maroon">{t.nta.label}</p>
               <p className="mt-5 max-w-[36ch] leading-relaxed text-soft">{t.nta.body}</p>
-              <span className="mt-8 inline-flex items-center gap-3 text-[0.78rem] font-[600] uppercase tracking-[0.12em]">
-                {t.nta.action} <RouteArrowIcon className="h-4 w-4" />
+              <span className="mt-8 inline-flex items-center gap-3 text-[0.85rem] font-[500] underline">
+                {t.nta.action}
               </span>
             </a>
             <a
@@ -184,10 +183,10 @@ export default async function StatusPage({
               target="_blank"
               rel="noopener noreferrer"
             >
-              <p className="text-[0.72rem] font-[600] uppercase tracking-[0.15em] text-maroon">{t.nqa.label}</p>
+              <p className="text-[0.85rem] font-[600] text-maroon">{t.nqa.label}</p>
               <p className="mt-5 max-w-[36ch] leading-relaxed text-soft">{t.nqa.body}</p>
-              <span className="mt-8 inline-flex items-center gap-3 text-[0.78rem] font-[600] uppercase tracking-[0.12em]">
-                {t.nqa.action} <RouteArrowIcon className="h-4 w-4" />
+              <span className="mt-8 inline-flex items-center gap-3 text-[0.85rem] font-[500] underline">
+                {t.nqa.action}
               </span>
             </a>
           </div>
@@ -208,13 +207,13 @@ export default async function StatusPage({
                 href={site.tangisonUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-7 inline-flex items-center gap-3 text-[0.78rem] font-[600] uppercase tracking-[0.12em] text-ink"
+                className="mt-7 inline-flex items-center gap-3 text-[0.85rem] font-[500] text-ink underline"
               >
-                {t.tangisonAction} <RouteArrowIcon className="h-4 w-4" />
+                {t.tangisonAction}
               </a>
             </div>
           </div>
-          <div className="flex flex-wrap gap-x-7 gap-y-4 text-[0.82rem] font-[600] uppercase tracking-[0.12em]" data-sc-in>
+          <div className="flex flex-wrap gap-x-7 gap-y-4 text-[0.875rem] font-[500]" data-sc-in>
             <Link href={A("/register")} className="link-type">{t.register}</Link>
             <Link href={A("/contact")} className="link-type">{t.contact}</Link>
           </div>

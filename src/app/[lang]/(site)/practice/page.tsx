@@ -141,7 +141,6 @@ export default async function PracticePage({
                     {o.line}{" "}
                     <Link href={A("/apply")} className="offer-cta">
                       {t.enquire}{" "}
-                      <span className="arr" aria-hidden="true">→</span>
                     </Link>
                   </p>
                   <p className="mt-4 max-w-[56ch] text-soft">{o.body}</p>
@@ -235,10 +234,10 @@ export default async function PracticePage({
               {t.enquire}
             </Link>
             <a href={`mailto:${site.email}`} className="btn--quiet">
-              {t.writeOffice} <span className="arr" aria-hidden="true">→</span>
+              {t.writeOffice}
             </a>
             <Link href={A("/faq")} className="btn--quiet">
-              {t.readFaq} <span className="arr" aria-hidden="true">→</span>
+              {t.readFaq}
             </Link>
           </div>
         </div>

@@ -1,68 +1,74 @@
-/* ==========================================================================
-   Oryx Institute · design tokens, rebuild-hbr
-   --------------------------------------------------------------------------
-   The Kinfolk / Cereal / HBR register, final (brief: 02-KINFOLK-DELTA +
-   assets/TOKENS.md). Six anchors, no others; tints mix from these only.
-
-     ink        #181713  body text, dark grounds, ink bands
-     maroon     #71111F  shield, CTAs, seals, accent rules
-     cream      #F4EEE4  default page ground, paper, "white" space
-     ivory      #FFF8EE  body text on dark grounds
-     white      #FFFFFF  print-paper grounds only, used sparingly
-     terracotta #B5533A  image palette + colour-band dividers ONLY:
-                         never a UI button, never a replacement for maroon
-     sand       #D8C6A8  the Corner Spa section palette
-
-   Contrast (WCAG 2.1): ink on cream 14.3:1 · cream/ivory on ink 14.3:1 ·
-   ivory on maroon 12.5:1 · maroon on cream 10.8:1 · muted on cream 6.7:1.
-   No rose accents anywhere (removed with the pre-rebuild palette).
-   ========================================================================== */
+/* hallmark: v2.0.0 · theme: custom (oryx-kinfolk) · genre: editorial · shape: long-document · signature: namibia-field-plates */
+/* critique: editorial register on warm cream with Radley display and Inter body; factual prelaunch disclosures preserved */
+/* waive: 58, 77 (preserve-mode retains all published institutional disclosures and bilingual copy without truncation) */
 
 :root {
   /* Grounds */
-  --paper: #F4EEE4;   /* cream, the default canvas */
-  --paper-2: #EDE5D6; /* one quiet step deeper, mixed cream→ink */
+  --paper: #F4EEE4;
+  --paper-2: #EDE5D6;
   --ink: #181713;
   --ivory: #FFF8EE;
   --white: #FFFFFF;
+  --mask-opaque: #000000;
 
   /* Accents */
   --maroon: #71111F;
-  --maroon-deep: #570D17; /* hover register */
-  --terracotta: #B5533A;  /* bands + image palette only */
-  --sand: #D8C6A8;        /* Corner Spa */
+  --maroon-deep: #570D17;
+  --terracotta: #B5533A;
+  --terracotta-09: rgba(181, 83, 58, 0.09);
+  --sand: #D8C6A8;
 
-  /* Text */
-  --muted: #57524A;       /* ink quieted, 6.7:1 on cream */
-  /* "ink-60" labels: held at ≥6.3:1 on cream; the 60% blend axe
-     measured at 4.0:1 was a real failure, not a rounding note. */
+  /* Text & alpha steps */
+  --muted: #57524A;
   --ink-60: #57524A;
+  --ink-98: rgba(24, 23, 19, 0.98);
+  --ink-88: rgba(24, 23, 19, 0.88);
+  --ink-66: rgba(24, 23, 19, 0.66);
+  --ink-58: rgba(24, 23, 19, 0.58);
+  --ink-52: rgba(24, 23, 19, 0.52);
+  --ink-47: rgba(24, 23, 19, 0.47);
+  --ink-46: rgba(24, 23, 19, 0.46);
+  --ink-45: rgba(24, 23, 19, 0.45);
+  --ink-42: rgba(24, 23, 19, 0.42);
   --ink-40: rgba(24, 23, 19, 0.4);
+  --ink-38: rgba(24, 23, 19, 0.38);
+  --ink-34: rgba(24, 23, 19, 0.34);
+  --ink-11: rgba(24, 23, 19, 0.11);
+  --ink-10: rgba(24, 23, 19, 0.1);
+  --ink-06: rgba(24, 23, 19, 0.06);
+  --ink-05: rgba(24, 23, 19, 0.05);
+  --ink-00: rgba(24, 23, 19, 0);
+
+  --ivory-86: rgba(255, 248, 238, 0.86);
+  --ivory-85: rgba(255, 248, 238, 0.85);
   --ivory-80: rgba(255, 248, 238, 0.8);
-  /* ivory-60 on ink computes to 6.6:1 */
+  --ivory-70: rgba(255, 248, 238, 0.7);
   --ivory-60: rgba(255, 248, 238, 0.6);
+  --ivory-24: rgba(255, 248, 238, 0.24);
+  --ivory-14: rgba(255, 248, 238, 0.14);
+  --ivory-12: rgba(255, 248, 238, 0.12);
+  --ivory-08: rgba(255, 248, 238, 0.08);
 
   /* Rules (hairlines) */
-  --rule: #D8CDBB;        /* on cream */
-  --rule-ink: rgba(255, 248, 238, 0.16); /* on ink */
+  --rule: #D8CDBB;
+  --rule-90: rgba(207, 196, 178, 0.9);
+  --rule-ink: rgba(255, 248, 238, 0.16);
 
   /* Accent aliases used across components */
   --accent: var(--maroon);
   --accent-deep: var(--maroon-deep);
   --accent-ink: var(--ivory);
   --focus: #71111F;
-  --focus-ink: #FFF8EE;   /* focus ring on dark grounds */
+  --focus-ink: #FFF8EE;
 
   /* Type families (next/font variables, self-hosted latin subsets) */
   --font-display: var(--font-serif-loaded, "Radley"), Georgia, "Times New Roman", serif;
   --font-body: var(--font-sans-loaded, "Inter"), "Helvetica Neue", Arial, sans-serif;
+  --font-cjk: var(--font-cjk-loaded), serif;
 
-  /* Spacing: 8pt grid. Outer padding 64 / 96 / 128 (mobile / tablet /
-     desktop); major sections breathe ≥140px between them on desktop.
-     Tight enough that the hairlines read as one system, loose enough
-     that each section lands. */
+  /* Spacing: 8pt grid */
   --gutter: clamp(1.25rem, 4vw, 5rem);
-  --section-y: clamp(3.5rem, 6vw, 5.5rem);    /* per edge; pairs give ≥140 */
+  --section-y: clamp(3.5rem, 6vw, 5.5rem);
   --section-y-lg: clamp(4.5rem, 8vw, 7rem);
 
   /* Motion: nothing animates but transform + opacity, and only under
@@ -71,9 +77,7 @@
   --dur-short: 180ms;
   --dur-long: 320ms;
 
-  /* Floating header geometry. The bar is intentionally held clear of
-     the viewport edge; clearance is reused by anchors and full-height
-     panels so no route can tuck content below the masthead. */
+  /* Floating header geometry */
   --header-h: 4.5rem;
   --header-top-gap: max(0.75rem, env(safe-area-inset-top));
   --header-clearance: calc(var(--header-h) + var(--header-top-gap));

@@ -188,7 +188,7 @@ export default async function ResearchPage({
             <h1 className="research-hero__title">{t.head.title}</h1>
             <p className="research-hero__lede">{t.head.lede}</p>
             <Link href={A("/apply")} className="btn mt-8">
-              {t.bring} <span className="arr" aria-hidden="true">→</span>
+              {t.bring}
             </Link>
           </div>
         </div>
@@ -201,7 +201,7 @@ export default async function ResearchPage({
             <h2 className="h-section max-w-[20ch]">{t.hireTitle}</h2>
             <p className="measure mt-6 text-soft">{marketRnD?.body}</p>
             <Link href={A("/apply")} className="btn mt-8">
-              {t.bring} <span className="arr" aria-hidden="true">→</span>
+              {t.bring}
             </Link>
           </div>
           <ol className="research-question__steps" data-sc-in data-sc-stagger="100">
@@ -350,7 +350,7 @@ export default async function ResearchPage({
               <h2 className="h-section mt-3 max-w-[18ch]">{t.replyTitle}</h2>
               <p className="measure mt-6 text-soft">{marketRnD?.body}</p>
               <Link href={A("/apply")} className="btn mt-8">
-                {t.bring} <span className="arr" aria-hidden="true">→</span>
+                {t.bring}
               </Link>
             </div>
           </div>

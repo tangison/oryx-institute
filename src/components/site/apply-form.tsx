@@ -46,7 +46,7 @@ const labels = {
         </a>
       </>
     ),
-    subject: (name: string, discipline: string) => `Enquiry: ${name} · ${discipline}`,
+    subject: (name: string, discipline: string) => `Enquiry: ${name}, ${discipline}`,
     body: (
       name: string,
       contact: string,
@@ -101,7 +101,7 @@ const labels = {
         </a>
       </>
     ),
-    subject: (name: string, discipline: string) => `Navraag: ${name} · ${discipline}`,
+    subject: (name: string, discipline: string) => `Navraag: ${name}, ${discipline}`,
     body: (
       name: string,
       contact: string,
