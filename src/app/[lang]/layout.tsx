@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
+import { fontClassNames } from "@/app/layout";
 import { LANGS, langFromParams, type Lang } from "@/lib/i18n";
 
 /**
- * The locale segment. It validates the language and renders nothing
- * itself: the chrome lives one level down in the (site) group, so the
- * error boundaries beside this file render without a MENU button, per
- * the brief: error pages carry the wordmark and one line of footer,
- * nothing else.
+ * The locale segment. It validates the language and renders the document
+ * root with the static [lang] route param, while the site chrome lives one
+ * level down in the (site) group so error boundaries beside this file
+ * render without a MENU button.
  */
 export const dynamicParams = false;
 
@@ -23,5 +23,13 @@ export default async function LangLayout({
 }>) {
   const lang = langFromParams(await params);
   if (!LANGS.includes(lang as Lang)) notFound();
-  return children;
+  const htmlLang = lang === "af" ? "af-NA" : "en";
+
+  return (
+    <html lang={htmlLang} className={fontClassNames}>
+      <body className="bg-paper text-ink min-h-screen flex flex-col">
+        {children}
+      </body>
+    </html>
+  );
 }

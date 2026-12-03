@@ -70,7 +70,7 @@ export const site = {
    * enrolment route or approval, and this wording does not assert property
    * control, premises approval or a completed takeover. */
   plannedCampus:
-    "Oryx identifies the Untag Guest House location recorded by the Visit Namibia directory. The directory places it in Omatando Village on the Okatana–Onamutyi Road in Oshana. Oryx treats it as a planned future hospitality-focused site. The site is not open. Hospitality, tour guiding, safety and administration are possible future areas only. Oryx does not currently offer courses, enrolment, qualifications or accredited programmes there.",
+    "Oryx identifies the Untag Guest House location recorded by the Visit Namibia directory. The directory places it in Omatando Village on the Okatana-Onamutyi Road in Oshana. Oryx treats it as a planned future hospitality-focused site. The site is not open. Hospitality, tour guiding, safety and administration are possible future areas only. Oryx does not currently offer courses, enrolment, qualifications or accredited programmes there.",
   /** The directory names a guesthouse telephone. It is not an Oryx contact,
    * booking route, ownership statement or confirmation of current operation. */
   plannedCampusDirectoryPhone: "+264 81 351 8982",
@@ -216,7 +216,7 @@ export const offers = [
     name: "Owner's Desk",
     tag: "Practice",
     line: "One-on-one business counselling. The outcome is written down.",
-    cta: { label: "Enquire with the Oryx office", href: "/apply" },
+    cta: { label: "Enquire", href: "/apply" },
     body: "Business counselling for Namibian owners at moments that need a clear decision: starting, registering, hiring, pricing, pivoting or closing cleanly. Scope is agreed through the Oryx office, and the outcome is written down.",
   },
   {
@@ -224,7 +224,7 @@ export const offers = [
     name: "Market R&D",
     tag: "Research",
     line: "Feasibility, sizing, competitor reads and route-to-market work, gathered on Namibian ground.",
-    cta: { label: "Enquire with the Oryx office", href: "/apply" },
+    cta: { label: "Enquire", href: "/apply" },
     body: "Feasibility studies, market sizing, competitor research and route-to-market work for Namibian contexts. The Oryx office confirms the scope for each engagement.",
   },
 ] as const;
@@ -266,42 +266,6 @@ export const ventures = {
   futureLine:
     "The next venture is not named yet. When one opens, the opening enters the register with its date.",
 } as const;
-
-/**
- * The four disciplines of a polytechnic education, framed from the
- * institute's approved language. No programme names, dates or fees are
- * invented: each card routes to enquiry.
- */
-export const disciplines = [
-  {
-    id: "science",
-    glyph: "SCI",
-    name: "Science",
-    summary:
-      "Observation, evidence and disciplined thought in a polytechnic education.",
-  },
-  {
-    id: "engineering",
-    glyph: "ENG",
-    name: "Engineering",
-    summary:
-      "Designing and making work that is measured and finished to standard.",
-  },
-  {
-    id: "technology",
-    glyph: "TECH",
-    name: "Technology",
-    summary:
-      "Understanding modern tools well enough to use, examine and improve them.",
-  },
-  {
-    id: "applied",
-    glyph: "SOLVE",
-    name: "Applied problem-solving",
-    summary:
-      "Using knowledge and tools to solve a defined practical problem.",
-  },
-] as const;
 
 /** Approved lines used across the site, verbatim from the brand assets
  * and the copywriting rules. */

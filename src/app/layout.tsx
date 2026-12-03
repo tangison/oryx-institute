@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { headers } from "next/headers";
 import localFont from "next/font/local";
 import "./globals.css";
 
@@ -8,7 +7,7 @@ import "./globals.css";
  * body and interface text. A two-glyph Noto Serif SC subset supports the
  * approved 理工 visual mark; it does not add a Chinese-language route.
  */
-const serif = localFont({
+export const serif = localFont({
   variable: "--font-serif-loaded",
   src: [
     { path: "../fonts/radley-latin-400-normal.woff2", weight: "400", style: "normal" },
@@ -18,7 +17,7 @@ const serif = localFont({
   preload: true,
 });
 
-const sans = localFont({
+export const sans = localFont({
   variable: "--font-sans-loaded",
   src: [
     { path: "../fonts/inter-latin-400-normal.woff2", weight: "400", style: "normal" },
@@ -28,12 +27,14 @@ const sans = localFont({
   preload: true,
 });
 
-const cjkMark = localFont({
+export const cjkMark = localFont({
   variable: "--font-cjk-loaded",
   src: [{ path: "../fonts/noto-serif-sc-li-gong.woff2", weight: "400", style: "normal" }],
   display: "swap",
   preload: true,
 });
+
+export const fontClassNames = `${serif.variable} ${sans.variable} ${cjkMark.variable}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.oryxinstitute.org"),
@@ -61,25 +62,10 @@ export const viewport: Viewport = {
   themeColor: "#F4EEE4",
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  /* The locale proxy places the validated route locale on the internal
-     request. Rendering it here keeps the server HTML truthful for
-     crawlers, assistive technology and visitors without JavaScript. */
-  const requestHeaders = await headers();
-  const lang = requestHeaders.get("x-oryx-lang") === "af" ? "af-NA" : "en";
-
-  return (
-    <html
-      lang={lang}
-      className={`${serif.variable} ${sans.variable} ${cjkMark.variable}`}
-    >
-      <body className="bg-paper text-ink min-h-screen flex flex-col">
-        {children}
-      </body>
-    </html>
-  );
+  return children;
 }

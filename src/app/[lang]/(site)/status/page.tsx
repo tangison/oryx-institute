@@ -150,14 +150,14 @@ export default async function StatusPage({
       <section className="section" data-sc-act="flow">
         <div className="shell grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(18rem,.72fr)]">
           <div className="panel p-8 md:p-12" data-sc-in>
-            <p className="eyebrow eyebrow--ink">{t.current}</p>
-            <p className="mt-5 max-w-[46ch] font-[var(--font-display)] text-[clamp(1.65rem,3vw,2.8rem)] leading-[1.08] text-ink">
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.current}</h2>
+            <p className="mt-5 max-w-[46ch] font-[var(--font-display)] text-[clamp(1.65rem,3vw,2.8rem)] leading-[1.14] text-ink">
               {t.currentBody}
             </p>
           </div>
-          <div className="bg-ink p-8 text-ivory md:p-12" data-sc-in>
-            <p className="eyebrow eyebrow--ivory">{t.noClaim}</p>
-            <p className="mt-5 max-w-[35ch] leading-relaxed text-[var(--ivory-80)]">{t.noClaimBody}</p>
+          <div className="panel p-8 text-ink md:p-12" data-sc-in>
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.noClaim}</h2>
+            <p className="mt-5 max-w-[35ch] leading-relaxed text-soft">{t.noClaimBody}</p>
           </div>
         </div>
       </section>
@@ -198,7 +198,7 @@ export default async function StatusPage({
       <section className="section" data-sc-act="flow">
         <div className="shell grid gap-8 lg:grid-cols-[minmax(0,.82fr)_minmax(0,1.18fr)] lg:items-end">
           <div data-sc-in>
-            <p className="eyebrow eyebrow--ink">{t.collaboration}</p>
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.collaboration}</h2>
             <div className="mt-6 border-y border-rule py-8">
               <p className="text-[clamp(1.35rem,3vw,2.1rem)] font-[600] tracking-[-0.035em] text-ink">
                 Tangison Technologies

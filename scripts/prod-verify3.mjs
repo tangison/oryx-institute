@@ -1,5 +1,9 @@
 /* AF route + motion layer on production. */
+import os from "node:os";
+import path from "node:path";
 import { chromium } from "playwright";
+
+const OUT = process.env.OUT_DIR || path.join(os.tmpdir(), "oryx-audit");
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
@@ -15,7 +19,7 @@ const af = await page.evaluate(() => ({
   barWords: document.querySelector("header")?.innerText?.replace(/\s+/g, " ").slice(0, 120),
 }));
 console.log("AF:", JSON.stringify(af, null, 1));
-await page.screenshot({ path: "/home/z/oryx-audit/prod-home-af.png" });
+await page.screenshot({ path: path.join(OUT, "prod-home-af.png") });
 
 /* motion layer on EN home */
 await page.goto("https://www.oryxinstitute.org", { waitUntil: "networkidle", timeout: 45000 });

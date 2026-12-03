@@ -251,7 +251,6 @@ export default async function ResearchPage({
       </section>
 
       <ResearchFolio
-        eyebrow={t.publicationEyebrow}
         title={t.publicationTitle}
         body={t.publicationBody}
         alt={t.heroFolioAlt}
@@ -289,7 +288,7 @@ export default async function ResearchPage({
                 data-sc-in
               >
                 <div>
-                  <p className="eyebrow">{a.no}</p>
+                  <p className="meta font-medium text-maroon">{a.no}</p>
                   <p className="meta mt-3">{a.date}</p>
                   <a
                     href="mailto:info@oryxinstitute.org?subject=Research%20note%20correction"

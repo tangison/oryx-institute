@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ApplyBody } from "@/components/site/apply-body";
-import { site } from "@/lib/site";
 import { langFromParams } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
@@ -24,7 +23,6 @@ const copy = {
       ogDescription:
         "Kontak Oryx oor besigheidsadvies, marknavorsing of die huidige posisie oor toekomstige leer.",
     },
-    enLedger: { paras: [] as string[] },
   },
 } as const;
 

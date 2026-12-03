@@ -1,5 +1,9 @@
 /* Corrected checks: label-based menu trigger + settled lazy images. */
+import os from "node:os";
+import path from "node:path";
 import { chromium } from "playwright";
+
+const OUT = process.env.OUT_DIR || path.join(os.tmpdir(), "oryx-audit");
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
@@ -31,7 +35,7 @@ console.log("menu open:", JSON.stringify({ checked: open.checked, panelVisible: 
 console.log("afrikaans in menu:", /afrikaans/i.test(open.bodyText));
 console.log("windhoek in menu:", /windhoek/i.test(open.bodyText));
 console.log("lang note:", /both languages/i.test(open.bodyText));
-await page.screenshot({ path: "/home/z/oryx-audit/prod-menu-open.png" });
+await page.screenshot({ path: path.join(OUT, "prod-menu-open.png") });
 
 /* 3. close via Escape / close label */
 await page.click("label.menu-summary").catch(() => {});
@@ -67,7 +71,7 @@ await page.click(".search-trigger");
 await page.waitForTimeout(600);
 const searchOpen = await page.evaluate(() => !!document.querySelector("dialog[open], [role='dialog']:not([hidden])"));
 console.log("search dialog opens:", searchOpen);
-await page.screenshot({ path: "/home/z/oryx-audit/prod-search-open.png" });
+await page.screenshot({ path: path.join(OUT, "prod-search-open.png") });
 
 console.log("console errors:", errors.length, errors.slice(0, 3));
 await browser.close();

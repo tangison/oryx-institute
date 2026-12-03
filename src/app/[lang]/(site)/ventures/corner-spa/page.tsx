@@ -66,7 +66,7 @@ const copy = {
     statusBody:
       "Booking and service details stay on the spa's own site. Oryx does not publish a public street address or an opening date for the spa.",
     readRegister: "Read the register",
-    writeOffice: "Write to the office",
+    writeOffice: "Enquire",
   },
   af: {
     meta: {
@@ -114,8 +114,7 @@ const copy = {
     statusBody:
       "Besprekings- en diensbesonderhede bly op die spa se eie webwerf. Oryx publiseer nie 'n openbare straatadres of 'n openingsdatum vir die spa nie.",
     readRegister: "Lees die register",
-    writeOffice: "Skryf aan die kantoor",
-    enLedger: { paras: [] as string[] },
+    writeOffice: "Doen navraag",
   },
 } as const;
 
@@ -191,7 +190,7 @@ export default async function CornerSpaPage({
         />
         <div className="shell relative">
           <div className="hair-t pt-14" data-sc-reveal>
-            <p className="eyebrow eyebrow--ink">{t.withEyebrow}</p>
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.withEyebrow}</h2>
             <p className="lede measure mt-6">{t.withLede}</p>
           </div>
           <p className="measure mt-6 text-soft" data-sc-in>
@@ -205,12 +204,12 @@ export default async function CornerSpaPage({
       <section className="section" data-sc-act="flow">
         <div className="shell">
           <div className="hair-t pt-14" data-sc-reveal>
-            <p className="eyebrow eyebrow--ink">{t.shapeEyebrow}</p>
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.shapeEyebrow}</h2>
           </div>
           <div className="mt-4" data-sc-in>
             {t.rows.map((r) => (
               <div className="ledger-row--flat hair-t" key={r.term}>
-                <h2 className="h-sub mt-8">{r.term}</h2>
+                <h3 className="h-sub mt-8">{r.term}</h3>
                 <p className="measure mt-4 text-soft">{r.body}</p>
               </div>
             ))}
@@ -251,7 +250,7 @@ export default async function CornerSpaPage({
       <section className="section" data-sc-act="flow">
         <div className="shell grid gap-12 md:grid-cols-2">
           <div className="hair-t pt-14" data-sc-in>
-            <p className="eyebrow eyebrow--ink">{t.statusEyebrow}</p>
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.statusEyebrow}</h2>
             <p className="lede measure mt-6">{t.statusLede}</p>
             <p className="measure mt-6 text-soft">{t.statusBody}</p>
             <p className="measure mt-4 text-soft">{t.liveNote}</p>
@@ -282,22 +281,6 @@ export default async function CornerSpaPage({
           </div>
         </div>
       </section>
-
-      {/* The English original, printed beneath the Afrikaans page. */}
-      {false && (
-        <section className="section" data-sc-act="flow">
-          <div className="shell">
-            <div className="hair-t pt-14" data-sc-in>
-              <p className="eyebrow eyebrow--ink">Engelse oorspronklike · The English original</p>
-              <div className="measure mt-5 space-y-5 text-soft" lang="en">
-                {copy.af.enLedger.paras.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
     </>
   );
 }

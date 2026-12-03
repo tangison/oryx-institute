@@ -18,6 +18,12 @@ const current = [
   "/ventures",
   "/register",
   "/about",
+  "/institutions",
+  "/institutions/nust",
+  "/thanks",
+  "/tangi",
+  "/careers",
+  "/blog",
   "/contact",
   "/faq",
   "/apply",
@@ -64,11 +70,10 @@ const [links, status, contact, sitemap] = await Promise.all([
 for (const value of [
   "info@oryxinstitute.org",
   "+264836764338",
-  "P.O. Box 1662, Windhoek, Namibia",
   "oryx-links-qr.svg",
   "https://www.threads.com/@oryx_institute?igshid=NTc4MTIwNjQ2YQ==",
   "Official Oryx channel",
-  "No official Business Profile is claimed.",
+  "https://g.page/r/CXRCcuVgxihnECE/review",
 ]) {
   check(`Link Hub includes ${value}`, links.includes(value));
 }

@@ -15,7 +15,7 @@ const copy = {
     },
     eyebrow: "Orientation, not affiliation",
     title: "Different institutions.\nDifferent work.",
-    lede: "A source-led guide to five established Namibian education and training institutions—and a clear account of where Oryx currently stands.",
+    lede: "A source-led guide to five established Namibian education and training institutions, and a clear account of where Oryx currently stands.",
     contextTitle: "Why this page exists",
     context: "People looking for a university, executive programme, technical trade route or a research-and-venture practice deserve clear distinctions. These pages acknowledge public contributions in Namibia’s education ecosystem. They are not comparisons of quality, rankings, reviews or admissions advice.",
     cardsTitle: "Five public reference points",
@@ -33,7 +33,7 @@ const copy = {
     },
     eyebrow: "Oriëntering, nie affiliasie nie",
     title: "Verskillende instellings.\nVerskillende werk.",
-    lede: "’n Brongebaseerde gids tot vyf gevestigde Namibiese onderwys- en opleidingsinstellings—en ’n duidelike weergawe van waar Oryx tans staan.",
+    lede: "’n Brongebaseerde gids tot vyf gevestigde Namibiese onderwys- en opleidingsinstellings, en ’n duidelike weergawe van waar Oryx tans staan.",
     contextTitle: "Waarom hierdie bladsy bestaan",
     context: "Mense wat na ’n universiteit, uitvoerende program, tegniese ambagsroete of navorsings-en-ondernemingspraktyk soek, verdien duidelike onderskeidings. Hierdie bladsye erken openbare bydraes tot Namibië se onderwysekosisteem. Dit is nie vergelykings van gehalte, ranglyste, resensies of toelatingsadvies nie.",
     cardsTitle: "Vyf openbare verwysingspunte",
@@ -84,18 +84,20 @@ export default async function InstitutionsPage({ params }: { params: Promise<{ l
       <div className="section pt-0" data-sc-act="flow">
         <div className="shell">
           <section className="hair-t grid gap-8 py-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16" data-sc-in>
-            <p className="eyebrow eyebrow--ink">{t.contextTitle}</p>
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.contextTitle}</h2>
             <p className="lede">{t.context}</p>
           </section>
 
           <section className="hair-t py-12" aria-labelledby="institution-list-heading">
-            <p className="eyebrow eyebrow--ink" id="institution-list-heading">{t.cardsTitle}</p>
-            <div className="mt-7 grid gap-px overflow-hidden border border-[var(--line)] bg-[var(--line)] md:grid-cols-2" data-sc-in data-sc-stagger="55">
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink" id="institution-list-heading">{t.cardsTitle}</h2>
+            <div className="mt-7 grid gap-px overflow-hidden border border-[var(--rule)] bg-[var(--rule)] md:grid-cols-2" data-sc-in data-sc-stagger="55">
               {comparisonInstitutions.map((institution) => (
-                <Link key={institution.slug} href={A(`/institutions/${institution.slug}`)} className="group bg-[var(--paper)] p-7 transition-colors hover:bg-[var(--mist)] md:p-8">
-                  <p className="eyebrow eyebrow--ink">{institution.slug.toUpperCase()}</p>
-                  <h2 className="mt-5 font-[family-name:var(--font-display)] text-[clamp(1.65rem,2.3vw,2.4rem)] leading-[1.02] tracking-[-0.04em]">{institution.name}</h2>
-                  <p className="mt-5 max-w-[50ch] text-[1rem] leading-7 text-[var(--ink-muted)]">{lang === "af" ? institution.publicWorkAf : institution.publicWork}</p>
+                <Link key={institution.slug} href={A(`/institutions/${institution.slug}`)} className="group bg-[var(--paper)] p-7 transition-colors hover:bg-[var(--paper-2)] md:p-8">
+                  <h3 className="font-[family-name:var(--font-display)] text-[clamp(1.65rem,2.3vw,2.4rem)] leading-[1.12] tracking-[-0.04em]">
+                    {institution.name}{" "}
+                    <span className="text-base font-sans font-normal tracking-normal text-[var(--muted)]">({institution.slug.toUpperCase()})</span>
+                  </h3>
+                  <p className="mt-5 max-w-[50ch] text-[1rem] leading-7 text-[var(--muted)]">{lang === "af" ? institution.publicWorkAf : institution.publicWork}</p>
                   <span className="mt-7 inline-flex items-center gap-2 text-sm font-medium uppercase tracking-[0.12em] group-hover:gap-3">
                     {t.learn} <RouteArrowIcon className="h-4 w-4" />
                   </span>
@@ -105,7 +107,7 @@ export default async function InstitutionsPage({ params }: { params: Promise<{ l
           </section>
 
           <section className="hair-t grid gap-8 py-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16" data-sc-in>
-            <p className="eyebrow eyebrow--ink">{t.boundaryTitle}</p>
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.boundaryTitle}</h2>
             <div>
               <p className="lede">{t.boundary}</p>
               <div className="mt-7 flex flex-wrap gap-x-7 gap-y-4">
@@ -115,7 +117,7 @@ export default async function InstitutionsPage({ params }: { params: Promise<{ l
             </div>
           </section>
 
-          <p className="border-t border-[var(--line)] py-7 text-sm leading-6 text-[var(--ink-muted)]" data-sc-in>{t.note}</p>
+          <p className="border-t border-[var(--rule)] py-7 text-sm leading-6 text-[var(--muted)]" data-sc-in>{t.note}</p>
         </div>
       </div>
     </>

@@ -14,7 +14,7 @@ const copy = {
     },
     eyebrow: "Public recognition",
     title: "Thank you for\nbuilding the ground.",
-    lede: "A small, independent recognition of institutions whose public work helps make Namibia’s education, research, business and vocational landscape more navigable.",
+    lede: "A small, independent recognition of institutions whose public work helps make Namibia’s education, research, business and vocational system more navigable.",
     opening: "Gratitude should be specific and truthful. This is not a claim of partnership, endorsement, permission, accreditation or affiliation. It is simply an acknowledgement that institutions can strengthen the ground on which people learn, work and build.",
     titleList: "For the public work made visible",
     verseLabel: "A word to hold",
@@ -31,7 +31,7 @@ const copy = {
     },
     eyebrow: "Openbare erkenning",
     title: "Dankie dat julle\ndie grond bou.",
-    lede: "’n Klein, onafhanklike erkenning van instellings wie se openbare werk Namibië se onderwys-, navorsings-, besigheids- en beroepslandskap meer begaanbaar maak.",
+    lede: "’n Klein, onafhanklike erkenning van instellings wie se openbare werk Namibië se onderwys-, navorsings-, besigheids- en beroepstelsel meer begaanbaar maak.",
     opening: "Dankbaarheid behoort spesifiek en waarheidsgetrou te wees. Dit is nie ’n aanspraak op vennootskap, endossement, toestemming, akkreditasie of affiliasie nie. Dit is bloot ’n erkenning dat instellings die grond waarop mense leer, werk en bou, kan versterk.",
     titleList: "Vir die openbare werk wat sigbaar gemaak word",
     verseLabel: "’n Woord om vas te hou",
@@ -80,33 +80,32 @@ export default async function ThanksPage({ params }: { params: Promise<{ lang: s
       <div className="section pt-0" data-sc-act="flow">
         <div className="shell">
           <section className="hair-t grid gap-8 py-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16" data-sc-in>
-            <p className="eyebrow eyebrow--ink">Oryx Institute</p>
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">Oryx Institute</h2>
             <p className="lede">{t.opening}</p>
           </section>
 
           <section className="hair-t py-12" aria-labelledby="thanks-list-heading">
-            <p id="thanks-list-heading" className="eyebrow eyebrow--ink">{t.titleList}</p>
-            <ol className="mt-7 divide-y divide-[var(--line)]" data-sc-in data-sc-stagger="45">
-              {comparisonInstitutions.map((institution, index) => (
-                <li key={institution.slug} className="grid gap-5 py-7 md:grid-cols-[4rem_minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-8">
-                  <p className="font-[family-name:var(--font-display)] text-3xl text-[var(--ink-muted)]">{String(index + 1).padStart(2, "0")}</p>
-                  <h2 className="font-[family-name:var(--font-display)] text-[clamp(1.5rem,2.1vw,2.2rem)] leading-[1.05] tracking-[-0.035em]">
+            <h2 id="thanks-list-heading" className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.titleList}</h2>
+            <ol className="mt-7 divide-y divide-[var(--rule)]" data-sc-in data-sc-stagger="45">
+              {comparisonInstitutions.map((institution) => (
+                <li key={institution.slug} className="grid gap-5 py-7 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-8">
+                  <h3 className="font-[family-name:var(--font-display)] text-[clamp(1.5rem,2.1vw,2.2rem)] leading-[1.12] tracking-[-0.035em]">
                     <Link href={A(`/institutions/${institution.slug}`)} className="transition-opacity hover:opacity-70">{institution.name}</Link>
-                  </h2>
-                  <p className="text-[1.05rem] leading-8 text-[var(--ink-muted)]">{lang === "af" ? institution.thanksAf : institution.thanks}</p>
+                  </h3>
+                  <p className="text-[1.05rem] leading-8 text-[var(--muted)]">{lang === "af" ? institution.thanksAf : institution.thanks}</p>
                 </li>
               ))}
             </ol>
           </section>
 
           <aside className="border-y border-[var(--ink)] py-10 text-center" data-sc-in>
-            <p className="eyebrow eyebrow--ink">{t.verseLabel}</p>
-            <blockquote className="mx-auto mt-5 max-w-[26ch] font-[family-name:var(--font-display)] text-[clamp(2rem,4vw,4.15rem)] leading-[0.98] tracking-[-0.045em]">“{t.verse}”</blockquote>
-            <p className="mt-5 text-sm tracking-[0.08em] text-[var(--ink-muted)]">{t.reference}</p>
+            <h2 className="font-serif text-[clamp(1.25rem,1.7vw,1.5rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.verseLabel}</h2>
+            <blockquote className="mx-auto mt-5 max-w-[26ch] pb-1 font-[family-name:var(--font-display)] text-[clamp(2rem,4vw,4.15rem)] leading-[1.12] tracking-[-0.045em]">“{t.verse}”</blockquote>
+            <p className="mt-5 text-sm tracking-[0.08em] text-[var(--muted)]">{t.reference}</p>
           </aside>
 
           <section className="grid gap-8 py-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16" data-sc-in>
-            <p className="eyebrow eyebrow--ink">Oryx</p>
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">Oryx</h2>
             <div>
               <p className="lede">{t.closing}</p>
               <div className="mt-7 flex flex-wrap gap-x-7 gap-y-4">

@@ -24,7 +24,7 @@ const copy = {
       title: "Made for Namibia.\nBuilt to travel.",
       lede: "Oryx connects questions, tools and practical work for people who need to use them.",
     },
-    apply: "Start a conversation",
+    apply: "Enquire",
     readWork: "See the public work",
     beginning: {
       eyebrow: "Where the work begins",
@@ -49,7 +49,7 @@ const copy = {
       next: "In development",
       noSite: "Future sites are not open campuses. Details are published only when they are formally confirmed.",
       plannedCampus: "Untag Guest House · a planned future hospitality-focused site",
-      plannedCampusLocation: "Directory location: Omatando Village, Okatana–Onamutyi Road, Oshana Region.",
+      plannedCampusLocation: "Directory location: Omatando Village, Okatana-Onamutyi Road, Oshana Region.",
       plannedCampusTelephone: "Directory-listed telephone: +264 81 351 8982. It is not an Oryx contact or booking route.",
       plannedCampusDirectory: "View Visit Namibia directory record",
       plannedCampusMap: "Search location in Google Maps",
@@ -68,7 +68,7 @@ const copy = {
     close: {
       line: "Write to the office.",
       body: "For a partnership, programme or question, write to the Oryx office.",
-      action: "Write to the office",
+      action: "Enquire",
       review: "Leave a Google review",
     },
   },
@@ -84,7 +84,7 @@ const copy = {
       title: "Vir Namibië gemaak.\nGebou om te reis.",
       lede: "Oryx verbind vrae, gereedskap en praktiese werk vir mense wat dit moet gebruik.",
     },
-    apply: "Begin ’n gesprek",
+    apply: "Doen navraag",
     readWork: "Sien die openbare werk",
     beginning: {
       eyebrow: "Waar die werk begin",
@@ -109,7 +109,7 @@ const copy = {
       next: "In ontwikkeling",
       noSite: "Toekomstige terreine is nie oop kampusse nie. Besonderhede word eers gepubliseer wanneer dit formeel bevestig is.",
       plannedCampus: "Untag Guest House · ’n beplande toekomstige terrein met ’n gasvryheidsfokus",
-      plannedCampusLocation: "Gidsligging: Omatando Village, Okatana–Onamutyi-pad, Oshana-streek.",
+      plannedCampusLocation: "Gidsligging: Omatando Village, Okatana-Onamutyi-pad, Oshana-streek.",
       plannedCampusTelephone: "Telefoon in die gids: +264 81 351 8982. Dit is nie ’n Oryx-kontak- of besprekingsroete nie.",
       plannedCampusDirectory: "Bekyk Visit Namibia se gidsrekord",
       plannedCampusMap: "Soek ligging in Google Maps",
@@ -128,7 +128,7 @@ const copy = {
     close: {
       line: "Skryf aan die kantoor.",
       body: "Skryf aan die Oryx-kantoor oor ’n vennootskap, program of vraag.",
-      action: "Skryf aan die kantoor",
+      action: "Doen navraag",
       review: "Laat ’n Google-resensie",
     },
   },
@@ -209,8 +209,7 @@ export default async function AboutPage({
       <section className="about-prologue section-lg" data-sc-act="flow">
         <div className="shell about-prologue__grid">
           <div className="about-prologue__copy" data-sc-in>
-            <p className="eyebrow eyebrow--ink">{t.beginning.eyebrow}</p>
-            <h2 className="h-section mt-5 whitespace-pre-line">{t.beginning.title}</h2>
+            <h2 className="h-section whitespace-pre-line">{t.beginning.title}</h2>
             <p className="measure body-lg mt-7 text-soft">{t.beginning.body}</p>
           </div>
           <figure className="about-prologue__image" data-sc-reveal>
@@ -230,14 +229,12 @@ export default async function AboutPage({
       <section className="about-work section-lg" data-sc-act="flow">
         <div className="shell">
           <div className="about-work__intro" data-sc-in>
-            <p className="eyebrow eyebrow--ivory">{t.work.eyebrow}</p>
-            <h2 className="h-section mt-5 max-w-[19ch]">{t.work.title}</h2>
-            <p className="measure mt-6 text-[var(--ivory-80)]">{t.work.body}</p>
+            <h2 className="h-section max-w-[19ch]">{t.work.title}</h2>
+            <p className="measure mt-6 text-soft">{t.work.body}</p>
           </div>
           <div className="about-work__rows" data-sc-in data-sc-stagger="70">
-            {t.work.items.map((item, index) => (
+            {t.work.items.map((item) => (
               <article className="about-work__row" key={item.name}>
-                <p className="about-work__index">0{index + 1}</p>
                 <h3>{item.name}</h3>
                 <p>{item.line}</p>
               </article>
@@ -305,8 +302,7 @@ export default async function AboutPage({
       <section className="about-notes section-lg" data-sc-act="flow">
         <div className="shell about-notes__grid">
           <div data-sc-in>
-            <p className="eyebrow eyebrow--ink">{t.disclosures.image}</p>
-            <h2 className="h-section mt-5 max-w-[13ch]">{t.disclosures.imageBody}</h2>
+            <h2 className="h-section max-w-[13ch]">{t.disclosures.imageBody}</h2>
           </div>
           <div className="about-notes__details" data-sc-in data-sc-stagger="50">
             <details>
@@ -327,18 +323,18 @@ export default async function AboutPage({
         </div>
       </section>
 
-      <section className="about-close section-lg on-ink" data-sc-act="flow">
+      <section className="about-close section-lg" data-sc-act="flow">
         <div className="shell about-close__grid" data-sc-in>
           <h2 className="h-section whitespace-pre-line">{t.close.line}</h2>
           <div>
-            <p className="measure text-[var(--ivory-80)]">{t.close.body}</p>
+            <p className="measure text-soft">{t.close.body}</p>
             <div className="mt-8 flex flex-wrap gap-5">
-              <a href={`mailto:${site.email}`} className="btn--cream btn">{t.close.action}</a>
+              <a href={`mailto:${site.email}`} className="btn">{t.close.action}</a>
               <a
                 href={site.googleReviewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn--quiet btn--quiet--ivory"
+                className="btn--quiet"
               >
                 {t.close.review} <span className="arr" aria-hidden="true">→</span>
               </a>

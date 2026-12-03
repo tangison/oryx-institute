@@ -46,7 +46,6 @@ const diag = await page.evaluate(
           }));
         let el = null;
         if (lcp?.element) {
-          const cs = getComputedStyle(lcp.element);
           el = {
             tag: lcp.element.tagName + "." + String(lcp.element.className).slice(0, 40),
             size: Math.round(lcp.size),

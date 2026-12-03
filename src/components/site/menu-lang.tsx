@@ -15,7 +15,7 @@ export function MenuLang({ lang }: { lang: Lang }) {
 
   return (
     <div className="menu-lang">
-      <p className="eyebrow eyebrow--ivory">{eyebrow}</p>
+      <p className="eyebrow eyebrow--ink">{eyebrow}</p>
       <Link
         href={swapLang(lang, bare)}
         hrefLang={lang === "en" ? "af" : "en"}

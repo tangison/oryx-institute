@@ -21,7 +21,7 @@ export const siteAf = {
   plannedCentre:
     "Ongwediva is 'n toekomstige inisiatief. Dit word beplan, is nie oop nie en word nie as 'n openbare kampus aangebied nie.",
   plannedCampus:
-    "Oryx identifiseer die Untag Guest House-ligging wat in die Visit Namibia-gids aangeteken is. Die gids plaas dit in Omatando Village aan die Okatana–Onamutyi-pad in Oshana. Oryx behandel dit as ’n beplande toekomstige terrein met ’n gasvryheidsfokus. Die terrein is nie oop nie. Gasvryheid, toerbegeleiding, veiligheid en administrasie is slegs moontlike toekomstige areas. Oryx bied tans geen kursusse, inskrywings, kwalifikasies of geakkrediteerde programme daar aan nie.",
+    "Oryx identifiseer die Untag Guest House-ligging wat in die Visit Namibia-gids aangeteken is. Die gids plaas dit in Omatando Village aan die Okatana-Onamutyi-pad in Oshana. Oryx behandel dit as ’n beplande toekomstige terrein met ’n gasvryheidsfokus. Die terrein is nie oop nie. Gasvryheid, toerbegeleiding, veiligheid en administrasie is slegs moontlike toekomstige areas. Oryx bied tans geen kursusse, inskrywings, kwalifikasies of geakkrediteerde programme daar aan nie.",
 } as const;
 
 export const statusAf = {
@@ -49,7 +49,7 @@ export const offersAf = [
     name: "Die Eienaar se Lessenaars",
     tag: "Praktyk",
     line: "Een-tot-een besigheidsadvies. Die uitkoms word neergeskryf.",
-    cta: { label: "Doen navraag by die Oryx-kantoor", href: "/apply" },
+    cta: { label: "Doen navraag", href: "/apply" },
     body: "Besigheidsadvies vir Namibiese eienaars wanneer 'n duidelike besluit nodig is: begin, registreer, aanstel, prys, draai of ordentlik afsluit. Omvang word deur die Oryx-kantoor ooreengekom, en die uitkoms word neergeskryf.",
   },
   {
@@ -57,7 +57,7 @@ export const offersAf = [
     name: "Marknavorsing en ontwikkeling",
     tag: "Navorsing",
     line: "Uitvoerbaarheid, groottebepaling, mededingerlesings en roete-na-mark-werk, op Namibiese grond nagevors.",
-    cta: { label: "Doen navraag by die Oryx-kantoor", href: "/apply" },
+    cta: { label: "Doen navraag", href: "/apply" },
     body: "Uitvoerbaarheidstudies, markgrootte, mededingernavorsing en roete-na-mark-werk vir Namibiese kontekste. Die Oryx-kantoor bevestig die omvang vir elke opdrag.",
   },
 ] as const;
@@ -88,33 +88,6 @@ export const venturesAf = {
   futureLine:
     "Die volgende onderneming het nog nie 'n naam nie. Wanneer een open, word die opening met 'n datum in die register aangeteken.",
 } as const;
-
-export const disciplinesAf = [
-  {
-    id: "science",
-    glyph: "WETENSKAP",
-    name: "Wetenskap",
-    summary: "Waarneming, bewyse en gedissiplineerde denke in ’n politegniese opleiding.",
-  },
-  {
-    id: "engineering",
-    glyph: "INGENIEURS",
-    name: "Ingenieurswese",
-    summary: "Ontwerp en maak van werk wat gemeet en volgens standaard voltooi is.",
-  },
-  {
-    id: "technology",
-    glyph: "TEGNOLOGIE",
-    name: "Tegnologie",
-    summary: "Moderne gereedskap goed genoeg verstaan om dit te gebruik, ondersoek en verbeter.",
-  },
-  {
-    id: "applied",
-    glyph: "LOS OP",
-    name: "Toegepaste probleemoplossing",
-    summary: "Kennis en gereedskap gebruik om ’n duidelike praktiese probleem op te los.",
-  },
-] as const;
 
 export const approvedLinesAf = [
   { line: "Lyk onskuldig. Is dit nie.", source: "Werwingspamflet" },

@@ -85,32 +85,32 @@ export default async function InstitutionReferencePage({ params }: { params: Pro
       <div className="section pt-0" data-sc-act="flow">
         <div className="shell">
           <section className="hair-t grid gap-8 py-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16" data-sc-in>
-            <p className="eyebrow eyebrow--ink">{t.role}</p>
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.role}</h2>
             <p className="lede">{publicWork}</p>
           </section>
 
           <section className="hair-t grid gap-8 py-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16" data-sc-in>
-            <p className="eyebrow eyebrow--ink">{t.source}</p>
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.source}</h2>
             <div>
               <a href={institution.officialUrl} target="_blank" rel="noopener noreferrer" className="link-type text-lg">
                 {lang === "af" ? institution.sourceLabelAf : institution.sourceLabel} <span aria-hidden="true">↗</span>
               </a>
-              <p className="mt-4 text-sm leading-6 text-[var(--ink-muted)]">{institution.officialUrl}</p>
+              <p className="mt-4 text-sm leading-6 text-[var(--muted)]">{institution.officialUrl}</p>
             </div>
           </section>
 
           <section className="hair-t grid gap-8 py-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16" data-sc-in>
-            <p className="eyebrow eyebrow--ink">{t.boundaryTitle}</p>
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.boundaryTitle}</h2>
             <div className="space-y-5">
               <p className="lede">{t.boundary}</p>
-              <p className="text-[1.05rem] leading-8 text-[var(--ink-muted)]">{t.distinct}</p>
+              <p className="text-[1.05rem] leading-8 text-[var(--muted)]">{t.distinct}</p>
               <Link href={A("/status")} className="link-type inline-block">{t.status} <span aria-hidden="true">→</span></Link>
             </div>
           </section>
 
-          <section className="border-y border-[var(--line)] py-9" data-sc-in>
-            <p className="eyebrow eyebrow--ink">{t.currentTitle}</p>
-            <p className="mt-4 max-w-[70ch] text-[1.05rem] leading-8 text-[var(--ink-muted)]">{t.current}</p>
+          <section className="border-y border-[var(--rule)] py-9" data-sc-in>
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.currentTitle}</h2>
+            <p className="mt-4 max-w-[70ch] text-[1.05rem] leading-8 text-[var(--muted)]">{t.current}</p>
           </section>
 
           <nav className="flex flex-wrap gap-x-7 gap-y-4 py-9" aria-label="Institution reference navigation">

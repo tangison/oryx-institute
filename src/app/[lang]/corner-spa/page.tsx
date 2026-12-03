@@ -28,7 +28,6 @@ const copy = {
       "Corner Spa is Oryx se eerste bedrywige onderneming met Mendozer Investments in Windhoek. Besprekings en diensbesonderhede is op die spa se eie webwerf.",
     ogTitle: "Corner Spa | Oryx Instituut",
     h1: "Corner Spa, Oryx se eerste bedrywige onderneming",
-    enLedger: { paras: [] as string[] },
   },
 } as const;
 

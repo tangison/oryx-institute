@@ -5,7 +5,7 @@ import { BlogPostBody } from "@/components/site/blog-body";
 import { RouteArrowIcon } from "@/components/site/glyphs";
 import { blogPosts, getPost, hasCompletePostTranslation } from "@/lib/blog";
 import { site, schemaIds } from "@/lib/site";
-import { langFromParams, type Lang } from "@/lib/i18n";
+import { langFromParams } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -137,7 +137,7 @@ export default async function BlogPostPage({
           </div>
 
           <footer className="hair-t mt-16 pt-12" data-sc-in>
-            <p className="eyebrow eyebrow--ink">{t.next}</p>
+            <h2 className="font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] leading-[1.15] tracking-[-0.02em] text-ink">{t.next}</h2>
             <div className="mt-6 flex flex-wrap items-center gap-5">
               <Link href={A("/corner-spa")} className="btn--quiet">
                 {t.openSpa} <span className="arr" aria-hidden="true">→</span>

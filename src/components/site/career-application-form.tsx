@@ -180,6 +180,9 @@ export function CareerApplicationForm({ lang, roleName, email, deadline }: Props
     window.setTimeout(() => link.remove(), 8000);
   }
 
+  const isPhoneInput = /^[+\d]/.test(contact.trim());
+  const isEmailInput = contact.includes("@");
+
   return (
     <form onSubmit={handleSubmit} noValidate className="grid gap-7">
       <div className="grid gap-7 md:grid-cols-2 md:gap-8">
@@ -202,8 +205,8 @@ export function CareerApplicationForm({ lang, roleName, email, deadline }: Props
             id="career-contact"
             name="contact"
             type="text"
-            inputMode="email"
-            autoComplete="email"
+            inputMode={isPhoneInput ? "tel" : isEmailInput ? "email" : "text"}
+            autoComplete={isPhoneInput ? "tel" : isEmailInput ? "email" : "off"}
             className="field-input"
             placeholder={t.contactPlaceholder}
             value={contact}
