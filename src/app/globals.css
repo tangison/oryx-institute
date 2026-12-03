@@ -480,10 +480,10 @@
   gap: clamp(0.9rem, 2vw, 1.5rem);
 }
 
-/* Search trigger: desktop only. The overlay is an enhancement, and it
-   stays one: no JavaScript, no button. */
+/* Search trigger: visible across viewports so touch and desktop visitors
+   share the same search entry point. */
 .search-trigger {
-  display: none;
+  display: inline-flex;
   align-items: center;
   gap: 0.5em;
   font-size: 0.85rem;
@@ -495,11 +495,6 @@
 }
 .search-trigger:hover {
   color: var(--maroon-deep);
-}
-@media (min-width: 75rem) {
-  .search-trigger {
-    display: inline-flex;
-  }
 }
 
 /* --------------------------------------------------------------------------
