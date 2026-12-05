@@ -1,0 +1,527 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Check, Copy, RotateCcw } from "lucide-react";
+import { PageHead } from "../components/PageHead";
+import { SafeImage } from "../components/SafeImage";
+import { useRouter } from "../context/RouterContext";
+import { OFFICE_CONTACT } from "../data/site";
+import {
+  buildEnquiryMailto,
+  MAX_MESSAGE_LENGTH,
+  validateEnquiry,
+  type EnquiryErrors,
+  type FieldOfInterest,
+  type ReplyChannel,
+} from "../lib/enquiry";
+import { ScrollTrigger } from "../lib/gsap";
+import { STORY_MEDIA } from "../lib/media";
+
+function parseInterestParam(search: string): FieldOfInterest | null {
+  const param = new URLSearchParams(search).get("interest");
+  if (param === "owners-desk" || param === "market-rd" || param === "not-sure") {
+    return param;
+  }
+  return null;
+}
+
+export function ApplyPage() {
+  const { locale, search } = useRouter();
+  const af = locale === "af";
+
+  const [name, setName] = useState("");
+  const [replyChannel, setReplyChannel] = useState<ReplyChannel>("email");
+  const [contact, setContact] = useState("");
+  const [interest, setInterest] = useState<FieldOfInterest>(
+    () => parseInterestParam(search) ?? "owners-desk"
+  );
+  const [message, setMessage] = useState("");
+  const [errors, setErrors] = useState<EnquiryErrors>({});
+  const [draft, setDraft] = useState<{
+    href: string;
+    subject: string;
+    body: string;
+  } | null>(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedDraft, setCopiedDraft] = useState(false);
+
+  useEffect(() => {
+    const paramInterest = parseInterestParam(search);
+    if (paramInterest) {
+      setInterest(paramInterest);
+    }
+  }, [search]);
+
+  useEffect(() => {
+    requestAnimationFrame(() => ScrollTrigger.refresh());
+  }, [draft]);
+
+  const copyText = async (value: string, onDone: () => void) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      onDone();
+    } catch {
+      const area = document.createElement("textarea");
+      area.value = value;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand("copy");
+        onDone();
+      } finally {
+        document.body.removeChild(area);
+      }
+    }
+  };
+
+  const handleCopyEmail = () => {
+    void copyText(OFFICE_CONTACT.email, () => {
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2000);
+    });
+  };
+
+  const handleCopyDraft = () => {
+    if (!draft) return;
+    const text = `${draft.subject}\n\n${draft.body}`;
+    void copyText(text, () => {
+      setCopiedDraft(true);
+      window.setTimeout(() => setCopiedDraft(false), 2000);
+    });
+  };
+
+  const handleReset = () => {
+    setName("");
+    setReplyChannel("email");
+    setContact("");
+    setInterest(parseInterestParam(search) ?? "owners-desk");
+    setMessage("");
+    setErrors({});
+    setDraft(null);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const input = { name, replyChannel, contact, interest, message };
+    const nextErrors = validateEnquiry(input, locale);
+    setErrors(nextErrors);
+
+    if (Object.keys(nextErrors).length > 0) {
+      setDraft(null);
+      return;
+    }
+
+    const built = buildEnquiryMailto(input, locale);
+    setDraft(built);
+  };
+
+  const whatsappDraftHref = draft
+    ? `${OFFICE_CONTACT.whatsappHref}?text=${encodeURIComponent(
+        `${draft.subject}\n\n${draft.body}`
+      )}`
+    : OFFICE_CONTACT.whatsappHref;
+
+  return (
+    <div>
+      <PageHead
+        title={
+          af
+            ? "Stel jou opdrag vir die Oryx-kantoor op."
+            : "Write your brief for the Oryx office."
+        }
+        standfirst={
+          af
+            ? "Stel 'n navraag op vir Eienaar se Lessenaar-besigheidsadvies, Marknavorsing en Ontwikkeling of vrae oor toekomstige opleidingsareas. Stuur direk uit jou eie e-pos of WhatsApp."
+            : "Draft an enquiry for Owner's Desk business counsel, Market R&D studies or future programme questions. Send directly from your own email or WhatsApp."
+        }
+      />
+
+      {/* Three steps */}
+      <section
+        id="apply-steps"
+        data-chapter={af ? "Hoe dit werk" : "How it works"}
+        className="on-paper section"
+      >
+        <div className="shell grid gap-8 md:grid-cols-3" data-reveal>
+          <div className="panel p-7 grid gap-2.5 content-start">
+            <h2 className="h-sub">
+              {af ? "Skryf jou navraag" : "Write your enquiry"}
+            </h2>
+            <p className="text-[var(--ink)] text-sm leading-relaxed">
+              {af
+                ? "Sluit jou naam, 'n kontakbesonderheid en die area wat jy wil bespreek in. Die samesteller hieronder berei die e-pos voor."
+                : "Include your name, a contact detail and the area you want to discuss. The composer below prepares the email."}
+            </p>
+          </div>
+          <div className="panel p-7 grid gap-2.5 content-start">
+            <h2 className="h-sub">
+              {af
+                ? "Stuur dit uit jou e-posprogram"
+                : "Send it from your mail client"}
+            </h2>
+            <p className="text-[var(--ink)] text-sm leading-relaxed">
+              {af
+                ? "Die webwerf dien nie die vorm in nie. Jy besluit of jy die konsep stuur."
+                : "The website does not submit the form. You decide whether to send the draft."}
+            </p>
+          </div>
+          <div className="panel p-7 grid gap-2.5 content-start">
+            <h2 className="h-sub">
+              {af ? "Ontvang 'n antwoord" : "Receive a reply"}
+            </h2>
+            <p className="text-[var(--ink)] text-sm leading-relaxed">
+              {af
+                ? "Die Oryx-kantoor antwoord deur die gepubliseerde openbare kontakroete."
+                : "The Oryx office replies through the published public contact channel."}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Current work summary */}
+      <section
+        id="apply-current"
+        data-chapter={af ? "Huidige werk" : "Current work"}
+        className="on-paper-2 section"
+      >
+        <div className="shell">
+          <div className="max-w-2xl mb-8">
+            <h2 className="h-section">
+              {af ? "Huidige werk." : "Current work."}
+            </h2>
+            <p className="text-[var(--ink)] mt-3">
+              {af
+                ? "Die huidige dienste word hieronder gelys. Skryf aan die kantoor oor toekomstige leer vir die huidige posisie."
+                : "The current services are listed below. For future learning, write to the office for the current position."}
+            </p>
+          </div>
+
+          <div className="grid gap-8 md:grid-cols-2" data-reveal>
+            <div className="panel p-7 grid gap-2.5 content-start">
+              <h3 className="h-sub">
+                {af ? "Die Eienaar se Lessenaars" : "Owner's Desk"}
+              </h3>
+              <p className="text-[var(--ink)] text-sm leading-relaxed">
+                {af
+                  ? "Een-tot-een besigheidsadvies vir Namibiese eienaars oor begin, registrasie, aanstelling, prysbepaling, draai of afsluiting. Stem saam oor omvang met die Oryx-kantoor en verlaat elke sessie met 'n skriftelike besluitrekord."
+                  : "One-on-one business counsel for Namibian owners deciding on starting, registering, hiring, pricing, pivoting or closing. Agree on scope with the Oryx office and leave each session with a written decision record."}
+              </p>
+            </div>
+            <div className="panel p-7 grid gap-2.5 content-start">
+              <h3 className="h-sub">
+                {af ? "Marknavorsing en ontwikkeling" : "Market R&D"}
+              </h3>
+              <p className="text-[var(--ink)] text-sm leading-relaxed">
+                {af
+                  ? "Uitvoerbaarheidstudies, markgroottebepaling, mededingernavorsing en roete-na-mark-werk gegrond op Namibiese velddata. Die Oryx-kantoor bevestig vooraf die omvang, tydlyn en fooi vir elke opdrag."
+                  : "Feasibility studies, market sizing, competitor analysis and route-to-market plans built on Namibian field data. The Oryx office confirms scope, timeline and fees before work starts."}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Enquiry composer form */}
+      <section
+        id="apply-composer"
+        data-chapter={af ? "Jou navraag" : "Your enquiry"}
+        className="on-paper section-lg"
+      >
+        <div className="shell grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] items-start">
+          <div>
+            <h2 className="h-section mb-3">
+              {af ? "Jou navraag" : "Your enquiry"}
+            </h2>
+            <p className="text-[var(--ink)] measure mb-4 leading-relaxed">
+              {af
+                ? "Vul dit in en dit open as 'n e-pos aan "
+                : "Fill it in and it opens as an email addressed to "}
+              <a href={`mailto:${OFFICE_CONTACT.email}`} className="link-type">
+                {OFFICE_CONTACT.email}
+              </a>
+              {af
+                ? ". Niks word op hierdie webwerf gestoor nie; niks word gestuur voordat jy in jou eie e-posprogram stuur nie."
+                : ". Nothing is stored on this site; nothing is sent until you press send in your own mail client."}
+            </p>
+
+            <div className="mb-8 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                className="btn btn--outline btn--sm inline-flex items-center gap-2"
+                onClick={handleCopyEmail}
+              >
+                {copiedEmail ? (
+                  <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                )}
+                <span>
+                  {copiedEmail
+                    ? af
+                      ? "Adres gekopieer"
+                      : "Copied email"
+                    : af
+                    ? "Kopieer e-posadres"
+                    : "Copy email address"}
+                </span>
+              </button>
+            </div>
+
+            <form onSubmit={handleSubmit} noValidate className="grid gap-6">
+              <div className="grid gap-6 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="apply-name" className="field-label">
+                    {af ? "Naam" : "Name"}
+                  </label>
+                  <input
+                    id="apply-name"
+                    type="text"
+                    autoComplete="name"
+                    className="field-input"
+                    placeholder={af ? "Jou volle naam" : "Your full name"}
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    aria-invalid={Boolean(errors.name)}
+                  />
+                  <p className="field-error" role="alert">
+                    {errors.name || ""}
+                  </p>
+                </div>
+
+                <div>
+                  <label htmlFor="apply-channel" className="field-label">
+                    {af
+                      ? "Hoe moet die kantoor antwoord?"
+                      : "How should the office reply?"}
+                  </label>
+                  <select
+                    id="apply-channel"
+                    className="field-select"
+                    value={replyChannel}
+                    onChange={(e) => {
+                      setReplyChannel(e.target.value as ReplyChannel);
+                      setErrors((prev) => ({ ...prev, contact: undefined }));
+                    }}
+                  >
+                    <option value="email">{af ? "E-pos" : "Email"}</option>
+                    <option value="phone">{af ? "Telefoon" : "Phone"}</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="apply-contact" className="field-label">
+                    {replyChannel === "email"
+                      ? af
+                        ? "E-posadres"
+                        : "Email address"
+                      : af
+                      ? "Telefoonnommer"
+                      : "Phone number"}
+                  </label>
+                  <input
+                    id="apply-contact"
+                    type={replyChannel === "email" ? "email" : "tel"}
+                    autoComplete={replyChannel === "email" ? "email" : "tel"}
+                    className="field-input"
+                    placeholder={
+                      replyChannel === "email"
+                        ? "name@example.com"
+                        : "+264 81 000 0000"
+                    }
+                    value={contact}
+                    onChange={(e) => setContact(e.target.value)}
+                    aria-invalid={Boolean(errors.contact)}
+                  />
+                  <p className="field-error" role="alert">
+                    {errors.contact || ""}
+                  </p>
+                </div>
+
+                <div>
+                  <label htmlFor="apply-interest" className="field-label">
+                    {af ? "Belangstellingsveld" : "Field of interest"}
+                  </label>
+                  <select
+                    id="apply-interest"
+                    className="field-select"
+                    value={interest}
+                    onChange={(e) =>
+                      setInterest(e.target.value as FieldOfInterest)
+                    }
+                  >
+                    <option value="owners-desk">
+                      {af ? "Die Eienaar se Lessenaars" : "Owner's Desk"}
+                    </option>
+                    <option value="market-rd">
+                      {af ? "Marknavorsing en ontwikkeling" : "Market R&D"}
+                    </option>
+                    <option value="not-sure">
+                      {af ? "Nog nie seker nie" : "Not sure yet"}
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="apply-message" className="field-label">
+                  {af ? "Boodskap, opsioneel" : "Message, optional"}
+                </label>
+                <textarea
+                  id="apply-message"
+                  className="field-textarea"
+                  placeholder={
+                    af
+                      ? "Vertel ons wat jy nodig het en enige nuttige konteks"
+                      : "Tell us what you need and any useful context"
+                  }
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  aria-invalid={Boolean(errors.message)}
+                />
+                <div className="flex justify-between items-center mt-2 meta">
+                  <span>
+                    {af
+                      ? `Maksimum ${MAX_MESSAGE_LENGTH} karakters.`
+                      : `Up to ${MAX_MESSAGE_LENGTH.toLocaleString()} characters.`}
+                  </span>
+                  <span className="tnum">
+                    {message.length} / {MAX_MESSAGE_LENGTH}
+                  </span>
+                </div>
+                {errors.message && (
+                  <p className="field-error" role="alert">
+                    {errors.message}
+                  </p>
+                )}
+              </div>
+
+              <div className="grid gap-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  <button type="submit" className="btn">
+                    {af ? "Skep e-poskonsep" : "Generate email draft"}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn--outline inline-flex items-center gap-2"
+                    onClick={handleReset}
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{af ? "Herstel" : "Reset"}</span>
+                  </button>
+                </div>
+                <p className="meta">
+                  {af
+                    ? "Maak jou eie e-posprogram oop met die navraag aan info@oryxinstitute.org. Niks word op hierdie webwerf gestoor nie."
+                    : "Opens your own mail client with the enquiry addressed to info@oryxinstitute.org. Nothing is stored on this site."}
+                </p>
+              </div>
+
+              {draft && (
+                <div
+                  className="panel p-6 grid gap-4"
+                  role="status"
+                  aria-live="polite"
+                >
+                  <h3 className="h-sub">
+                    {af ? "Konsep gereed" : "Draft prepared"}
+                  </h3>
+                  <p className="text-sm font-medium text-[var(--ink)]">
+                    {draft.subject}
+                  </p>
+                  <pre className="text-sm text-[var(--ink)] whitespace-pre-wrap font-sans leading-relaxed bg-[var(--paper)] p-4">
+                    {draft.body}
+                  </pre>
+                  <div className="flex flex-wrap gap-3">
+                    <a href={draft.href} className="btn">
+                      {af ? "Open in e-posprogram" : "Open in mail client"}
+                    </a>
+                    <button
+                      type="button"
+                      className="btn btn--outline inline-flex items-center gap-2"
+                      onClick={handleCopyDraft}
+                    >
+                      {copiedDraft ? (
+                        <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      )}
+                      <span>
+                        {copiedDraft
+                          ? af
+                            ? "Konsep gekopieer"
+                            : "Copied draft"
+                          : af
+                          ? "Kopieer konsep"
+                          : "Copy draft"}
+                      </span>
+                    </button>
+                    <a
+                      href={whatsappDraftHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn--outline"
+                    >
+                      {af ? "Stuur via WhatsApp" : "Send via WhatsApp"}
+                    </a>
+                  </div>
+                </div>
+              )}
+
+              <p className="text-sm text-[var(--ink)] pt-2">
+                {af ? "Geen e-posprogram nie? " : "No mail app? "}
+                <a href={OFFICE_CONTACT.phoneHref} className="link-type">
+                  {af ? "Bel Oryx" : "Call Oryx"}
+                </a>{" "}
+                {af ? "of" : "or"}{" "}
+                <a
+                  href={OFFICE_CONTACT.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-type"
+                >
+                  {af ? "WhatsApp Oryx" : "WhatsApp Oryx"}
+                </a>
+                .
+              </p>
+            </form>
+          </div>
+
+          <div className="grid gap-6">
+            <div className="plate aspect-[4/3]">
+              <SafeImage
+                src={STORY_MEDIA.correspondenceTray}
+                alt={
+                  af
+                    ? "Roomkleurige briefkoevert in 'n mat swart skinkbord op kalksteen"
+                    : "Cream correspondence envelope in a matte black architectural tray on limestone"
+                }
+                className="w-full h-full object-cover"
+              />
+              <div className="img-aperture" aria-hidden="true" />
+            </div>
+            <div className="panel p-7 grid gap-2">
+              <h3 className="h-sub">
+                {af
+                  ? "Jou boodskap bly by jou totdat jy dit stuur"
+                  : "Your message stays with you until you send it"}
+              </h3>
+              <p className="text-[var(--ink)] text-sm leading-relaxed">
+                {af
+                  ? "Hierdie webwerf het geen rekeninge of berging van navrae nie. Die samesteller open 'n konsep in jou e-posprogram; die kantoor ontvang dit eers as jy dit stuur."
+                  : "This site has no accounts or enquiry storage. The composer opens a draft in your mail client; the office receives it only if you send it."}
+              </p>
+            </div>
+            <p className="meta leading-relaxed">
+              {af
+                ? "Die Oryx-kantoor ontvang navrae deur die goedgekeurde openbare e-posadres. Geen fisiese adres of besoekinligting word gepubliseer nie."
+                : "The Oryx office receives enquiries through the approved public email address. No physical address or visiting instructions are published."}
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

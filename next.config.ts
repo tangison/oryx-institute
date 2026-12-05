@@ -1,104 +1,22 @@
 import type { NextConfig } from "next";
 
-const configuredProductionHost = process.env.PRODUCTION_HOST;
-const productionHosts = configuredProductionHost
-  ? [configuredProductionHost, `www.${configuredProductionHost}`, "localhost"]
-  : ["oryxinstitute.org", "www.oryxinstitute.org", "localhost"];
-const productionHostPattern = productionHosts
-  .map((host) => host.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
-  .map((host) => `${host}(?::\\d+)?`)
-  .join("|");
-
-/**
- * Oryx Institute · rebuild-hbr (Kinfolk / HBR register).
- *
- * - Images: AVIF + WebP variants at quality 62, 75 or 80, chosen per visual role.
- * - Redirects keep every URL printed since the first site stable:
- *   /announcements and /news moved to /status, /compare folded into /practice,
- *   /people and the imagery disclaimer folded into /about, and the old
- *   form thank-you folded into /apply (the enquiry composer is mailto now).
- */
-
 const nextConfig: NextConfig = {
-  pageExtensions: ["ts", "tsx"],
   images: {
-    formats: ["image/avif", "image/webp"],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1920, 2048],
-    qualities: [62, 75, 80],
+    unoptimized: true,
   },
-  /* The proxy also marks previews noindex. Keep this host-level rule as
-     a response-header backstop when a dynamic server component consumes
-     request headers, which can otherwise prevent the proxy header from
-     reaching the final response. */
-  headers: () => [
-    {
-      source: "/:path*",
-      headers: [
-        /* The policy permits the one public cross-origin frame and the
-           framework's inline bootstraps. It intentionally grants no
-           browser permissions and prevents this site being framed by
-           another origin. HSTS belongs at the HTTPS production edge once
-           its domain and subdomain coverage are confirmed. */
-        {
-          key: "Content-Security-Policy",
-          value:
-            "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self' mailto:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src https://spa.mendozer.com; worker-src 'self' blob:",
-        },
-        { key: "X-Content-Type-Options", value: "nosniff" },
-        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-        {
-          key: "Permissions-Policy",
-          value: "camera=(), geolocation=(), microphone=(), payment=(), usb=()",
-        },
-      ],
-    },
-    {
-      source: "/:path*",
-      has: [
-        {
-          type: "host",
-          value: `^(?!(?:${productionHostPattern})$).+`,
-        },
-      ],
-      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
-    },
-  ],
-  redirects: () => [
-    /* Afrikaans is live at /af. Legacy /zh links move permanently
-       to their equivalent English URLs. */
-    { source: "/zh", destination: "/", permanent: true },
-    { source: "/zh/:path*", destination: "/:path*", permanent: true },
-    /* Retired sections land only where their public work remains.
-       The discontinued resource library itself is handled as 410 Gone
-       in the edge proxy. */
-    { source: "/programmes", destination: "/practice", permanent: true },
-    { source: "/compare", destination: "/practice", permanent: true },
-    { source: "/schools", destination: "/practice", permanent: true },
-    { source: "/news", destination: "/status", permanent: true },
-    { source: "/announcements", destination: "/status", permanent: true },
-    { source: "/tools", destination: "/research", permanent: true },
-    { source: "/af/news", destination: "/af/status", permanent: true },
-    { source: "/af/announcements", destination: "/af/status", permanent: true },
-    { source: "/af/tools", destination: "/af/research", permanent: true },
-    { source: "/people", destination: "/about", permanent: true },
-    { source: "/disclaimer", destination: "/about", permanent: true },
-    { source: "/thank-you", destination: "/apply", permanent: true },
-    /* Corner Spa entry points: permanent (308), mirrored under /af/.
-       The trailing-slash variant keeps the embed address canonical. */
+  redirects: async () => [
     { source: "/spa", destination: "/corner-spa", permanent: true },
     { source: "/cornerspa", destination: "/corner-spa", permanent: true },
-    { source: "/corner-spa/", destination: "/corner-spa", permanent: true },
     { source: "/af/spa", destination: "/af/corner-spa", permanent: true },
     { source: "/af/cornerspa", destination: "/af/corner-spa", permanent: true },
-    { source: "/af/corner-spa/", destination: "/af/corner-spa", permanent: true },
-    /* Retained published essays now live with Research Notes. */
-    { source: "/bulletin", destination: "/research#notes", permanent: true },
-    { source: "/af/bulletin", destination: "/af/research#notes", permanent: true },
-    /* Legal pages live under /legal; the launch URLs still resolve. */
     { source: "/privacy", destination: "/legal/privacy", permanent: true },
     { source: "/terms", destination: "/legal/terms", permanent: true },
     { source: "/af/privacy", destination: "/af/legal/privacy", permanent: true },
     { source: "/af/terms", destination: "/af/legal/terms", permanent: true },
+    { source: "/Tangi", destination: "/tangi", permanent: true },
+    { source: "/af/Tangi", destination: "/af/tangi", permanent: true },
+    { source: "/zh", destination: "/", permanent: true },
+    { source: "/zh/:path*", destination: "/:path*", permanent: true },
   ],
 };
 

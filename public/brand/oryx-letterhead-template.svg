@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" width="794" height="1123" fill="none" role="img" aria-label="Oryx Polytechnic Institute A4 Letterhead Template">
+  <rect width="794" height="1123" fill="#FFFDF9"/>
+  <rect x="0" y="0" width="794" height="4" fill="#71111F"/>
+
+  <!-- Wordmark header block (1X clearspace top-left) -->
+  <g transform="translate(72, 68)">
+    <text x="0" y="24" font-family="Georgia, 'Times New Roman', serif" font-size="23" letter-spacing="1.8" fill="#181713">ORYX</text>
+    <text x="84" y="24" font-family="Georgia, serif" font-size="18" fill="#71111F">理工</text>
+    <text x="0" y="46" font-family="Georgia, 'Times New Roman', serif" font-size="11.5" letter-spacing="4.2" fill="#181713">INSTITUTE</text>
+  </g>
+
+  <!-- Right corner shield emblem -->
+  <g transform="translate(682, 64)">
+    <path d="M 38.2 0 L 1.2 0 C 1.2 4.1 1.0 18.4 1.4 23.9 C 1.8 29.4 2.7 31.3 3.6 33.9 C 4.5 36.6 5.4 38.0 6.5 39.8 C 7.7 41.7 8.3 42.9 10.6 45.1 C 13.0 47.4 19.0 51.9 20.7 53.2 C 21.7 52.5 24.6 50.6 26.4 49.2 C 28.2 47.7 30.6 45.1 31.4 44.3 C 30.4 43.3 27.1 40.3 25.4 37.9 C 23.8 35.5 22.0 31.1 21.3 29.8 L 18.0 29.4 L 13.7 32.2 L 10.8 29.1 L 34.1 5.0 L 36.4 7.6 L 21.2 23.5 L 38.5 33.0 C 38.8 31.1 40.2 27.2 40.5 21.8 C 40.8 16.5 40.4 4.5 38.2 0 Z" fill="#71111F"/>
+  </g>
+
+  <!-- Top margin divider rule -->
+  <line x1="72" y1="142" x2="722" y2="142" stroke="#181713" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- Subtle typing area alignment marks (light print guides) -->
+  <g stroke="#71111F" stroke-opacity="0.22" stroke-width="0.75">
+    <line x1="72" y1="192" x2="84" y2="192"/>
+    <line x1="72" y1="192" x2="72" y2="204"/>
+    <line x1="722" y1="192" x2="710" y2="192"/>
+    <line x1="722" y1="192" x2="722" y2="204"/>
+  </g>
+
+  <!-- Footer rule & verified regulatory identity -->
+  <line x1="72" y1="1014" x2="722" y2="1014" stroke="#181713" stroke-opacity="0.14" stroke-width="1"/>
+  <text x="72" y="1042" font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="9.5" font-weight="600" fill="#181713">Oryx Polytechnic Institute</text>
+  <text x="72" y="1060" font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="8.5" fill="#52525B">Also trading as Oryx Institute  |  Working toward NTA registration (not accredited)</text>
+  <text x="722" y="1042" text-anchor="end" font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="9" font-weight="500" fill="#181713">info@oryxinstitute.org</text>
+  <text x="722" y="1060" text-anchor="end" font-family="'Plus Jakarta Sans', 'Helvetica Neue', Arial, sans-serif" font-size="8.5" fill="#52525B">+264 83 676 4338  |  oryxinstitute.org</text>
+</svg>

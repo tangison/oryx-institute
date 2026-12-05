@@ -1,79 +1,12 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
-
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
+node_modules/
+.next/
+out/
+.vercel/
+.playwright-cli/
+build/
+dist/
+coverage/
 .DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files (can opt-in for committing if needed)
-.env*
-
-# vercel
-.vercel
-
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-local-*
-.claude
-.z-ai-config
 *.log
-dev.log
-dev.out.log
-test
-prompt
-
-server.log
-# Skills directory
-/skills/
-# Local build artifacts and client source material (not part of the site)
-/scripts/*
-!/scripts/gen-news-meta.mjs
-!/scripts/prod-*.mjs
-!/scripts/fix-verify.mjs
-!/scripts/visual-qa.mjs
-!/scripts/lcp-diag.mjs
-!/scripts/make-og-corner-spa.mjs
-!/scripts/smoke-round.mjs
-!/scripts/shots-round.mjs
-/tool-results/
-/download/
-/upload/
-/examples/
-/mini-services/
-/tests/
-/prisma/
-/.zscripts/
-/Caddyfile
-/scripts-filebin-list.json
-/verify-home-*.png
-/db/
-
-# Local QA artifacts
-lab/
+.env*
+!.env.example

@@ -1,71 +1,59 @@
-import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import type { Metadata } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import { Suspense } from "react";
+import { RouterProvider } from "../context/RouterContext";
+import { ThemeProvider } from "../context/ThemeContext";
 import "./globals.css";
 
-/**
- * The self-hosted type system uses Radley for display text and Inter for
- * body and interface text. A two-glyph Noto Serif SC subset supports the
- * approved 理工 visual mark; it does not add a Chinese-language route.
- */
-export const serif = localFont({
-  variable: "--font-serif-loaded",
-  src: [
-    { path: "../fonts/radley-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/radley-latin-400-italic.woff2", weight: "400", style: "italic" },
-  ],
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jakarta",
   display: "swap",
-  preload: true,
 });
-
-export const sans = localFont({
-  variable: "--font-sans-loaded",
-  src: [
-    { path: "../fonts/inter-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/inter-latin-500-normal.woff2", weight: "500", style: "normal" },
-  ],
-  display: "swap",
-  preload: true,
-});
-
-export const cjkMark = localFont({
-  variable: "--font-cjk-loaded",
-  src: [{ path: "../fonts/noto-serif-sc-li-gong.woff2", weight: "400", style: "normal" }],
-  display: "swap",
-  preload: true,
-});
-
-export const fontClassNames = `${serif.variable} ${sans.variable} ${cjkMark.variable}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.oryxinstitute.org"),
-  title: {
-    default: "Oryx Institute | A New Polytechnic for Namibia",
-    template: "%s | Oryx Institute",
-  },
-  /* Icons sit at the root so every route carries them, including the
-     bare Corner Spa frame route, which renders outside the (site)
-     chrome and would otherwise ship no favicon at all. */
+  title: "Oryx Institute | Research, Practice and Ventures in Namibia",
+  description:
+    "Oryx Polytechnic Institute offers Owner's Desk business counsel, Namibian market research and operating ventures in Windhoek while working toward NTA registration.",
   icons: {
-    icon: [
-      { url: "/brand/favicon.ico", sizes: "any" },
-      { url: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/brand/icon-512.png", sizes: "512x512", type: "image/png" },
-    ],
-    apple: [{ url: "/brand/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    icon: "/brand/oryx-emblem.svg",
+  },
+  openGraph: {
+    title: "Oryx Institute | Research, Practice and Ventures in Namibia",
+    description:
+      "Oryx Polytechnic Institute offers Owner's Desk business counsel, Namibian market research and operating ventures in Windhoek while working toward NTA registration.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
   },
 };
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  viewportFit: "cover",
-  themeColor: "#F4EEE4",
-};
+const THEME_INIT_SCRIPT = `try {
+  if (localStorage.getItem("oryx-theme") === "dark") {
+    document.documentElement.classList.add("dark");
+  }
+} catch (e) {}`;
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
-  return children;
+}) {
+  return (
+    <html lang="en" className={plusJakarta.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body>
+        <ThemeProvider>
+          <Suspense fallback={null}>
+            <RouterProvider>{children}</RouterProvider>
+          </Suspense>
+        </ThemeProvider>
+      </body>
+    </html>
+  );
 }
