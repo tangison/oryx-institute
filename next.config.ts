@@ -13,8 +13,6 @@ const nextConfig: NextConfig = {
     { source: "/terms", destination: "/legal/terms", permanent: true },
     { source: "/af/privacy", destination: "/af/legal/privacy", permanent: true },
     { source: "/af/terms", destination: "/af/legal/terms", permanent: true },
-    { source: "/Tangi", destination: "/tangi", permanent: true },
-    { source: "/af/Tangi", destination: "/af/tangi", permanent: true },
     { source: "/zh", destination: "/", permanent: true },
     { source: "/zh/:path*", destination: "/:path*", permanent: true },
   ],
