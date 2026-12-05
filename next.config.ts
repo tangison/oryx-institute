@@ -1,5 +1,30 @@
 import type { NextConfig } from "next";
 
+const isDev = process.env.NODE_ENV === "development";
+
+function buildCsp(frameSrc: string): string {
+  const scriptSrc = isDev ? "'self' 'unsafe-inline' 'unsafe-eval'" : "'self' 'unsafe-inline'";
+  const connectSrc = isDev ? "'self' ws: wss:" : "'self'";
+  const directives = [
+    "default-src 'self'",
+    `script-src ${scriptSrc}`,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    "font-src 'self' data:",
+    `connect-src ${connectSrc}`,
+    `frame-src ${frameSrc}`,
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self' mailto:",
+    "frame-ancestors 'self'",
+    ...(isDev ? [] : ["upgrade-insecure-requests"]),
+  ];
+  return directives.join("; ");
+}
+
+const DEFAULT_CSP = buildCsp("'none'");
+const CORNER_SPA_CSP = buildCsp("https://spa.mendozer.com");
+
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
@@ -12,6 +37,7 @@ const nextConfig: NextConfig = {
     {
       source: "/:path*",
       headers: [
+        { key: "Content-Security-Policy", value: DEFAULT_CSP },
         { key: "X-Content-Type-Options", value: "nosniff" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         {
@@ -23,6 +49,22 @@ const nextConfig: NextConfig = {
           value: "max-age=63072000",
         },
       ],
+    },
+    {
+      source: "/corner-spa",
+      headers: [{ key: "Content-Security-Policy", value: CORNER_SPA_CSP }],
+    },
+    {
+      source: "/ventures/corner-spa",
+      headers: [{ key: "Content-Security-Policy", value: CORNER_SPA_CSP }],
+    },
+    {
+      source: "/af/corner-spa",
+      headers: [{ key: "Content-Security-Policy", value: CORNER_SPA_CSP }],
+    },
+    {
+      source: "/af/ventures/corner-spa",
+      headers: [{ key: "Content-Security-Policy", value: CORNER_SPA_CSP }],
     },
     {
       source: "/:path*",
