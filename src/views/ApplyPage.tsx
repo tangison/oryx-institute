@@ -280,13 +280,16 @@ export function ApplyPage() {
                     id="apply-name"
                     type="text"
                     autoComplete="name"
+                    required
+                    aria-required="true"
                     className="field-input"
                     placeholder={af ? "Jou volle naam" : "Your full name"}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? "apply-name-error" : undefined}
                   />
-                  <p className="field-error" role="alert">
+                  <p id="apply-name-error" className="field-error" role="alert">
                     {errors.name || ""}
                   </p>
                 </div>
@@ -325,6 +328,8 @@ export function ApplyPage() {
                     id="apply-contact"
                     type={replyChannel === "email" ? "email" : "tel"}
                     autoComplete={replyChannel === "email" ? "email" : "tel"}
+                    required
+                    aria-required="true"
                     className="field-input"
                     placeholder={
                       replyChannel === "email"
@@ -334,8 +339,9 @@ export function ApplyPage() {
                     value={contact}
                     onChange={(e) => setContact(e.target.value)}
                     aria-invalid={Boolean(errors.contact)}
+                    aria-describedby={errors.contact ? "apply-contact-error" : undefined}
                   />
-                  <p className="field-error" role="alert">
+                  <p id="apply-contact-error" className="field-error" role="alert">
                     {errors.contact || ""}
                   </p>
                 </div>
@@ -380,6 +386,7 @@ export function ApplyPage() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? "apply-message-error" : undefined}
                 />
                 <div className="flex justify-between items-center mt-2 meta">
                   <span>
@@ -392,7 +399,7 @@ export function ApplyPage() {
                   </span>
                 </div>
                 {errors.message && (
-                  <p className="field-error" role="alert">
+                  <p id="apply-message-error" className="field-error" role="alert">
                     {errors.message}
                   </p>
                 )}

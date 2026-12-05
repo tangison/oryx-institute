@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { INSTITUTIONS } from "../../../../data/site";
+import { buildRouteMetadata } from "../../../../lib/titles";
 import { InstitutionDetailPage } from "../../../../views/InstitutionDetailPage";
 
 export function generateStaticParams() {
@@ -14,10 +15,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const item = INSTITUTIONS["en"].find((i) => i.slug === slug);
   const code = item ? item.code : slug.toUpperCase();
-  return {
-    title: `${code}, public reference | Oryx Institute`,
+  return buildRouteMetadata(`/institutions/${slug}`, "en", {
+    title: `${code}, Public Reference | Oryx Institute`,
     description: item?.summary,
-  };
+  });
 }
 
 export default async function Page({

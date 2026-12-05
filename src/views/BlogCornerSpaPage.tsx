@@ -2,11 +2,13 @@
 
 import { useMemo, useState } from "react";
 import { ArrowRight, ExternalLink } from "lucide-react";
+import { JsonLd } from "../components/JsonLd";
 import { PageHead } from "../components/PageHead";
 import { SafeImage } from "../components/SafeImage";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { CORNER_SPA_PRICES, OFFICE_CONTACT } from "../data/site";
 import { STORY_MEDIA } from "../lib/media";
+import { buildArticleSchema } from "../lib/schema";
 
 type TreatmentFilter = "all" | "massage" | "nails-waxing";
 
@@ -32,6 +34,7 @@ export function BlogCornerSpaPage() {
 
   return (
     <div>
+      <JsonLd data={buildArticleSchema(locale)} />
       <PageHead
         breadcrumbs={[
           { label: af ? "Tuis" : "Home", href: homeHref },

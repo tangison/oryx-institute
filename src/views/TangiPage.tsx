@@ -1,9 +1,11 @@
 "use client";
 
 import { ArrowRight, ExternalLink } from "lucide-react";
+import { JsonLd } from "../components/JsonLd";
 import { PageHead } from "../components/PageHead";
 import { SafeImage } from "../components/SafeImage";
 import { AppLink, useRouter } from "../context/RouterContext";
+import { buildPersonSchema } from "../lib/schema";
 
 export function TangiPage() {
   const { locale } = useRouter();
@@ -12,6 +14,7 @@ export function TangiPage() {
 
   return (
     <div>
+      <JsonLd data={buildPersonSchema(locale)} />
       <PageHead
         title="Tangi Iigonda"
         standfirst={
@@ -25,10 +28,12 @@ export function TangiPage() {
         <div className="shell grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-center">
           <figure className="plate aspect-[4/5]">
             <SafeImage
-              src="/images/founder/tangi-founder-editorial-crop.jpeg"
+              src="/images/founder/tangi-founder-editorial-crop.webp"
               alt="Tangi Iigonda, founder of Oryx Institute"
               className="w-full h-full object-cover object-top"
               loading="eager"
+              priority
+              sizes="(max-width: 1024px) 100vw, 40vw"
             />
             <div className="img-aperture" aria-hidden="true" />
           </figure>

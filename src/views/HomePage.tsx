@@ -192,6 +192,8 @@ export function HomePage() {
                 alt={af ? slide.alt.af : slide.alt.en}
                 className="w-full h-full object-cover object-center"
                 loading={idx === 0 ? "eager" : "lazy"}
+                priority={idx === 0}
+                sizes="100vw"
               />
             </div>
           ))}

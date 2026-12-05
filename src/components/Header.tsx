@@ -307,7 +307,7 @@ export function Header() {
           <AppLink
             href={homeHref}
             aria-label={af ? "Oryx Instituut, tuis" : "Oryx Institute, home"}
-            className="shrink-0 flex items-center"
+            className="shrink-0 flex items-center min-h-[2.75rem]"
           >
             <SafeImage
               src={lockupSrc}
@@ -409,6 +409,7 @@ export function Header() {
             href={homeHref}
             onClick={() => setMenuOpen(false)}
             tabIndex={menuOpen ? 0 : -1}
+            aria-label={af ? "Oryx Instituut, tuis" : "Oryx Institute, home"}
             className="flex items-center shrink-0"
           >
             <SafeImage

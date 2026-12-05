@@ -794,19 +794,19 @@ export const BRAND_SPECIMENS = [
     terracotta: false,
   },
   {
-    src: "/images/oryx/oryx-specimen-seal.jpg",
+    src: "/images/oryx/oryx-specimen-seal.webp",
     alt: "Deep maroon Oryx horn wax seal closing an ivory cotton archival dossier on travertine stone",
     caption: "Wax seal specimen",
     terracotta: false,
   },
   {
-    src: "/images/oryx/oryx-research-mineral.jpg",
+    src: "/images/oryx/oryx-research-mineral.webp",
     alt: "Basalt core specimen and brushed brass prism balanced on pale limestone",
     caption: "Field specimen",
     terracotta: false,
   },
   {
-    src: "/images/oryx/oryx-specimen-monograph.jpg",
+    src: "/images/oryx/oryx-specimen-monograph.webp",
     alt: "Cloth-bound linen Oryx monograph embossed with the horn mark on muted terracotta",
     caption: "Monograph specimen",
     terracotta: true,

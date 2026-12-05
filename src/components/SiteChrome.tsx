@@ -3,19 +3,29 @@
 import { useRef } from "react";
 import { useRouter } from "../context/RouterContext";
 import { useEditorialScroll } from "../hooks/useEditorialScroll";
+import { buildBreadcrumbSchema } from "../lib/schema";
+import { ROUTE_META } from "../lib/titles";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
+import { JsonLd } from "./JsonLd";
 import { ScrollTopButton } from "./ScrollTopButton";
 import { SectionIndexNav } from "./SectionIndexNav";
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
-  const { fullPath } = useRouter();
+  const { fullPath, basePath, locale } = useRouter();
   const mainRef = useRef<HTMLElement>(null);
 
   useEditorialScroll(mainRef, fullPath);
 
+  const pageTitle =
+    ROUTE_META[basePath]?.title[locale] ??
+    (locale === "af" ? "Oryx Instituut" : "Oryx Institute");
+
   return (
     <div className="min-h-[100dvh] flex flex-col">
+      {basePath !== "/" && (
+        <JsonLd data={buildBreadcrumbSchema(basePath, pageTitle, locale)} />
+      )}
       <Header />
       <div className="page-push-shell">
         <main
