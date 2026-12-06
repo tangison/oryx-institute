@@ -48,8 +48,8 @@ export function ResearchPage() {
                 src={STORY_MEDIA.aiMindBlueprint}
                 alt={
                   af
-                    ? "Bloudruk-studieplaat van wiskundige geometriese vorms teen smarag en houtskool argiefpapier"
-                    : "Archival blueprint study of precision geometry against charcoal ledger paper and forest emerald"
+                    ? "Geüniformeerde tegnikus wat vakuumbuis-rekenaareenhede nagaan langs 'n argitektuurboog en landmeterskompas op terracotta en groengeruite papier"
+                    : "Vintage uniformed serviceman testing a vacuum-tube computer unit beside a sandstone arch engraving and brass surveyor compass"
                 }
                 className="w-full h-full object-cover"
                 loading="eager"
@@ -61,8 +61,8 @@ export function ResearchPage() {
                 src={STORY_MEDIA.fieldSurvey}
                 alt={
                   af
-                    ? "Kontoerlyne en opnamedriehoek met oker- en terracottapunte oor geskeurde blou grafiekpapier"
-                    : "Contour lines and survey triangle marked in ochre and terracotta over torn cerulean graph paper"
+                    ? "Namibiese tegnikus- en hardeware-argiefcollage op geskeurde saliegroen, maroen en seruleumblou grootboekpapier"
+                    : "Serviceman electronics workbench, stone arch drawing and magnetic field compass arranged on torn ledger paper"
                 }
                 className="w-full h-full object-cover"
                 loading="eager"

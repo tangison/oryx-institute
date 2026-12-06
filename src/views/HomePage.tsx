@@ -46,7 +46,7 @@ export function HomePage() {
           cta: "Lees navorsingsnotas",
           href: `${prefix}/research`,
           image: STORY_MEDIA.minimalBasaltVoid,
-          alt: "Collage van 'n mat houtskoolsilinder op sandsteen teen geskeurde saliegroen papier en 'n okerson",
+          alt: "Argiefcollage van 'n Owambo-kleipot, Erongo-kwartskristal, landmeters-teodoliet en kontoerlyne van Namibduine op kleurvolle geskeurde papier",
         },
         {
           title: "Praktyk",
@@ -55,7 +55,7 @@ export function HomePage() {
           cta: "Sien praktykopsies",
           href: `${prefix}/practice`,
           image: STORY_MEDIA.minimalStoneLedge,
-          alt: "Argitektuur-driehoek op gelinieerde papier bokant 'n geskeurde terracotta-papierblok en blou skyf",
+          alt: "1950's-rekenaarkabelrak bokant geskeurde rooi Namibduine en 'n maroen Oryx-wasseël met kleurvolle risograafskywe",
         },
         {
           title: "Ondernemings",
@@ -64,7 +64,7 @@ export function HomePage() {
           cta: "Sien Corner Spa-bedrywighede",
           href: `${prefix}/ventures`,
           image: STORY_MEDIA.minimalTravertineBowl,
-          alt: "Minimalistiese klipkom met seladongroen water oor pruim- en sandkleurige geskeurde papier",
+          alt: "Owambo-kleipot, Kolmanskop-sanddeur, Namibiese granietmonoliet en Welwitschia-plant versamel rondom die maroen Oryx-wasseël",
         },
         {
           title: "Aankondigings",
@@ -73,7 +73,7 @@ export function HomePage() {
           cta: "Bekyk aankondigings",
           href: `${prefix}/announcements`,
           image: STORY_MEDIA.minimalPlasterArch,
-          alt: "Sandsteenboog geraam op 'n grafiekrooster oor seruleumblou horisonpapier en 'n goue son",
+          alt: "Geüniformeerde tegnikus wat vakuumbuise herstel bo geskeurde Sossusvlei-duine en 'n sandsteenboog op ruitjespapier",
         },
       ]
     : [
@@ -84,7 +84,7 @@ export function HomePage() {
           cta: "Read Research Notes 1 to 4",
           href: `${prefix}/research`,
           image: STORY_MEDIA.minimalBasaltVoid,
-          alt: "Editorial collage of a matte charcoal cylinder on cream stone against torn sage green paper and an ochre sun",
+          alt: "Vertical Namibian archive collage pairing a coiled Owambo clay vessel, Erongo quartz cluster, brass surveyor theodolite and Namib dune contour sketch",
         },
         {
           title: "Practice",
@@ -93,7 +93,7 @@ export function HomePage() {
           cta: "See active practice options",
           href: `${prefix}/practice`,
           image: STORY_MEDIA.minimalStoneLedge,
-          alt: "Minimalist drafting triangle on ruled ledger stock above a torn terracotta paper field and cerulean disc",
+          alt: "1950s patch-cord mainframe cabinet layered with torn red Namib dunes, risograph circles and the embossed maroon Oryx wax seal",
         },
         {
           title: "Ventures",
@@ -102,7 +102,7 @@ export function HomePage() {
           cta: "See Corner Spa operations",
           href: `${prefix}/ventures`,
           image: STORY_MEDIA.minimalTravertineBowl,
-          alt: "Carved stone water bowl holding celadon water resting across torn dusty plum and warm sand paper",
+          alt: "Namibian artifact quartet featuring an Owambo clay vessel, Kolmanskop sand doorway, granite monolith and Welwitschia mirabilis around the Oryx wax seal",
         },
         {
           title: "Announcements",
@@ -111,7 +111,7 @@ export function HomePage() {
           cta: "View all public notices",
           href: `${prefix}/announcements`,
           image: STORY_MEDIA.minimalPlasterArch,
-          alt: "Arched architectural cutout over a torn cerulean sea-horizon field and warm ochre disc on grid paper",
+          alt: "Vintage uniformed serviceman testing vacuum-tube switchgear above torn Sossusvlei dunes and a classical sandstone arch engraving",
         },
       ];
 
@@ -462,8 +462,8 @@ export function HomePage() {
                 src={STORY_MEDIA.practiceDesk}
                 alt={
                   af
-                    ? "Gelinieerde argiefboek, passer en vulpen langs geskeurde saliegroen papier"
-                    : "Ruled ledger notebook, brass compass and ink pen collage beside torn sage green paper"
+                    ? "Vintage tegnikus wat skakelbordkabels toets naas Namibiese erfenisfaktore, 'n Owambo-pot, kwartskristal, teodoliet en die maroen Oryx-seël"
+                    : "Vintage serviceman wiring a switchboard beside an Owambo vessel, Erongo quartz, surveyor theodolite, Kolmanskop doorway and the maroon Oryx seal"
                 }
                 className="w-full h-full object-cover"
               />
@@ -486,8 +486,8 @@ export function HomePage() {
                 src={STORY_MEDIA.researchMineral}
                 alt={
                   af
-                    ? "Houtskoolsilinder en okerpiramide op katoenkaart teen geskeurde saliegroen papier"
-                    : "Editorial study card with charcoal cylinder and marigold prism over torn sage green paper"
+                    ? "Collage van Owambo-kleiwerk, kwartskristalle, Damara-geologiese kaart, magneetbandrekenaars en 'n 1970's-skermrekenaar"
+                    : "Archival collage pairing an Owambo clay vessel, Erongo quartz, Damara geological strata map, magnetic-tape mainframes and a vintage CRT computer"
                 }
                 className="w-full h-full object-cover"
               />
@@ -542,8 +542,8 @@ export function HomePage() {
             src={STORY_MEDIA.minimalDesertTerrace}
             alt={
               af
-                ? "Geskeurde seladongroen lug, kontoerlyn en terracottason oor sandkleurige horisonpapier"
-                : "Torn celadon sky collage with fine horizon contour and terracotta sun disc above warm sand paper"
+                ? "Damara-geologiese strata-kaart met rooi Sossusvlei-duine, magneetbandrekenaars, skermrekenaar en geelkoper-teken driehoeke"
+                : "Damara geological survey map layered with red Sossusvlei dunes, magnetic-tape mainframe computers, a CRT terminal and brass drafting triangles"
             }
             className="w-full h-full object-cover"
           />
@@ -571,8 +571,8 @@ export function HomePage() {
               src={STORY_MEDIA.monographFolio}
               alt={
                 af
-                  ? "Argiefbladsy met maroen kruislint en Oryx-skild langs stowwerige pruim-collagepapier"
-                  : "Archival monograph folio bound in maroon ribbon with the Oryx shield beside torn dusty plum paper"
+                  ? "1970's-rekenaar en ponskaartstrook teen rooi Namibduine en magneetbandrekenaars met oker- en maroengeskeurde papier"
+                  : "1970s desktop microcomputer and punched card paired with red Namib dunes, magnetic tape drives and brass drafting triangles"
               }
               className="w-full h-full object-cover"
             />
@@ -676,8 +676,8 @@ export function HomePage() {
               src={STORY_MEDIA.venturesSpace}
               alt={
                 af
-                  ? "Fyn inkgravure van 'n uitgekerfde klipkom en sitroengras op roompapier met terracotta- en sandlae"
-                  : "Fine ink engraving of a carved stone bowl and lemongrass sprig layered over torn terracotta and warm sand sheets"
+                  ? "Namibiese klip-buitepos oor rooi Sossusvlei-duine en Dooievlei-doringbome met geskeurde blou lug en risograafsirkels"
+                  : "Namibian stone desert outpost paired with torn red Sossusvlei dunes, Dead Vlei acacias, cerulean sky paper and colourful risograph discs"
               }
               className="w-full h-full object-cover"
             />

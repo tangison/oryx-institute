@@ -122,8 +122,8 @@ export function PracticePage() {
               src={STORY_MEDIA.minimalStoneLedge}
               alt={
                 af
-                  ? "Argitektuur-driehoek op gelinieerde papier bokant 'n geskeurde terracotta-papierblok en blou skyf"
-                  : "Minimalist drafting triangle on ruled ledger stock above a torn terracotta paper field and cerulean disc"
+                  ? "1950's-rekenaarkabelrak bokant geskeurde rooi Namibduine, Dooievlei-doringbome en die maroen Oryx-wasseël"
+                  : "1950s patch-cord mainframe cabinet layered with torn red Namib dunes, Dead Vlei acacias and the Oryx wax seal"
               }
               className="w-full h-full object-cover"
             />
@@ -187,8 +187,8 @@ export function PracticePage() {
               src={STORY_MEDIA.archiveFolio}
               alt={
                 af
-                  ? "Gestapelde argiefrugkante in maroen, sand en swart met oker-boekplaat oor seladongroen grafiekpapier"
-                  : "Stacked linen archive folios in maroon, sand and ink with an ochre label over torn celadon grid paper"
+                  ? "Kolmanskop-sanddeur, Welwitschia-plant en maroen Oryx-wasseël langs 'n 1950's-hoofrekenaarrak en risograafskywe"
+                  : "Kolmanskop sand-drifted doorway, Welwitschia plant and maroon Oryx seal beside a 1950s mainframe rack and risograph discs"
               }
               className="w-full"
             />

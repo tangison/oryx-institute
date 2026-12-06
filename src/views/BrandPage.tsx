@@ -125,8 +125,8 @@ export function BrandPage() {
       title: af ? "Briefhoof" : "Letterhead",
       src: STORY_MEDIA.brandLetterhead,
       alt: af
-        ? "Amptelike Oryx-briefhoof op roomkleurige argiefpapier met geskeurde saliegroen collage agtergrond"
-        : "Official Oryx Polytechnic letterhead collage over cream archival grid and torn sage green paper",
+        ? "Amptelike Oryx-briefhoof met maroenseël langs 'n Damara-geologiese kaart, rooi Namibduine en magneetbandrekenaar op salieruitjespapier"
+        : "Official Oryx letterhead stamped with a maroon wax seal beside a Damara geological map, red Namib dunes and magnetic tape computers on sage ledger paper",
       label: af
         ? "Briefhoof, info@oryxinstitute.org, 083 676 4338"
         : "Letterhead, info@oryxinstitute.org, 083 676 4338",
@@ -135,31 +135,31 @@ export function BrandPage() {
       title: af ? "Korrespondensie" : "Correspondence set",
       src: STORY_MEDIA.correspondenceTray,
       alt: af
-        ? "Roomkleurige briefkoevert met maroenseël in 'n mat swart skinkbord oor blou geskeurde papier"
-        : "Cream envelope stamped with the maroon Oryx wax seal in a matte tray over torn dusty blue paper",
+        ? "Vintage tegnikus wat skakelbordkabels nagaan langs Kolmanskop se sanddeur, Welwitschia-plant en 'n maroen Oryx-wasseël"
+        : "Vintage serviceman wiring a terminal switchboard beside Kolmanskop's sand-drifted doorway, a Welwitschia mirabilis print and the maroon Oryx wax seal",
       label: af
-        ? "Korrespondensiekoevert in mat swart skinkbord op argiefpapier"
-        : "Correspondence envelope with maroon seal in matte black tray",
+        ? "Kolmanskop-briefstel met tegnikus en Oryx-wasseël"
+        : "Kolmanskop archival stationery folio with vintage serviceman and Oryx wax seal",
     },
     {
       title: af ? "Notakaart" : "Notecard",
       src: STORY_MEDIA.brandNotecard,
       alt: af
-        ? "Gevoude Oryx-notakaarte in ivoor en maroen oor sandkleurige geskeurde papier en 'n blou skyf"
-        : "Cream and deep maroon Oryx folded notecards layered on torn sand paper with a cerulean disc",
+        ? "Oryx-notakaarte in ivoor en maroen bo geskeurde Sossusvlei-duine, Dooievlei-bome, en seruleum- en sage-risograafskywe"
+        : "Cream and maroon Oryx folded notecards layered over Sossusvlei Namib dunes, Dead Vlei acacias and colourful risograph discs",
       label: af
-        ? "Gevoude notakaarte, roompapier en maroen met die Oryx-skild"
-        : "Folded notecards, warm cream and maroon pressed with the Oryx shield",
+        ? "Gevoude notakaarte oor Sossusvlei-papiercollage en die Oryx-skild"
+        : "Folded notecards across Sossusvlei dune collage paper and the Oryx shield",
     },
     {
       title: af ? "Ateljee-uitgawe" : "Studio monograph",
       src: STORY_MEDIA.studioNamingCollage,
       alt: af
-        ? "Tangison en Times Studio-handelsmerkstudie op warm room- en seruleumargiefpapier"
-        : "Tangison Studio and Times Studio identity study across warm cream and cerulean paper",
+        ? "Damara-geologiese kaart en magneetbandrekenaars langs 'n tegnikus met vakuumbuise en die Oryx-handelsmerkplaat"
+        : "Damara strata map and reel-to-reel computers paired with a vintage vacuum-tube serviceman and the ORYX Polytechnic wordmark card",
       label: af
         ? "Redaksionele naamgewing- en ateljeeplaat saam met studio.tangison.com"
-        : "Editorial naming and identity study alongside studio.tangison.com",
+        : "Editorial naming and hardware study alongside studio.tangison.com",
     },
     {
       title: af ? "Reken & ontwerp" : "Compute & craft",

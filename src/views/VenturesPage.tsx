@@ -39,8 +39,8 @@ export function VenturesPage() {
               src={STORY_MEDIA.minimalTravertineBowl}
               alt={
                 af
-                  ? "Minimalistiese klipkom met seladongroen water oor pruim- en sandkleurige geskeurde papier"
-                  : "Carved stone water bowl holding celadon water resting across torn dusty plum and warm sand paper"
+                  ? "Owambo-kleipot, Kolmanskop-sanddeur, Namibiese granietmonoliet en Welwitschia-plant rondom die maroen Oryx-wasseël"
+                  : "Namibian artifact quartet pairing an Owambo clay vessel, Kolmanskop doorway, stone monolith and Welwitschia mirabilis with the maroon Oryx wax seal"
               }
               className="w-full h-full object-cover"
               loading="eager"

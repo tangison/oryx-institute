@@ -62,8 +62,8 @@ export function BlogCornerSpaPage() {
               src={STORY_MEDIA.venturesSpace}
               alt={
                 af
-                  ? "Fyn inkgravure van 'n uitgekerfde klipkom en sitroengras op roompapier met terracotta- en sandlae"
-                  : "Fine ink engraving of a carved stone bowl and lemongrass sprig layered over torn terracotta and warm sand sheets"
+                  ? "Namibiese klip-buitepos oor rooi Sossusvlei-duine en Dooievlei-doringbome met geskeurde blou lug en risograafsirkels"
+                  : "Namibian desert stone outpost paired with torn red Sossusvlei dunes, Dead Vlei acacias, cerulean sky paper and risograph discs"
               }
               className="w-full h-full object-cover"
               loading="eager"
@@ -97,8 +97,8 @@ export function BlogCornerSpaPage() {
                 src={STORY_MEDIA.minimalTravertineBowl}
                 alt={
                   af
-                    ? "Minimalistiese klipkom met seladongroen water oor pruim- en sandkleurige geskeurde papier"
-                    : "Carved stone water bowl holding celadon water resting across torn dusty plum and warm sand paper"
+                    ? "Owambo-kleipot, Kolmanskop-sanddeur, Namibiese granietmonoliet en Welwitschia-plant rondom die maroen Oryx-wasseël"
+                    : "Namibian artifact quartet pairing an Owambo clay vessel, Kolmanskop doorway, stone monolith and Welwitschia mirabilis with the maroon Oryx wax seal"
                 }
                 className="w-full h-full object-cover"
               />

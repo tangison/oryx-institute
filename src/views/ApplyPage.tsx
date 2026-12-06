@@ -571,8 +571,8 @@ export function ApplyPage() {
                 src={STORY_MEDIA.correspondenceTray}
                 alt={
                   af
-                    ? "Roomkleurige koevert verseël met die maroen Oryx-wasstempel oor geskeurde stofblou argiefpapier"
-                    : "Cream envelope stamped with the maroon Oryx wax seal in a matte tray over torn dusty blue archival paper"
+                    ? "Vintage tegnikus wat skakelbordkabels nagaan langs Kolmanskop se sanddeur, Welwitschia-plant en 'n maroen Oryx-wasseël"
+                    : "Vintage serviceman wiring a switchboard beside Kolmanskop's sand-drifted doorway, a Welwitschia mirabilis engraving and the maroon Oryx wax seal"
                 }
                 className="w-full h-full object-cover"
               />

@@ -34,8 +34,8 @@ export function RegisterPage() {
               src={STORY_MEDIA.minimalPlasterArch}
               alt={
                 af
-                  ? "Geboë argitektoniese uitsnit oor 'n geskeurde seruleënblou see-horison en warm oker skyf op ruitjespapier"
-                  : "Arched architectural cutout over a torn cerulean sea-horizon field and warm ochre disc on grid paper"
+                  ? "Geüniformeerde tegnikus wat vakuumbuise herstel bo geskeurde Sossusvlei-duine en 'n sandsteenboog op ruitjespapier"
+                  : "Vintage uniformed serviceman testing vacuum-tube electronics above red Sossusvlei dunes and a classical sandstone arch engraving"
               }
               className="w-full"
             />
