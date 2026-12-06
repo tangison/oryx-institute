@@ -22,15 +22,37 @@ test("all raster assets in STORY_MEDIA are compressed WebP files on disk with kn
   }
 });
 
-test("brand OG and PNG icon assets exist on disk", () => {
+test("brand OG, PNG icon, and partner logo assets exist on disk", () => {
   for (const asset of [
     "/brand/og-default.png",
     "/brand/icon-192.png",
     "/brand/icon-512.png",
     "/brand/apple-touch-icon.png",
+    "/images/partners/mendozer-light.svg",
+    "/images/partners/mendozer-dark.svg",
+    "/images/partners/tangison-light.svg",
+    "/images/partners/tangison-dark.svg",
   ]) {
     const diskPath = path.join(process.cwd(), "public", asset);
-    assert.ok(fs.existsSync(diskPath), `Missing brand asset: ${diskPath}`);
+    assert.ok(fs.existsSync(diskPath), `Missing brand/partner asset: ${diskPath}`);
+  }
+});
+
+test("all legal compliance route pages exist in English and Afrikaans", () => {
+  for (const pageFile of [
+    "src/app/(site)/legal/privacy/page.tsx",
+    "src/app/(site)/legal/terms/page.tsx",
+    "src/app/(site)/legal/cookies/page.tsx",
+    "src/app/(site)/legal/refund-policy/page.tsx",
+    "src/app/(site)/af/legal/privacy/page.tsx",
+    "src/app/(site)/af/legal/terms/page.tsx",
+    "src/app/(site)/af/legal/cookies/page.tsx",
+    "src/app/(site)/af/legal/refund-policy/page.tsx",
+    "src/app/error.tsx",
+    "src/app/global-error.tsx",
+    "src/app/not-found.tsx",
+  ]) {
+    assert.ok(fs.existsSync(path.join(process.cwd(), pageFile)), `Missing route file: ${pageFile}`);
   }
 });
 

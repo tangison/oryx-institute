@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {
   ArrowRight,
   ChevronLeft,
@@ -34,9 +34,13 @@ function getFocusableElements(container: HTMLElement | null): HTMLElement[] {
   );
 }
 
+const emptySubscribe = () => () => {};
+
 export function Header() {
   const { fullPath, locale, navigate } = useRouter();
   const { theme, toggleTheme } = useTheme();
+  const hydrated = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const darkActive = hydrated && theme === "dark";
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -198,8 +202,6 @@ export function Header() {
   const prefix = af ? "/af" : "";
   const homeHref = af ? "/af" : "/";
   const applyHref = `${prefix}/apply`;
-  const lockupSrc =
-    theme === "dark" ? "/brand/oryx-lockup-ivory.svg" : "/brand/oryx-lockup.svg";
 
   const featuredStories = af
     ? [
@@ -208,35 +210,35 @@ export function Header() {
           subtitle: "Veldwerk, notas met bronne en markontwikkeling",
           path: "/af/research",
           image: STORY_MEDIA.minimalBasaltVoid,
-          alt: "Enkele mat donker basaltsilinder op 'n ligte travertynblok",
+          alt: "Enkellyn-mineraaldiagram binne 'n geskeurde donker espreso-kader oor seladongroen papier en saliegroen aksent",
         },
         {
           title: "Praktyk",
           subtitle: "Die Eienaar se Lessenaar en skriftelike advies",
           path: "/af/practice",
           image: STORY_MEDIA.minimalStoneLedge,
-          alt: "Skoon kalksteen-tafelrand teen 'n warm pleistermuur in daglig",
+          alt: "Eenvoudige ink-horisonlyn oor terracotta en sagte sandkleurige geskeurde papierbande op geruite grootboekpapier",
         },
         {
           title: "Ondernemings",
           subtitle: "Corner Spa in Windhoek met Mendozer Investments",
           path: "/af/ventures",
           image: STORY_MEDIA.minimalTravertineBowl,
-          alt: "Enkele uitgekerfde ligte travertyn-waterbak op 'n kalkrak",
+          alt: "Gestippelde erdebak en sitroengrastak teen 'n geskeurde oker son bo argiefspergamyn",
         },
         {
           title: "Aankondigings",
           subtitle: "Bevestigde kennisgewings, sprekers en praktykopdaterings",
           path: "/af/announcements",
           image: STORY_MEDIA.minimalPlasterArch,
-          alt: "Gladde sandsteenboog wat na 'n oop ligte lug en horison oopmaak",
+          alt: "Geboë argitektoniese uitsnit oor 'n geskeurde seruleënblou see-horison en warm oker skyf op ruitjespapier",
         },
         {
           title: "Die Register",
           subtitle: "Openbare rekords, datums en regulatoriese status",
           path: "/af/register",
           image: STORY_MEDIA.minimalSunlightWall,
-          alt: "Diagonale sonlig en skaduwee oor 'n gladde ligte pleistermuur",
+          alt: "Diagonale oker halftoonsonstraal oor geruite grootboekpapier en warm sandkleurige argiefkolom",
         },
       ]
     : [
@@ -245,35 +247,35 @@ export function Header() {
           subtitle: "Field notes, Market R&D and published Namibian sources",
           path: "/research",
           image: STORY_MEDIA.minimalBasaltVoid,
-          alt: "Single matte charcoal basalt cylinder resting on a pale travertine plinth",
+          alt: "Single-line mineral diagram inside a torn espresso paper frame over celadon and sage strips",
         },
         {
           title: "Practice",
           subtitle: "Owner's Desk business counselling with written records",
           path: "/practice",
           image: STORY_MEDIA.minimalStoneLedge,
-          alt: "Uncluttered pale limestone table edge against a warm plaster wall in daylight",
+          alt: "Minimal ink horizon line over terracotta and warm sand torn paper bands on graph paper",
         },
         {
           title: "Ventures",
           subtitle: "Corner Spa wellness operations with Mendozer in Windhoek",
           path: "/ventures",
           image: STORY_MEDIA.minimalTravertineBowl,
-          alt: "Single carved pale travertine water bowl on a quiet limewash shelf",
+          alt: "Stippled earthenware bowl and lemongrass sprig beside a torn ochre sun on archival vellum",
         },
         {
           title: "Announcements",
           subtitle: "Institutional notices, public speakers and schedule updates",
           path: "/announcements",
           image: STORY_MEDIA.minimalPlasterArch,
-          alt: "Smooth sandstone arch opening to clear pale sky and distant horizon",
+          alt: "Arched architectural cutout over a torn cerulean sea-horizon field and warm ochre disc on grid paper",
         },
         {
           title: "The Register",
           subtitle: "Dated institutional updates and NTA regulatory record",
           path: "/register",
           image: STORY_MEDIA.minimalSunlightWall,
-          alt: "Diagonal afternoon sunlight across a smooth pale plaster wall",
+          alt: "Diagonal ochre halftone sunbeam crossing vintage graph ledger paper and warm sand strip",
         },
       ];
 
@@ -310,9 +312,15 @@ export function Header() {
             className="shrink-0 flex items-center min-h-[2.75rem]"
           >
             <SafeImage
-              src={lockupSrc}
+              src="/brand/oryx-lockup.svg"
               alt="Oryx Polytechnic Institute logo"
-              className="h-10 sm:h-11 w-auto object-contain"
+              className="h-10 sm:h-11 w-auto object-contain dark:hidden"
+              loading="eager"
+            />
+            <SafeImage
+              src="/brand/oryx-lockup-ivory.svg"
+              alt="Oryx Polytechnic Institute logo"
+              className="hidden dark:block h-10 sm:h-11 w-auto object-contain"
               loading="eager"
             />
           </AppLink>
@@ -413,9 +421,15 @@ export function Header() {
             className="flex items-center shrink-0"
           >
             <SafeImage
-              src={lockupSrc}
+              src="/brand/oryx-lockup.svg"
               alt="Oryx Polytechnic Institute logo"
-              className="h-9 sm:h-10 w-auto object-contain"
+              className="h-9 sm:h-10 w-auto object-contain dark:hidden"
+              loading="eager"
+            />
+            <SafeImage
+              src="/brand/oryx-lockup-ivory.svg"
+              alt="Oryx Polytechnic Institute logo"
+              className="hidden dark:block h-9 sm:h-10 w-auto object-contain"
               loading="eager"
             />
           </AppLink>
@@ -425,23 +439,20 @@ export function Header() {
               type="button"
               tabIndex={menuOpen ? 0 : -1}
               onClick={toggleTheme}
-              aria-pressed={theme === "dark"}
+              aria-pressed={darkActive}
               aria-label={
-                theme === "dark"
+                darkActive
                   ? af
-                    ? "Skakel oor na wit stelsel"
-                    : "Switch to white system"
+                    ? "Skakel oor na ligte tema"
+                    : "Switch to light theme"
                   : af
                   ? "Skakel oor na donker tema"
                   : "Switch to dark theme"
               }
               className="header-icon-btn"
             >
-              {theme === "dark" ? (
-                <Sun className="w-4 h-4" strokeWidth={1.85} aria-hidden="true" />
-              ) : (
-                <Moon className="w-4 h-4" strokeWidth={1.85} aria-hidden="true" />
-              )}
+              <Sun className="hidden dark:block w-4 h-4" strokeWidth={1.85} aria-hidden="true" />
+              <Moon className="block dark:hidden w-4 h-4" strokeWidth={1.85} aria-hidden="true" />
             </button>
             <button
               ref={menuCloseRef}
@@ -606,7 +617,7 @@ export function Header() {
                   <a
                     href={`mailto:${OFFICE_CONTACT.email}`}
                     tabIndex={menuOpen ? 0 : -1}
-                    className="text-[var(--ink-60)] hover:text-[var(--maroon)] transition-colors"
+                    className="text-[var(--ink-60)] hover:text-[var(--maroon-ink)] transition-colors"
                   >
                     {OFFICE_CONTACT.email}
                   </a>

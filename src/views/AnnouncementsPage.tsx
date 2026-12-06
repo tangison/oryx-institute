@@ -41,6 +41,12 @@ export function AnnouncementsPage() {
     return af ? "Praktyknota" : "Practice note";
   };
 
+  const categoryColorClass = (category: AnnouncementCategory) => {
+    if (category === "notice") return "text-[var(--maroon-ink)]";
+    if (category === "speakers") return "text-[var(--cerulean)]";
+    return "text-[var(--sage)]";
+  };
+
   return (
     <div>
       <PageHead
@@ -85,7 +91,9 @@ export function AnnouncementsPage() {
               <article key={item.id} className="news-row">
                 <div className="grid gap-1 content-start">
                   <p className="ledger-date">{item.date}</p>
-                  <p className="meta text-[var(--maroon)]">{categoryBadge(item.category)}</p>
+                  <p className={`meta ${categoryColorClass(item.category)}`}>
+                    {categoryBadge(item.category)}
+                  </p>
                 </div>
                 <div className="grid gap-3 min-w-0">
                   <h2 className="news-title text-[var(--ink)]">{item.title}</h2>

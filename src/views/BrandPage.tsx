@@ -10,6 +10,7 @@ import {
   BRAND_DOWNLOADS,
   BRAND_SPECIMENS,
   BRAND_SWATCHES,
+  EDITORIAL_SWATCHES,
   OFFICE_CONTACT,
 } from "../data/site";
 import { ScrollTrigger } from "../lib/gsap";
@@ -18,7 +19,7 @@ import { STORY_MEDIA } from "../lib/media";
 const CSS_TOKENS_SNIPPET = `:root {
   --oryx-ink: #181713;
   --oryx-maroon: #71111f;
-  --oryx-cream: #f4eee4;
+  --oryx-cream: #f7f3eb;
   --oryx-ivory: #fff8ee;
   --oryx-terracotta: #b5533a;
   --oryx-sand: #d8c6a8;
@@ -124,8 +125,8 @@ export function BrandPage() {
       title: af ? "Briefhoof" : "Letterhead",
       src: STORY_MEDIA.brandLetterhead,
       alt: af
-        ? "Amptelike Oryx-briefhoof op roomkleurige katoenpapier op kalksteen"
-        : "Official Oryx Polytechnic letterhead on heavy cream cotton paper resting on stone",
+        ? "Amptelike Oryx-briefhoof op roomkleurige argiefpapier met geskeurde saliegroen collage agtergrond"
+        : "Official Oryx Polytechnic letterhead collage over cream archival grid and torn sage green paper",
       label: af
         ? "Briefhoof, info@oryxinstitute.org, 083 676 4338"
         : "Letterhead, info@oryxinstitute.org, 083 676 4338",
@@ -134,21 +135,41 @@ export function BrandPage() {
       title: af ? "Korrespondensie" : "Correspondence set",
       src: STORY_MEDIA.correspondenceTray,
       alt: af
-        ? "Roomkleurige briefkoevert in 'n mat swart skinkbord op kalksteen"
-        : "Cream correspondence envelope and stationery tray on warm limestone",
+        ? "Roomkleurige briefkoevert met maroenseël in 'n mat swart skinkbord oor blou geskeurde papier"
+        : "Cream envelope stamped with the maroon Oryx wax seal in a matte tray over torn dusty blue paper",
       label: af
-        ? "Korrespondensiekoevert in mat swart skinkbord op kalksteen"
-        : "Correspondence envelope in matte black architectural tray",
+        ? "Korrespondensiekoevert in mat swart skinkbord op argiefpapier"
+        : "Correspondence envelope with maroon seal in matte black tray",
     },
     {
       title: af ? "Notakaart" : "Notecard",
       src: STORY_MEDIA.brandNotecard,
       alt: af
-        ? "Minimale gevoude Oryx-notakaart in maroen en room op kalksteen"
-        : "Minimal folded Oryx notecard pressed in cream and maroon on limestone",
+        ? "Gevoude Oryx-notakaarte in ivoor en maroen oor sandkleurige geskeurde papier en 'n blou skyf"
+        : "Cream and deep maroon Oryx folded notecards layered on torn sand paper with a cerulean disc",
       label: af
-        ? "Gevoude notakaart, roompapier met maroen merk"
-        : "Folded notecard, cream cotton stock stamped with the Oryx mark",
+        ? "Gevoude notakaarte, roompapier en maroen met die Oryx-skild"
+        : "Folded notecards, warm cream and maroon pressed with the Oryx shield",
+    },
+    {
+      title: af ? "Ateljee-uitgawe" : "Studio monograph",
+      src: STORY_MEDIA.studioNamingCollage,
+      alt: af
+        ? "Tangison en Times Studio-handelsmerkstudie op warm room- en seruleumargiefpapier"
+        : "Tangison Studio and Times Studio identity study across warm cream and cerulean paper",
+      label: af
+        ? "Redaksionele naamgewing- en ateljeeplaat saam met studio.tangison.com"
+        : "Editorial naming and identity study alongside studio.tangison.com",
+    },
+    {
+      title: af ? "Reken & ontwerp" : "Compute & craft",
+      src: STORY_MEDIA.intelligenceComputeCollage,
+      alt: af
+        ? "Intelligensie- en rekenaarstelsel-collage in okerskakering, houtskool en argiefroosters"
+        : "Applied compute and geometry study in ochre, charcoal ink and ledger grids",
+      label: af
+        ? "Tegniese reeksplaat met verenigde ateljeekleurtemperatuur"
+        : "Applied technology monograph plate calibrated to the studio palette",
     },
   ];
 
@@ -279,7 +300,7 @@ export function BrandPage() {
         className="on-paper section-lg"
       >
         <div className="shell grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center">
-          <div className="panel bg-[#ffffff] p-12 md:p-16 flex items-center justify-center">
+          <div className="panel bg-[var(--specimen-paper)] p-12 md:p-16 flex items-center justify-center">
             <SafeImage
               src="/brand/oryx-lockup.svg"
               alt="The Oryx Institute lockup showing ORYX, 理工, INSTITUTE, and the shield"
@@ -397,6 +418,65 @@ export function BrandPage() {
               );
             })}
           </div>
+
+          <div className="pt-6 grid gap-6">
+            <div className="max-w-2xl grid gap-2">
+              <h3 className="h-sub">
+                {af
+                  ? "Uitgebreide redaksionele palet"
+                  : "Editorial artwork and surface accents"}
+              </h3>
+              <p className="text-[var(--ink)] text-sm leading-relaxed">
+                {af
+                  ? "Ondersteunende risograaf-tone vir illustrasieplate en subtiele vlakke. Die skild en hoofknoppies bly streng by die ses kernkodes hierbo."
+                  : "Supporting risograph hues used across mixed-media plates and soft paper surfaces. The shield mark and primary buttons stay strictly within the six register codes above."}
+              </p>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5" data-reveal>
+              {EDITORIAL_SWATCHES.map((sw) => {
+                const isCopied = copiedId === `hex-${sw.hex}`;
+                return (
+                  <div key={sw.name} className="swatch flex flex-col">
+                    <div className={`swatch-chip ${sw.chipClass}`}>
+                      <span>{sw.glyph}</span>
+                    </div>
+                    <div className="swatch-meta grid gap-2 flex-1">
+                      <p className="font-serif text-lg text-[var(--ink)]">
+                        {sw.name}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => void copyValue(`hex-${sw.hex}`, sw.hex)}
+                        aria-label={
+                          af
+                            ? `Kopieer ${sw.name} ${sw.hex}`
+                            : `Copy ${sw.name} ${sw.hex}`
+                        }
+                        className="btn btn--outline btn--sm inline-flex items-center justify-center gap-1.5 tnum w-full"
+                      >
+                        {isCopied ? (
+                          <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                        ) : (
+                          <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                        )}
+                        <span>
+                          {isCopied
+                            ? af
+                              ? `Gekopieer`
+                              : `Copied`
+                            : sw.hex}
+                        </span>
+                      </button>
+                      <p className="text-[var(--ink)] text-xs leading-relaxed">
+                        {sw.role}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -438,7 +518,7 @@ export function BrandPage() {
               </p>
             </div>
             <div className="panel p-7 grid gap-2 content-start">
-              <p className="font-serif text-3xl text-[var(--maroon)]">
+              <p className="font-serif text-3xl text-[var(--maroon-ink)]">
                 Noto Serif SC
               </p>
               <p className="text-[var(--ink)] text-sm leading-relaxed">
@@ -569,7 +649,7 @@ export function BrandPage() {
                   className="w-44 h-auto"
                 />
               </div>
-              <p className="text-sm font-medium text-[var(--maroon)]">
+              <p className="text-sm font-medium text-[var(--maroon-ink)]">
                 {af ? "Goedgekeur" : "Approved"}
               </p>
               <p className="text-[var(--ink)] text-sm">
@@ -587,7 +667,7 @@ export function BrandPage() {
                   className="w-44 h-auto"
                 />
               </div>
-              <p className="text-sm font-medium text-[var(--maroon)]">
+              <p className="text-sm font-medium text-[var(--maroon-ink)]">
                 {af ? "Goedgekeur" : "Approved"}
               </p>
               <p className="text-[var(--ink)] text-sm">
@@ -649,7 +729,7 @@ export function BrandPage() {
               <div className="dd-plate">
                 <div className="text-center font-sans text-sm font-bold text-[var(--ink)] leading-tight">
                   <div>ORYX</div>
-                  <div className="text-[var(--maroon)]">理工</div>
+                  <div className="text-[var(--maroon-ink)]">理工</div>
                   <div>INSTITUTE</div>
                 </div>
               </div>
@@ -711,6 +791,7 @@ export function BrandPage() {
                 src={activePlate.src}
                 alt={activePlate.alt}
                 className="w-full h-full object-cover"
+                loading="eager"
               />
               <div className="img-aperture" aria-hidden="true" />
             </div>
@@ -719,7 +800,7 @@ export function BrandPage() {
 
           {/* Attached Related Template: Official A4 Letterhead */}
           <div className="glass-panel p-6 md:p-9 grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-center">
-            <div className="bg-white p-4 sm:p-6 rounded-[var(--radius-sm)] shadow-[var(--glass-shadow)] flex items-center justify-center">
+            <div className="bg-[var(--specimen-paper)] p-4 sm:p-6 rounded-[var(--radius-sm)] shadow-[var(--glass-shadow)] flex items-center justify-center">
               <SafeImage
                 src="/brand/oryx-letterhead-template.svg"
                 alt={
@@ -728,11 +809,12 @@ export function BrandPage() {
                     : "Official Oryx A4 letterhead template with wordmark and shield"
                 }
                 className="w-full max-w-[19rem] h-auto"
+                loading="eager"
               />
             </div>
 
             <div className="grid gap-4 content-start">
-              <p className="meta text-[var(--maroon)]">
+              <p className="meta text-[var(--maroon-ink)]">
                 {af ? "Verwante sjabloon" : "Related template"}
               </p>
               <h3 className="h-section">
@@ -803,8 +885,8 @@ export function BrandPage() {
             </h2>
             <p className="text-[var(--ink)] leading-relaxed">
               {af
-                ? "Die voorwerpe waaruit die identiteit gebou is, een per plaat, op room en terracotta."
-                : "The marks, mineral specimens and archival volumes of the Oryx register, photographed one per plate on stone, cream and terracotta."}
+                ? "Die merke, collage-studies en argiefboekdele van die Oryx-register op warm argiefpapier, saliegroen en terracotta."
+                : "The marks, study plates and archival volumes of the Oryx register, presented on warm archival paper, sage and terracotta."}
             </p>
           </div>
 
@@ -821,6 +903,7 @@ export function BrandPage() {
                   <SafeImage
                     src={sp.src}
                     alt={sp.alt}
+                    loading="eager"
                     className={
                       isVector
                         ? "h-44 w-auto object-contain"

@@ -2,8 +2,10 @@
 
 import { ArrowRight } from "lucide-react";
 import { PageHead } from "../components/PageHead";
+import { SafeImage } from "../components/SafeImage";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { INSTITUTIONS } from "../data/site";
+import { STORY_MEDIA } from "../lib/media";
 
 export function InstitutionsPage() {
   const { locale } = useRouter();
@@ -31,15 +33,30 @@ export function InstitutionsPage() {
         data-chapter={af ? "Doel" : "Purpose"}
         className="on-paper section"
       >
-        <div className="shell max-w-3xl">
-          <h2 className="h-section mb-4">
-            {af ? "Waarom hierdie bladsy bestaan" : "Why this page exists"}
-          </h2>
-          <p className="text-[var(--ink)] leading-relaxed">
-            {af
-              ? "Mense wat na 'n universiteit, uitvoerende program, tegniese ambagsroete of navorsings-en-ondernemingspraktyk soek, verdien duidelike onderskeidings. Hierdie bladsye erken openbare bydraes tot Namibië se onderwysekosisteem. Dit is nie vergelykings van gehalte, ranglyste, resensies of toelatingsadvies nie."
-              : "People looking for a university, executive programme, technical trade route or a research-and-venture practice deserve clear distinctions. These pages acknowledge public contributions in Namibia's education ecosystem. They are not comparisons of quality, rankings, reviews or admissions advice."}
-          </p>
+        <div className="shell grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] items-center">
+          <div className="max-w-3xl">
+            <h2 className="h-section mb-4">
+              {af ? "Waarom hierdie bladsy bestaan" : "Why this page exists"}
+            </h2>
+            <p className="text-[var(--ink)] leading-relaxed">
+              {af
+                ? "Mense wat na 'n universiteit, uitvoerende program, tegniese ambagsroete of navorsings-en-ondernemingspraktyk soek, verdien duidelike onderskeidings. Hierdie bladsye erken openbare bydraes tot Namibië se onderwysekosisteem. Dit is nie vergelykings van gehalte, ranglyste, resensies of toelatingsadvies nie."
+                : "People looking for a university, executive programme, technical trade route or a research-and-venture practice deserve clear distinctions. These pages acknowledge public contributions in Namibia's education ecosystem. They are not comparisons of quality, rankings, reviews or admissions advice."}
+            </p>
+          </div>
+          <figure className="plate aspect-[4/3]">
+            <SafeImage
+              src={STORY_MEDIA.namibiaHorizonCollage}
+              alt={
+                af
+                  ? "Namibiese horisoncollage op geskeurde oker-, seruleum- en roompapier"
+                  : "Namibian horizon collage composed on torn ochre, cerulean and warm cream archive paper"
+              }
+              className="w-full h-full object-cover"
+              loading="eager"
+            />
+            <div className="img-aperture" aria-hidden="true" />
+          </figure>
         </div>
       </section>
 

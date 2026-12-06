@@ -74,13 +74,14 @@ export function AboutPage() {
 
           <figure className="plate aspect-[4/3]">
             <SafeImage
-              src={STORY_MEDIA.oryxField}
+              src={STORY_MEDIA.oryxInstitutePlate}
               alt={
                 af
-                  ? "'n Oriks wat op oop, klipperige grond staan."
-                  : "An oryx standing on open, rocky ground"
+                  ? "Argiefcollage van 'n Namibiese oriks, suilgangtekening en oker son op grafiekpapier"
+                  : "Archival paper collage of a Namibian oryx, classical colonnade study and ochre sun on ledger stock"
               }
               className="w-full h-full object-cover"
+              loading="eager"
             />
             <div className="img-aperture" aria-hidden="true" />
           </figure>
@@ -183,7 +184,19 @@ export function AboutPage() {
               </p>
             </div>
 
-            <div className="panel p-7 grid gap-3">
+            <div className="panel p-7 grid gap-4">
+              <figure className="plate aspect-[16/10]">
+                <SafeImage
+                  src={STORY_MEDIA.desertLodgeMonograph}
+                  alt={
+                    af
+                      ? "Namibiese woestynlodge-monografie en topografiese argiefcollage op warm katoenpapier"
+                      : "Namibian desert lodge monograph plate with topographical contours and warm ledger paper"
+                  }
+                  className="w-full h-full object-cover"
+                />
+                <div className="img-aperture" aria-hidden="true" />
+              </figure>
               <h3 className="h-sub">
                 {af
                   ? "Untag Guest House, beplande terrein"
@@ -243,7 +256,7 @@ export function AboutPage() {
         className="on-paper-2 section-lg"
       >
         <div className="shell grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-          <div className="grid gap-4 content-start" data-reveal>
+          <div className="grid gap-5 content-start" data-reveal>
             <h2 className="h-section">
               {af ? "Waarom die oriks" : "Why the oryx"}
             </h2>
@@ -252,6 +265,18 @@ export function AboutPage() {
                 ? "Die oriks in die instituut se merk dui op 'n wakker, afgemete teenwoordigheid op eie grond."
                 : "The oryx in the institute's mark suggests an alert, measured presence on its own ground."}
             </p>
+            <figure className="plate aspect-[4/3] mt-2">
+              <SafeImage
+                src={STORY_MEDIA.namibianArchitectureStaff}
+                alt={
+                  af
+                    ? "Klassieke suilstudie saamgestel met 'n argiefrooster oor warm katoenpapier"
+                    : "Classical column study paired with a measured editorial grid on warm cotton paper"
+                }
+                className="w-full h-full object-cover"
+              />
+              <div className="img-aperture" aria-hidden="true" />
+            </figure>
           </div>
 
           <div className="faq-list">

@@ -2,6 +2,7 @@
 
 import { ArrowRight } from "lucide-react";
 import { PageHead } from "../components/PageHead";
+import { PartnerStrip } from "../components/PartnerStrip";
 import { SafeImage } from "../components/SafeImage";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { OFFICE_CONTACT } from "../data/site";
@@ -38,8 +39,8 @@ export function VenturesPage() {
               src={STORY_MEDIA.minimalTravertineBowl}
               alt={
                 af
-                  ? "Enkele uitgekerfde ligte travertyn-waterbak op 'n kalkrak"
-                  : "Single carved pale travertine water bowl on a quiet limewash shelf"
+                  ? "Minimalistiese klipkom met seladongroen water oor pruim- en sandkleurige geskeurde papier"
+                  : "Carved stone water bowl holding celadon water resting across torn dusty plum and warm sand paper"
               }
               className="w-full h-full object-cover"
               loading="eager"
@@ -62,7 +63,7 @@ export function VenturesPage() {
       <section
         id="work-on-floor"
         data-chapter={af ? "Werk op die vloer" : "Corner Spa"}
-        className="on-paper-2 section"
+        className="on-celadon section"
       >
         <div className="shell grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start">
           <div className="grid gap-4" data-reveal>
@@ -103,6 +104,16 @@ export function VenturesPage() {
               </AppLink>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section
+        id="venture-partners"
+        data-chapter={af ? "Vennote" : "Partners"}
+        className="on-paper-2 section"
+      >
+        <div className="shell">
+          <PartnerStrip compact />
         </div>
       </section>
 

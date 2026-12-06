@@ -45,11 +45,11 @@ export function ResearchPage() {
           <div className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-5">
             <figure className="plate aspect-[4/5]">
               <SafeImage
-                src={STORY_MEDIA.minimalBasaltVoid}
+                src={STORY_MEDIA.aiMindBlueprint}
                 alt={
                   af
-                    ? "Enkele mat donker basaltsilinder op 'n ligte travertynblok"
-                    : "Single matte charcoal basalt cylinder resting on a pale travertine plinth"
+                    ? "Bloudruk-studieplaat van wiskundige geometriese vorms teen smarag en houtskool argiefpapier"
+                    : "Archival blueprint study of precision geometry against charcoal ledger paper and forest emerald"
                 }
                 className="w-full h-full object-cover"
                 loading="eager"
@@ -61,8 +61,8 @@ export function ResearchPage() {
                 src={STORY_MEDIA.fieldSurvey}
                 alt={
                   af
-                    ? "Veldopname met 'n optiese prisma en basaltklip op 'n Namibiese heuwel"
-                    : "Field survey optical prism and basalt sample overlooking a Namibian ridge"
+                    ? "Kontoerlyne en opnamedriehoek met oker- en terracottapunte oor geskeurde blou grafiekpapier"
+                    : "Contour lines and survey triangle marked in ochre and terracotta over torn cerulean graph paper"
                 }
                 className="w-full h-full object-cover"
                 loading="eager"
@@ -109,7 +109,7 @@ export function ResearchPage() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            <div className="panel p-6" data-reveal>
+            <div className="panel p-6 border-t-2 border-[var(--cerulean)]" data-reveal>
               <h3 className="h-sub mb-3">
                 {af ? "1. Die vraag" : "1. The decision question"}
               </h3>
@@ -119,7 +119,7 @@ export function ResearchPage() {
                   : "We write down the exact decision question before selecting a research method."}
               </p>
             </div>
-            <div className="panel p-6" data-reveal>
+            <div className="panel p-6 border-t-2 border-[var(--sage)]" data-reveal>
               <h3 className="h-sub mb-3">
                 {af ? "2. Die bewyse" : "2. Primary evidence"}
               </h3>
@@ -129,7 +129,7 @@ export function ResearchPage() {
                   : "We gather primary Namibian market signals alongside verifiable statistical records."}
               </p>
             </div>
-            <div className="panel p-6" data-reveal>
+            <div className="panel p-6 border-t-2 border-[var(--ochre)]" data-reveal>
               <h3 className="h-sub mb-3">
                 {af ? "3. Die verslag" : "3. The decision brief"}
               </h3>
@@ -147,16 +147,16 @@ export function ResearchPage() {
       <section
         id="research-material"
         data-chapter={af ? "Materiaal" : "Research material"}
-        className="on-paper-2 section"
+        className="on-sage-tint section"
       >
         <div className="shell grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center">
           <figure className="plate aspect-[4/3]">
             <SafeImage
-              src={STORY_MEDIA.minimalSunlightWall}
+              src={STORY_MEDIA.skeletonCoastShipwreck}
               alt={
                 af
-                  ? "Diagonale sonlig en skaduwee oor 'n gladde ligte pleistermuur"
-                  : "Diagonal afternoon sunlight across a smooth pale plaster wall"
+                  ? "Skedelkus-skip en argitektoniese fasade op warm roompapier met geskeurde oker"
+                  : "Skeleton Coast maritime survey paired with architectural elevations on warm cream paper and ochre"
               }
               className="w-full h-full object-cover"
             />
@@ -214,11 +214,11 @@ export function ResearchPage() {
           </div>
           <figure className="plate aspect-[4/3]">
             <SafeImage
-              src={STORY_MEDIA.monographFolio}
+              src={STORY_MEDIA.oryxInstitutePlate}
               alt={
                 af
-                  ? "Argiefbladsye met 'n maroen lint op kalksteen"
-                  : "Uncoated cotton monograph folio sheets with maroon ribbon on pale limestone"
+                  ? "Argiefcollage van 'n Namibiese oriks, suilgangtekening en oker son op grafiekpapier"
+                  : "Archival paper collage of a Namibian oryx, classical colonnade study and ochre sun on ledger stock"
               }
               className="w-full h-full object-cover"
             />
@@ -248,7 +248,7 @@ export function ResearchPage() {
                 className="panel p-7 md:p-10 grid gap-8 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-16"
               >
                 <div>
-                  <p className="font-serif text-lg text-[var(--maroon)]">
+                  <p className="font-serif text-lg text-[var(--maroon-ink)]">
                     {note.number}
                   </p>
                   <p className="meta mt-1 tnum">{note.year}</p>

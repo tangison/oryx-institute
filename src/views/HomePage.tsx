@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { SafeImage } from "../components/SafeImage";
+import { PartnerStrip } from "../components/PartnerStrip";
 import { OFFICE_CONTACT, REGISTER_ENTRIES } from "../data/site";
 import { HERO_SLIDES, STORY_MEDIA } from "../lib/media";
 
@@ -45,7 +46,7 @@ export function HomePage() {
           cta: "Lees navorsingsnotas",
           href: `${prefix}/research`,
           image: STORY_MEDIA.minimalBasaltVoid,
-          alt: "Enkele mat donker basaltsilinder op 'n ligte travertynblok",
+          alt: "Collage van 'n mat houtskoolsilinder op sandsteen teen geskeurde saliegroen papier en 'n okerson",
         },
         {
           title: "Praktyk",
@@ -54,7 +55,7 @@ export function HomePage() {
           cta: "Sien praktykopsies",
           href: `${prefix}/practice`,
           image: STORY_MEDIA.minimalStoneLedge,
-          alt: "Skoon kalksteen-tafelrand teen 'n warm pleistermuur in daglig",
+          alt: "Argitektuur-driehoek op gelinieerde papier bokant 'n geskeurde terracotta-papierblok en blou skyf",
         },
         {
           title: "Ondernemings",
@@ -63,7 +64,7 @@ export function HomePage() {
           cta: "Sien Corner Spa-bedrywighede",
           href: `${prefix}/ventures`,
           image: STORY_MEDIA.minimalTravertineBowl,
-          alt: "Enkele uitgekerfde ligte travertyn-waterbak op 'n kalkrak",
+          alt: "Minimalistiese klipkom met seladongroen water oor pruim- en sandkleurige geskeurde papier",
         },
         {
           title: "Aankondigings",
@@ -72,7 +73,7 @@ export function HomePage() {
           cta: "Bekyk aankondigings",
           href: `${prefix}/announcements`,
           image: STORY_MEDIA.minimalPlasterArch,
-          alt: "Gladde sandsteenboog wat na 'n oop ligte lug en horison oopmaak",
+          alt: "Sandsteenboog geraam op 'n grafiekrooster oor seruleumblou horisonpapier en 'n goue son",
         },
       ]
     : [
@@ -83,7 +84,7 @@ export function HomePage() {
           cta: "Read Research Notes 1 to 4",
           href: `${prefix}/research`,
           image: STORY_MEDIA.minimalBasaltVoid,
-          alt: "Single matte charcoal basalt cylinder resting on a pale travertine plinth",
+          alt: "Editorial collage of a matte charcoal cylinder on cream stone against torn sage green paper and an ochre sun",
         },
         {
           title: "Practice",
@@ -92,7 +93,7 @@ export function HomePage() {
           cta: "See active practice options",
           href: `${prefix}/practice`,
           image: STORY_MEDIA.minimalStoneLedge,
-          alt: "Uncluttered pale limestone table edge against a warm plaster wall in daylight",
+          alt: "Minimalist drafting triangle on ruled ledger stock above a torn terracotta paper field and cerulean disc",
         },
         {
           title: "Ventures",
@@ -101,7 +102,7 @@ export function HomePage() {
           cta: "See Corner Spa operations",
           href: `${prefix}/ventures`,
           image: STORY_MEDIA.minimalTravertineBowl,
-          alt: "Single carved pale travertine water bowl on a quiet limewash shelf",
+          alt: "Carved stone water bowl holding celadon water resting across torn dusty plum and warm sand paper",
         },
         {
           title: "Announcements",
@@ -110,7 +111,7 @@ export function HomePage() {
           cta: "View all public notices",
           href: `${prefix}/announcements`,
           image: STORY_MEDIA.minimalPlasterArch,
-          alt: "Smooth sandstone arch opening to clear pale sky and distant horizon",
+          alt: "Arched architectural cutout over a torn cerulean sea-horizon field and warm ochre disc on grid paper",
         },
       ];
 
@@ -315,7 +316,6 @@ export function HomePage() {
                 <div
                   key={slice.title}
                   onMouseEnter={() => setActiveSliceIndex(idx)}
-                  onClick={() => setActiveSliceIndex(idx)}
                   className={`h-accordion-slice ${isActive ? "is-active" : ""}`}
                 >
                   <SafeImage
@@ -327,10 +327,7 @@ export function HomePage() {
                   <div className="relative z-10 grid gap-2.5 min-w-0">
                     <button
                       type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setActiveSliceIndex(idx);
-                      }}
+                      onClick={() => setActiveSliceIndex(idx)}
                       aria-expanded={isActive}
                       className="h-accordion-title"
                     >
@@ -342,7 +339,6 @@ export function HomePage() {
                     <div className="h-accordion-cta pt-1">
                       <AppLink
                         href={slice.href}
-                        onClick={(e) => e.stopPropagation()}
                         className="btn--quiet btn--quiet--ivory"
                       >
                         <span>{slice.cta}</span>
@@ -439,7 +435,7 @@ export function HomePage() {
                   <p className="meta">
                     {activeDesk.division}. {activeDesk.deliverable}
                   </p>
-                  <p className="text-sm text-[var(--maroon-deep)] pt-1">
+                  <p className="text-sm text-[var(--maroon-ink)] pt-1">
                     {activeDesk.questionPrompt}
                   </p>
                 </div>
@@ -466,8 +462,8 @@ export function HomePage() {
                 src={STORY_MEDIA.practiceDesk}
                 alt={
                   af
-                    ? "Kalksteen-adviestafel in 'n ligte paviljoen-ateljee"
-                    : "Honed limestone advisory studio desk with open ledger"
+                    ? "Gelinieerde argiefboek, passer en vulpen langs geskeurde saliegroen papier"
+                    : "Ruled ledger notebook, brass compass and ink pen collage beside torn sage green paper"
                 }
                 className="w-full h-full object-cover"
               />
@@ -490,8 +486,8 @@ export function HomePage() {
                 src={STORY_MEDIA.researchMineral}
                 alt={
                   af
-                    ? "Basaltmonster en geelkoperprisma op travertynklip"
-                    : "Basalt core specimen and brushed brass prism on pale travertine"
+                    ? "Houtskoolsilinder en okerpiramide op katoenkaart teen geskeurde saliegroen papier"
+                    : "Editorial study card with charcoal cylinder and marigold prism over torn sage green paper"
                 }
                 className="w-full h-full object-cover"
               />
@@ -546,8 +542,8 @@ export function HomePage() {
             src={STORY_MEDIA.minimalDesertTerrace}
             alt={
               af
-                ? "Lae kalksteen-horisonmuur oor 'n stil Namibiese gruisvlakte"
-                : "Low pale limestone horizon wall across an open Namibian gravel plain"
+                ? "Geskeurde seladongroen lug, kontoerlyn en terracottason oor sandkleurige horisonpapier"
+                : "Torn celadon sky collage with fine horizon contour and terracotta sun disc above warm sand paper"
             }
             className="w-full h-full object-cover"
           />
@@ -575,8 +571,8 @@ export function HomePage() {
               src={STORY_MEDIA.monographFolio}
               alt={
                 af
-                  ? "Argiefbladsye met 'n maroen lint op kalksteen"
-                  : "Uncoated cotton monograph folio sheets with maroon ribbon on pale limestone"
+                  ? "Argiefbladsy met maroen kruislint en Oryx-skild langs stowwerige pruim-collagepapier"
+                  : "Archival monograph folio bound in maroon ribbon with the Oryx shield beside torn dusty plum paper"
               }
               className="w-full h-full object-cover"
             />
@@ -680,8 +676,8 @@ export function HomePage() {
               src={STORY_MEDIA.venturesSpace}
               alt={
                 af
-                  ? "Warm travertyn wasbak en gevoude handdoeke by Corner Spa"
-                  : "Warm travertine spa basin and folded linen towels at Corner Spa"
+                  ? "Fyn inkgravure van 'n uitgekerfde klipkom en sitroengras op roompapier met terracotta- en sandlae"
+                  : "Fine ink engraving of a carved stone bowl and lemongrass sprig layered over torn terracotta and warm sand sheets"
               }
               className="w-full h-full object-cover"
             />
@@ -733,11 +729,22 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Operating & technology partners */}
+      <section
+        id="collaborations"
+        data-chapter={af ? "Vennote" : "Partners"}
+        className="on-paper section-lg"
+      >
+        <div className="shell">
+          <PartnerStrip />
+        </div>
+      </section>
+
       {/* One email starts it */}
       <section
         id="office-contact"
         data-chapter={af ? "Kontak" : "Contact"}
-        className="on-paper section-lg"
+        className="on-paper-2 section-lg"
       >
         <div className="shell">
           <div

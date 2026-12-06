@@ -109,6 +109,8 @@ export const SECONDARY_NAV: Record<Locale, NavItem[]> = {
     { label: "Blog", path: "/blog" },
     { label: "Privacy", path: "/legal/privacy" },
     { label: "Terms", path: "/legal/terms" },
+    { label: "Cookies", path: "/legal/cookies" },
+    { label: "Refund policy", path: "/legal/refund-policy" },
   ],
   af: [
     { label: "Corner Spa", path: "/af/corner-spa" },
@@ -124,6 +126,8 @@ export const SECONDARY_NAV: Record<Locale, NavItem[]> = {
     { label: "Blog", path: "/af/blog" },
     { label: "Privaatheid", path: "/af/legal/privacy" },
     { label: "Voorwaardes", path: "/af/legal/terms" },
+    { label: "Koekies", path: "/af/legal/cookies" },
+    { label: "Terugbetalings", path: "/af/legal/refund-policy" },
   ],
 };
 
@@ -688,7 +692,7 @@ export const BRAND_SWATCHES = [
   {
     name: "Ink",
     hex: "#181713",
-    role: "Wordmark letters, body text, dark grounds",
+    role: "Wordmark letters, body text, engraving lines, dark grounds",
     glyph: "Aa",
     chipClass: "swatch-chip--ink",
   },
@@ -701,8 +705,8 @@ export const BRAND_SWATCHES = [
   },
   {
     name: "Cream",
-    hex: "#F4EEE4",
-    role: "The default page ground, paper",
+    hex: "#F7F3EB",
+    role: "The default warm archival paper page ground",
     glyph: "Aa",
     chipClass: "swatch-chip--paper",
   },
@@ -716,16 +720,54 @@ export const BRAND_SWATCHES = [
   {
     name: "Terracotta",
     hex: "#B5533A",
-    role: "Image palette and colour bands only, never UI or the logo",
+    role: "Editorial imagery and warm colour bands, never buttons or the logo",
     glyph: "Aa",
     chipClass: "swatch-chip--terracotta",
   },
   {
     name: "Sand",
     hex: "#D8C6A8",
-    role: "The Corner Spa section palette",
+    role: "Warm ledger paper stock and Corner Spa surfaces",
     glyph: "Aa",
     chipClass: "swatch-chip--sand",
+  },
+];
+
+export const EDITORIAL_SWATCHES = [
+  {
+    name: "Cerulean",
+    hex: "#5A9EC9",
+    role: "Skies, survey plates and architectural collages",
+    glyph: "01",
+    chipClass: "swatch-chip--cerulean",
+  },
+  {
+    name: "Sage",
+    hex: "#5E8255",
+    role: "Field plains, studio foliage and research plates",
+    glyph: "02",
+    chipClass: "swatch-chip--sage",
+  },
+  {
+    name: "Ochre",
+    hex: "#DF9D35",
+    role: "Solar discs, mineral prisms and archive bookplates",
+    glyph: "03",
+    chipClass: "swatch-chip--ochre",
+  },
+  {
+    name: "Celadon",
+    hex: "#B8CDC7",
+    role: "Wash basins, coastal horizon papers and subtle surfaces",
+    glyph: "04",
+    chipClass: "swatch-chip--celadon",
+  },
+  {
+    name: "Plum",
+    hex: "#8C5266",
+    role: "Evening geology plates and monograph endpapers",
+    glyph: "05",
+    chipClass: "swatch-chip--plum",
   },
 ];
 
@@ -795,19 +837,19 @@ export const BRAND_SPECIMENS = [
   },
   {
     src: "/images/oryx/oryx-specimen-seal.webp",
-    alt: "Deep maroon Oryx horn wax seal closing an ivory cotton archival dossier on travertine stone",
+    alt: "Deep maroon Oryx horn wax seal closing an ivory cotton envelope framed by warm sand paper on a cream grid",
     caption: "Wax seal specimen",
     terracotta: false,
   },
   {
     src: "/images/oryx/oryx-research-mineral.webp",
-    alt: "Basalt core specimen and brushed brass prism balanced on pale limestone",
+    alt: "Editorial collage of a matte charcoal cylinder and ochre prism study card over torn sage green paper",
     caption: "Field specimen",
     terracotta: false,
   },
   {
     src: "/images/oryx/oryx-specimen-monograph.webp",
-    alt: "Cloth-bound linen Oryx monograph embossed with the horn mark on muted terracotta",
+    alt: "Ribbon-tied Oryx notebook etching with deep maroon wax seal over torn cerulean and celadon collage paper",
     caption: "Monograph specimen",
     terracotta: true,
   },
@@ -830,103 +872,94 @@ export const APPROVED_LINES = [
 export const PRIVACY_SECTIONS: Record<Locale, LegalSection[]> = {
   en: [
     {
-      title: "Who we are",
+      title: "1. Data controller and contact details",
       paragraphs: [
-        "This website is operated by Oryx Polytechnic Institute. For a privacy question, write to info@oryxinstitute.org.",
+        "This website is operated by Oryx Polytechnic Institute (also trading as Oryx Institute) in Windhoek, Namibia. For privacy requests, data access or corrections, write to info@oryxinstitute.org or call 083 676 4338.",
       ],
     },
     {
-      title: "What we receive",
+      title: "2. Personal information collected via forms and correspondence",
       paragraphs: [
-        "The enquiry composer stores nothing on this site. When you send, your own mail client opens a message to the office. From then on, it exists only in the conversation you started. If you write by email, we receive only what you choose to give, including your name, contact details, field of interest and the content of your message.",
-        "If Oryx opens a future recruitment campaign, its form may open a draft in your own mail client addressed to vacancies@oryxinstitute.org. The website does not receive the form. Once you send the email, the recruitment team receives your name, contact details, CV and anything else you include.",
+        "The enquiry composer does not write form fields to an external database on submission. Instead, it prepares a structured brief you choose to send via your own email client (to info@oryxinstitute.org) or WhatsApp. Once sent, we process only what you provide: your name, preferred reply channel, email or phone number, engagement category and message body.",
+        "If recruitment opens in future, application drafts sent to vacancies@oryxinstitute.org contain your contact details, CV and supplementary work notes submitted voluntarily.",
       ],
     },
     {
-      title: "Why we use it",
+      title: "3. Third-party service providers and infrastructure",
       paragraphs: [
-        "We use your information to read and answer your enquiry, arrange what follows and keep records where that is required. When recruitment is open, we use application information to consider role fit, administer the process and communicate with you. We do not sell, rent or trade personal information. The Oryx website runs no advertising or third-party tracking on its own pages.",
-        "The Corner Spa counter is a separate service served by Mendozer at spa.mendozer.com. It loads only when you choose to open it. Once opened, that service applies its own information handling.",
+        "This website is hosted on Vercel infrastructure, which processes standard technical request logs (such as IP address, user agent and HTTP timestamps) strictly to deliver pages reliably and mitigate abuse.",
+        "The Corner Spa booking view opens Mendozer Investments' external platform at spa.mendozer.com only when you explicitly launch it. From that point, booking records are governed by Mendozer Investments' service handling.",
+        "When you initiate messages using your own email software or WhatsApp, transmission is subject to the terms of those communications providers.",
       ],
     },
     {
-      title: "Who sees it",
+      title: "4. How and why we use information",
       paragraphs: [
-        "Nobody outside the office that needs to handle your enquiry, unless you ask us to or the law requires it. When recruitment is open, people who handle the relevant role and selection process review your application. The site sets no advertising cookies and builds no profiles.",
+        "We use enquiry and client records solely to evaluate practice scope, prepare fee proposals, deliver Owner's Desk advisory sessions or Market R&D studies, respond to press or regulatory questions and comply with Namibian commercial record-keeping duties. We do not sell, rent or trade personal information, nor run behavioural advertising trackers.",
       ],
     },
     {
-      title: "How long it stays",
+      title: "5. Data retention",
       paragraphs: [
-        "Enquiries are kept for the life of the conversation and for any record-keeping period required afterwards. Messages that lead nowhere are deleted once the exchange has run its course.",
+        "Correspondence leading to active Owner's Desk or Market R&D work is retained for the duration of the engagement and any statutory accounting retention period under Namibian law. General enquiries that do not lead to an engagement are reviewed periodically and deleted once follow-up concludes.",
       ],
     },
     {
-      title: "Your rights",
+      title: "6. Your rights (access, correction and deletion)",
       paragraphs: [
-        "You may ask what personal information we hold, ask us to correct it, or ask us to delete it where no obligation requires us to keep it. Write to the office; a reasonable request will be acted on.",
+        "You may ask what personal information Oryx holds about you, request correction of inaccurate records, object to specific processing or request deletion where no legal obligation requires retention. Send requests to info@oryxinstitute.org; verified requests are answered promptly.",
       ],
     },
     {
-      title: "Security",
+      title: "7. Security and updates",
       paragraphs: [
-        "We limit access to the people who need the information and use systems we control. No storage is perfectly secure; your information is treated with care.",
-      ],
-    },
-    {
-      title: "Changes",
-      paragraphs: [
-        "If this policy changes, the current version is published on this page. It applies from publication.",
+        "Access to correspondence is restricted to personnel handling the relevant enquiry, protected by role limits and transport encryption (HTTPS/TLS). Updates to this notice apply from the publication date stated on this page.",
       ],
     },
   ],
   af: [
     {
-      title: "Wie ons is",
+      title: "1. Verantwoordelike party en kontakbesonderhede",
       paragraphs: [
-        "Hierdie webwerf word deur Oryx Polytechnic Institute bedryf. Vir 'n privaatheidsvraag, skryf aan info@oryxinstitute.org.",
+        "Hierdie webwerf word bedryf deur Oryx Polytechnic Institute (ook handelend as Oryx Instituut) in Windhoek, Namibië. Vir privaatheidsvrae, toegang tot data of regstellings, skryf aan info@oryxinstitute.org of skakel 083 676 4338.",
       ],
     },
     {
-      title: "Wat ons ontvang",
+      title: "2. Persoonlike inligting wat deur vorms en korrespondensie ontvang word",
       paragraphs: [
-        "Die navraagsamesteller stoor niks op hierdie webwerf nie. Wanneer jy stuur, maak jou eie e-posprogram 'n boodskap aan die kantoor oop. Van toe af bestaan dit slegs in die gesprek wat jy begin het. As jy per e-pos skryf, ontvang ons slegs wat jy kies om te gee, soos jou naam, kontakbesonderhede, belangstellingsveld en die inhoud van jou boodskap.",
+        "Die navraagsamesteller skryf geen vormvelde na 'n eksterne databasis nie. Dit stel 'n opdrag op wat jy self deur jou e-posprogram aan info@oryxinstitute.org of via WhatsApp kan stuur. Sodra jy stuur, verwerk ons slegs wat jy verskaf: jou naam, voorkeurkanaal, e-posadres of telefoonnommer, belangstellingsveld en boodskap.",
+        "Wanneer toekomstige werwing open, sal aansoekkonsepte aan vacancies@oryxinstitute.org jou kontakbesonderhede, CV en aangehegte dokumente bevat.",
       ],
     },
     {
-      title: "Waarom ons dit gebruik",
+      title: "3. Derdeparty-diensverskaffers en infrastruktuur",
       paragraphs: [
-        "Ons gebruik jou inligting om jou navraag te lees en te beantwoord, te reël wat volg en rekords te hou waar dit vereis word. Ons verkoop, verhuur of verhandel nie persoonlike inligting nie. Die Oryx-webwerf gebruik geen advertensies of derdeparty-opsporing op sy eie bladsye nie.",
+        "Hierdie webwerf loop op Vercel-infrastruktuur, wat standaard tegniese versoekrekords (soos IP-adres en tydstempel) streng vir betroubare bladsy-aflewering en misbruikvoorkoming verwerk.",
+        "Die Corner Spa-aansig open Mendozer Investments se platform by spa.mendozer.com slegs wanneer jy kies om dit oop te maak. Van daar af geld Mendozer Investments se eie diens- en datahantering.",
       ],
     },
     {
-      title: "Wie dit sien",
+      title: "4. Waarom ons inligting gebruik",
       paragraphs: [
-        "Niemand buite die kantoor wat jou navraag moet hanteer nie, tensy jy ons vra of die wet dit vereis. Die webwerf plaas geen advertensiekoekies en bou geen profiele nie.",
+        "Ons gebruik navrae uitsluitlik om praktykomvang te bepaal, fooivoorstelle op te stel, Die Eienaar se Lessenaars- of Marknavorsingswerk te lewer, op navrae te antwoord en aan Namibiese rekordhoudingspligte te voldoen. Ons verkoop, verhuur of verhandel nie persoonlike data nie.",
       ],
     },
     {
-      title: "Hoe lank dit bly",
+      title: "5. Databewaringstydperk",
       paragraphs: [
-        "Navrae word gehou vir die duur van die gesprek en vir enige rekordhoudingsperiode wat daarna vereis word.",
+        "Korrespondensie wat tot aktiewe opdragte lei, word gehou vir die duur van die opdrag en enige wetlike rekordhoudingstydperk. Algemene navrae wat nêrens heen lei nie, word geskrap nadat opvolg afgehandel is.",
       ],
     },
     {
-      title: "Jou regte",
+      title: "6. Jou regte (toegang, regstelling en skrapping)",
       paragraphs: [
-        "Jy kan vra watter persoonlike inligting ons hou, vra dat ons dit regstel, of vra dat ons dit skrap waar geen verpligting ons vereis om dit te hou nie.",
+        "Jy kan vra watter persoonlike inligting Oryx hou, regstelling van onakkurate rekords versoek, of skrapping vra waar geen wetlike verpligting bewaring vereis nie. Rig versoeke aan info@oryxinstitute.org.",
       ],
     },
     {
-      title: "Sekuriteit",
+      title: "7. Sekuriteit en wysigings",
       paragraphs: [
-        "Ons beperk toegang tot die mense wat die inligting benodig en gebruik stelsels wat ons beheer.",
-      ],
-    },
-    {
-      title: "Veranderinge",
-      paragraphs: [
-        "As hierdie beleid verander, word die huidige weergawe op hierdie bladsy gepubliseer.",
+        "Toegang is beperk tot personeel wat die navraag hanteer en word deur vervoer-enkripsie (HTTPS/TLS) beskerm. Wysigings tree in werking vanaf publikasie op hierdie bladsy.",
       ],
     },
   ],
@@ -935,89 +968,243 @@ export const PRIVACY_SECTIONS: Record<Locale, LegalSection[]> = {
 export const TERMS_SECTIONS: Record<Locale, LegalSection[]> = {
   en: [
     {
-      title: "What this website does",
+      title: "1. Website purpose and usage rules",
       paragraphs: [
-        "This website introduces Oryx Institute and invites enquiries. It takes no payment, creates no account and holds no enquiry inside the site itself. The form prepares an email in your own mail client.",
+        "This website presents public information on Oryx Polytechnic Institute, our active advisory and research practices and operating ventures. You agree to use the site lawfully and not interfere with automated security controls, scraping limits or site availability.",
       ],
     },
     {
-      title: "What an enquiry means",
+      title: "2. Quotes, pricing and scoped engagements",
       paragraphs: [
-        "A message asks the office to read and reply. It does not create a place, an intake, a qualification claim or an obligation on either side. The office states the current position in writing.",
+        "Sending an enquiry opens a scope conversation; it does not bind either party into a paid mandate. Fees, deliverables, payment schedules and timelines for Owner's Desk counsel or Market R&D studies are confirmed in Namibian dollars (NAD) in a written agreement or invoice before work commences.",
+        "Corner Spa services publish indicative NAD treatment prices directly at Windhoek counters and via spa.mendozer.com.",
       ],
     },
     {
-      title: "What the page says",
+      title: "3. User responsibilities and accuracy of information",
       paragraphs: [
-        "The site describes the institute's direction, current practice and published material as they stand. A direction is not a catalogue of offerings. Oryx is working toward NTA training-provider registration and does not claim accredited programmes, NQF credits or a public campus.",
+        "When submitting an enquiry, you are responsible for providing accurate contact details and confirming that any business brief you share does not infringe third-party confidentiality or intellectual property rights.",
       ],
     },
     {
-      title: "The work on the page",
+      title: "4. Regulatory position and academic disclosures",
       paragraphs: [
-        "The wordmark, shield, print material and writing belong to the institute. You may quote them with attribution and link to this site. You may not republish them as your own or imply an association with Oryx.",
+        "Oryx Polytechnic Institute is working toward Namibia Training Authority (NTA) training-provider registration. Until formal written registration and NQA accreditation are confirmed, Oryx does not offer accredited programmes, NQF credits, enrolled qualifications or a public campus, and accepts no tuition deposits.",
       ],
     },
     {
-      title: "Channels beyond this site",
+      title: "5. Intellectual property rights",
       paragraphs: [
-        "The site hands an enquiry to your own mail client. Once the message leaves this site, it travels under the terms of the service you chose.",
+        "All original editorial essays, research notes, layout systems, the Oryx wordmark and the maroon shield mark remain the intellectual property of Oryx Polytechnic Institute. Brief citations with clear attribution and a link to this site are welcome; commercial republication or misleading use of the marks is prohibited.",
       ],
     },
     {
-      title: "Liability",
+      title: "6. Limitation of liability and external channels",
       paragraphs: [
-        "The site is offered as it stands. For any decision that matters, the written reply from the office is the authoritative channel.",
+        "Published website notes are provided in good faith as informational material. To the fullest extent permitted under Namibian law, Oryx disclaims liability for indirect or consequential losses arising from site downtime or reliance on general articles without a signed written engagement letter. External platforms (such as spa.mendozer.com, email and WhatsApp) are governed by their operators' terms.",
       ],
     },
     {
-      title: "Changes",
+      title: "7. Governing law and disputes",
       paragraphs: [
-        "These terms may change as the institute grows. The current version is always the version published on this page.",
+        "These terms and any written engagement entered through the Windhoek office are governed by and construed in accordance with the laws of the Republic of Namibia. Written notices and disputes may be directed to info@oryxinstitute.org.",
       ],
     },
   ],
   af: [
     {
-      title: "Wat hierdie webwerf doen",
+      title: "1. Doel van die webwerf en gebruiksreëls",
       paragraphs: [
-        "Hierdie webwerf stel Oryx Instituut bekend en nooi navrae uit. Dit neem geen betaling nie, skep geen rekening nie en hou geen navraag binne die webwerf self nie. Die vorm berei 'n e-pos in jou eie e-posprogram voor.",
+        "Hierdie webwerf verskaf openbare inligting oor Oryx Polytechnic Institute, ons aktiewe advies- en navorsingspraktyk en bedrywige ondernemings. Jy stem in om die webwerf wettig te gebruik en nie sekuriteitsmaatreëls of beskikbaarheid te belemmer nie.",
       ],
     },
     {
-      title: "Wat 'n navraag beteken",
+      title: "2. Kwotasies, pryse en skriftelike opdragte",
       paragraphs: [
-        "'n Boodskap vra die kantoor om te lees en te antwoord. Dit skep nie 'n plek, inname, kwalifikasie-aanspraak of verpligting aan enige kant nie. Die kantoor stel die huidige posisie skriftelik.",
+        "'n Navraag open 'n gesprek oor omvang en skep op sigself geen betaalde verpligting nie. Fooie in Namibiese dollar (N$), lewerbares en tydlyne vir Die Eienaar se Lessenaars of Marknavorsing word vooraf skriftelik bevestig voordat werk begin.",
+        "Corner Spa publiseer sy N$-behandelingspryse op die spyskaart en by spa.mendozer.com.",
       ],
     },
     {
-      title: "Wat die bladsy sê",
+      title: "3. Gebruikersverantwoordelikhede",
       paragraphs: [
-        "Die webwerf beskryf die instituut se rigting, huidige praktyk en gepubliseerde materiaal soos dit staan. Oryx werk aan NTA-opleidingsverskafferregistrasie en beweer nie geakkrediteerde programme, NQF-krediete of 'n openbare kampus nie.",
+        "Wanneer jy 'n navraag opstel, is jy verantwoordelik vir akkurate kontakbesonderhede en om te verseker dat inligting wat jy deel nie derdeparty-vertroulikheid skend nie.",
       ],
     },
     {
-      title: "Die werk op die bladsy",
+      title: "4. Regulatoriese status en akademiese duidelikheid",
       paragraphs: [
-        "Die woordmerk, skild, drukmateriaal en skryfwerk behoort aan die instituut. Jy mag dit met erkenning en 'n skakel na hierdie webwerf aanhaal.",
+        "Oryx werk aan registrasie as opleidingsverskaffer by die Namibia Training Authority (NTA). Tot formele skriftelike registrasie en NQA-akkreditasie bevestig is, bied Oryx geen geakkrediteerde programme, NQF-krediete of openbare kampus aan nie en neem geen klasgelde of deposito's nie.",
       ],
     },
     {
-      title: "Kanale buite hierdie webwerf",
+      title: "5. Intellektuele eiendomsreg",
       paragraphs: [
-        "Die webwerf gee 'n navraag aan jou eie e-posprogram oor. Sodra die boodskap hierdie webwerf verlaat, reis dit onder die voorwaardes van die diens wat jy gekies het.",
+        "Alle oorspronklike navorsingsnotas, tekste, die Oryx-woordmerk en maroen skild behoort aan Oryx Polytechnic Institute. Aanhalings met bronerkenning is welkom; misleidende gebruik of herpublikasie sonder toestemming word verbied.",
       ],
     },
     {
-      title: "Aanspreeklikheid",
+      title: "6. Beperking van aanspreeklikheid en eksterne skakels",
       paragraphs: [
-        "Die webwerf word aangebied soos dit staan. Vir enige besluit wat saak maak, is die skriftelike antwoord van die kantoor die gesaghebbende kanaal.",
+        "Inhoud word ter goeder trou as openbare inligting aangebied. Sover die Namibiese reg dit toelaat, word aanspreeklikheid vir indirekte verliese sonder 'n getekende skriftelike ooreenkoms uitgesluit. Eksterne dienste soos spa.mendozer.com werk volgens hul eie voorwaardes.",
       ],
     },
     {
-      title: "Veranderinge",
+      title: "7. Toepaslike reg",
       paragraphs: [
-        "Hierdie voorwaardes kan verander soos die instituut groei. Die huidige weergawe is altyd die weergawe wat op hierdie bladsy gepubliseer word.",
+        "Hierdie voorwaardes en skriftelike opdragte word beheers deur die wette van die Republiek van Namibië. Skriftelike kennisgewings kan aan info@oryxinstitute.org gestuur word.",
+      ],
+    },
+  ],
+};
+
+export const COOKIE_SECTIONS: Record<Locale, LegalSection[]> = {
+  en: [
+    {
+      title: "1. What cookies and browser storage this site uses",
+      paragraphs: [
+        "Oryx Polytechnic Institute aims to run without invasive surveillance. Rather than loading advertising trackers, this site uses strictly limited browser localStorage keys so your interface choices work smoothly across pages.",
+      ],
+    },
+    {
+      title: "2. Essential vs preference storage",
+      paragraphs: [
+        "Essential consent state ('oryx-cookie-consent'): records whether you selected Accept or Decline on the notice banner so we do not re-prompt you on every page transition.",
+        "Interface preference state ('oryx-theme'): stores your explicit choice between light archival paper and obsidian dark reading mode across visits.",
+      ],
+    },
+    {
+      title: "3. Analytics and third-party tracking",
+      paragraphs: [
+        "The Oryx website sets no advertising cookies, cross-site tracking pixels, or behavioural profiles on its pages. Standard privacy-respecting Vercel hosting delivery operates at the network edge without client-side tracking scripts.",
+      ],
+    },
+    {
+      title: "4. External embeds and booking counters",
+      paragraphs: [
+        "Pages such as Corner Spa (/corner-spa and /ventures/corner-spa) do not load third-party iframes or external booking cookies until you explicitly choose to interact with the external spa.mendozer.com portal.",
+      ],
+    },
+    {
+      title: "5. Managing or changing your choice",
+      paragraphs: [
+        "You can review or reset your consent choice anytime using the Cookie settings button in the website footer, the Reset preference button on this page, or your browser's site-data settings.",
+      ],
+    },
+  ],
+  af: [
+    {
+      title: "1. Watter koekies en blaaierberging hierdie webwerf gebruik",
+      paragraphs: [
+        "Oryx Instituut gebruik nie indringende opsporingskoekies nie. Die webwerf gebruik slegs minimale localStorage-waardes in jou blaaier sodat jou keuses tussen bladsye bewaar bly.",
+      ],
+    },
+    {
+      title: "2. Noodsaaklike en voorkeurberging",
+      paragraphs: [
+        "Toestemmingstatus ('oryx-cookie-consent'): stoor of jy Aanvaar of Weier gekies het sodat die banier nie op elke bladsy herverskyn nie.",
+        "Tema-voorkeur ('oryx-theme'): stoor jou keuse tussen ligte argiefpapier en donker leesmodus.",
+      ],
+    },
+    {
+      title: "3. Analitika en derdeparty-opsporing",
+      paragraphs: [
+        "Hierdie webwerf plaas geen advertensiekoekies, kruiswerf-spoorsnyers of gedragsprofiele op sy bladsye nie.",
+      ],
+    },
+    {
+      title: "4. Eksterne platforms",
+      paragraphs: [
+        "Corner Spa (/af/corner-spa) laai geen eksterne besprekingskoekies van spa.mendozer.com voordat jy self kies om daardie platform oop te maak nie.",
+      ],
+    },
+    {
+      title: "5. Hoe om jou keuse te verander",
+      paragraphs: [
+        "Gebruik die Koekie-instellings-knoppie in die voetskrif, die Herstel-knoppie op hierdie bladsy of jou blaaier se data-instellings.",
+      ],
+    },
+  ],
+};
+
+export const REFUND_SECTIONS: Record<Locale, LegalSection[]> = {
+  en: [
+    {
+      title: "1. Scope of this policy",
+      paragraphs: [
+        "This policy governs cancellations, rescheduling, modifications, disputes and refunds across Oryx Institute's active services: Owner's Desk business counselling, Market R&D engagements and published operating-venture policies.",
+      ],
+    },
+    {
+      title: "2. Owner's Desk advisory sessions",
+      paragraphs: [
+        "Once a date, scope and fee in Namibian dollars are confirmed in writing, you may reschedule or cancel free of charge with at least 24 hours' notice by emailing info@oryxinstitute.org or messaging 083 676 4338.",
+        "If an advance fee has been paid and cancellation occurs at least 24 hours ahead of the session, you may choose either a rescheduled slot within 30 days or a 100% refund. Cancellations inside 24 hours or missed sessions without prior notice may forfeit up to 50% of the session fee to cover reserved advisor time, unless exceptional verified circumstances apply.",
+      ],
+    },
+    {
+      title: "3. Market R&D feasibility and research mandates",
+      paragraphs: [
+        "Commissioned Market R&D work is scoped in written stages before work starts. You may pause or cancel a study by written notice at any stage.",
+        "Where fieldwork or analysis has not yet commenced, unearned deposits are refunded in full. Where a milestone is already in progress or delivered, billing is settled strictly pro-rata for completed verified research hours and delivered outputs outlined in your mandate letter, and any remaining unearned balance is refunded.",
+      ],
+    },
+    {
+      title: "4. Operating ventures (Corner Spa Windhoek)",
+      paragraphs: [
+        "Corner Spa wellness bookings placed through spa.mendozer.com or WhatsApp may be modified or cancelled at least 12 hours prior to appointment time without charge. Completed spa services are non-refundable unless a verified service defect was raised directly with the counter manager on the same day.",
+      ],
+    },
+    {
+      title: "5. Pre-registration polytechnic courses notice",
+      paragraphs: [
+        "Because Oryx Polytechnic Institute is working toward NTA training-provider registration, it does not enrol cohorts or collect tuition fees or application deposits prior to formal approval. Anyone requesting advance tuition payment in Oryx's name should report it immediately to info@oryxinstitute.org.",
+      ],
+    },
+    {
+      title: "6. Refund timelines and dispute resolution",
+      paragraphs: [
+        "To request a modification, refund or review of a billing dispute, write to info@oryxinstitute.org with your invoice or booking reference and full details. Our office acknowledges written requests within 2 business days and issues a decision within 5 business days.",
+        "Approved refunds are settled by Namibian Electronic Funds Transfer (EFT) back to the original payer bank account within 7 to 14 business days of confirmation.",
+      ],
+    },
+  ],
+  af: [
+    {
+      title: "1. Omvang van hierdie beleid",
+      paragraphs: [
+        "Hierdie beleid dek kansellasies, verskuiwings, wysigings, geskille en terugbetalings vir Oryx Instituut se aktiewe dienste: Die Eienaar se Lessenaars, Marknavorsingsopdragte en gepubliseerde ondernemingsdienste.",
+      ],
+    },
+    {
+      title: "2. Die Eienaar se Lessenaars-sessies",
+      paragraphs: [
+        "Nadat 'n datum en N$-fooi skriftelik bevestig is, kan jy gratis kanselleer of verskuif met minstens 24 uur kennisgewing via info@oryxinstitute.org of 083 676 4338.",
+        "Waar vooruitbetaling gemaak is en kansellasie minstens 24 uur vooraf geskied, kan jy kies tussen 'n nuwe datum binne 30 dae of 'n volle terugbetaling. Kansellasies binne 24 uur sonder buitengewone rede kan tot 50% van die sessiefooi behou.",
+      ],
+    },
+    {
+      title: "3. Marknavorsing en ontwikkelingsopdragte",
+      paragraphs: [
+        "Markstudies word in skriftelike fases vooraf bevestig. Jy kan enige tyd skriftelik kanselleer. Ongebruikte deposito's voor aanvang word ten volle terugbetaal; waar navorsingswerk reeds begin of gelewer is, word slegs pro-rata vir voltooide mylpale afgereken en enige oorblywende saldo terugbetaal.",
+      ],
+    },
+    {
+      title: "4. Corner Spa Windhoek",
+      paragraphs: [
+        "Corner Spa-besprekings via spa.mendozer.com of WhatsApp kan tot 12 uur vooraf sonder koste geskuif word. Voltooide behandelings is nie terugbetaalbaar nie tensy 'n diensfout dieselfde dag by bestuur aangemeld word.",
+      ],
+    },
+    {
+      title: "5. Geen klasgelde voor NTA-registrasie",
+      paragraphs: [
+        "Oryx aanvaar geen aansoek- of studiegelddeposito's voordat formele NTA-registrasie bevestig is nie.",
+      ],
+    },
+    {
+      title: "6. Terugbetalingstydlyn en geskille",
+      paragraphs: [
+        "Rig versoeke of geskille skriftelik aan info@oryxinstitute.org met jou verwysingsnommer. Goedgekeurde terugbetalings word binne 7 tot 14 werksdae per Namibiese EFT terug na die oorspronklike rekening uitbetaal.",
       ],
     },
   ],
@@ -1121,7 +1308,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     locale: "en",
     group: "Identity",
     title: "The Brand Register",
-    excerpt: "Wordmark, shield emblem, colour codes #181713, #71111F and #F4EEE4, clearspace, print kit, specimens and voice.",
+    excerpt: "Wordmark, shield emblem, colour codes #181713, #71111F and #F7F3EB, clearspace, print kit, specimens and voice.",
     keywords: "brand logo svg png download swatches print kit specimens voice",
   },
   {
@@ -1229,8 +1416,26 @@ export const SEARCH_INDEX: SearchEntry[] = [
     locale: "en",
     group: "Legal",
     title: "Terms of Service",
-    excerpt: "How this website and its enquiry route work.",
-    keywords: "terms service legal",
+    excerpt: "Usage terms, scoping rules, intellectual property and Namibian governing law.",
+    keywords: "terms service legal conditions namibia",
+  },
+  {
+    id: "en-cookies",
+    path: "/legal/cookies",
+    locale: "en",
+    group: "Legal",
+    title: "Cookie Policy",
+    excerpt: "Essential browser storage for theme and consent choices without ad tracking.",
+    keywords: "cookies localstorage privacy consent settings",
+  },
+  {
+    id: "en-refund",
+    path: "/legal/refund-policy",
+    locale: "en",
+    group: "Legal",
+    title: "Refund and Cancellation Policy",
+    excerpt: "Cancellation notice windows, scoped mandate settlement and 7-14 day EFT refunds.",
+    keywords: "refund cancellation policy disputes Rescheduling eft",
   },
   // Afrikaans pages
   {
@@ -1428,7 +1633,25 @@ export const SEARCH_INDEX: SearchEntry[] = [
     locale: "af",
     group: "Regs",
     title: "Diensvoorwaardes",
-    excerpt: "Hoe hierdie webwerf en die navraagroete werk.",
-    keywords: "voorwaardes",
+    excerpt: "Gebruiksvoorwaardes, prysbepaling, intellektuele eiendom en Namibiese reg.",
+    keywords: "voorwaardes regs",
+  },
+  {
+    id: "af-cookies",
+    path: "/af/legal/cookies",
+    locale: "af",
+    group: "Regs",
+    title: "Koekiebeleid",
+    excerpt: "Noodsaaklike blaaierberging vir tema- en toestemmingskeuses.",
+    keywords: "koekies privaatheid instellings",
+  },
+  {
+    id: "af-refund",
+    path: "/af/legal/refund-policy",
+    locale: "af",
+    group: "Regs",
+    title: "Terugbetalings- en Kansellasiebeleid",
+    excerpt: "Kansellasievensters, pro-rata opdragte en EFT-terugbetalingstydlyne.",
+    keywords: "terugbetaling kansellasie beleid geskille",
   },
 ];

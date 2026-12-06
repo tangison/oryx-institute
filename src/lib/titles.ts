@@ -247,6 +247,26 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       af: "Openbare gebruiksvoorwaardes, intellektuele eiendomskennisgewing en regulatoriese statusbekendmakings vir Oryx Polytechnic Institute CC/2026/12517.",
     },
   },
+  "/legal/cookies": {
+    title: {
+      en: "Cookie Policy | Oryx Polytechnic Institute Namibia",
+      af: "Koekiebeleid | Oryx Instituut Namibie",
+    },
+    description: {
+      en: "How Oryx Polytechnic Institute uses essential browser storage for theme and consent choices without third-party advertising trackers.",
+      af: "Hoe Oryx Polytechnic Institute noodsaaklike blaaierberging vir tema en toestemming gebruik sonder derdeparty-advertensiekoekies.",
+    },
+  },
+  "/legal/refund-policy": {
+    title: {
+      en: "Refund and Cancellation Policy | Oryx Institute",
+      af: "Terugbetalings- en Kansellasiebeleid | Oryx Instituut",
+    },
+    description: {
+      en: "Clear cancellation windows, scoped engagement terms, Corner Spa booking policies and refund timelines for Oryx Polytechnic Institute Namibia.",
+      af: "Duidelike kansellasievensters, afgebakende opdragvoorwaardes, Corner Spa-beleide en terugbetalingstydlyne vir Oryx Polytechnic Institute.",
+    },
+  },
 };
 
 export function buildCanonicalPath(basePath: string, locale: Locale): string {

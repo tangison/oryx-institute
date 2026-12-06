@@ -42,7 +42,7 @@ export function ContactPage() {
                     {OFFICE_CONTACT.phoneDisplay}
                   </p>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[var(--maroon)]" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 text-[var(--maroon-ink)]" aria-hidden="true" />
               </a>
 
               <a
@@ -57,7 +57,7 @@ export function ContactPage() {
                     {OFFICE_CONTACT.phoneDisplay}
                   </p>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[var(--maroon)]" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 text-[var(--maroon-ink)]" aria-hidden="true" />
               </a>
 
               <a
@@ -68,7 +68,7 @@ export function ContactPage() {
                   <p className="meta mb-1">{af ? "E-pos" : "Email"}</p>
                   <p className="font-serif text-xl text-[var(--ink)]">{OFFICE_CONTACT.email}</p>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[var(--maroon)]" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 text-[var(--maroon-ink)]" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -139,7 +139,7 @@ export function ContactPage() {
               >
                 <span className="font-serif text-lg text-[var(--ink)]">{ch.label}</span>
                 <ArrowUpRight
-                  className="w-4 h-4 text-[var(--maroon)]"
+                  className="w-4 h-4 text-[var(--maroon-ink)]"
                   aria-hidden="true"
                 />
               </a>

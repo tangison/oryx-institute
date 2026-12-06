@@ -70,7 +70,7 @@ export function LinksPage() {
                     {OFFICE_CONTACT.phoneDisplay}
                   </p>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[var(--maroon)]" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 text-[var(--maroon-ink)]" aria-hidden="true" />
               </a>
 
               <a
@@ -85,7 +85,7 @@ export function LinksPage() {
                     {OFFICE_CONTACT.phoneDisplay}
                   </p>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[var(--maroon)]" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 text-[var(--maroon-ink)]" aria-hidden="true" />
               </a>
 
               <a
@@ -96,7 +96,7 @@ export function LinksPage() {
                   <p className="font-serif text-lg text-[var(--ink)]">{af ? "E-pos" : "Email"}</p>
                   <p className="meta">{OFFICE_CONTACT.email}</p>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[var(--maroon)]" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 text-[var(--maroon-ink)]" aria-hidden="true" />
               </a>
 
               <a
@@ -115,7 +115,7 @@ export function LinksPage() {
                       : "Verified Google Business Profile review form"}
                   </p>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[var(--maroon)]" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 text-[var(--maroon-ink)]" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -144,7 +144,7 @@ export function LinksPage() {
                       : "Recruitment updates; no vacancies are open"}
                   </p>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[var(--maroon)]" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 text-[var(--maroon-ink)]" aria-hidden="true" />
               </AppLink>
 
               <AppLink
@@ -161,7 +161,7 @@ export function LinksPage() {
                       : "Write to the Oryx office"}
                   </p>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[var(--maroon)]" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 text-[var(--maroon-ink)]" aria-hidden="true" />
               </AppLink>
             </div>
           </div>
@@ -192,7 +192,7 @@ export function LinksPage() {
                       : "Published work on Namibia's working realities"}
                   </p>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[var(--maroon)]" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 text-[var(--maroon-ink)]" aria-hidden="true" />
               </AppLink>
 
               <AppLink
@@ -209,7 +209,7 @@ export function LinksPage() {
                       : "Business counselling and market research"}
                   </p>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[var(--maroon)]" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 text-[var(--maroon-ink)]" aria-hidden="true" />
               </AppLink>
 
               <AppLink
@@ -226,7 +226,7 @@ export function LinksPage() {
                       : "Small companies, real customers"}
                   </p>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[var(--maroon)]" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 text-[var(--maroon-ink)]" aria-hidden="true" />
               </AppLink>
 
               <AppLink
@@ -241,7 +241,7 @@ export function LinksPage() {
                       : "The first operating venture"}
                   </p>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[var(--maroon)]" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 text-[var(--maroon-ink)]" aria-hidden="true" />
               </AppLink>
 
               <AppLink
@@ -258,7 +258,7 @@ export function LinksPage() {
                       : "Dated public institutional updates"}
                   </p>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[var(--maroon)]" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 text-[var(--maroon-ink)]" aria-hidden="true" />
               </AppLink>
 
               <a
@@ -276,7 +276,7 @@ export function LinksPage() {
                     future site; not open.
                   </p>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[var(--maroon)]" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 text-[var(--maroon-ink)]" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -305,7 +305,7 @@ export function LinksPage() {
                       {af ? "Amptelike kanaal" : "Official Oryx channel"}
                     </p>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-[var(--maroon)]" aria-hidden="true" />
+                  <ArrowUpRight className="w-4 h-4 text-[var(--maroon-ink)]" aria-hidden="true" />
                 </a>
               ))}
             </div>

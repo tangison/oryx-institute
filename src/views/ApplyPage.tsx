@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, Copy, RotateCcw } from "lucide-react";
 import { PageHead } from "../components/PageHead";
 import { SafeImage } from "../components/SafeImage";
-import { useRouter } from "../context/RouterContext";
+import { AppLink, useRouter } from "../context/RouterContext";
 import { OFFICE_CONTACT } from "../data/site";
 import {
   buildEnquiryMailto,
@@ -28,6 +28,7 @@ function parseInterestParam(search: string): FieldOfInterest | null {
 export function ApplyPage() {
   const { locale, search } = useRouter();
   const af = locale === "af";
+  const prefix = af ? "/af" : "";
 
   const [name, setName] = useState("");
   const [replyChannel, setReplyChannel] = useState<ReplyChannel>("email");
@@ -37,6 +38,8 @@ export function ApplyPage() {
   );
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<EnquiryErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const submitTimerRef = useRef<number | null>(null);
   const [draft, setDraft] = useState<{
     href: string;
     subject: string;
@@ -44,6 +47,14 @@ export function ApplyPage() {
   } | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedDraft, setCopiedDraft] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      if (submitTimerRef.current !== null) {
+        window.clearTimeout(submitTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const paramInterest = parseInterestParam(search);
@@ -105,17 +116,31 @@ export function ApplyPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     const input = { name, replyChannel, contact, interest, message };
     const nextErrors = validateEnquiry(input, locale);
     setErrors(nextErrors);
 
     if (Object.keys(nextErrors).length > 0) {
       setDraft(null);
+      const firstId = nextErrors.name
+        ? "apply-name"
+        : nextErrors.contact
+        ? "apply-contact"
+        : "apply-message";
+      requestAnimationFrame(() => {
+        document.getElementById(firstId)?.focus();
+      });
       return;
     }
 
+    setIsSubmitting(true);
     const built = buildEnquiryMailto(input, locale);
-    setDraft(built);
+    submitTimerRef.current = window.setTimeout(() => {
+      setDraft(built);
+      setIsSubmitting(false);
+    }, 140);
   };
 
   const whatsappDraftHref = draft
@@ -405,24 +430,68 @@ export function ApplyPage() {
                 )}
               </div>
 
+              {Object.keys(errors).length > 0 && (
+                <div
+                  role="alert"
+                  aria-live="assertive"
+                  className="panel p-4 border-l-2 border-[var(--maroon)] grid gap-1.5 text-sm text-[var(--ink)]"
+                >
+                  <p className="font-semibold text-[var(--maroon-ink)]">
+                    {af
+                      ? "Korreksies benodig voor opstel:"
+                      : "Please correct the highlighted fields:"}
+                  </p>
+                  <ul className="list-disc pl-5 grid gap-1">
+                    {errors.name && <li>{errors.name}</li>}
+                    {errors.contact && <li>{errors.contact}</li>}
+                    {errors.message && <li>{errors.message}</li>}
+                  </ul>
+                </div>
+              )}
+
               <div className="grid gap-3">
                 <div className="flex flex-wrap items-center gap-3">
-                  <button type="submit" className="btn">
-                    {af ? "Skep e-poskonsep" : "Generate email draft"}
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    aria-busy={isSubmitting}
+                    className="btn min-h-[2.75rem]"
+                  >
+                    {isSubmitting
+                      ? af
+                        ? "Stel opdrag saam..."
+                        : "Preparing brief..."
+                      : af
+                      ? "Skep e-poskonsep"
+                      : "Generate email draft"}
                   </button>
                   <button
                     type="button"
-                    className="btn btn--outline inline-flex items-center gap-2"
+                    className="btn btn--outline min-h-[2.75rem] inline-flex items-center gap-2"
                     onClick={handleReset}
                   >
                     <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{af ? "Herstel" : "Reset"}</span>
                   </button>
                 </div>
-                <p className="meta">
+                <p className="meta leading-relaxed">
                   {af
-                    ? "Maak jou eie e-posprogram oop met die navraag aan info@oryxinstitute.org. Niks word op hierdie webwerf gestoor nie."
-                    : "Opens your own mail client with the enquiry addressed to info@oryxinstitute.org. Nothing is stored on this site."}
+                    ? "Maak jou eie e-posprogram oop met die navraag aan info@oryxinstitute.org. Lees ons "
+                    : "Opens your own mail client addressed to info@oryxinstitute.org. Read our "}
+                  <AppLink
+                    href={`${prefix}/legal/privacy`}
+                    className="link-type font-medium"
+                  >
+                    {af ? "privaatheidsbeleid" : "Privacy policy"}
+                  </AppLink>
+                  {af ? " en " : " and "}
+                  <AppLink
+                    href={`${prefix}/legal/refund-policy`}
+                    className="link-type font-medium"
+                  >
+                    {af ? "kansellasiebeleid" : "Cancellation & refund policy"}
+                  </AppLink>
+                  .
                 </p>
               </div>
 
@@ -502,8 +571,8 @@ export function ApplyPage() {
                 src={STORY_MEDIA.correspondenceTray}
                 alt={
                   af
-                    ? "Roomkleurige briefkoevert in 'n mat swart skinkbord op kalksteen"
-                    : "Cream correspondence envelope in a matte black architectural tray on limestone"
+                    ? "Roomkleurige koevert verseël met die maroen Oryx-wasstempel oor geskeurde stofblou argiefpapier"
+                    : "Cream envelope stamped with the maroon Oryx wax seal in a matte tray over torn dusty blue archival paper"
                 }
                 className="w-full h-full object-cover"
               />

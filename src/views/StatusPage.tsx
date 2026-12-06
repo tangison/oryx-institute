@@ -2,6 +2,7 @@
 
 import { ExternalLink } from "lucide-react";
 import { PageHead } from "../components/PageHead";
+import { PartnerStrip } from "../components/PartnerStrip";
 import { AppLink, useRouter } from "../context/RouterContext";
 
 export function StatusPage() {
@@ -123,33 +124,8 @@ export function StatusPage() {
         data-chapter={af ? "Samewerking" : "Collaboration"}
         className="on-paper section"
       >
-        <div className="shell grid gap-8">
-          <div>
-            <h2 className="h-section mb-6" data-reveal>
-              {af ? "Tegniese samewerking" : "Technical collaboration"}
-            </h2>
-            <div className="panel p-8 max-w-2xl grid gap-3">
-              <h3 className="h-sub">Tangison Technologies</h3>
-              <p className="text-[var(--ink)] leading-relaxed">
-                {af
-                  ? "Tangison Technologies verskaf die instituut se identiteit-, tegnologie- en leerplatformdienste. Dit is 'n bekendgemaakte werksverhouding, nie 'n akkreditasie- of regulatoriese onderskrywing nie."
-                  : "Tangison Technologies provides the institute's identity, technology and learning-platform services. This is a disclosed working relationship, not an accreditation or regulatory endorsement."}
-              </p>
-              <a
-                href="https://tangison.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-type inline-flex items-center gap-2 text-sm font-medium mt-2"
-              >
-                <span>
-                  {af
-                    ? "Besoek Tangison Technologies"
-                    : "Visit Tangison Technologies"}
-                </span>
-                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
+        <div className="shell grid gap-10">
+          <PartnerStrip compact />
 
           <div className="flex flex-wrap gap-4 pt-2" data-reveal>
             <AppLink href={`${prefix}/register`} className="btn">

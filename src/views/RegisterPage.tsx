@@ -34,8 +34,8 @@ export function RegisterPage() {
               src={STORY_MEDIA.minimalPlasterArch}
               alt={
                 af
-                  ? "Gladde sandsteenboog wat na 'n oop ligte lug en horison oopmaak"
-                  : "Smooth sandstone arch opening to clear pale sky and distant horizon"
+                  ? "Geboë argitektoniese uitsnit oor 'n geskeurde seruleënblou see-horison en warm oker skyf op ruitjespapier"
+                  : "Arched architectural cutout over a torn cerulean sea-horizon field and warm ochre disc on grid paper"
               }
               className="w-full"
             />

@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
       "Namibian business counselling, primary market research and operating ventures in Windhoek.",
     start_url: "/",
     display: "standalone",
-    background_color: "#F4EEE4",
+    background_color: "#F7F3EB",
     theme_color: "#71111F",
     icons: [
       {

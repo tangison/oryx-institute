@@ -35,7 +35,7 @@ export function PracticePage() {
           </h2>
 
           <div className="offers">
-            <div className="offer">
+            <div className="offer border-t-2 border-[var(--terracotta)]">
               <div className="offer-main">
                 <h3 className="offer-name">
                   {af ? "Die Eienaar se Lessenaars" : "Owner's Desk"}
@@ -71,7 +71,7 @@ export function PracticePage() {
               </div>
             </div>
 
-            <div className="offer">
+            <div className="offer border-t-2 border-[var(--sage)]">
               <div className="offer-main">
                 <h3 className="offer-name">
                   {af ? "Marknavorsing en ontwikkeling" : "Market R&D"}
@@ -122,8 +122,8 @@ export function PracticePage() {
               src={STORY_MEDIA.minimalStoneLedge}
               alt={
                 af
-                  ? "Skoon kalksteen-tafelrand teen 'n warm pleistermuur in daglig"
-                  : "Uncluttered pale limestone table edge against a warm plaster wall in daylight"
+                  ? "Argitektuur-driehoek op gelinieerde papier bokant 'n geskeurde terracotta-papierblok en blou skyf"
+                  : "Minimalist drafting triangle on ruled ledger stock above a torn terracotta paper field and cerulean disc"
               }
               className="w-full h-full object-cover"
             />
@@ -187,8 +187,8 @@ export function PracticePage() {
               src={STORY_MEDIA.archiveFolio}
               alt={
                 af
-                  ? "Gestapelde linne-argiefvouers op travertynklip"
-                  : "Stacked linen institutional archive folios on travertine stone"
+                  ? "Gestapelde argiefrugkante in maroen, sand en swart met oker-boekplaat oor seladongroen grafiekpapier"
+                  : "Stacked linen archive folios in maroon, sand and ink with an ochre label over torn celadon grid paper"
               }
               className="w-full"
             />

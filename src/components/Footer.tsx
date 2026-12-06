@@ -1,15 +1,21 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { ArrowUp, ArrowUpRight, Moon, Sun } from "lucide-react";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { useTheme } from "../context/ThemeContext";
 import { FOOTER_GROUPS, OFFICE_CONTACT } from "../data/site";
+import { writeConsent } from "../lib/consent";
 import { toLocalePath } from "../lib/router";
 import { SafeImage } from "./SafeImage";
+
+const emptySubscribe = () => () => {};
 
 export function Footer() {
   const { fullPath, locale } = useRouter();
   const { theme, toggleTheme } = useTheme();
+  const hydrated = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const darkActive = hydrated && theme === "dark";
   const af = locale === "af";
   const homeHref = af ? "/af" : "/";
   const prefix = af ? "/af" : "";
@@ -119,6 +125,25 @@ export function Footer() {
               >
                 {af ? "Voorwaardes" : "Terms"}
               </AppLink>
+              <AppLink
+                href={`${prefix}/legal/cookies`}
+                className="foot-legal-link"
+              >
+                {af ? "Koekies" : "Cookies"}
+              </AppLink>
+              <AppLink
+                href={`${prefix}/legal/refund-policy`}
+                className="foot-legal-link"
+              >
+                {af ? "Terugbetalings" : "Refund policy"}
+              </AppLink>
+              <button
+                type="button"
+                onClick={() => writeConsent(null)}
+                className="foot-legal-link bg-transparent border-0 p-0 cursor-pointer text-left"
+              >
+                {af ? "Koekie-instellings" : "Cookie settings"}
+              </button>
             </div>
             <span className="foot-credit">{OFFICE_CONTACT.legalIdentity}</span>
             <span className="foot-credit">© 2026 Oryx Polytechnic Institute.</span>
@@ -128,29 +153,26 @@ export function Footer() {
             <button
               type="button"
               onClick={toggleTheme}
-              aria-pressed={theme === "dark"}
+              aria-pressed={darkActive}
               aria-label={
-                theme === "dark"
+                darkActive
                   ? af
-                    ? "Skakel oor na wit stelsel"
-                    : "Switch to white theme"
+                    ? "Skakel oor na ligte tema"
+                    : "Switch to light theme"
                   : af
                   ? "Skakel oor na donker tema"
                   : "Switch to dark theme"
               }
               className="foot-pill-control"
             >
-              {theme === "dark" ? (
-                <>
-                  <Sun className="w-3.5 h-3.5" strokeWidth={1.85} aria-hidden="true" />
-                  <span>{af ? "Wit stelsel" : "White system"}</span>
-                </>
-              ) : (
-                <>
-                  <Moon className="w-3.5 h-3.5" strokeWidth={1.85} aria-hidden="true" />
-                  <span>{af ? "Donker tema" : "Dark theme"}</span>
-                </>
-              )}
+              <span className="hidden dark:inline-flex items-center gap-1.5">
+                <Sun className="w-3.5 h-3.5" strokeWidth={1.85} aria-hidden="true" />
+                <span>{af ? "Wit stelsel" : "White system"}</span>
+              </span>
+              <span className="inline-flex dark:hidden items-center gap-1.5">
+                <Moon className="w-3.5 h-3.5" strokeWidth={1.85} aria-hidden="true" />
+                <span>{af ? "Donker tema" : "Dark theme"}</span>
+              </span>
             </button>
 
             <div
@@ -174,7 +196,14 @@ export function Footer() {
               </AppLink>
             </div>
 
-            <p className="foot-credit">Site made by Tangison Studio</p>
+            <a
+              href="https://studio.tangison.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="foot-legal-link"
+            >
+              {af ? "Webwerf deur Tangison Studio" : "Site with Tangison Studio"}
+            </a>
 
             <button
               type="button"

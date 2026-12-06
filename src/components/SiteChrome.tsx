@@ -5,6 +5,7 @@ import { useRouter } from "../context/RouterContext";
 import { useEditorialScroll } from "../hooks/useEditorialScroll";
 import { buildBreadcrumbSchema } from "../lib/schema";
 import { ROUTE_META } from "../lib/titles";
+import { CookieBanner } from "./CookieBanner";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { JsonLd } from "./JsonLd";
@@ -40,6 +41,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       </div>
       <SectionIndexNav />
       <ScrollTopButton />
+      <CookieBanner />
     </div>
   );
 }

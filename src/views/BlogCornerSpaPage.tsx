@@ -62,8 +62,8 @@ export function BlogCornerSpaPage() {
               src={STORY_MEDIA.venturesSpace}
               alt={
                 af
-                  ? "Gladde nat klippe en sagte lig by Corner Spa"
-                  : "Smooth wet stones and soft light at Corner Spa"
+                  ? "Fyn inkgravure van 'n uitgekerfde klipkom en sitroengras op roompapier met terracotta- en sandlae"
+                  : "Fine ink engraving of a carved stone bowl and lemongrass sprig layered over torn terracotta and warm sand sheets"
               }
               className="w-full h-full object-cover"
               loading="eager"
@@ -97,8 +97,8 @@ export function BlogCornerSpaPage() {
                 src={STORY_MEDIA.minimalTravertineBowl}
                 alt={
                   af
-                    ? "Enkele uitgekerfde ligte travertyn-waterbak op 'n kalkrak"
-                    : "Single carved pale travertine water bowl on a quiet limewash shelf"
+                    ? "Minimalistiese klipkom met seladongroen water oor pruim- en sandkleurige geskeurde papier"
+                    : "Carved stone water bowl holding celadon water resting across torn dusty plum and warm sand paper"
                 }
                 className="w-full h-full object-cover"
               />
@@ -183,7 +183,7 @@ export function BlogCornerSpaPage() {
                   className="panel-interactive px-4 py-3.5 flex items-baseline justify-between gap-4"
                 >
                   <span role="cell" className="text-[var(--ink)]">{row.treatment}</span>
-                  <span role="cell" className="tnum text-sm font-medium text-[var(--maroon)] whitespace-nowrap">
+                  <span role="cell" className="tnum text-sm font-medium text-[var(--maroon-ink)] whitespace-nowrap">
                     {row.price}
                   </span>
                 </a>

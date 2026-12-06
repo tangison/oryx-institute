@@ -24,26 +24,25 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<ThemeMode>("light");
-  const [mounted, setMounted] = useState(false);
+  const [synced, setSynced] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved === "dark" || saved === "light") {
         setThemeState(saved);
-        return;
-      }
-      if (document.documentElement.classList.contains("dark")) {
+      } else if (document.documentElement.classList.contains("dark")) {
         setThemeState("dark");
       }
     } catch {
       // Ignore storage access errors in restricted frames
+    } finally {
+      setSynced(true);
     }
   }, []);
 
   useEffect(() => {
-    if (!mounted) return;
+    if (!synced) return;
     const root = document.documentElement;
     root.classList.toggle("dark", theme === "dark");
     root.dataset.theme = theme;
@@ -52,7 +51,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     } catch {
       // Ignore storage access errors
     }
-  }, [theme, mounted]);
+  }, [theme, synced]);
 
   const setTheme = useCallback((next: ThemeMode) => {
     setThemeState(next);

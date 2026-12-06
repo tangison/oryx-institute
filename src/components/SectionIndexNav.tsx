@@ -145,7 +145,7 @@ export function SectionIndexNav() {
               <span className="truncate font-serif">{ch.label}</span>
               {ch.id === activeChapter.id && (
                 <ArrowRight
-                  className="w-3.5 h-3.5 text-[var(--maroon)] shrink-0"
+                  className="w-3.5 h-3.5 text-[var(--maroon-ink)] shrink-0"
                   aria-hidden="true"
                 />
               )}
@@ -168,7 +168,7 @@ export function SectionIndexNav() {
         className="section-index-trigger"
       >
         <List
-          className="w-3.5 h-3.5 text-[var(--maroon)] shrink-0"
+          className="w-3.5 h-3.5 text-[var(--maroon-ink)] shrink-0"
           strokeWidth={1.75}
           aria-hidden="true"
         />
