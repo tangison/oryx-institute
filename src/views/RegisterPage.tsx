@@ -31,13 +31,14 @@ export function RegisterPage() {
         <div className="shell grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-start">
           <figure className="plate-fig">
             <SafeImage
-              src={STORY_MEDIA.oryxStudioShowreel}
+              src={STORY_MEDIA.oryxArchiveFolio}
               alt={
                 af
-                  ? "Argiefcollage van 'n Namibiese oriks wat oor geskeurde seruleumblou papier na 'n grafiekrooster stap met terracotta- en seladonvorms"
-                  : "Archival collage of a Namibian oryx striding from torn cerulean blue paper onto grid ledger beneath terracotta and celadon geometry"
+                  ? "Oop linnegebonde registerboekdeel met genommerde rekords en gedateerde openbare inskrywings"
+                  : "Open linen-bound archival ledger volume recording dated institutional milestones on warm paper"
               }
               className="w-full"
+              loading="eager"
             />
           </figure>
 

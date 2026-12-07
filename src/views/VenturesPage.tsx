@@ -36,11 +36,11 @@ export function VenturesPage() {
         <div className="shell grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center">
           <figure className="plate aspect-[4/3]">
             <SafeImage
-              src={STORY_MEDIA.desertLodgeMonograph}
+              src={STORY_MEDIA.studentVentureWorkshop}
               alt={
                 af
-                  ? "Namibiese klip-woestynlodge en skeepsgravure op grafiekpapier met terracotta en saliegroen geometriese sirkels"
-                  : "Monochrome Namibian stone desert lodge and coastal ship engraving over gridded archival paper with terracotta and sage discs"
+                  ? "Twee jong Namibiese studente wat handgemaakte balsemhouers by 'n houtwerkbank pak met terracotta- en saliepapier"
+                  : "Two young Namibian polytechnic students packing handmade botanical jars at a sunlit timber bench framed in torn terracotta paper and sage shapes"
               }
               className="w-full h-full object-cover"
               loading="eager"

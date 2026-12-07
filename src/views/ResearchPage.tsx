@@ -45,11 +45,11 @@ export function ResearchPage() {
           <div className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-5">
             <figure className="plate aspect-[4/5]">
               <SafeImage
-                src={STORY_MEDIA.intelligenceComputeCollage}
+                src={STORY_MEDIA.studentMarketFieldwork}
                 alt={
                   af
-                    ? "Meganisme-bloudrukke, witlyn-oriksdiagram op liniertpapier en 'n hoofrekenaar-bedienerrak collage"
-                    : "Mechanical gear blueprints, white-line oryx geometry on ruled notepaper and a vintage mainframe server rack collage"
+                    ? "Twee jong Namibiese studentenavorsers wat onderhoude met 'n winkeleienaar in Windhoek voer op geskeurde seruleum- en ruitjespapier"
+                    : "Two Namibian student researchers interviewing a shopkeeper on a sunlit Windhoek street beside torn cerulean paper and ochre sun disc"
                 }
                 className="w-full h-full object-cover"
                 loading="eager"
@@ -58,11 +58,11 @@ export function ResearchPage() {
             </figure>
             <figure className="plate aspect-[4/5]">
               <SafeImage
-                src={STORY_MEDIA.damaraStrataMainframe}
+                src={STORY_MEDIA.oryxFieldSurvey}
                 alt={
                   af
-                    ? "Damara-geologiese kaart met rooi Namibduine, magneetbandrekenaars, 'n skermrekenaar en geelkoper driehoeke"
-                    : "Damara geological strata map layered with red Namib dunes, magnetic-tape mainframes, CRT terminal and brass drafting triangles"
+                    ? "Veldnotaboek en mineraalklip op 'n vensterbank wat oor die Namibiese berge uitkyk"
+                    : "Bound field survey notebook and rounded stone resting on a concrete sill overlooking Namibian desert peaks"
                 }
                 className="w-full h-full object-cover"
                 loading="eager"
@@ -214,11 +214,11 @@ export function ResearchPage() {
           </div>
           <figure className="plate aspect-[4/3]">
             <SafeImage
-              src={STORY_MEDIA.oryxPlains}
+              src={STORY_MEDIA.oryxMonographFolio}
               alt={
                 af
-                  ? "Botaniese inktekening van 'n staande Namibiese oriks op warm ruitjespapier met 'n saliegroen strook en goue okerson"
-                  : "Pen-and-ink illustration of a standing Namibian oryx on cream ledger grid paper with a torn sage band and golden ochre sun"
+                  ? "Handgebinde roomkleurige navorsingsmonografie met 'n maroen lint op kalksteen"
+                  : "Hand-stitched cream monograph folio with deep maroon ribbon resting on sunlit limestone"
               }
               className="w-full h-full object-cover"
             />

@@ -1,0 +1,36 @@
+{
+  "version": "2.0.0",
+  "project": "oryxinstitute.org",
+  "signals": [
+    {
+      "signal": "brand-truth",
+      "evidence": [
+        "src/pages/BrandPage.tsx:100-150",
+        "src/data/site.ts:499-655",
+        "src/index.css:43-78"
+      ],
+      "detail": "Real institutional identity (Oryx Polytechnic Institute, Windhoek, Namibia) with documented six-code palette (#181713, #71111f, #f4eee4, #fff8ee, #b5533a, #d8c6a8) and local Radley + InterLocal webfont faces."
+    },
+    {
+      "signal": "existing-architecture",
+      "evidence": [
+        "package.json:13-26",
+        "src/App.tsx:31-195",
+        "src/hooks/useEditorialScroll.ts:12-292"
+      ],
+      "detail": "React 19 + Vite 8 + Tailwind CSS v4 + GSAP 3.15 ScrollTrigger across 22 bilingual EN/AF routes."
+    }
+  ],
+  "preserved": [
+    "Brand palette tokens, Radley display serif, InterLocal body face, NotoSerifSCLocal CJK glyph support",
+    "All 22 English and Afrikaans routes, tested pure modules (router, search, enquiry), and authentic Oryx photographs and SVG lockups",
+    "GSAP ScrollTrigger parallax Hero, Pinned Practice stage, batch reveals, and scroll progress"
+  ],
+  "introduced": [
+    "Hallmark CSS stamp, critique line, and waiver record at line 1 of src/index.css",
+    "Complete :root + @theme tokenization with zero literal colors or fonts past the token block",
+    "overflow-x: clip on html and body, removal of 100vw, minmax(0, 1fr) grid tracks, and break-word display heads",
+    "Removal of uppercase tracked eyebrows, middle-dot-joined metadata, and glued Unicode arrow characters",
+    "Instant focus-visible rings on all interactive elements and reduced-motion fallbacks"
+  ]
+}

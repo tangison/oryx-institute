@@ -101,43 +101,43 @@ export function BrandPage() {
   const printPlates = [
     {
       title: af ? "Notakaart" : "Notecard",
-      src: STORY_MEDIA.oryxNotecardDunes,
+      src: STORY_MEDIA.oryxBrandNotecard,
       alt: af
-        ? "Oryx-notakaarte in ivoor en maroen bo geskeurde Sossusvlei-duine, Dooievlei-bome, en seruleum- en sage-risograafskywe"
-        : "Cream and maroon Oryx folded notecards layered over Sossusvlei Namib dunes, Dead Vlei acacias and colourful risograph discs",
+        ? "Gevoude ivoor- en maroen-notakaarte vir die Oryx Instituut op katoenpapier"
+        : "Folded ivory and maroon Oryx Institute stationery notecards photographed on warm cotton paper",
       label: af
-        ? "Gevoude notakaarte oor Sossusvlei-papiercollage en die Oryx-skild"
-        : "Folded notecards across Sossusvlei dune collage paper and the Oryx shield",
+        ? "Gevoude notakaart vir direkte korrespondensie"
+        : "Folded notecard for correspondence and office introductions",
     },
     {
-      title: af ? "Ateljee-uitgawe" : "Studio monograph",
-      src: STORY_MEDIA.oryxNamingHardware,
+      title: af ? "Briefhoof" : "Letterhead",
+      src: STORY_MEDIA.oryxBrandLetterhead,
       alt: af
-        ? "Damara-geologiese kaart en magneetbandrekenaars langs 'n tegnikus met vakuumbuise en die Oryx-handelsmerkplaat"
-        : "Damara strata map and reel-to-reel computers paired with a vintage vacuum-tube serviceman and the ORYX Polytechnic wordmark card",
+        ? "Amptelike A4-briefhoof vir Oryx Politegniese Instituut met die maroen skildmerk"
+        : "Official A4 letterhead sheet for Oryx Polytechnic Institute bearing the maroon shield and crisp serif margins",
       label: af
-        ? "Redaksionele naamgewing- en ateljeeplaat saam met studio.tangison.com"
-        : "Editorial naming and hardware study alongside studio.tangison.com",
+        ? "Standaard A4-briefhoof op warm ongebleikte papier"
+        : "Standard A4 letterhead set on uncoated cream stock",
     },
     {
-      title: af ? "Oriksplaat" : "Oryx specimen",
-      src: STORY_MEDIA.oryxInstitutePlate,
+      title: af ? "Monografie" : "Monograph",
+      src: STORY_MEDIA.oryxSpecimenMonograph,
       alt: af
-        ? "Gegraveerde Namibiese orikskop op handgeskepte katoenpapier met gebrande oranje en diepblougroen geometriese skywe"
-        : "Engraved Namibian oryx bust printed on deckle cotton paper beneath burnt orange and deep teal interlocking geometric discs",
+        ? "Gedrukte navorsingsmonografieband van die Oryx-register op warm linnepapier"
+        : "Bound research monograph specimen volume from the Oryx print kit on textured cream stock",
       label: af
-        ? "Amptelike oriks-drukplaat op katoenpapier"
-        : "Primary oryx specimen on textured deckle rag stock",
+        ? "Gebonde monografieband vir veldnavorsingsnotas"
+        : "Bound research monograph volume for published sector briefs",
     },
     {
-      title: af ? "Reken & ontwerp" : "Compute & craft",
-      src: STORY_MEDIA.intelligenceComputeCollage,
+      title: af ? "Skildseël" : "Shield seal",
+      src: STORY_MEDIA.oryxSpecimenSeal,
       alt: af
-        ? "Meganisme-bloudrukke, witlyn-oriksdiagram op liniertpapier en 'n hoofrekenaar-bedienerrak collage"
-        : "Mechanical gear blueprints, white-line oryx geometry on ruled notepaper and a vintage mainframe server rack collage",
+        ? "Geperste maroen Oryx-skildseël op argiefkaart"
+        : "Debossed maroon Oryx shield emblem seal finished on archival cotton board",
       label: af
-        ? "Tegniese reeksplaat met verenigde ateljeekleurtemperatuur"
-        : "Applied technology monograph plate calibrated to the studio palette",
+        ? "Skildembleem-afdruk vir sertifikate en formele rekords"
+        : "Shield emblem impression reserved for formal institutional records",
     },
   ];
 

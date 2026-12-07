@@ -178,72 +178,64 @@ export function useEditorialScroll(
             );
           });
 
-          // 3. Peak full-bleed plate choreography
+          // 3. Peak full-bleed plate choreography: scrubbed aperture clip-path opening
           const peaks = Array.from(root.querySelectorAll<HTMLElement>(".peak"));
           peaks.forEach((peak) => {
+            const peakMedia = peak.querySelector<HTMLElement>(".peak-media");
             const mediaImg = peak.querySelector<HTMLElement>(".peak-media img");
             const scrim = peak.querySelector<HTMLElement>(".peak-scrim");
 
-            if (isDesktop && mediaImg && scrim) {
-              const tl = gsap.timeline({
-                scrollTrigger: {
-                  trigger: peak,
-                  start: "top 10%",
-                  end: "+=300",
-                  pin: true,
-                  pinSpacing: true,
-                  scrub: 0.5,
-                  anticipatePin: 1,
-                },
-              });
-
-              tl.fromTo(
-                mediaImg,
-                { scale: 1.11, yPercent: -2.5 },
-                { scale: 1.04, yPercent: 2, ease: "none" },
-                0
-              ).fromTo(
-                scrim,
-                { y: 24, opacity: 0.94 },
-                { y: 0, opacity: 1, ease: "power2.out" },
-                0
+            if (isDesktop && peakMedia) {
+              gsap.fromTo(
+                peakMedia,
+                { clipPath: "inset(6% 3.5% 6% 3.5% round 18px)" },
+                {
+                  clipPath: "inset(0% 0% 0% 0% round 0px)",
+                  ease: "none",
+                  scrollTrigger: {
+                    trigger: peak,
+                    start: "top 86%",
+                    end: "top 16%",
+                    scrub: 0.5,
+                  },
+                }
               );
-            } else {
-              if (mediaImg) {
-                gsap.fromTo(
-                  mediaImg,
-                  { yPercent: -4, scale: 1.1 },
-                  {
-                    yPercent: 4,
-                    scale: 1.1,
-                    ease: "none",
-                    scrollTrigger: {
-                      trigger: peak,
-                      start: "top bottom",
-                      end: "bottom top",
-                      scrub: 0.5,
-                    },
-                  }
-                );
-              }
-              if (scrim) {
-                gsap.fromTo(
-                  scrim,
-                  { y: 14, opacity: 0.85 },
-                  {
-                    y: 0,
-                    opacity: 1,
-                    duration: 0.5,
-                    ease: "power2.out",
-                    clearProps: "transform,opacity",
-                    scrollTrigger: {
-                      trigger: scrim,
-                      start: "top 95%",
-                      once: true,
-                    },
-                  }
-                );
-              }
+            }
+
+            if (mediaImg) {
+              gsap.fromTo(
+                mediaImg,
+                { scale: 1.12, yPercent: -5 },
+                {
+                  scale: 1.02,
+                  yPercent: 5,
+                  ease: "none",
+                  scrollTrigger: {
+                    trigger: peak,
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: 0.5,
+                  },
+                }
+              );
+            }
+
+            if (scrim) {
+              gsap.fromTo(
+                scrim,
+                { y: 26, opacity: 0.86 },
+                {
+                  y: 0,
+                  opacity: 1,
+                  ease: "power2.out",
+                  scrollTrigger: {
+                    trigger: peak,
+                    start: "top 75%",
+                    end: "top 25%",
+                    scrub: 0.45,
+                  },
+                }
+              );
             }
           });
 
@@ -281,6 +273,7 @@ export function useEditorialScroll(
           const revealTargets = rawTargets.filter((el) => {
             if (el.closest(".hero")) return false;
             if (el.closest(".page-head__inner")) return false;
+            if (el.closest(".hscroll-section")) return false;
             let parent = el.parentElement;
             while (parent && parent !== root) {
               if (targetSet.has(parent)) {
@@ -299,8 +292,8 @@ export function useEditorialScroll(
               y: 0,
               opacity: 1,
               scale: 1,
-              duration: 0.5,
-              delay: Math.min(delayIndex * 0.055, 0.24),
+              duration: 0.34,
+              delay: Math.min(delayIndex * 0.03, 0.12),
               ease: "power2.out",
               overwrite: "auto",
               clearProps: "transform,opacity",
@@ -321,27 +314,27 @@ export function useEditorialScroll(
               revealedSet.add(el);
               gsap.fromTo(
                 el,
-                { y: 14, opacity: 0, scale: isPlate ? 0.985 : 1 },
+                { y: 12, opacity: 0, scale: isPlate ? 0.985 : 1 },
                 {
                   y: 0,
                   opacity: 1,
                   scale: 1,
-                  duration: 0.48,
-                  delay: Math.min(idx * 0.045, 0.2),
+                  duration: 0.36,
+                  delay: Math.min(idx * 0.035, 0.14),
                   ease: "power2.out",
                   overwrite: "auto",
                   clearProps: "transform,opacity",
                 }
               );
             } else {
-              gsap.set(el, { y: 18, opacity: 0, scale: isPlate ? 0.98 : 1 });
+              gsap.set(el, { y: 14, opacity: 0, scale: isPlate ? 0.985 : 1 });
               belowFoldTargets.push(el);
             }
           });
 
           if (belowFoldTargets.length > 0) {
             ScrollTrigger.batch(belowFoldTargets, {
-              interval: 0.06,
+              interval: 0.05,
               batchMax: 6,
               start: "top 98%",
               once: true,
@@ -372,27 +365,25 @@ export function useEditorialScroll(
                     }
                   });
                 },
-                { rootMargin: "160px 0px 160px 0px", threshold: 0.01 }
+                { rootMargin: "180px 0px 180px 0px", threshold: 0.01 }
               );
               belowFoldTargets.forEach((el) => io?.observe(el));
             }
 
             const sweepVisible = () => {
-              const cutoff = window.innerHeight * 1.08;
-              let sweepIdx = 0;
+              const cutoff = window.innerHeight * 1.12;
               for (const el of belowFoldTargets) {
                 if (revealedSet.has(el)) continue;
                 const rect = el.getBoundingClientRect();
                 if (rect.top <= cutoff) {
-                  revealElement(el, sweepIdx);
-                  sweepIdx += 1;
+                  revealElement(el, 0);
                   io?.unobserve(el);
                 }
               }
             };
 
             window.addEventListener("scroll", sweepVisible, { passive: true });
-            const safetyTimer = window.setTimeout(sweepVisible, 420);
+            const safetyTimer = window.setTimeout(sweepVisible, 280);
 
             cleanupObserver = () => {
               io?.disconnect();
@@ -449,12 +440,16 @@ export function useEditorialScroll(
                 borderBottomLeftRadius: "18px",
                 borderBottomRightRadius: "18px",
                 ease: "none",
+                immediateRender: false,
                 scrollTrigger: {
                   trigger: root,
                   start: "bottom bottom",
                   end: () => `+=${revealDistance()}`,
                   scrub: 0.35,
                   invalidateOnRefresh: true,
+                  onLeaveBack: () => {
+                    gsap.set(root, { clearProps: "transform,borderRadius" });
+                  },
                 },
               }
             );

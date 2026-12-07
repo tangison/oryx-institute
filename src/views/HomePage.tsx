@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { SafeImage } from "../components/SafeImage";
 import { PartnerStrip } from "../components/PartnerStrip";
+import { HorizontalStoryReel } from "../components/HorizontalStoryReel";
 import { OFFICE_CONTACT, REGISTER_ENTRIES } from "../data/site";
 import { HERO_SLIDES, STORY_MEDIA } from "../lib/media";
 
@@ -45,8 +46,8 @@ export function HomePage() {
             "Veldwerknotas met direkte Namibiese bronne oor arbeid, heffings en markvraag.",
           cta: "Lees navorsingsnotas",
           href: `${prefix}/research`,
-          image: STORY_MEDIA.namibiaArtifactsVertical,
-          alt: "Argiefcollage van 'n Owambo-kleipot, Erongo-kwartskristal, landmeters-teodoliet en kontoerlyne van Namibduine op kleurvolle geskeurde papier",
+          image: STORY_MEDIA.studentMarketFieldwork,
+          alt: "Twee jong Namibiese studentenavorsers met knipborde wat 'n plaaslike winkeleienaar in Windhoek ondervra op geskeurde seruleum- en ruitjespapier",
         },
         {
           title: "Praktyk",
@@ -54,8 +55,8 @@ export function HomePage() {
             "Een-tot-een besigheidsadvies en markstudies wat met skriftelike besluite eindig.",
           cta: "Sien praktykopsies",
           href: `${prefix}/practice`,
-          image: STORY_MEDIA.servicemanTubesCompass,
-          alt: "Vintage tegnikus wat vakuumbuise toets naas 'n klassieke boogtekening, koperkompas en geskeurde terracotta- en saliepapier",
+          image: STORY_MEDIA.oryxPracticeDesk,
+          alt: "Skoon argitektoniese studiolessenaar met 'n oop notaboek voor die sonverligte Namibiese berge",
         },
         {
           title: "Ondernemings",
@@ -63,8 +64,8 @@ export function HomePage() {
             "Corner Spa in Windhoek toets daagliks pryse en diensgehalte by betalende kliënte.",
           cta: "Sien Corner Spa-bedrywighede",
           href: `${prefix}/ventures`,
-          image: STORY_MEDIA.desertLodgeMonograph,
-          alt: "Namibiese klip-woestynlodge en skeepsgravure op grafiekpapier met terracotta en saliegroen geometriese sirkels",
+          image: STORY_MEDIA.studentVentureWorkshop,
+          alt: "Twee Namibiese politegniese studente wat handgemaakte balsemhouers by 'n houtwerkbank pak met terracotta- en saliepapier",
         },
         {
           title: "Aankondigings",
@@ -83,8 +84,8 @@ export function HomePage() {
             "Fieldwork notes backed by primary Namibian sources on labour, levies and buyer demand.",
           cta: "Read Research Notes 1 to 4",
           href: `${prefix}/research`,
-          image: STORY_MEDIA.namibiaArtifactsVertical,
-          alt: "Vertical Namibian archive collage pairing a coiled Owambo clay vessel, Erongo quartz cluster, brass surveyor theodolite and Namib dune contour sketch",
+          image: STORY_MEDIA.studentMarketFieldwork,
+          alt: "Two Namibian student researchers holding clipboards interviewing a local shopkeeper in Windhoek beside torn cerulean paper and ochre sun disc",
         },
         {
           title: "Practice",
@@ -92,8 +93,8 @@ export function HomePage() {
             "Paid Owner's Desk counsel and Market R&D studies that deliver written decision plans.",
           cta: "See active practice options",
           href: `${prefix}/practice`,
-          image: STORY_MEDIA.servicemanTubesCompass,
-          alt: "Vintage uniformed serviceman inspecting vacuum-tube electronics beside an architectural arch engraving, brass compass and torn terracotta ledger paper",
+          image: STORY_MEDIA.oryxPracticeDesk,
+          alt: "Clean sunlit architectural desk with open notebook overlooking quiet Namibian desert hills",
         },
         {
           title: "Ventures",
@@ -101,8 +102,8 @@ export function HomePage() {
             "Corner Spa in Windhoek tests real pricing, staffing and care with paying clients daily.",
           cta: "See Corner Spa operations",
           href: `${prefix}/ventures`,
-          image: STORY_MEDIA.desertLodgeMonograph,
-          alt: "Monochrome Namibian stone desert lodge and coastal ship engraving layered over gridded archival paper with terracotta and sage geometry",
+          image: STORY_MEDIA.studentVentureWorkshop,
+          alt: "Two young Namibian students packing handmade botanical jars at a sunlit workshop bench framed with torn terracotta paper and sage disc",
         },
         {
           title: "Announcements",
@@ -289,7 +290,7 @@ export function HomePage() {
               {af ? "Vier dele " : "Four parts "}
               <span className="inline-type-badge" aria-hidden="true">
                 <SafeImage
-                  src={STORY_MEDIA.namibiaHorizonCollage}
+                  src={STORY_MEDIA.desertLodgeMonograph}
                   alt=""
                   className="w-full h-full object-cover"
                 />
@@ -483,11 +484,11 @@ export function HomePage() {
             {/* Row 2, Span 5: Market R&D Material Specimen Plate */}
             <div className="plate lg:col-span-5 min-h-[20rem]">
               <SafeImage
-                src={STORY_MEDIA.damaraStrataMainframe}
+                src={STORY_MEDIA.intelligenceComputeCollage}
                 alt={
                   af
-                    ? "Damara-geologiese kaart met rooi Namibduine, magneetbandrekenaars, 'n 1970's-skermrekenaar en geelkoper driehoeke"
-                    : "Damara geological strata map layered with red Namib dunes, magnetic-tape mainframes, a CRT computer and brass drafting triangles"
+                    ? "Meganisme-bloudrukke, witlyn-oriksdiagram op liniertpapier en 'n hoofrekenaar-bedienerrak collage"
+                    : "Mechanical gear blueprints, white-line oryx sketch on ruled paper and a mainframe server rack collage"
                 }
                 className="w-full h-full object-cover"
               />
@@ -531,19 +532,19 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Practice full-bleed peak plate */}
+      {/* Practice full-bleed peak plate: serene ultra-minimalist lone wild Oryx */}
       <section
         id="practice-peak"
         data-chapter={af ? "Praktyk" : "Practice"}
-        className="divider divider--full peak"
+        className="divider divider--oryx divider--full peak"
       >
         <div className="peak-media">
           <SafeImage
-            src={STORY_MEDIA.namibiaHorizonCollage}
+            src={STORY_MEDIA.oryxMinimalHorizon}
             alt={
               af
-                ? "Eenvoudige Namib-woestynduinhorison op warm oker kontoerpapier met 'n kompasroos, versteekte oriks en gebrande sienna-son"
-                : "Warm Namib desert dune horizon composed with ochre topographic lines, an antique compass rose, distant oryx and terracotta sun"
+                ? "Ultra-minimalistiese foto van 'n enkele wilde Namibiese oriks op goue gruisvlaktes onder 'n oop roomkleurige oggendlug"
+                : "Ultra-minimalist photograph of a lone wild Namibian oryx standing calmly on warm gravel plains beneath a wide clear morning sky"
             }
             className="w-full h-full object-cover"
           />
@@ -558,6 +559,9 @@ export function HomePage() {
           </p>
         </div>
       </section>
+
+      {/* Pinned Horizontal Story Showcase powered by GSAP ScrollTrigger + containerAnimation */}
+      <HorizontalStoryReel />
 
       {/* Research runs from day one */}
       <section
@@ -673,11 +677,11 @@ export function HomePage() {
 
           <figure className="plate aspect-[4/3]">
             <SafeImage
-              src={STORY_MEDIA.desertLodgeMonograph}
+              src={STORY_MEDIA.oryxVenturesSpace}
               alt={
                 af
-                  ? "Namibiese klip-woestynlodge en skeepsgravure op grafiekpapier met geskeurde antrasiet en terracotta-sirkel"
-                  : "Namibian stone desert lodge paired with coastal engraving, gridded ledger paper and warm terracotta and sage geometry"
+                  ? "Ultra-minimalistiese Corner Spa-hoek met klipwasbak, netjies gevoude wit handdoeke en een amberbottel in warm oggendlig"
+                  : "Clean minimalist Corner Spa interior featuring a stone washbasin, stacked cream towels and an amber bottle in morning sunlight"
               }
               className="w-full h-full object-cover"
             />

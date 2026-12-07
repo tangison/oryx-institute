@@ -74,11 +74,11 @@ export function AboutPage() {
 
           <figure className="plate aspect-[4/3]">
             <SafeImage
-              src={STORY_MEDIA.oryxInstitutePlate}
+              src={STORY_MEDIA.oryxPavilion}
               alt={
                 af
-                  ? "Gegraveerde Namibiese orikskop op handgeskepte katoenpapier met gebrande oranje en diepblougroen geometriese skywe"
-                  : "Engraved Namibian oryx bust on handmade deckle cotton paper layered over burnt orange and deep teal geometric circles"
+                  ? "Lae kalksteen-woestynpaviljoen tussen Namibiese bosveld en sonverligte heuwels"
+                  : "Low-slung limestone desert pavilion settled quietly within Namibian bushland and sunlit hills"
               }
               className="w-full h-full object-cover"
               loading="eager"

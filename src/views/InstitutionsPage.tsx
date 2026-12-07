@@ -46,11 +46,11 @@ export function InstitutionsPage() {
           </div>
           <figure className="plate aspect-[4/3]">
             <SafeImage
-              src={STORY_MEDIA.namibiaHorizonCollage}
+              src={STORY_MEDIA.oryxMinimalLedge}
               alt={
                 af
-                  ? "Namibiese horisoncollage op geskeurde oker-, seruleum- en roompapier"
-                  : "Namibian horizon collage composed on torn ochre, cerulean and warm cream archive paper"
+                  ? "Minimalistiese kalksteen-institusionele gebou se binnehoek in helder Windhoekse sonlig"
+                  : "Clean architectural limestone ledge and quiet courtyard shade in Windhoek"
               }
               className="w-full h-full object-cover"
               loading="eager"

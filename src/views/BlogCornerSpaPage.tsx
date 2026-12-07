@@ -59,11 +59,11 @@ export function BlogCornerSpaPage() {
         <div className="shell grid gap-14 max-w-4xl">
           <div className="plate aspect-[16/9]">
             <SafeImage
-              src={STORY_MEDIA.desertLodgeMonograph}
+              src={STORY_MEDIA.spaMinimalLinenStone}
               alt={
                 af
-                  ? "Namibiese klip-woestynlodge en skeepsgravure op grafiekpapier met terracotta en saliegroen geometriese sirkels"
-                  : "Monochrome Namibian stone desert lodge and coastal ship engraving layered over gridded archival paper with terracotta and sage geometry"
+                  ? "Ultra-minimalistiese Corner Spa-hoek met sandsteenkom, gevoude roomkleurige katoenhanddoeke en een amberbottel in warm lig"
+                  : "Ultra-minimalist Corner Spa room with carved limestone basin, neatly stacked cream cotton towels and a single amber glass bottle"
               }
               className="w-full h-full object-cover"
               loading="eager"
@@ -94,11 +94,11 @@ export function BlogCornerSpaPage() {
             </p>
             <div className="plate aspect-[16/9] mt-2">
               <SafeImage
-                src={STORY_MEDIA.crtMonolithMonograph}
+                src={STORY_MEDIA.oryxMinimalBowl}
                 alt={
                   af
-                    ? "1970's-rekenaar en ponskaartstrook teen rooi Namibduine en 'n uitgekerfde klipmonoliet op geruite argiefpapier"
-                    : "1970s microcomputer and punched card strip beside torn red Namib dunes and a carved stone monolith on grid paper"
+                    ? "Minimalistiese sandsteen- en keramiekbak op warm hout in sagte daglig by Corner Spa Windhoek"
+                    : "Minimalist handcrafted stone and ceramic treatment bowl resting on warm timber in quiet morning light"
                 }
                 className="w-full h-full object-cover"
               />

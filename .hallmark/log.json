@@ -1,0 +1,37 @@
+{
+  "version": "2.0.0",
+  "genre": "editorial",
+  "shape": "archival-ledger",
+  "theme": "oryx-institute",
+  "paletteTruth": "brand-truth",
+  "hero": "full-bleed-editorial-plate-with-left-scrim",
+  "nav": "floating-paper-bar-with-language-search-and-drawer",
+  "footer": "ink-three-column-ledger",
+  "imagery": "preserved-real-oryx-and-kinfolk-plates",
+  "sections": [
+    "hero-namibian-oryx-plate",
+    "institutional-overview-pinned-practice-desk",
+    "practice-and-research-engine-rows",
+    "learning-programmes-directory-ledger",
+    "corner-spa-operating-venture-split",
+    "public-register-dated-ledger",
+    "correspondence-and-office-cta"
+  ],
+  "signature": "Namibian desert oryx plate with pinned Practice desk",
+  "waived": [],
+  "floorAudit": {
+    "stampInCss": true,
+    "tokensOnlyPastRoot": true,
+    "noTransitionAll": true,
+    "noItalicWordInRomanHeading": true,
+    "overflowXClipNo100vw": true,
+    "minmaxGridTracksAndBreakWord": true,
+    "instantFocusVisible": true,
+    "prefersReducedMotion": true,
+    "noEyebrowsOrTrackedCaps": true,
+    "noMiddleDotsOrGluedArrows": true,
+    "heroFits1280x800": true,
+    "cappedCentered1920": true
+  },
+  "prompt": "Hallmark v2.0.0 compliance refactor across Oryx Institute bilingual application"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Oryx Institute",
+  "description": "Oryx Polytechnic Institute conducts research, practice and ventures in Namibia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

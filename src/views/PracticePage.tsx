@@ -119,11 +119,11 @@ export function PracticePage() {
         <div className="shell grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center">
           <figure className="plate aspect-[4/3]">
             <SafeImage
-              src={STORY_MEDIA.servicemanTubesCompass}
+              src={STORY_MEDIA.counselRoundtableStudy}
               alt={
                 af
-                  ? "Vintage tegnikus wat vakuumbuise toets langs 'n argitektuurboogtekening, koperkompas en geskeurde terracotta-papier"
-                  : "Vintage uniformed serviceman testing vacuum-tube electronics beside a sandstone arch drawing, brass compass and torn terracotta paper"
+                  ? "Twee Namibiese sake-eienaars wat finansiele notas oor 'n houttafel bespreek met geskeurde terracotta-papier"
+                  : "Two Namibian business founders reviewing pricing sheets across a wooden table framed in torn terracotta and blueprint grid paper"
               }
               className="w-full h-full object-cover"
             />
@@ -182,15 +182,16 @@ export function PracticePage() {
             </div>
           </div>
 
-          <figure className="plate-fig">
+          <figure className="plate-fig aspect-[3/4] max-w-md w-full lg:justify-self-end">
             <SafeImage
-              src={STORY_MEDIA.pavilion}
+              src={STORY_MEDIA.oryxMinimalArch}
               alt={
                 af
-                  ? "Rooi Sossusvlei-duine en Dooievlei-doringbome teen geskeurde seruleumblou lug naas 'n 1950's-rekenaarrak en risograafskywe"
-                  : "Red Sossusvlei Namib dunes and Dead Vlei acacias against torn cerulean sky beside a 1950s patch-cord mainframe and risograph discs"
+                  ? "Ultra-minimalistiese kalksteenboog wat uitkyk na 'n oop bleek Namibiese hemel"
+                  : "Ultra-minimalist desert limestone arch opening cleanly onto clear pale sky"
               }
-              className="w-full"
+              className="w-full h-full object-cover"
+              loading="eager"
             />
           </figure>
         </div>

@@ -565,13 +565,14 @@ export function ApplyPage() {
           <div className="grid gap-6">
             <div className="plate aspect-[4/3]">
               <SafeImage
-                src={STORY_MEDIA.oryxNotecardDunes}
+                src={STORY_MEDIA.oryxCorrespondenceTray}
                 alt={
                   af
-                    ? "Oryx-notakaarte in ivoor en maroen bo geskeurde Sossusvlei-duine, Dooievlei-bome en risograafskywe"
-                    : "Cream and maroon Oryx folded notecards layered over Sossusvlei Namib dunes, Dead Vlei acacias and colourful risograph discs"
+                    ? "Minimalistiese skryftafel met linne-briefhoof, geelkoper briefopener en Oryx-navraagkomposisie"
+                    : "Minimalist studio correspondence tray with linen letterhead stationery and brass rule"
                 }
                 className="w-full h-full object-cover"
+                loading="eager"
               />
               <div className="img-aperture" aria-hidden="true" />
             </div>

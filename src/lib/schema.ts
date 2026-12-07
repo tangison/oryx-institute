@@ -132,7 +132,7 @@ export function buildArticleSchema(locale: Locale) {
       locale === "af"
         ? "Welstanddienste in Windhoek saam met Mendozer Investments, met duidelike N$-pryse."
         : "Wellness services in Windhoek with Mendozer Investments, transparent NAD pricing and direct booking.",
-    image: `${SITE_ORIGIN}/images/studio/desert-lodge-monograph.webp`,
+    image: `${SITE_ORIGIN}/images/stories/spa-minimal-linen-stone.webp`,
     author: {
       "@id": `${SITE_ORIGIN}/#organization`,
     },
