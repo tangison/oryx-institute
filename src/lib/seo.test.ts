@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { FAQ_ITEMS } from "../data/site";
+import { FAQ_ITEMS, SEARCH_INDEX } from "../data/site";
 import { IMAGE_DIMENSIONS, STORY_MEDIA } from "./media";
 import {
   buildArticleSchema,
@@ -19,6 +19,30 @@ test("all raster assets in STORY_MEDIA are compressed WebP files on disk with kn
     assert.ok(IMAGE_DIMENSIONS[src], `${key} missing from IMAGE_DIMENSIONS`);
     const diskPath = path.join(process.cwd(), "public", src);
     assert.ok(fs.existsSync(diskPath), `Missing image file on disk: ${diskPath}`);
+  }
+});
+
+test("every STORY_MEDIA key is referenced across components, views, or media slides", () => {
+  const srcRoot = path.join(process.cwd(), "src");
+  const files: string[] = [];
+  const walk = (dir: string) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name.endsWith(".ts") || entry.name.endsWith(".tsx")) files.push(full);
+    }
+  };
+  walk(srcRoot);
+  const combined = files
+    .filter((f) => !f.endsWith("seo.test.ts"))
+    .map((f) => fs.readFileSync(f, "utf8"))
+    .join("\n");
+
+  for (const key of Object.keys(STORY_MEDIA)) {
+    assert.ok(
+      combined.includes(`STORY_MEDIA.${key}`),
+      `Dead unused media key STORY_MEDIA.${key}`
+    );
   }
 });
 
@@ -53,6 +77,17 @@ test("all legal compliance route pages exist in English and Afrikaans", () => {
     "src/app/not-found.tsx",
   ]) {
     assert.ok(fs.existsSync(path.join(process.cwd(), pageFile)), `Missing route file: ${pageFile}`);
+  }
+});
+
+test("every static route in ROUTE_META appears in SEARCH_INDEX for both locales", () => {
+  const enPaths = new Set(SEARCH_INDEX.filter((e) => e.locale === "en").map((e) => e.path));
+  const afPaths = new Set(SEARCH_INDEX.filter((e) => e.locale === "af").map((e) => e.path));
+
+  for (const route of Object.keys(ROUTE_META)) {
+    assert.ok(enPaths.has(route), `Missing English SEARCH_INDEX entry for ${route}`);
+    const afRoute = route === "/" ? "/af" : `/af${route}`;
+    assert.ok(afPaths.has(afRoute), `Missing Afrikaans SEARCH_INDEX entry for ${afRoute}`);
   }
 });
 

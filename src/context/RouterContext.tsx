@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter as useNextRouter, useSearchParams } from "next/navigation";
 import { parseRoute, toLocalePath, type Locale } from "../lib/router";
@@ -55,6 +55,16 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
     }
   }, [pathname]);
 
+  const navHashTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (navHashTimerRef.current !== null) {
+        window.clearTimeout(navHashTimerRef.current);
+      }
+    };
+  }, []);
+
   const navigate = useCallback(
     (href: string) => {
       if (!href) return;
@@ -78,7 +88,11 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
       nextRouter.push(targetUrl, { scroll: !hashPart });
 
       if (hashPart) {
-        window.setTimeout(() => {
+        if (navHashTimerRef.current !== null) {
+          window.clearTimeout(navHashTimerRef.current);
+        }
+        navHashTimerRef.current = window.setTimeout(() => {
+          navHashTimerRef.current = null;
           const el = document.getElementById(hashPart);
           if (el) {
             scrollToElementWithOffset(el);

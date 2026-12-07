@@ -45,7 +45,7 @@ export function HomePage() {
             "Veldwerknotas met direkte Namibiese bronne oor arbeid, heffings en markvraag.",
           cta: "Lees navorsingsnotas",
           href: `${prefix}/research`,
-          image: STORY_MEDIA.minimalBasaltVoid,
+          image: STORY_MEDIA.namibiaArtifactsVertical,
           alt: "Argiefcollage van 'n Owambo-kleipot, Erongo-kwartskristal, landmeters-teodoliet en kontoerlyne van Namibduine op kleurvolle geskeurde papier",
         },
         {
@@ -54,8 +54,8 @@ export function HomePage() {
             "Een-tot-een besigheidsadvies en markstudies wat met skriftelike besluite eindig.",
           cta: "Sien praktykopsies",
           href: `${prefix}/practice`,
-          image: STORY_MEDIA.minimalStoneLedge,
-          alt: "1950's-rekenaarkabelrak bokant geskeurde rooi Namibduine en 'n maroen Oryx-wasseël met kleurvolle risograafskywe",
+          image: STORY_MEDIA.servicemanTubesCompass,
+          alt: "Vintage tegnikus wat vakuumbuise toets naas 'n klassieke boogtekening, koperkompas en geskeurde terracotta- en saliepapier",
         },
         {
           title: "Ondernemings",
@@ -63,8 +63,8 @@ export function HomePage() {
             "Corner Spa in Windhoek toets daagliks pryse en diensgehalte by betalende kliënte.",
           cta: "Sien Corner Spa-bedrywighede",
           href: `${prefix}/ventures`,
-          image: STORY_MEDIA.minimalTravertineBowl,
-          alt: "Owambo-kleipot, Kolmanskop-sanddeur, Namibiese granietmonoliet en Welwitschia-plant versamel rondom die maroen Oryx-wasseël",
+          image: STORY_MEDIA.desertLodgeMonograph,
+          alt: "Namibiese klip-woestynlodge en skeepsgravure op grafiekpapier met terracotta en saliegroen geometriese sirkels",
         },
         {
           title: "Aankondigings",
@@ -72,8 +72,8 @@ export function HomePage() {
             "Bevestigde kennisgewings, sprekersgleuwe en gedateerde opdaterings in een lys.",
           cta: "Bekyk aankondigings",
           href: `${prefix}/announcements`,
-          image: STORY_MEDIA.minimalPlasterArch,
-          alt: "Geüniformeerde tegnikus wat vakuumbuise herstel bo geskeurde Sossusvlei-duine en 'n sandsteenboog op ruitjespapier",
+          image: STORY_MEDIA.oryxInstitutePlate,
+          alt: "Gegraveerde Namibiese orikskop op handgeskepte katoenpapier met gebrande oranje en diepblougroen geometriese skywe",
         },
       ]
     : [
@@ -83,7 +83,7 @@ export function HomePage() {
             "Fieldwork notes backed by primary Namibian sources on labour, levies and buyer demand.",
           cta: "Read Research Notes 1 to 4",
           href: `${prefix}/research`,
-          image: STORY_MEDIA.minimalBasaltVoid,
+          image: STORY_MEDIA.namibiaArtifactsVertical,
           alt: "Vertical Namibian archive collage pairing a coiled Owambo clay vessel, Erongo quartz cluster, brass surveyor theodolite and Namib dune contour sketch",
         },
         {
@@ -92,8 +92,8 @@ export function HomePage() {
             "Paid Owner's Desk counsel and Market R&D studies that deliver written decision plans.",
           cta: "See active practice options",
           href: `${prefix}/practice`,
-          image: STORY_MEDIA.minimalStoneLedge,
-          alt: "1950s patch-cord mainframe cabinet layered with torn red Namib dunes, risograph circles and the embossed maroon Oryx wax seal",
+          image: STORY_MEDIA.servicemanTubesCompass,
+          alt: "Vintage uniformed serviceman inspecting vacuum-tube electronics beside an architectural arch engraving, brass compass and torn terracotta ledger paper",
         },
         {
           title: "Ventures",
@@ -101,8 +101,8 @@ export function HomePage() {
             "Corner Spa in Windhoek tests real pricing, staffing and care with paying clients daily.",
           cta: "See Corner Spa operations",
           href: `${prefix}/ventures`,
-          image: STORY_MEDIA.minimalTravertineBowl,
-          alt: "Namibian artifact quartet featuring an Owambo clay vessel, Kolmanskop sand doorway, granite monolith and Welwitschia mirabilis around the Oryx wax seal",
+          image: STORY_MEDIA.desertLodgeMonograph,
+          alt: "Monochrome Namibian stone desert lodge and coastal ship engraving layered over gridded archival paper with terracotta and sage geometry",
         },
         {
           title: "Announcements",
@@ -110,8 +110,8 @@ export function HomePage() {
             "Verified regulatory notices, practice updates and upcoming public speaker schedules.",
           cta: "View all public notices",
           href: `${prefix}/announcements`,
-          image: STORY_MEDIA.minimalPlasterArch,
-          alt: "Vintage uniformed serviceman testing vacuum-tube switchgear above torn Sossusvlei dunes and a classical sandstone arch engraving",
+          image: STORY_MEDIA.oryxInstitutePlate,
+          alt: "Engraved Namibian oryx bust printed on deckle cotton paper beneath burnt orange and deep teal interlocking geometric discs",
         },
       ];
 
@@ -289,7 +289,7 @@ export function HomePage() {
               {af ? "Vier dele " : "Four parts "}
               <span className="inline-type-badge" aria-hidden="true">
                 <SafeImage
-                  src={STORY_MEDIA.minimalSunlightWall}
+                  src={STORY_MEDIA.namibiaHorizonCollage}
                   alt=""
                   className="w-full h-full object-cover"
                 />
@@ -459,11 +459,11 @@ export function HomePage() {
             {/* Row 1, Span 5: Owner's Desk Visual Aperture Plate */}
             <div className="plate lg:col-span-5 min-h-[21rem]">
               <SafeImage
-                src={STORY_MEDIA.practiceDesk}
+                src={STORY_MEDIA.servicemanTubesCompass}
                 alt={
                   af
-                    ? "Vintage tegnikus wat skakelbordkabels toets naas Namibiese erfenisfaktore, 'n Owambo-pot, kwartskristal, teodoliet en die maroen Oryx-seël"
-                    : "Vintage serviceman wiring a switchboard beside an Owambo vessel, Erongo quartz, surveyor theodolite, Kolmanskop doorway and the maroon Oryx seal"
+                    ? "Vintage tegnikus wat vakuumbuise toets langs 'n argitektuurboogtekening, koperkompas en geskeurde terracotta-papier"
+                    : "Vintage uniformed serviceman calibrating vacuum tubes beside a sandstone arch elevation, brass compass and torn terracotta paper"
                 }
                 className="w-full h-full object-cover"
               />
@@ -483,11 +483,11 @@ export function HomePage() {
             {/* Row 2, Span 5: Market R&D Material Specimen Plate */}
             <div className="plate lg:col-span-5 min-h-[20rem]">
               <SafeImage
-                src={STORY_MEDIA.researchMineral}
+                src={STORY_MEDIA.damaraStrataMainframe}
                 alt={
                   af
-                    ? "Collage van Owambo-kleiwerk, kwartskristalle, Damara-geologiese kaart, magneetbandrekenaars en 'n 1970's-skermrekenaar"
-                    : "Archival collage pairing an Owambo clay vessel, Erongo quartz, Damara geological strata map, magnetic-tape mainframes and a vintage CRT computer"
+                    ? "Damara-geologiese kaart met rooi Namibduine, magneetbandrekenaars, 'n 1970's-skermrekenaar en geelkoper driehoeke"
+                    : "Damara geological strata map layered with red Namib dunes, magnetic-tape mainframes, a CRT computer and brass drafting triangles"
                 }
                 className="w-full h-full object-cover"
               />
@@ -539,11 +539,11 @@ export function HomePage() {
       >
         <div className="peak-media">
           <SafeImage
-            src={STORY_MEDIA.minimalDesertTerrace}
+            src={STORY_MEDIA.namibiaHorizonCollage}
             alt={
               af
-                ? "Damara-geologiese strata-kaart met rooi Sossusvlei-duine, magneetbandrekenaars, skermrekenaar en geelkoper-teken driehoeke"
-                : "Damara geological survey map layered with red Sossusvlei dunes, magnetic-tape mainframe computers, a CRT terminal and brass drafting triangles"
+                ? "Eenvoudige Namib-woestynduinhorison op warm oker kontoerpapier met 'n kompasroos, versteekte oriks en gebrande sienna-son"
+                : "Warm Namib desert dune horizon composed with ochre topographic lines, an antique compass rose, distant oryx and terracotta sun"
             }
             className="w-full h-full object-cover"
           />
@@ -568,11 +568,11 @@ export function HomePage() {
         <div className="shell grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16 items-center">
           <figure className="plate aspect-[4/5]">
             <SafeImage
-              src={STORY_MEDIA.monographFolio}
+              src={STORY_MEDIA.crtMonolithMonograph}
               alt={
                 af
-                  ? "1970's-rekenaar en ponskaartstrook teen rooi Namibduine en magneetbandrekenaars met oker- en maroengeskeurde papier"
-                  : "1970s desktop microcomputer and punched card paired with red Namib dunes, magnetic tape drives and brass drafting triangles"
+                  ? "1970's-rekenaar en ponskaartstrook teen rooi Namibduine en 'n uitgekerfde klipmonoliet met oker- en blouskywe"
+                  : "1970s desktop microcomputer and punched card strip beside torn red Namib dunes and a carved stone monolith stamped in sage"
               }
               className="w-full h-full object-cover"
             />
@@ -673,11 +673,11 @@ export function HomePage() {
 
           <figure className="plate aspect-[4/3]">
             <SafeImage
-              src={STORY_MEDIA.venturesSpace}
+              src={STORY_MEDIA.desertLodgeMonograph}
               alt={
                 af
-                  ? "Namibiese klip-buitepos oor rooi Sossusvlei-duine en Dooievlei-doringbome met geskeurde blou lug en risograafsirkels"
-                  : "Namibian stone desert outpost paired with torn red Sossusvlei dunes, Dead Vlei acacias, cerulean sky paper and colourful risograph discs"
+                  ? "Namibiese klip-woestynlodge en skeepsgravure op grafiekpapier met geskeurde antrasiet en terracotta-sirkel"
+                  : "Namibian stone desert lodge paired with coastal engraving, gridded ledger paper and warm terracotta and sage geometry"
               }
               className="w-full h-full object-cover"
             />

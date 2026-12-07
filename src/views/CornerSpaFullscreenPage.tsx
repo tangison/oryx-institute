@@ -92,6 +92,9 @@ export function CornerSpaFullscreenPage() {
             <iframe
               src="https://spa.mendozer.com"
               title="Corner Spa"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allow="clipboard-write"
               className="w-full flex-1 min-h-[calc(100dvh-9rem)] border-0 bg-white"
             />
             <p className="text-xs text-[var(--ink)] text-center">

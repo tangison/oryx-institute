@@ -176,26 +176,30 @@ export function Header() {
   // Focus management for Search modal
   useEffect(() => {
     if (searchOpen) {
-      window.setTimeout(() => searchInputRef.current?.focus(), 30);
-    } else {
-      setQuery("");
-      if (prevSearchOpen.current) {
-        searchTriggerRef.current?.focus();
-      }
+      const timer = window.setTimeout(() => searchInputRef.current?.focus(), 30);
+      prevSearchOpen.current = true;
+      return () => window.clearTimeout(timer);
     }
-    prevSearchOpen.current = searchOpen;
+    setQuery("");
+    if (prevSearchOpen.current) {
+      searchTriggerRef.current?.focus();
+    }
+    prevSearchOpen.current = false;
   }, [searchOpen]);
 
   // Focus management for Off-Canvas Menu drawer
   useEffect(() => {
     if (menuOpen) {
-      window.setTimeout(() => {
+      const timer = window.setTimeout(() => {
         menuCloseRef.current?.focus();
       }, 60);
-    } else if (prevMenuOpen.current) {
+      prevMenuOpen.current = true;
+      return () => window.clearTimeout(timer);
+    }
+    if (prevMenuOpen.current) {
       menuTriggerRef.current?.focus();
     }
-    prevMenuOpen.current = menuOpen;
+    prevMenuOpen.current = false;
   }, [menuOpen]);
 
   const af = locale === "af";
@@ -209,36 +213,36 @@ export function Header() {
           title: "Navorsing",
           subtitle: "Veldwerk, notas met bronne en markontwikkeling",
           path: "/af/research",
-          image: STORY_MEDIA.minimalBasaltVoid,
+          image: STORY_MEDIA.namibiaArtifactsVertical,
           alt: "Argiefcollage van 'n Owambo-kleipot, Erongo-kwartskristal, landmeters-teodoliet en Namib-duinkontoere",
         },
         {
           title: "Praktyk",
           subtitle: "Die Eienaar se Lessenaar en skriftelike advies",
           path: "/af/practice",
-          image: STORY_MEDIA.minimalStoneLedge,
-          alt: "1950's-rekenaarkabelrak bokant rooi Namibduine en die maroen Oryx-wasseël",
+          image: STORY_MEDIA.servicemanTubesCompass,
+          alt: "Vintage tegnikus wat vakuumbuise toets naas 'n klassieke boogtekening en koperkompas",
         },
         {
           title: "Ondernemings",
           subtitle: "Corner Spa in Windhoek met Mendozer Investments",
           path: "/af/ventures",
-          image: STORY_MEDIA.minimalTravertineBowl,
-          alt: "Owambo-kleipot, Kolmanskop-sanddeur, Namibiese granietmonoliet en Welwitschia-plant rondom die Oryx-wasseël",
+          image: STORY_MEDIA.crtMonolithMonograph,
+          alt: "1970's-rekenaar, ponskaart, rooi duine en uitgekerfde klipmonoliet op geruite argiefpapier",
         },
         {
           title: "Aankondigings",
           subtitle: "Bevestigde kennisgewings, sprekers en praktykopdaterings",
           path: "/af/announcements",
-          image: STORY_MEDIA.minimalPlasterArch,
-          alt: "Geüniformeerde tegnikus wat vakuumbuise herstel bo geskeurde Sossusvlei-duine en 'n sandsteenboog",
+          image: STORY_MEDIA.oryxPlains,
+          alt: "Botaniese inktekening van 'n Namibiese oriks op warm ruitjespapier met 'n saliegroen strook en oker son",
         },
         {
           title: "Die Register",
           subtitle: "Openbare rekords, datums en regulatoriese status",
           path: "/af/register",
-          image: STORY_MEDIA.minimalSunlightWall,
-          alt: "Vintage tegnikus by vakuumbuise langs 'n woestynbuitepos, Skedelkus-skip en die maroen Oryx-kenteken",
+          image: STORY_MEDIA.namibiaHorizonCollage,
+          alt: "Warm Namib-woestynduinhorison op oker kontoerpapier met 'n antieke kompas en oriks in die verte",
         },
       ]
     : [
@@ -246,36 +250,36 @@ export function Header() {
           title: "Research",
           subtitle: "Field notes, Market R&D and published Namibian sources",
           path: "/research",
-          image: STORY_MEDIA.minimalBasaltVoid,
+          image: STORY_MEDIA.namibiaArtifactsVertical,
           alt: "Namibian archive collage pairing a coiled Owambo vessel, Erongo quartz cluster, brass theodolite and Namib dune contours",
         },
         {
           title: "Practice",
           subtitle: "Owner's Desk business counselling with written records",
           path: "/practice",
-          image: STORY_MEDIA.minimalStoneLedge,
-          alt: "1950s patch-cord mainframe cabinet paired with torn red Namib dunes and an embossed Oryx wax seal",
+          image: STORY_MEDIA.servicemanTubesCompass,
+          alt: "Vintage uniformed serviceman testing vacuum-tube electronics beside an architectural arch drawing and brass compass",
         },
         {
           title: "Ventures",
           subtitle: "Corner Spa wellness operations with Mendozer in Windhoek",
           path: "/ventures",
-          image: STORY_MEDIA.minimalTravertineBowl,
-          alt: "Owambo pot, Kolmanskop sand doorway, granite monolith and Welwitschia mirabilis centred by the Oryx wax seal",
+          image: STORY_MEDIA.crtMonolithMonograph,
+          alt: "1970s microcomputer, punched card, red dune fragment and carved stone monolith on gridded paper",
         },
         {
           title: "Announcements",
           subtitle: "Institutional notices, public speakers and schedule updates",
           path: "/announcements",
-          image: STORY_MEDIA.minimalPlasterArch,
-          alt: "Uniformed vintage serviceman testing vacuum tubes above red Sossusvlei dunes and a stone archway engraving",
+          image: STORY_MEDIA.oryxPlains,
+          alt: "Pen-and-ink illustration of a standing Namibian oryx on cream grid ledger paper with sage edge and ochre sun",
         },
         {
           title: "The Register",
           subtitle: "Dated institutional updates and NTA regulatory record",
           path: "/register",
-          image: STORY_MEDIA.minimalSunlightWall,
-          alt: "Vintage serviceman calibrating vacuum tubes beside a desert stone lodge, coastal ship engraving and maroon Oryx shield seal",
+          image: STORY_MEDIA.namibiaHorizonCollage,
+          alt: "Simple Namib desert dune horizon layered on ochre contour paper with compass rose and distant oryx silhouette",
         },
       ];
 

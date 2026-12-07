@@ -59,11 +59,11 @@ export function BlogCornerSpaPage() {
         <div className="shell grid gap-14 max-w-4xl">
           <div className="plate aspect-[16/9]">
             <SafeImage
-              src={STORY_MEDIA.venturesSpace}
+              src={STORY_MEDIA.desertLodgeMonograph}
               alt={
                 af
-                  ? "Namibiese klip-buitepos oor rooi Sossusvlei-duine en Dooievlei-doringbome met geskeurde blou lug en risograafsirkels"
-                  : "Namibian desert stone outpost paired with torn red Sossusvlei dunes, Dead Vlei acacias, cerulean sky paper and risograph discs"
+                  ? "Namibiese klip-woestynlodge en skeepsgravure op grafiekpapier met terracotta en saliegroen geometriese sirkels"
+                  : "Monochrome Namibian stone desert lodge and coastal ship engraving layered over gridded archival paper with terracotta and sage geometry"
               }
               className="w-full h-full object-cover"
               loading="eager"
@@ -94,11 +94,11 @@ export function BlogCornerSpaPage() {
             </p>
             <div className="plate aspect-[16/9] mt-2">
               <SafeImage
-                src={STORY_MEDIA.minimalTravertineBowl}
+                src={STORY_MEDIA.crtMonolithMonograph}
                 alt={
                   af
-                    ? "Owambo-kleipot, Kolmanskop-sanddeur, Namibiese granietmonoliet en Welwitschia-plant rondom die maroen Oryx-wasseël"
-                    : "Namibian artifact quartet pairing an Owambo clay vessel, Kolmanskop doorway, stone monolith and Welwitschia mirabilis with the maroon Oryx wax seal"
+                    ? "1970's-rekenaar en ponskaartstrook teen rooi Namibduine en 'n uitgekerfde klipmonoliet op geruite argiefpapier"
+                    : "1970s microcomputer and punched card strip beside torn red Namib dunes and a carved stone monolith on grid paper"
                 }
                 className="w-full h-full object-cover"
               />

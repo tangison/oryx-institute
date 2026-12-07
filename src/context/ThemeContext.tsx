@@ -6,6 +6,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -24,7 +25,7 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<ThemeMode>("light");
-  const [synced, setSynced] = useState(false);
+  const hydratedRef = useRef(false);
 
   useEffect(() => {
     try {
@@ -37,12 +38,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     } catch {
       // Ignore storage access errors in restricted frames
     } finally {
-      setSynced(true);
+      hydratedRef.current = true;
     }
   }, []);
 
   useEffect(() => {
-    if (!synced) return;
+    if (!hydratedRef.current) return;
     const root = document.documentElement;
     root.classList.toggle("dark", theme === "dark");
     root.dataset.theme = theme;
@@ -51,7 +52,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     } catch {
       // Ignore storage access errors
     }
-  }, [theme, synced]);
+  }, [theme]);
 
   const setTheme = useCallback((next: ThemeMode) => {
     setThemeState(next);

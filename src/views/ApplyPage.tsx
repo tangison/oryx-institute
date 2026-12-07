@@ -14,6 +14,7 @@ import {
   type FieldOfInterest,
   type ReplyChannel,
 } from "../lib/enquiry";
+import { copyToClipboard } from "../lib/clipboard";
 import { ScrollTrigger } from "../lib/gsap";
 import { STORY_MEDIA } from "../lib/media";
 
@@ -48,10 +49,16 @@ export function ApplyPage() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedDraft, setCopiedDraft] = useState(false);
 
+  const emailCopyTimerRef = useRef<number | null>(null);
+  const draftCopyTimerRef = useRef<number | null>(null);
+
   useEffect(() => {
     return () => {
-      if (submitTimerRef.current !== null) {
-        window.clearTimeout(submitTimerRef.current);
+      if (emailCopyTimerRef.current !== null) {
+        window.clearTimeout(emailCopyTimerRef.current);
+      }
+      if (draftCopyTimerRef.current !== null) {
+        window.clearTimeout(draftCopyTimerRef.current);
       }
     };
   }, []);
@@ -67,40 +74,33 @@ export function ApplyPage() {
     requestAnimationFrame(() => ScrollTrigger.refresh());
   }, [draft]);
 
-  const copyText = async (value: string, onDone: () => void) => {
-    try {
-      await navigator.clipboard.writeText(value);
-      onDone();
-    } catch {
-      const area = document.createElement("textarea");
-      area.value = value;
-      area.setAttribute("readonly", "");
-      area.style.position = "fixed";
-      area.style.opacity = "0";
-      document.body.appendChild(area);
-      area.select();
-      try {
-        document.execCommand("copy");
-        onDone();
-      } finally {
-        document.body.removeChild(area);
-      }
-    }
-  };
-
   const handleCopyEmail = () => {
-    void copyText(OFFICE_CONTACT.email, () => {
+    void copyToClipboard(OFFICE_CONTACT.email).then((ok) => {
+      if (!ok) return;
       setCopiedEmail(true);
-      window.setTimeout(() => setCopiedEmail(false), 2000);
+      if (emailCopyTimerRef.current !== null) {
+        window.clearTimeout(emailCopyTimerRef.current);
+      }
+      emailCopyTimerRef.current = window.setTimeout(() => {
+        setCopiedEmail(false);
+        emailCopyTimerRef.current = null;
+      }, 2000);
     });
   };
 
   const handleCopyDraft = () => {
     if (!draft) return;
     const text = `${draft.subject}\n\n${draft.body}`;
-    void copyText(text, () => {
+    void copyToClipboard(text).then((ok) => {
+      if (!ok) return;
       setCopiedDraft(true);
-      window.setTimeout(() => setCopiedDraft(false), 2000);
+      if (draftCopyTimerRef.current !== null) {
+        window.clearTimeout(draftCopyTimerRef.current);
+      }
+      draftCopyTimerRef.current = window.setTimeout(() => {
+        setCopiedDraft(false);
+        draftCopyTimerRef.current = null;
+      }, 2000);
     });
   };
 
@@ -136,11 +136,8 @@ export function ApplyPage() {
     }
 
     setIsSubmitting(true);
-    const built = buildEnquiryMailto(input, locale);
-    submitTimerRef.current = window.setTimeout(() => {
-      setDraft(built);
-      setIsSubmitting(false);
-    }, 140);
+    setDraft(buildEnquiryMailto(input, locale));
+    setIsSubmitting(false);
   };
 
   const whatsappDraftHref = draft
@@ -568,11 +565,11 @@ export function ApplyPage() {
           <div className="grid gap-6">
             <div className="plate aspect-[4/3]">
               <SafeImage
-                src={STORY_MEDIA.correspondenceTray}
+                src={STORY_MEDIA.oryxNotecardDunes}
                 alt={
                   af
-                    ? "Vintage tegnikus wat skakelbordkabels nagaan langs Kolmanskop se sanddeur, Welwitschia-plant en 'n maroen Oryx-wasseël"
-                    : "Vintage serviceman wiring a switchboard beside Kolmanskop's sand-drifted doorway, a Welwitschia mirabilis engraving and the maroon Oryx wax seal"
+                    ? "Oryx-notakaarte in ivoor en maroen bo geskeurde Sossusvlei-duine, Dooievlei-bome en risograafskywe"
+                    : "Cream and maroon Oryx folded notecards layered over Sossusvlei Namib dunes, Dead Vlei acacias and colourful risograph discs"
                 }
                 className="w-full h-full object-cover"
               />

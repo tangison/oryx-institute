@@ -119,11 +119,11 @@ export function PracticePage() {
         <div className="shell grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center">
           <figure className="plate aspect-[4/3]">
             <SafeImage
-              src={STORY_MEDIA.minimalStoneLedge}
+              src={STORY_MEDIA.servicemanTubesCompass}
               alt={
                 af
-                  ? "1950's-rekenaarkabelrak bokant geskeurde rooi Namibduine, Dooievlei-doringbome en die maroen Oryx-wasseël"
-                  : "1950s patch-cord mainframe cabinet layered with torn red Namib dunes, Dead Vlei acacias and the Oryx wax seal"
+                  ? "Vintage tegnikus wat vakuumbuise toets langs 'n argitektuurboogtekening, koperkompas en geskeurde terracotta-papier"
+                  : "Vintage uniformed serviceman testing vacuum-tube electronics beside a sandstone arch drawing, brass compass and torn terracotta paper"
               }
               className="w-full h-full object-cover"
             />
@@ -184,15 +184,14 @@ export function PracticePage() {
 
           <figure className="plate-fig">
             <SafeImage
-              src={STORY_MEDIA.archiveFolio}
+              src={STORY_MEDIA.pavilion}
               alt={
                 af
-                  ? "Kolmanskop-sanddeur, Welwitschia-plant en maroen Oryx-wasseël langs 'n 1950's-hoofrekenaarrak en risograafskywe"
-                  : "Kolmanskop sand-drifted doorway, Welwitschia plant and maroon Oryx seal beside a 1950s mainframe rack and risograph discs"
+                  ? "Rooi Sossusvlei-duine en Dooievlei-doringbome teen geskeurde seruleumblou lug naas 'n 1950's-rekenaarrak en risograafskywe"
+                  : "Red Sossusvlei Namib dunes and Dead Vlei acacias against torn cerulean sky beside a 1950s patch-cord mainframe and risograph discs"
               }
               className="w-full"
             />
-            <div className="img-aperture" aria-hidden="true" />
           </figure>
         </div>
       </section>

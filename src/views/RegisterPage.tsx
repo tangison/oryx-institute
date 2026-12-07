@@ -31,11 +31,11 @@ export function RegisterPage() {
         <div className="shell grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-start">
           <figure className="plate-fig">
             <SafeImage
-              src={STORY_MEDIA.minimalPlasterArch}
+              src={STORY_MEDIA.oryxStudioShowreel}
               alt={
                 af
-                  ? "Geüniformeerde tegnikus wat vakuumbuise herstel bo geskeurde Sossusvlei-duine en 'n sandsteenboog op ruitjespapier"
-                  : "Vintage uniformed serviceman testing vacuum-tube electronics above red Sossusvlei dunes and a classical sandstone arch engraving"
+                  ? "Argiefcollage van 'n Namibiese oriks wat oor geskeurde seruleumblou papier na 'n grafiekrooster stap met terracotta- en seladonvorms"
+                  : "Archival collage of a Namibian oryx striding from torn cerulean blue paper onto grid ledger beneath terracotta and celadon geometry"
               }
               className="w-full"
             />

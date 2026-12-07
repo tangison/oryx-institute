@@ -77,8 +77,8 @@ export function AboutPage() {
               src={STORY_MEDIA.oryxInstitutePlate}
               alt={
                 af
-                  ? "Argiefcollage van 'n Namibiese oriks, suilgangtekening en oker son op grafiekpapier"
-                  : "Archival paper collage of a Namibian oryx, classical colonnade study and ochre sun on ledger stock"
+                  ? "Gegraveerde Namibiese orikskop op handgeskepte katoenpapier met gebrande oranje en diepblougroen geometriese skywe"
+                  : "Engraved Namibian oryx bust on handmade deckle cotton paper layered over burnt orange and deep teal geometric circles"
               }
               className="w-full h-full object-cover"
               loading="eager"
@@ -270,8 +270,8 @@ export function AboutPage() {
                 src={STORY_MEDIA.namibianArchitectureStaff}
                 alt={
                   af
-                    ? "Klassieke suilstudie saamgestel met 'n argiefrooster oor warm katoenpapier"
-                    : "Classical column study paired with a measured editorial grid on warm cotton paper"
+                    ? "Namibiese argitektuurspan by 'n klipboog en die Oryx-skildembleem met vlootblou en oker geometriese skywe"
+                    : "Architectural project team gathered beside a masonry desert archway beneath the Oryx shield emblem and ochre geometry"
                 }
                 className="w-full h-full object-cover"
               />

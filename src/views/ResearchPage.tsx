@@ -45,11 +45,11 @@ export function ResearchPage() {
           <div className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-5">
             <figure className="plate aspect-[4/5]">
               <SafeImage
-                src={STORY_MEDIA.aiMindBlueprint}
+                src={STORY_MEDIA.intelligenceComputeCollage}
                 alt={
                   af
-                    ? "Geüniformeerde tegnikus wat vakuumbuis-rekenaareenhede nagaan langs 'n argitektuurboog en landmeterskompas op terracotta en groengeruite papier"
-                    : "Vintage uniformed serviceman testing a vacuum-tube computer unit beside a sandstone arch engraving and brass surveyor compass"
+                    ? "Meganisme-bloudrukke, witlyn-oriksdiagram op liniertpapier en 'n hoofrekenaar-bedienerrak collage"
+                    : "Mechanical gear blueprints, white-line oryx geometry on ruled notepaper and a vintage mainframe server rack collage"
                 }
                 className="w-full h-full object-cover"
                 loading="eager"
@@ -58,11 +58,11 @@ export function ResearchPage() {
             </figure>
             <figure className="plate aspect-[4/5]">
               <SafeImage
-                src={STORY_MEDIA.fieldSurvey}
+                src={STORY_MEDIA.damaraStrataMainframe}
                 alt={
                   af
-                    ? "Namibiese tegnikus- en hardeware-argiefcollage op geskeurde saliegroen, maroen en seruleumblou grootboekpapier"
-                    : "Serviceman electronics workbench, stone arch drawing and magnetic field compass arranged on torn ledger paper"
+                    ? "Damara-geologiese kaart met rooi Namibduine, magneetbandrekenaars, 'n skermrekenaar en geelkoper driehoeke"
+                    : "Damara geological strata map layered with red Namib dunes, magnetic-tape mainframes, CRT terminal and brass drafting triangles"
                 }
                 className="w-full h-full object-cover"
                 loading="eager"
@@ -214,11 +214,11 @@ export function ResearchPage() {
           </div>
           <figure className="plate aspect-[4/3]">
             <SafeImage
-              src={STORY_MEDIA.oryxInstitutePlate}
+              src={STORY_MEDIA.oryxPlains}
               alt={
                 af
-                  ? "Argiefcollage van 'n Namibiese oriks, suilgangtekening en oker son op grafiekpapier"
-                  : "Archival paper collage of a Namibian oryx, classical colonnade study and ochre sun on ledger stock"
+                  ? "Botaniese inktekening van 'n staande Namibiese oriks op warm ruitjespapier met 'n saliegroen strook en goue okerson"
+                  : "Pen-and-ink illustration of a standing Namibian oryx on cream ledger grid paper with a torn sage band and golden ochre sun"
               }
               className="w-full h-full object-cover"
             />

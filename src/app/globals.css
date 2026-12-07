@@ -105,9 +105,9 @@
   --drop-shadow-prohibited: 0 6px 6px rgba(24, 23, 19, 0.35);
 
   --hero-scrim-desktop:
-    linear-gradient(180deg, rgba(20, 17, 13, 0.16) 10%, rgba(20, 17, 13, 0.46) 60%, rgba(20, 17, 13, 0.88) 100%),
-    linear-gradient(90deg, rgba(20, 17, 13, 0.64) 0%, rgba(20, 17, 13, 0.22) 54%, rgba(20, 17, 13, 0) 78%);
-  --hero-scrim-mobile: linear-gradient(180deg, rgba(20, 17, 13, 0.18) 10%, rgba(20, 17, 13, 0.56) 56%, rgba(20, 17, 13, 0.9) 100%);
+    linear-gradient(180deg, rgba(168, 76, 48, 0.14) 0%, rgba(20, 17, 13, 0.44) 58%, rgba(20, 17, 13, 0.88) 100%),
+    linear-gradient(90deg, rgba(20, 17, 13, 0.66) 0%, rgba(20, 17, 13, 0.24) 54%, rgba(181, 83, 58, 0.08) 100%);
+  --hero-scrim-mobile: linear-gradient(180deg, rgba(168, 76, 48, 0.14) 0%, rgba(20, 17, 13, 0.56) 56%, rgba(20, 17, 13, 0.9) 100%);
   --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23181713' stroke-width='1.5'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
 
   --font-display: "Radley", "NotoSerifSCLocal", Georgia, "Times New Roman", serif;
@@ -1701,14 +1701,14 @@ html.dark .nav-link[aria-current="page"] {
   background: #ffffff;
 }
 
-/* Signature Glass Aperture Overlays on Photography Plates */
+/* Signature Warm Archival Aperture Overlays on Photography & Collage Plates */
 .img-aperture {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(11, 11, 13, 0.04) 38%, rgba(11, 11, 13, 0.52) 100%),
-    radial-gradient(circle at 50% 35%, transparent 56%, rgba(11, 11, 13, 0.16) 100%);
+    linear-gradient(180deg, rgba(181, 83, 58, 0.08) 0%, rgba(223, 157, 53, 0.05) 38%, rgba(20, 17, 13, 0.46) 100%),
+    radial-gradient(circle at 50% 35%, rgba(247, 243, 235, 0.04) 48%, rgba(20, 17, 13, 0.2) 100%);
 }
 
 .img-aperture-glass {
@@ -2062,6 +2062,16 @@ html.dark .nav-link[aria-current="page"] {
   border-radius: var(--radius-md);
 }
 
+.plate img,
+.plate-fig img,
+.peak-media img,
+.hero-slide img,
+.h-accordion-slice img,
+.offcanvas-carousel-stage img,
+.inline-type-badge img {
+  filter: sepia(0.06) saturate(1.06) contrast(1.02);
+}
+
 .plate img {
   object-fit: cover;
   width: 100%;
@@ -2081,6 +2091,17 @@ html.dark .nav-link[aria-current="page"] {
   border-radius: var(--radius-md);
   box-shadow: var(--glass-shadow);
   overflow: hidden;
+}
+
+.plate-fig::after,
+.offcanvas-carousel-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(181, 83, 58, 0.07) 0%, rgba(20, 17, 13, 0.34) 100%),
+    radial-gradient(circle at 50% 40%, transparent 52%, rgba(20, 17, 13, 0.14) 100%);
 }
 
 .plate-fig img {

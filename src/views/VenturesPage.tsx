@@ -36,11 +36,11 @@ export function VenturesPage() {
         <div className="shell grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center">
           <figure className="plate aspect-[4/3]">
             <SafeImage
-              src={STORY_MEDIA.minimalTravertineBowl}
+              src={STORY_MEDIA.desertLodgeMonograph}
               alt={
                 af
-                  ? "Owambo-kleipot, Kolmanskop-sanddeur, Namibiese granietmonoliet en Welwitschia-plant rondom die maroen Oryx-wasseël"
-                  : "Namibian artifact quartet pairing an Owambo clay vessel, Kolmanskop doorway, stone monolith and Welwitschia mirabilis with the maroon Oryx wax seal"
+                  ? "Namibiese klip-woestynlodge en skeepsgravure op grafiekpapier met terracotta en saliegroen geometriese sirkels"
+                  : "Monochrome Namibian stone desert lodge and coastal ship engraving over gridded archival paper with terracotta and sage discs"
               }
               className="w-full h-full object-cover"
               loading="eager"

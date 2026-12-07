@@ -150,6 +150,9 @@ export function CornerSpaVenturePage() {
                   <iframe
                     src="https://spa.mendozer.com"
                     title="Corner Spa counter at spa.mendozer.com"
+                    sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allow="clipboard-write"
                     className="w-full h-[36rem] border-0"
                   />
                 </div>

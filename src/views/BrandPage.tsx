@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, Copy, Download, Printer } from "lucide-react";
 import { PageHead } from "../components/PageHead";
 import { SafeImage } from "../components/SafeImage";
@@ -13,6 +13,7 @@ import {
   EDITORIAL_SWATCHES,
   OFFICE_CONTACT,
 } from "../data/site";
+import { copyToClipboard } from "../lib/clipboard";
 import { ScrollTrigger } from "../lib/gsap";
 import { STORY_MEDIA } from "../lib/media";
 
@@ -70,50 +71,27 @@ export function BrandPage() {
   const af = locale === "af";
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [activePlateIndex, setActivePlateIndex] = useState(0);
+  const copyTimerRef = useRef<number | null>(null);
 
-  const copyValue = (id: string, value: string) => {
-    let syncCopied = false;
-    const area = document.createElement("textarea");
-    area.value = value;
-    area.setAttribute("readonly", "");
-    area.style.position = "fixed";
-    area.style.top = "0";
-    area.style.left = "0";
-    area.style.opacity = "0";
-    area.style.pointerEvents = "none";
-    document.body.appendChild(area);
-    area.focus({ preventScroll: true });
-    area.select();
-    try {
-      syncCopied = document.execCommand("copy");
-    } catch {
-      syncCopied = false;
-    } finally {
-      document.body.removeChild(area);
-    }
-
-    const markCopied = () => {
-      setCopiedId(id);
-      window.setTimeout(
-        () => setCopiedId((curr) => (curr === id ? null : curr)),
-        2000
-      );
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
     };
+  }, []);
 
-    if (syncCopied) {
-      markCopied();
+  const copyValue = async (id: string, value: string) => {
+    const ok = await copyToClipboard(value);
+    if (!ok) return;
+    setCopiedId(id);
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
     }
-
-    if (navigator.clipboard?.writeText) {
-      void navigator.clipboard
-        .writeText(value)
-        .then(() => {
-          if (!syncCopied) markCopied();
-        })
-        .catch(() => {
-          // Clipboard write blocked in sandboxed frame; execCommand fallback handled above
-        });
-    }
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopiedId((curr) => (curr === id ? null : curr));
+      copyTimerRef.current = null;
+    }, 2000);
   };
 
   useEffect(() => {
@@ -122,28 +100,8 @@ export function BrandPage() {
 
   const printPlates = [
     {
-      title: af ? "Briefhoof" : "Letterhead",
-      src: STORY_MEDIA.brandLetterhead,
-      alt: af
-        ? "Amptelike Oryx-briefhoof met maroenseël langs 'n Damara-geologiese kaart, rooi Namibduine en magneetbandrekenaar op salieruitjespapier"
-        : "Official Oryx letterhead stamped with a maroon wax seal beside a Damara geological map, red Namib dunes and magnetic tape computers on sage ledger paper",
-      label: af
-        ? "Briefhoof, info@oryxinstitute.org, 083 676 4338"
-        : "Letterhead, info@oryxinstitute.org, 083 676 4338",
-    },
-    {
-      title: af ? "Korrespondensie" : "Correspondence set",
-      src: STORY_MEDIA.correspondenceTray,
-      alt: af
-        ? "Vintage tegnikus wat skakelbordkabels nagaan langs Kolmanskop se sanddeur, Welwitschia-plant en 'n maroen Oryx-wasseël"
-        : "Vintage serviceman wiring a terminal switchboard beside Kolmanskop's sand-drifted doorway, a Welwitschia mirabilis print and the maroon Oryx wax seal",
-      label: af
-        ? "Kolmanskop-briefstel met tegnikus en Oryx-wasseël"
-        : "Kolmanskop archival stationery folio with vintage serviceman and Oryx wax seal",
-    },
-    {
       title: af ? "Notakaart" : "Notecard",
-      src: STORY_MEDIA.brandNotecard,
+      src: STORY_MEDIA.oryxNotecardDunes,
       alt: af
         ? "Oryx-notakaarte in ivoor en maroen bo geskeurde Sossusvlei-duine, Dooievlei-bome, en seruleum- en sage-risograafskywe"
         : "Cream and maroon Oryx folded notecards layered over Sossusvlei Namib dunes, Dead Vlei acacias and colourful risograph discs",
@@ -153,7 +111,7 @@ export function BrandPage() {
     },
     {
       title: af ? "Ateljee-uitgawe" : "Studio monograph",
-      src: STORY_MEDIA.studioNamingCollage,
+      src: STORY_MEDIA.oryxNamingHardware,
       alt: af
         ? "Damara-geologiese kaart en magneetbandrekenaars langs 'n tegnikus met vakuumbuise en die Oryx-handelsmerkplaat"
         : "Damara strata map and reel-to-reel computers paired with a vintage vacuum-tube serviceman and the ORYX Polytechnic wordmark card",
@@ -162,11 +120,21 @@ export function BrandPage() {
         : "Editorial naming and hardware study alongside studio.tangison.com",
     },
     {
+      title: af ? "Oriksplaat" : "Oryx specimen",
+      src: STORY_MEDIA.oryxInstitutePlate,
+      alt: af
+        ? "Gegraveerde Namibiese orikskop op handgeskepte katoenpapier met gebrande oranje en diepblougroen geometriese skywe"
+        : "Engraved Namibian oryx bust printed on deckle cotton paper beneath burnt orange and deep teal interlocking geometric discs",
+      label: af
+        ? "Amptelike oriks-drukplaat op katoenpapier"
+        : "Primary oryx specimen on textured deckle rag stock",
+    },
+    {
       title: af ? "Reken & ontwerp" : "Compute & craft",
       src: STORY_MEDIA.intelligenceComputeCollage,
       alt: af
-        ? "Intelligensie- en rekenaarstelsel-collage in okerskakering, houtskool en argiefroosters"
-        : "Applied compute and geometry study in ochre, charcoal ink and ledger grids",
+        ? "Meganisme-bloudrukke, witlyn-oriksdiagram op liniertpapier en 'n hoofrekenaar-bedienerrak collage"
+        : "Mechanical gear blueprints, white-line oryx geometry on ruled notepaper and a vintage mainframe server rack collage",
       label: af
         ? "Tegniese reeksplaat met verenigde ateljeekleurtemperatuur"
         : "Applied technology monograph plate calibrated to the studio palette",

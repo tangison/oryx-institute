@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
 import { useRouter } from "../context/RouterContext";
-import { ScrollTrigger } from "../lib/gsap";
 
 const SHOW_AFTER_PX = 140;
 
@@ -23,30 +22,9 @@ export function ScrollTopButton() {
     window.addEventListener("scroll", sync, { passive: true });
     window.addEventListener("resize", sync, { passive: true });
 
-    let ro: ResizeObserver | null = null;
-    let rafId = 0;
-    let lastScrollHeight = document.documentElement.scrollHeight;
-    if (typeof ResizeObserver !== "undefined") {
-      ro = new ResizeObserver(() => {
-        if (rafId) window.cancelAnimationFrame(rafId);
-        rafId = window.requestAnimationFrame(() => {
-          rafId = 0;
-          const nextHeight = document.documentElement.scrollHeight;
-          if (nextHeight !== lastScrollHeight) {
-            ScrollTrigger.refresh();
-            lastScrollHeight = document.documentElement.scrollHeight;
-          }
-          sync();
-        });
-      });
-      ro.observe(document.body);
-    }
-
     return () => {
       window.removeEventListener("scroll", sync);
       window.removeEventListener("resize", sync);
-      if (rafId) window.cancelAnimationFrame(rafId);
-      ro?.disconnect();
     };
   }, [fullPath]);
 
