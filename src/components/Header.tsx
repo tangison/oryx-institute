@@ -53,7 +53,6 @@ export function Header() {
   const skipTriggerFocusRef = useRef(false);
 
   const primaryNav = PRIMARY_NAV[locale];
-  const barLinks = primaryNav.slice(0, 5);
   const secondaryNav = SECONDARY_NAV[locale];
 
   const results = useMemo(
@@ -265,7 +264,7 @@ export function Header() {
         <div ref={progressBarRef} className="scroll-progress-bar" />
       </div>
 
-      {/* Borderless Architectural Masthead Header */}
+      {/* Floating Liquid Glass Capsule Header */}
       <header
         className="site-header"
         data-hero-top={overHero ? "true" : "false"}
@@ -287,7 +286,7 @@ export function Header() {
               <SafeImage
                 src="/brand/oryx-lockup-ivory.svg"
                 alt="Oryx Polytechnic Institute logo"
-                className="h-10 sm:h-11 w-auto object-contain"
+                className="h-9 sm:h-10 w-auto object-contain"
                 loading="eager"
               />
             ) : (
@@ -295,64 +294,20 @@ export function Header() {
                 <SafeImage
                   src="/brand/oryx-lockup.svg"
                   alt="Oryx Polytechnic Institute logo"
-                  className="h-10 sm:h-11 w-auto object-contain dark:hidden"
+                  className="h-9 sm:h-10 w-auto object-contain dark:hidden"
                   loading="eager"
                 />
                 <SafeImage
                   src="/brand/oryx-lockup-ivory.svg"
                   alt="Oryx Polytechnic Institute logo"
-                  className="hidden dark:block h-10 sm:h-11 w-auto object-contain"
+                  className="hidden dark:block h-9 sm:h-10 w-auto object-contain"
                   loading="eager"
                 />
               </>
             )}
           </AppLink>
 
-          <nav aria-label={af ? "Hoofnavigasie" : "Primary"} className="nav-links">
-            <ul className="flex items-center gap-1 xl:gap-3">
-              {barLinks.map((item) => (
-                <li key={item.path}>
-                  <AppLink
-                    href={item.path}
-                    aria-current={
-                      isSameRoute(fullPath, item.path) ? "page" : undefined
-                    }
-                    className="nav-link"
-                  >
-                    {item.label}
-                  </AppLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
           <div className="header-tools">
-            <div
-              className="header-lang-group hidden md:inline-flex"
-              role="group"
-              aria-label={af ? "Taal" : "Language"}
-            >
-              <AppLink
-                href={enHref}
-                aria-current={locale === "en" ? "true" : undefined}
-                aria-label="English"
-                className="header-lang-item"
-              >
-                EN
-              </AppLink>
-              <span className="header-lang-sep" aria-hidden="true">
-                /
-              </span>
-              <AppLink
-                href={afHref}
-                aria-current={locale === "af" ? "true" : undefined}
-                aria-label="Afrikaans"
-                className="header-lang-item"
-              >
-                AF
-              </AppLink>
-            </div>
-
             <button
               ref={searchTriggerRef}
               type="button"

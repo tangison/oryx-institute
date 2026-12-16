@@ -515,9 +515,9 @@ export function ApplyPage() {
                 <div
                   role="alert"
                   aria-live="assertive"
-                  className="panel p-4 border-l-2 border-[var(--maroon)] grid gap-1.5 text-sm text-[var(--ink)]"
+                  className="panel tone-card--terracotta p-4 grid gap-1.5 text-sm text-[var(--ink)]"
                 >
-                  <p className="font-semibold text-[var(--maroon-ink)]">
+                  <p className="font-semibold text-[var(--terracotta-ink)]">
                     {af
                       ? "Korreksies benodig voor opstel:"
                       : "Please correct the highlighted fields:"}

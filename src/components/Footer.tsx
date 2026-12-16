@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowUp, ArrowUpRight, Moon, Sun } from "lucide-react";
+import { useState } from "react";
+import { ArrowUp, ArrowUpRight, Minus, Moon, Plus, Sun } from "lucide-react";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { useTheme } from "../context/ThemeContext";
 import {
@@ -23,6 +24,10 @@ export function Footer() {
   const footerGroups = FOOTER_GROUPS[locale];
   const directoryGroups = footerGroups.slice(0, 4);
 
+  const [openGroups, setOpenGroups] = useState<Record<number, boolean>>({
+    0: true,
+  });
+
   const isKnownRoute =
     Boolean(ROUTE_META[basePath]) ||
     INSTITUTIONS.en.some((inst) => `/institutions/${inst.slug}` === basePath);
@@ -38,11 +43,18 @@ export function Footer() {
     });
   };
 
+  const toggleGroup = (idx: number) => {
+    setOpenGroups((prev) => ({ ...prev, [idx]: !prev[idx] }));
+  };
+
   return (
     <footer className="site-footer">
-      {/* Deep Maroon Architectural Action Ribbon */}
+      {/* Image-derived tonal hairline */}
+      <div className="spectrum-hairline" aria-hidden="true" />
+
+      {/* Quiet Top Strip */}
       <div className="foot-ribbon">
-        <div className="shell foot-ribbon-inner">
+        <div className="foot-ribbon-inner">
           <p className="foot-ribbon-title">
             {af
               ? "'n Politegniese instituut vir Namibië"
@@ -62,7 +74,7 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Main Warm Charcoal Institutional Canvas + Subtle Watermark Crest */}
+      {/* Main Compact Basalt Institutional Frame */}
       <div className="foot-canvas">
         <div className="foot-watermark" aria-hidden="true">
           <SafeImage
@@ -72,7 +84,7 @@ export function Footer() {
           />
         </div>
 
-        <div className="shell foot-main">
+        <div className="foot-main">
           <div className="foot-grid">
             {/* Zone 1: Institutional Crest & Mandate */}
             <div className="foot-brand">
@@ -84,16 +96,16 @@ export function Footer() {
                 <SafeImage
                   src="/brand/oryx-lockup-ivory.svg"
                   alt="Oryx Polytechnic Institute logo"
-                  className="h-16 md:h-20 w-auto object-contain"
+                  className="h-11 md:h-12 w-auto object-contain"
                 />
               </AppLink>
-              <p className="text-sm text-[var(--on-dark-75)] max-w-[30ch] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[var(--on-dark-75)] max-w-[28ch] leading-relaxed">
                 {af
-                  ? "Namibiese besigheidsadvies, primêre marknavorsing en bedrywige ondernemings in Windhoek."
-                  : "Namibian business counsel, primary market research and live Windhoek ventures."}
+                  ? "Namibiese besigheidsadvies, marknavorsing en bedrywige ondernemings in Windhoek."
+                  : "Namibian business counsel, market research and live Windhoek ventures."}
               </p>
               <ul
-                className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-2"
+                className="flex flex-wrap items-center gap-x-3.5 gap-y-0.5 max-w-[17rem]"
                 aria-label={af ? "Sosiale kanale" : "Social channels"}
               >
                 {SOCIAL_CHANNELS.map((ch) => (
@@ -111,48 +123,78 @@ export function Footer() {
               </ul>
             </div>
 
-            {/* Zone 2: Hairline-Separated 4-Column Architectural Index */}
+            {/* Zone 2: Compact Directory (Accordions on Mobile, 4 Columns on Tablet/Desktop) */}
             <nav
               aria-label={af ? "Voetskrifnavigasie" : "Footer"}
               className="foot-columns"
             >
-              {directoryGroups.map((group) => (
-                <div key={group.title} className="foot-col">
-                  <h2 className="foot-col-title">{group.title}</h2>
-                  <ul className="foot-col-list">
-                    {group.links.map((item) => (
-                      <li key={`${group.title}-${item.label}`}>
-                        {item.external ? (
-                          <a
-                            href={item.path}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="foot-col-link inline-flex items-center gap-1"
-                          >
-                            <span>{item.label}</span>
-                            <ArrowUpRight
-                              className="w-3 h-3 opacity-65 shrink-0"
-                              aria-hidden="true"
-                            />
-                          </a>
-                        ) : (
-                          <AppLink href={item.path} className="foot-col-link">
-                            {item.label}
-                          </AppLink>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+              {directoryGroups.map((group, idx) => {
+                const isOpen = Boolean(openGroups[idx]);
+                const listId = `foot-col-list-${idx}`;
+                return (
+                  <div
+                    key={group.title}
+                    className="foot-col"
+                    data-open={isOpen ? "true" : "false"}
+                  >
+                    <h2 className="foot-col-title hidden md:block">
+                      {group.title}
+                    </h2>
+                    <button
+                      type="button"
+                      className="foot-col-toggle md:hidden"
+                      aria-expanded={isOpen}
+                      aria-controls={listId}
+                      onClick={() => toggleGroup(idx)}
+                    >
+                      <span className="foot-col-title">{group.title}</span>
+                      {isOpen ? (
+                        <Minus
+                          className="w-4 h-4 text-[var(--on-dark-75)] shrink-0"
+                          aria-hidden="true"
+                        />
+                      ) : (
+                        <Plus
+                          className="w-4 h-4 text-[var(--on-dark-75)] shrink-0"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </button>
+                    <ul id={listId} className="foot-col-list">
+                      {group.links.map((item) => (
+                        <li key={`${group.title}-${item.label}`}>
+                          {item.external ? (
+                            <a
+                              href={item.path}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="foot-col-link inline-flex items-center gap-1"
+                            >
+                              <span>{item.label}</span>
+                              <ArrowUpRight
+                                className="w-3 h-3 opacity-65 shrink-0"
+                                aria-hidden="true"
+                              />
+                            </a>
+                          ) : (
+                            <AppLink href={item.path} className="foot-col-link">
+                              {item.label}
+                            </AppLink>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
             </nav>
 
-            {/* Zone 3: Windhoek Office Desk & Regulatory Disclosure */}
+            {/* Zone 3: Windhoek Office Desk */}
             <div className="foot-office">
               <h2 className="foot-col-title">
                 {af ? "Kantoor en kontak" : "Contact office"}
               </h2>
-              <div className="grid gap-1 text-sm">
+              <div className="grid gap-0.5 text-sm">
                 <p className="text-[var(--on-dark)] font-medium">
                   Windhoek, Namibia
                 </p>
@@ -174,7 +216,7 @@ export function Footer() {
                   {OFFICE_CONTACT.phoneDisplay}
                 </a>
               </div>
-              <p className="text-xs text-[var(--on-dark-75)] leading-relaxed max-w-[30ch] pt-2">
+              <p className="text-xs text-[var(--on-dark-75)] leading-relaxed max-w-[28ch] pt-1">
                 {af
                   ? "Werk aan NTA-opleidingsverskafferregistrasie; nog nie geregistreer of geakkrediteer nie."
                   : "Working toward Namibia Training Authority provider registration; not yet registered or accredited."}
@@ -184,11 +226,11 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Bottom Legal & Utility Colophon */}
+      {/* Bottom Legal & Utility Colophon (retains Language Toggle) */}
       <div className="foot-legal">
-        <div className="shell foot-legal-inner">
+        <div className="foot-legal-inner">
           <div className="foot-legal-left">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5">
               <AppLink href={`${prefix}/legal/privacy`} className="foot-legal-link">
                 {af ? "Privaatheid" : "Privacy"}
               </AppLink>
@@ -285,3 +327,4 @@ export function Footer() {
     </footer>
   );
 }
+

@@ -457,7 +457,7 @@ export function HomePage() {
           <div className="bento-dense">
             {/* Row 1, Span 7: Interactive Scope Selector */}
             <div
-              className="glass-panel lg:col-span-7 p-7 md:p-9 flex flex-col justify-between gap-6"
+              className="liquid-glass tone-card--sky lg:col-span-7 p-7 md:p-9 flex flex-col justify-between gap-6"
               role="region"
               aria-label={
                 af
@@ -538,7 +538,7 @@ export function HomePage() {
                   <p className="meta">
                     {activeDesk.division}. {activeDesk.deliverable}
                   </p>
-                  <p className="text-sm text-[var(--maroon-ink)] pt-1">
+                  <p className="text-sm text-[var(--terracotta-ink)] pt-1">
                     {activeDesk.questionPrompt}
                   </p>
                 </div>
@@ -608,7 +608,7 @@ export function HomePage() {
             </div>
 
             {/* Row 2, Span 7: Corner Spa venture and announcements card */}
-            <div className="glass-panel lg:col-span-7 p-7 md:p-9 flex flex-col justify-between gap-6">
+            <div className="liquid-glass tone-card--terracotta lg:col-span-7 p-7 md:p-9 flex flex-col justify-between gap-6">
               <div className="grid gap-3">
                 <h3 className="h-sub">
                   {af
@@ -696,7 +696,7 @@ export function HomePage() {
                 : "Every figure on this site links to its underlying data or stays off the page."}
             </p>
 
-            <div className="panel p-7 md:p-9 grid gap-4">
+            <div className="panel tone-card--sage p-7 md:p-9 grid gap-4">
               <h3 className="h-sub">
                 {af
                   ? "Toets gereedskap onder werklike vraag"
@@ -752,7 +752,7 @@ export function HomePage() {
                 : "Rather than teaching theory on paper alone, Oryx operates small businesses to learn pricing, staffing and service quality firsthand. Each venture enters the public register with its date."}
             </p>
 
-            <div className="panel p-7 grid gap-3">
+            <div className="panel tone-card--ochre p-7 grid gap-3">
               <h3 className="h-sub">Corner Spa</h3>
               <p className="text-[var(--ink)]">
                 {af
