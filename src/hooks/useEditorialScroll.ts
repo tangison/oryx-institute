@@ -41,53 +41,10 @@ export function useEditorialScroll(
         (context) => {
           const isDesktop = Boolean(context.conditions?.desktop);
 
-          // 0a. Hero arrival entrance (HomePage)
+          // 0. Keep Hero & PageHead immediately visible at full opacity on paint
           const hero = root.querySelector<HTMLElement>(".hero");
           const heroMedia = root.querySelector<HTMLElement>(".hero-media");
           const heroContent = root.querySelector<HTMLElement>(".hero-content");
-          if (heroContent) {
-            const heroKids = Array.from(
-              heroContent.querySelectorAll<HTMLElement>(
-                ".hero-title, .hero-sub, .hero-carousel-controls, .btn--hero-primary, .btn--quiet"
-              )
-            );
-            if (heroKids.length > 0) {
-              gsap.fromTo(
-                heroKids,
-                { y: 18, opacity: 0 },
-                {
-                  y: 0,
-                  opacity: 1,
-                  duration: 0.62,
-                  stagger: 0.065,
-                  ease: "power3.out",
-                  clearProps: "transform,opacity",
-                }
-              );
-            }
-          }
-
-          // 0b. Sub-page PageHead entrance (About, Research, Brand, Practice, Ventures, Apply, etc.)
-          const pageHeadInner = root.querySelector<HTMLElement>(".page-head__inner");
-          if (pageHeadInner) {
-            const headKids = Array.from(
-              pageHeadInner.children
-            ) as HTMLElement[];
-            if (headKids.length > 0) {
-              gsap.fromTo(
-                headKids,
-                { y: 14, opacity: 0 },
-                {
-                  y: 0,
-                  opacity: 1,
-                  duration: 0.54,
-                  stagger: 0.06,
-                  ease: "power3.out",
-                  clearProps: "transform,opacity",
-                }
-              );
-            }
-          }
 
           // 1. Multi-plane hero differential parallax
           if (hero && heroMedia) {
@@ -303,31 +260,18 @@ export function useEditorialScroll(
           const belowFoldTargets: HTMLElement[] = [];
           const viewThreshold = window.innerHeight * 0.96;
 
-          revealTargets.forEach((el, idx) => {
+          revealTargets.forEach((el) => {
             const rect = el.getBoundingClientRect();
             const isPlate =
               el.classList.contains("plate") ||
               el.classList.contains("plate-fig");
 
             if (rect.top <= viewThreshold) {
-              // Already visible at initial scroll position: animate smoothly from subtle offset, never leave invisible
+              // Already in initial viewport: keep immediately visible at full opacity
               revealedSet.add(el);
-              gsap.fromTo(
-                el,
-                { y: 12, opacity: 0, scale: isPlate ? 0.985 : 1 },
-                {
-                  y: 0,
-                  opacity: 1,
-                  scale: 1,
-                  duration: 0.36,
-                  delay: Math.min(idx * 0.035, 0.14),
-                  ease: "power2.out",
-                  overwrite: "auto",
-                  clearProps: "transform,opacity",
-                }
-              );
+              gsap.set(el, { clearProps: "transform,opacity,scale" });
             } else {
-              gsap.set(el, { y: 14, opacity: 0, scale: isPlate ? 0.985 : 1 });
+              gsap.set(el, { y: 12, opacity: 0, scale: isPlate ? 0.99 : 1 });
               belowFoldTargets.push(el);
             }
           });

@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { AppLink, useRouter } from "../context/RouterContext";
 import {
   readConsent,
@@ -26,30 +26,41 @@ export function CookieBanner() {
     () => null
   );
 
-  if (!hydrated || consent !== null) {
+  const shouldShow = hydrated && consent === null;
+
+  useEffect(() => {
+    document.documentElement.dataset.cookiePending = shouldShow
+      ? "true"
+      : "false";
+    return () => {
+      document.documentElement.dataset.cookiePending = "false";
+    };
+  }, [shouldShow]);
+
+  if (!shouldShow) {
     return null;
   }
 
   return (
     <aside
       aria-label={af ? "Koekievoorkeur" : "Cookie preference"}
-      className="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-5 sm:bottom-[4.5rem] sm:w-[23.5rem] z-[76]"
+      className="fixed bottom-2.5 left-2.5 right-2.5 sm:left-[clamp(0.85rem,2.5vw,1.75rem)] sm:right-auto sm:bottom-[max(1rem,env(safe-area-inset-bottom))] sm:w-[min(22rem,calc(100vw-19rem))] z-[76]"
     >
-      <div className="glass-panel p-3.5 sm:p-4 grid gap-2.5">
+      <div className="glass-panel p-2.5 sm:p-3.5 flex flex-col gap-2">
         <p className="text-xs sm:text-[0.8125rem] text-[var(--ink)] leading-snug">
           {af
-            ? "Slegs noodsaaklike blaaierberging vir tema en voorkeur, sonder advertensiekoekies. Lees ons "
-            : "Essential browser storage only for theme and preference, with no ad trackers. Read our "}
+            ? "Slegs noodsaaklike blaaierberging vir tema, geen spoorsnyers nie. "
+            : "Essential browser storage only for theme preference, no ad trackers. "}
           <AppLink
             href={`${prefix}/legal/cookies`}
             className="link-type font-medium"
           >
-            {af ? "koekiebeleid" : "cookie policy"}
+            {af ? "Koekiebeleid" : "Cookie policy"}
           </AppLink>
           .
         </p>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => writeConsent("accepted")}

@@ -22,7 +22,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     },
     description: {
       en: "Namibian business counselling, primary market research and live Windhoek ventures from Oryx Institute. Scope an engagement or read our public register today.",
-      af: "Namibiese besigheidsadvies, primere marknavorsing en bedrywige Windhoek-ondernemings deur Oryx Instituut. Doen vandag navraag oor omvang en fooie.",
+      af: "Namibiese besigheidsadvies, primêre marknavorsing en bedrywige Windhoek-ondernemings deur Oryx Instituut. Doen vandag navraag oor omvang en fooie.",
     },
   },
   "/research": {
@@ -32,7 +32,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     },
     description: {
       en: "Read Oryx Research Notes 1 to 4 on Namibian labour, levies and paying buyer demand. Commission primary market research before committing capital.",
-      af: "Lees Oryx Navorsingsnotas 1 tot 4 oor Namibiese arbeid, heffings en koopvraag. Laat primere marknavorsing doen voordat jy kapitaal verbind.",
+      af: "Lees Oryx Navorsingsnotas 1 tot 4 oor Namibiese arbeid, heffings en koopvraag. Laat primêre marknavorsing doen voordat jy kapitaal verbind.",
     },
   },
   "/practice": {
@@ -42,7 +42,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     },
     description: {
       en: "Book Owner's Desk advisory sessions or Market R&D feasibility studies in Namibia. Written decisions on setup, hiring, pricing and route to market.",
-      af: "Bespreek Die Eienaar se Lessenaars of Marknavorsing in Namibie. Skriftelike besluite oor stigting, aanstelling, prysbepaling en markroetes.",
+      af: "Bespreek Die Eienaar se Lessenaars of Marknavorsing in Namibië. Skriftelike besluite oor stigting, aanstelling, prysbepaling en markroetes.",
     },
   },
   "/ventures": {
@@ -92,17 +92,17 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     },
     description: {
       en: "Learn how Oryx Polytechnic Institute pairs research, business practice and operating ventures across Namibia before formal campus opening and NTA registration.",
-      af: "Leer hoe Oryx Polytechnic Institute navorsing, besigheidspraktyk en bedrywige ondernemings regoor Namibie saamvoeg voor kampusopening.",
+      af: "Leer hoe Oryx Polytechnic Institute navorsing, besigheidspraktyk en bedrywige ondernemings regoor Namibië saamvoeg voor kampusopening.",
     },
   },
   "/institutions": {
     title: {
-      en: "Namibian Education and Regulatory Routes | Oryx Institute",
-      af: "Namibiese Onderwys- en Reguleringsroetes | Oryx Instituut",
+      en: "Namibian Education Institutions Reference | Oryx Institute",
+      af: "Namibiese Onderwysinstellings Verwysing | Oryx Instituut",
     },
     description: {
-      en: "Direct public references to Namibia's NTA, NQA, NSFAF, Namibia Investment Centre, Ongwediva campus planning and related institutions.",
-      af: "Direkte openbare verwysings na Namibie se NTA, NQA, NSFAF, Namibia Investment Centre, Ongwediva-beplanning en verwante instellings.",
+      en: "Source-led public references for UNAM, NUST, IUM, NIMT and Namibia Business School alongside Oryx Institute's distinct non-accredited status.",
+      af: "Brongebaseerde openbare verwysings vir UNAM, NUST, IUM, NIMT en Namibia Business School saam met Oryx Instituut se afsonderlike status.",
     },
   },
   "/thanks": {
@@ -112,7 +112,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     },
     description: {
       en: "Public acknowledgements to partners, technical collaborators and early supporters helping build Oryx Polytechnic Institute in Windhoek, Namibia.",
-      af: "Openbare erkenning aan vennote, tegniese medewerkers en vroee ondersteuners wat help om Oryx Polytechnic Institute in Windhoek op te bou.",
+      af: "Openbare erkenning aan vennote, tegniese medewerkers en vroeë ondersteuners wat help om Oryx Polytechnic Institute in Windhoek op te bou.",
     },
   },
   "/tangi": {
@@ -122,7 +122,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     },
     description: {
       en: "Profile of Tangi Iigonda, founder of Oryx Polytechnic Institute and founder and director of Tangison Technologies in Windhoek, Namibia.",
-      af: "Profiel van Tangi Iigonda, stigter van Oryx Polytechnic Institute en stigter en direkteur van Tangison Technologies in Windhoek, Namibie.",
+      af: "Profiel van Tangi Iigonda, stigter van Oryx Polytechnic Institute en stigter en direkteur van Tangison Technologies in Windhoek, Namibië.",
     },
     type: "profile",
   },
@@ -133,7 +133,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     },
     description: {
       en: "Current legal, regulatory and NTA training-provider registration status of Oryx Polytechnic Institute CC/2026/12517 in Namibia.",
-      af: "Huidige wetlike, regulatoriese en NTA-opleidingsverskaffer-status van Oryx Polytechnic Institute CC/2026/12517 in Namibie.",
+      af: "Huidige wetlike, regulatoriese en NTA-opleidingsverskaffer-status van Oryx Polytechnic Institute CC/2026/12517 in Namibië.",
     },
   },
   "/brand": {
@@ -154,6 +154,16 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     description: {
       en: "Send a brief to Oryx Institute in Windhoek for Owner's Desk business counselling, Market R&D feasibility studies, venture work or institutional press.",
       af: "Stuur 'n opdrag aan Oryx Instituut in Windhoek vir een-tot-een besigheidsadvies, marknavorsing, ondernemingswerk of persnavrae.",
+    },
+  },
+  "/portal": {
+    title: {
+      en: "Student Portal (Coming Soon) | Oryx Polytechnic Institute",
+      af: "Studenteportaal (Binnekort) | Oryx Instituut",
+    },
+    description: {
+      en: "The Oryx Institute Student Portal is currently in build. Review planned study records, cohort timetables and verified documents ahead of cohort launch.",
+      af: "Die Oryx Instituut Studenteportaal is tans in ontwikkeling. Bekyk beplande studiereekse, roosters en dokumente voor kohort-opening.",
     },
   },
   "/careers": {
@@ -218,19 +228,19 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   },
   "/blog/corner-spa": {
     title: {
-      en: "Corner Spa Note, Prices and Hours | Oryx Institute",
-      af: "Corner Spa Nota, Pryse en Ure | Oryx Instituut",
+      en: "Corner Spa Menu, NAD Pricing and Booking | Oryx Institute",
+      af: "Corner Spa Spyskaart, Pryse en Bespreking | Oryx Instituut",
     },
     description: {
-      en: "Published treatment menu, Namibian dollar prices, opening hours and booking details for Corner Spa in Windhoek, operated with Mendozer Investments.",
-      af: "Gepubliseerde behandelingslys, Namibiese dollarpryse, ure en besprekingsinligting vir Corner Spa in Windhoek saam met Mendozer Investments.",
+      en: "Published treatment menu, Namibian dollar prices and WhatsApp booking details for Corner Spa in Windhoek, operated with Mendozer Investments.",
+      af: "Gepubliseerde behandelingslys, Namibiese dollarpryse en WhatsApp-besprekingsinligting vir Corner Spa in Windhoek saam met Mendozer Investments.",
     },
     type: "article",
   },
   "/legal/privacy": {
     title: {
       en: "Privacy Policy | Oryx Polytechnic Institute Namibia",
-      af: "Privaatheidsbeleid | Oryx Instituut Namibie",
+      af: "Privaatheidsbeleid | Oryx Instituut Namibië",
     },
     description: {
       en: "How Oryx Polytechnic Institute handles client briefs, enquiry emails, website analytics and correspondence records under Namibian standards.",
@@ -240,7 +250,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   "/legal/terms": {
     title: {
       en: "Terms of Use | Oryx Polytechnic Institute Namibia",
-      af: "Diensvoorwaardes | Oryx Instituut Namibie",
+      af: "Diensvoorwaardes | Oryx Instituut Namibië",
     },
     description: {
       en: "Public terms of use, intellectual property notice and regulatory status disclosures for Oryx Polytechnic Institute CC/2026/12517.",
@@ -250,7 +260,7 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   "/legal/cookies": {
     title: {
       en: "Cookie Policy | Oryx Polytechnic Institute Namibia",
-      af: "Koekiebeleid | Oryx Instituut Namibie",
+      af: "Koekiebeleid | Oryx Instituut Namibië",
     },
     description: {
       en: "How Oryx Polytechnic Institute uses essential browser storage for theme and consent choices without third-party advertising trackers.",
@@ -265,6 +275,16 @@ export const ROUTE_META: Record<string, RouteMeta> = {
     description: {
       en: "Clear cancellation windows, scoped engagement terms, Corner Spa booking policies and refund timelines for Oryx Polytechnic Institute Namibia.",
       af: "Duidelike kansellasievensters, afgebakende opdragvoorwaardes, Corner Spa-beleide en terugbetalingstydlyne vir Oryx Polytechnic Institute.",
+    },
+  },
+  "/legal/accessibility": {
+    title: {
+      en: "Accessibility Statement | Oryx Polytechnic Institute",
+      af: "Toeganklikheidsverklaring | Oryx Instituut Namibië",
+    },
+    description: {
+      en: "WCAG 2.2 AA accessibility commitment, assistive technology measures, and barrier reporting channels for Oryx Polytechnic Institute in Namibia.",
+      af: "WCAG 2.2 AA-toeganklikheidsverbintenis, sleutelbordnavigasie en kontakkanale vir terugvoer by Oryx Polytechnic Institute in Namibië.",
     },
   },
 };
@@ -290,7 +310,12 @@ export function buildLocaleUrls(basePath: string) {
 export function buildRouteMetadata(
   basePath: string,
   locale: Locale,
-  override?: { title?: string; description?: string; type?: "website" | "article" | "profile" }
+  override?: {
+    title?: string;
+    description?: string;
+    type?: "website" | "article" | "profile";
+    noIndex?: boolean;
+  }
 ): Metadata {
   const entry = ROUTE_META[basePath];
   const title =
@@ -322,12 +347,20 @@ export function buildRouteMetadata(
   return {
     title,
     description,
+    ...(override?.noIndex
+      ? {
+          robots: {
+            index: false,
+            follow: true,
+          },
+        }
+      : {}),
     keywords:
       locale === "af"
         ? [
             "Oryx Instituut",
             "Oryx Polytechnic Institute",
-            "besigheidsadvies Namibie",
+            "besigheidsadvies Namibië",
             "marknavorsing Windhoek",
             "NTA registrasie",
             "Corner Spa Windhoek",

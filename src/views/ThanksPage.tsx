@@ -114,7 +114,7 @@ export function ThanksPage() {
             </blockquote>
             <p className="meta">
               {af
-                ? "Galasiërs 6:9, 1933/1953 Afrikaanse Vertaling, public domain"
+                ? "Galasiërs 6:9, 1933/1953 Afrikaanse Vertaling, publieke domein"
                 : "Galatians 6:9, King James Version, public domain"}
             </p>
           </div>

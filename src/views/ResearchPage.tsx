@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { OFFICE_CONTACT, RESEARCH_NOTES } from "../data/site";
 import { SafeImage } from "../components/SafeImage";
@@ -51,6 +51,7 @@ export function ResearchPage() {
                     ? "Twee jong Namibiese studentenavorsers wat onderhoude met 'n winkeleienaar in Windhoek voer op geskeurde seruleum- en ruitjespapier"
                     : "Two Namibian student researchers interviewing a shopkeeper on a sunlit Windhoek street beside torn cerulean paper and ochre sun disc"
                 }
+                sizes="(max-width: 1024px) 50vw, 25vw"
                 className="w-full h-full object-cover"
                 loading="eager"
               />
@@ -64,6 +65,7 @@ export function ResearchPage() {
                     ? "Veldnotaboek en mineraalklip op 'n vensterbank wat oor die Namibiese berge uitkyk"
                     : "Bound field survey notebook and rounded stone resting on a concrete sill overlooking Namibian desert peaks"
                 }
+                sizes="(max-width: 1024px) 50vw, 25vw"
                 className="w-full h-full object-cover"
                 loading="eager"
               />
@@ -179,8 +181,8 @@ export function ResearchPage() {
                 <h3 className="h-sub">{af ? "Veldwerk" : "Fieldwork"}</h3>
                 <p className="text-[var(--ink)] text-sm leading-relaxed">
                   {af
-                    ? "Veldwerknotas sal gepubliseer word wanneer veldwerk begin. Tot dan is die gepubliseerde navorsingsnotas beskikbaar om te lees."
-                    : "Fieldwork notes will be published when fieldwork begins. Until then, the published research notes are available to read."}
+                    ? "Veldwerkverslae word gepubliseer namate sektoropdragte afgehandel word. Intussen dokumenteer die vier gepubliseerde navorsingsnotas hieronder hul primêre bronne."
+                    : "Fieldwork briefs are published as sector engagements conclude. Meanwhile, the four research notes below document their primary sources."}
                 </p>
               </div>
               <div className="grid gap-2">
@@ -270,6 +272,43 @@ export function ResearchPage() {
                       <p key={pIdx}>{p}</p>
                     ))}
                   </div>
+                  {note.sources.length > 0 && (
+                    <div className="mt-7 pt-5 border-t border-[var(--line)]">
+                      <p className="meta mb-3">
+                        {af ? "Primêre bronne" : "Underlying sources"}
+                      </p>
+                      <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                        {note.sources.map((source) => {
+                          const isExternal = source.url.startsWith("http");
+                          return (
+                            <li key={source.url}>
+                              {isExternal ? (
+                                <a
+                                  href={source.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="link-type inline-flex items-center gap-1.5"
+                                >
+                                  <span>{source.label}</span>
+                                  <ExternalLink
+                                    className="w-3.5 h-3.5 shrink-0"
+                                    aria-hidden="true"
+                                  />
+                                </a>
+                              ) : (
+                                <AppLink
+                                  href={`${prefix}${source.url}`}
+                                  className="link-type inline-flex items-center gap-1.5"
+                                >
+                                  <span>{source.label}</span>
+                                </AppLink>
+                              )}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               </article>
             ))}

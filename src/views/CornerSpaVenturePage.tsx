@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowRight, ExternalLink, X } from "lucide-react";
 import { PageHead } from "../components/PageHead";
 import { AppLink, useRouter } from "../context/RouterContext";
+import { trackEvent } from "../lib/analytics";
 
 export function CornerSpaVenturePage() {
   const { locale } = useRouter();
@@ -127,7 +128,10 @@ export function CornerSpaVenturePage() {
                   <button
                     type="button"
                     className="btn"
-                    onClick={() => setCounterLoaded(true)}
+                    onClick={() => {
+                      trackEvent("spa_counter_load", { surface: "venture", locale });
+                      setCounterLoaded(true);
+                    }}
                   >
                     {af
                       ? "Laai die Corner Spa-toonbank"

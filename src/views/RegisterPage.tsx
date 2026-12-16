@@ -1,9 +1,11 @@
 "use client";
 
+import { useEffect } from "react";
 import { PageHead } from "../components/PageHead";
 import { SafeImage } from "../components/SafeImage";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { OFFICE_CONTACT, REGISTER_ENTRIES } from "../data/site";
+import { trackEvent } from "../lib/analytics";
 import { STORY_MEDIA } from "../lib/media";
 
 export function RegisterPage() {
@@ -11,6 +13,10 @@ export function RegisterPage() {
   const af = locale === "af";
   const prefix = af ? "/af" : "";
   const entries = REGISTER_ENTRIES[locale];
+
+  useEffect(() => {
+    trackEvent("register_view", { locale });
+  }, [locale]);
 
   return (
     <div>
@@ -103,6 +109,7 @@ export function RegisterPage() {
             </AppLink>
             <a
               href={`mailto:${OFFICE_CONTACT.email}`}
+              onClick={() => trackEvent("mailto_click", { surface: "register", locale })}
               className="btn btn--outline"
             >
               {OFFICE_CONTACT.email}

@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, Pause, Play } from "lucide-react";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { SafeImage } from "../components/SafeImage";
 import { PartnerStrip } from "../components/PartnerStrip";
@@ -18,11 +18,29 @@ export function HomePage() {
   const register = REGISTER_ENTRIES[locale];
 
   const [heroIndex, setHeroIndex] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
+  const [heroControlsInteracting, setHeroControlsInteracting] = useState(false);
+  const [visitedSlides, setVisitedSlides] = useState<number[]>([0, 1]);
   const [selectedDesk, setSelectedDesk] = useState<DeskKey>("owners-desk");
   const [activeSliceIndex, setActiveSliceIndex] = useState(0);
 
-  // Automatic background crossfade carousel respecting reduced motion
+  const heroTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const deskTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
   useEffect(() => {
+    const nextIdx = (heroIndex + 1) % HERO_SLIDES.length;
+    setVisitedSlides((prev) => {
+      if (prev.includes(heroIndex) && prev.includes(nextIdx)) return prev;
+      const merged = new Set(prev);
+      merged.add(heroIndex);
+      merged.add(nextIdx);
+      return Array.from(merged);
+    });
+  }, [heroIndex]);
+
+  // Automatic background crossfade carousel respecting reduced motion and pause controls
+  useEffect(() => {
+    if (heroPaused || heroControlsInteracting) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = window.setInterval(() => {
@@ -30,7 +48,7 @@ export function HomePage() {
     }, 5200);
 
     return () => window.clearInterval(timer);
-  }, []);
+  }, [heroPaused, heroControlsInteracting]);
 
   const ledeStatement = af
     ? "Oryx bou aan 'n politegniese instituut vir Namibië en werk aan NTA-registrasie. Geakkrediteerde kursusse bly stil tot formele goedkeuring; die openbare register teken elke mylpaal met sy datum aan."
@@ -184,21 +202,28 @@ export function HomePage() {
       {/* Hero, full-bleed background fade carousel */}
       <section className="hero">
         <div className="hero-media">
-          {HERO_SLIDES.map((slide, idx) => (
-            <div
-              key={slide.id}
-              className={`hero-slide ${idx === heroIndex ? "is-active" : ""}`}
-            >
-              <SafeImage
-                src={slide.src}
-                alt={af ? slide.alt.af : slide.alt.en}
-                className="w-full h-full object-cover object-center"
-                loading={idx === 0 ? "eager" : "lazy"}
-                priority={idx === 0}
-                sizes="100vw"
-              />
-            </div>
-          ))}
+          {HERO_SLIDES.map((slide, idx) => {
+            const isActive = idx === heroIndex;
+            const shouldMount = visitedSlides.includes(idx);
+            return (
+              <div
+                key={slide.id}
+                aria-hidden={!isActive}
+                className={`hero-slide ${isActive ? "is-active" : ""}`}
+              >
+                {shouldMount && (
+                  <SafeImage
+                    src={slide.src}
+                    alt={isActive ? (af ? slide.alt.af : slide.alt.en) : ""}
+                    className="w-full h-full object-cover object-center"
+                    loading={idx === 0 ? "eager" : "lazy"}
+                    priority={idx === 0}
+                    sizes="100vw"
+                  />
+                )}
+              </div>
+            );
+          })}
         </div>
         <div className="hero-scrim" aria-hidden="true" />
         <div className="hero-content">
@@ -231,25 +256,79 @@ export function HomePage() {
                   </a>
                 </div>
 
-                {/* Ultra-minimal background slide dots */}
+                {/* Minimal background slide dots + pause toggle */}
                 <div
-                  className="hero-carousel-controls"
-                  role="tablist"
-                  aria-label={af ? "Agtergrondbeelde" : "Background slides"}
+                  className="flex items-center gap-3"
+                  onMouseEnter={() => setHeroControlsInteracting(true)}
+                  onMouseLeave={() => setHeroControlsInteracting(false)}
+                  onFocusCapture={() => setHeroControlsInteracting(true)}
+                  onBlurCapture={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                      setHeroControlsInteracting(false);
+                    }
+                  }}
                 >
-                  {HERO_SLIDES.map((slide, idx) => (
-                    <button
-                      key={slide.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={idx === heroIndex}
-                      aria-label={af ? slide.caption.af : slide.caption.en}
-                      onClick={() => setHeroIndex(idx)}
-                      className={`hero-slide-tab ${
-                        idx === heroIndex ? "is-active" : ""
-                      }`}
-                    />
-                  ))}
+                  <button
+                    type="button"
+                    onClick={() => setHeroPaused((p) => !p)}
+                    aria-pressed={heroPaused}
+                    aria-label={
+                      heroPaused
+                        ? af
+                          ? "Speel agtergrondskyfies"
+                          : "Play background slides"
+                        : af
+                        ? "Onderbreek agtergrondskyfies"
+                        : "Pause background slides"
+                    }
+                    className="hero-slide-tab text-white/85 hover:text-white"
+                  >
+                    {heroPaused ? (
+                      <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                    ) : (
+                      <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+                    )}
+                  </button>
+                  <div
+                    className="hero-carousel-controls"
+                    role="tablist"
+                    aria-label={af ? "Agtergrondbeelde" : "Background slides"}
+                    onKeyDown={(e) => {
+                      const count = HERO_SLIDES.length;
+                      let nextIdx: number | null = null;
+                      if (e.key === "ArrowRight") nextIdx = (heroIndex + 1) % count;
+                      else if (e.key === "ArrowLeft") nextIdx = (heroIndex - 1 + count) % count;
+                      else if (e.key === "Home") nextIdx = 0;
+                      else if (e.key === "End") nextIdx = count - 1;
+                      if (nextIdx !== null) {
+                        e.preventDefault();
+                        setHeroIndex(nextIdx);
+                        setHeroPaused(true);
+                        heroTabRefs.current[nextIdx]?.focus();
+                      }
+                    }}
+                  >
+                    {HERO_SLIDES.map((slide, idx) => (
+                      <button
+                        key={slide.id}
+                        ref={(el) => {
+                          heroTabRefs.current[idx] = el;
+                        }}
+                        type="button"
+                        role="tab"
+                        tabIndex={idx === heroIndex ? 0 : -1}
+                        aria-selected={idx === heroIndex}
+                        aria-label={af ? slide.caption.af : slide.caption.en}
+                        onClick={() => {
+                          setHeroIndex(idx);
+                          setHeroPaused(true);
+                        }}
+                        className={`hero-slide-tab ${
+                          idx === heroIndex ? "is-active" : ""
+                        }`}
+                      />
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -301,8 +380,8 @@ export function HomePage() {
             </h2>
             <p className="measure-sm text-[var(--ink)]" data-reveal>
               {af
-                ? "Gepubliseerde veldnotas, betaalde eienaarsadvies, 'n diensvloer in Windhoek en 'n gedateerde kennisgewingregister hou elke aanspraak by werklike kliënte en direkte bronne."
-                : "Published field notes, paid owner counsel, a Windhoek service floor and a dated notice ledger keep every claim grounded in real customers and primary sources."}
+                ? "Gepubliseerde navorsingsnotas, betaalde eienaarsadvies, 'n diensvloer in Windhoek en 'n gedateerde kennisgewingregister hou elke aanspraak by werklike kliënte en direkte bronne."
+                : "Published research notes, paid owner counsel, a Windhoek service floor and a dated notice ledger keep every claim grounded in real customers and primary sources."}
             </p>
           </div>
 
@@ -322,6 +401,7 @@ export function HomePage() {
                   <SafeImage
                     src={slice.image}
                     alt={slice.alt}
+                    loading={idx === 0 ? "eager" : "lazy"}
                     className="w-full h-full object-cover"
                   />
                   <div className="img-aperture" aria-hidden="true" />
@@ -390,11 +470,29 @@ export function HomePage() {
                   className="flex flex-wrap gap-2"
                   role="tablist"
                   aria-label={af ? "Beskikbare werk" : "Available engagements"}
+                  onKeyDown={(e) => {
+                    const keys: DeskKey[] = ["owners-desk", "market-rd"];
+                    const cur = keys.indexOf(selectedDesk);
+                    let nextIdx: number | null = null;
+                    if (e.key === "ArrowRight") nextIdx = (cur + 1) % keys.length;
+                    else if (e.key === "ArrowLeft") nextIdx = (cur - 1 + keys.length) % keys.length;
+                    else if (e.key === "Home") nextIdx = 0;
+                    else if (e.key === "End") nextIdx = keys.length - 1;
+                    if (nextIdx !== null) {
+                      e.preventDefault();
+                      setSelectedDesk(keys[nextIdx]);
+                      deskTabRefs.current[nextIdx]?.focus();
+                    }
+                  }}
                 >
                   <button
+                    ref={(el) => {
+                      deskTabRefs.current[0] = el;
+                    }}
                     id="tab-owners-desk"
                     type="button"
                     role="tab"
+                    tabIndex={selectedDesk === "owners-desk" ? 0 : -1}
                     aria-controls="desk-tabpanel"
                     aria-selected={selectedDesk === "owners-desk"}
                     onClick={() => setSelectedDesk("owners-desk")}
@@ -407,9 +505,13 @@ export function HomePage() {
                     {af ? "Die Eienaar se Lessenaars" : "Owner's Desk"}
                   </button>
                   <button
+                    ref={(el) => {
+                      deskTabRefs.current[1] = el;
+                    }}
                     id="tab-market-rd"
                     type="button"
                     role="tab"
+                    tabIndex={selectedDesk === "market-rd" ? 0 : -1}
                     aria-controls="desk-tabpanel"
                     aria-selected={selectedDesk === "market-rd"}
                     onClick={() => setSelectedDesk("market-rd")}
@@ -547,6 +649,7 @@ export function HomePage() {
                 : "Ultra-minimalist photograph of a lone wild Namibian oryx standing calmly on warm gravel plains beneath a wide clear morning sky"
             }
             className="w-full h-full object-cover"
+            sizes="100vw"
           />
           <div className="img-aperture" aria-hidden="true" />
         </div>

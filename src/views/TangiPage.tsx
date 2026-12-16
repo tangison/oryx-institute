@@ -29,7 +29,11 @@ export function TangiPage() {
           <figure className="plate aspect-[4/5]">
             <SafeImage
               src="/images/founder/tangi-founder-editorial-crop.webp"
-              alt="Tangi Iigonda, founder of Oryx Institute"
+              alt={
+                af
+                  ? "Tangi Iigonda, stigter van Oryx Instituut"
+                  : "Tangi Iigonda, founder of Oryx Institute"
+              }
               className="w-full h-full object-cover object-top"
               loading="eager"
               priority
@@ -95,7 +99,7 @@ export function TangiPage() {
               </blockquote>
               <p className="meta">
                 {af
-                  ? "Kolossense 3:23, 1933/1953 Afrikaanse Vertaling, public domain"
+                  ? "Kolossense 3:23, 1933/1953 Afrikaanse Vertaling, publieke domein"
                   : "Colossians 3:23, King James Version, public domain"}
               </p>
             </div>

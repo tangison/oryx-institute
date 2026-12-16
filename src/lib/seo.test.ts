@@ -2,7 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { FAQ_ITEMS, SEARCH_INDEX } from "../data/site";
+import manifest from "../app/manifest";
+import sitemap from "../app/sitemap";
+import { FAQ_ITEMS, RESEARCH_NOTES, SEARCH_INDEX } from "../data/site";
 import { IMAGE_DIMENSIONS, STORY_MEDIA } from "./media";
 import {
   buildArticleSchema,
@@ -64,19 +66,39 @@ test("brand OG, PNG icon, and partner logo assets exist on disk", () => {
 
 test("all legal compliance route pages exist in English and Afrikaans", () => {
   for (const pageFile of [
-    "src/app/(site)/legal/privacy/page.tsx",
-    "src/app/(site)/legal/terms/page.tsx",
-    "src/app/(site)/legal/cookies/page.tsx",
-    "src/app/(site)/legal/refund-policy/page.tsx",
-    "src/app/(site)/af/legal/privacy/page.tsx",
-    "src/app/(site)/af/legal/terms/page.tsx",
-    "src/app/(site)/af/legal/cookies/page.tsx",
-    "src/app/(site)/af/legal/refund-policy/page.tsx",
+    "src/app/(en)/(site)/legal/privacy/page.tsx",
+    "src/app/(en)/(site)/legal/terms/page.tsx",
+    "src/app/(en)/(site)/legal/cookies/page.tsx",
+    "src/app/(en)/(site)/legal/refund-policy/page.tsx",
+    "src/app/(en)/(site)/legal/accessibility/page.tsx",
+    "src/app/(af)/af/(site)/legal/privacy/page.tsx",
+    "src/app/(af)/af/(site)/legal/terms/page.tsx",
+    "src/app/(af)/af/(site)/legal/cookies/page.tsx",
+    "src/app/(af)/af/(site)/legal/refund-policy/page.tsx",
+    "src/app/(af)/af/(site)/legal/accessibility/page.tsx",
     "src/app/error.tsx",
     "src/app/global-error.tsx",
-    "src/app/not-found.tsx",
+    "src/app/(en)/not-found.tsx",
+    "src/app/(af)/not-found.tsx",
+    "src/app/(en)/layout.tsx",
+    "src/app/(af)/layout.tsx",
+    "src/app/(en)/(site)/portal/page.tsx",
+    "src/app/(af)/af/(site)/portal/page.tsx",
   ]) {
     assert.ok(fs.existsSync(path.join(process.cwd(), pageFile)), `Missing route file: ${pageFile}`);
+  }
+});
+
+test("static discovery artifacts exist in public/", () => {
+  for (const file of [
+    "public/llms.txt",
+    "public/.well-known/security.txt",
+    "public/favicon.ico",
+    "public/apple-touch-icon.png",
+  ]) {
+    const full = path.join(process.cwd(), file);
+    assert.ok(fs.existsSync(full), `Missing discovery artifact: ${file}`);
+    assert.ok(fs.statSync(full).size > 0, `Empty discovery artifact: ${file}`);
   }
 });
 
@@ -91,15 +113,18 @@ test("every static route in ROUTE_META appears in SEARCH_INDEX for both locales"
   }
 });
 
-test("every route in ROUTE_META has unique bilingual titles and well-sized descriptions", () => {
+test("every route in ROUTE_META has unique bilingual titles, well-sized descriptions, and proper Afrikaans diaereses", () => {
   const seenEnDescriptions = new Set<string>();
   const seenAfDescriptions = new Set<string>();
+  const forbiddenAsciiForms = /\b(Namibie|primere|vroee|finansiele)\b/i;
 
   for (const [route, meta] of Object.entries(ROUTE_META)) {
     assert.ok(meta.title.en.length >= 25 && meta.title.en.length <= 70, `EN title length on ${route}: ${meta.title.en.length}`);
     assert.ok(meta.title.af.length >= 20 && meta.title.af.length <= 75, `AF title length on ${route}: ${meta.title.af.length}`);
     assert.ok(meta.description.en.length >= 110 && meta.description.en.length <= 170, `EN desc length on ${route}: ${meta.description.en.length}`);
     assert.ok(meta.description.af.length >= 100 && meta.description.af.length <= 175, `AF desc length on ${route}: ${meta.description.af.length}`);
+    assert.equal(forbiddenAsciiForms.test(meta.title.af), false, `Unaccented Afrikaans title on ${route}: ${meta.title.af}`);
+    assert.equal(forbiddenAsciiForms.test(meta.description.af), false, `Unaccented Afrikaans description on ${route}: ${meta.description.af}`);
     assert.equal(seenEnDescriptions.has(meta.description.en), false, `Duplicate EN description on ${route}`);
     assert.equal(seenAfDescriptions.has(meta.description.af), false, `Duplicate AF description on ${route}`);
     seenEnDescriptions.add(meta.description.en);
@@ -107,14 +132,16 @@ test("every route in ROUTE_META has unique bilingual titles and well-sized descr
   }
 });
 
-test("buildRouteMetadata emits self-referencing canonicals and reciprocal hreflang alternates", () => {
+test("buildRouteMetadata emits self-referencing canonicals, reciprocal hreflang alternates, and optional noIndex", () => {
   const enHome = buildRouteMetadata("/", "en");
   const afHome = buildRouteMetadata("/", "af");
   const afPractice = buildRouteMetadata("/practice", "af");
+  const spaEmbed = buildRouteMetadata("/corner-spa", "en", { noIndex: true });
 
   assert.equal(enHome.alternates?.canonical, `${SITE_ORIGIN}/`);
   assert.equal(afHome.alternates?.canonical, `${SITE_ORIGIN}/af`);
   assert.equal(afPractice.alternates?.canonical, `${SITE_ORIGIN}/af/practice`);
+  assert.deepEqual(spaEmbed.robots, { index: false, follow: true });
 
   assert.deepEqual(afPractice.alternates?.languages, {
     en: `${SITE_ORIGIN}/practice`,
@@ -141,4 +168,48 @@ test("Schema.org builders output valid structured data types", () => {
 
   const article = buildArticleSchema("en");
   assert.equal(article["@type"], "Article");
+  assert.equal(article.datePublished, "2026-11-05");
+  assert.equal(article.dateModified, "2026-11-05");
+
+  const instCrumb = buildBreadcrumbSchema("/institutions/unam", "UNAM", "en");
+  assert.equal(instCrumb.itemListElement.length, 3);
+  assert.equal(instCrumb.itemListElement[1].name, "Institutions");
+  assert.equal(instCrumb.itemListElement[2].name, "UNAM");
+
+  const blogCrumb = buildBreadcrumbSchema("/blog/corner-spa", "Corner Spa", "af");
+  assert.equal(blogCrumb.itemListElement.length, 3);
+  assert.equal(blogCrumb.itemListElement[1].name, "Blog");
+  assert.equal(blogCrumb.itemListElement[2].name, "Corner Spa");
+});
+
+test("every published research note links to at least one underlying data source", () => {
+  assert.ok(RESEARCH_NOTES.length >= 4);
+  for (const note of RESEARCH_NOTES) {
+    assert.ok(note.sources.length > 0, `${note.id} missing underlying sources`);
+    for (const source of note.sources) {
+      assert.ok(source.label.length > 0);
+      assert.ok(source.url.startsWith("https://") || source.url.startsWith("/"));
+    }
+  }
+});
+
+test("web app manifest exposes PWA metadata and canonical start_url", () => {
+  const m = manifest();
+  assert.equal(m.id, "/");
+  assert.equal(m.start_url, "/");
+  assert.equal(m.lang, "en");
+  assert.equal(m.display, "standalone");
+  assert.ok(Array.isArray(m.icons) && m.icons.length >= 3);
+});
+
+test("sitemap covers every indexed route in both English and Afrikaans with canonical origin", () => {
+  const entries = sitemap();
+  const urls = new Set(entries.map((e) => e.url));
+  assert.ok(urls.has(`${SITE_ORIGIN}/`));
+  assert.ok(urls.has(`${SITE_ORIGIN}/af`));
+  assert.ok(urls.has(`${SITE_ORIGIN}/links`));
+  assert.ok(urls.has(`${SITE_ORIGIN}/af/links`));
+  assert.ok(urls.has(`${SITE_ORIGIN}/portal`));
+  assert.ok(urls.has(`${SITE_ORIGIN}/af/portal`));
+  assert.equal(urls.has(`${SITE_ORIGIN}/corner-spa`), false);
 });

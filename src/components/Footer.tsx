@@ -1,27 +1,34 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import { ArrowUp, ArrowUpRight, Moon, Sun } from "lucide-react";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { useTheme } from "../context/ThemeContext";
-import { FOOTER_GROUPS, OFFICE_CONTACT } from "../data/site";
+import {
+  FOOTER_GROUPS,
+  INSTITUTIONS,
+  OFFICE_CONTACT,
+  SOCIAL_CHANNELS,
+} from "../data/site";
 import { writeConsent } from "../lib/consent";
 import { toLocalePath } from "../lib/router";
+import { ROUTE_META } from "../lib/titles";
 import { SafeImage } from "./SafeImage";
 
-const emptySubscribe = () => () => {};
-
 export function Footer() {
-  const { fullPath, locale } = useRouter();
-  const { theme, toggleTheme } = useTheme();
-  const hydrated = useSyncExternalStore(emptySubscribe, () => true, () => false);
-  const darkActive = hydrated && theme === "dark";
+  const { fullPath, basePath, locale } = useRouter();
+  const { toggleTheme } = useTheme();
   const af = locale === "af";
   const homeHref = af ? "/af" : "/";
   const prefix = af ? "/af" : "";
   const footerGroups = FOOTER_GROUPS[locale];
-  const enHref = toLocalePath(fullPath, "en");
-  const afHref = toLocalePath(fullPath, "af");
+  const directoryGroups = footerGroups.slice(0, 4);
+
+  const isKnownRoute =
+    Boolean(ROUTE_META[basePath]) ||
+    INSTITUTIONS.en.some((inst) => `/institutions/${inst.slug}` === basePath);
+  const safeBasePath = isKnownRoute ? fullPath : "/";
+  const enHref = toLocalePath(safeBasePath, "en");
+  const afHref = toLocalePath(safeBasePath, "af");
 
   const handleBackToTop = () => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -33,102 +40,162 @@ export function Footer() {
 
   return (
     <footer className="site-footer">
-      <div className="shell foot-main">
-        <div className="foot-grid">
-          <div className="foot-brand">
-            <AppLink
-              href={homeHref}
-              aria-label={af ? "Oryx Instituut, tuis" : "Oryx Institute, home"}
-              className="inline-block w-fit"
-            >
-              <SafeImage
-                src="/brand/oryx-lockup-ivory.svg"
-                alt="Oryx Polytechnic Institute logo"
-                className="h-20 md:h-24 w-auto object-contain"
-              />
+      {/* Deep Maroon Architectural Action Ribbon */}
+      <div className="foot-ribbon">
+        <div className="shell foot-ribbon-inner">
+          <p className="foot-ribbon-title">
+            {af
+              ? "'n Politegniese instituut vir Namibië"
+              : "A polytechnic for Namibia"}
+          </p>
+          <div className="foot-ribbon-links">
+            <AppLink href={`${prefix}/apply`} className="foot-ribbon-link">
+              {af ? "Vra omvang aan" : "Request scope"}
             </AppLink>
-            <p className="foot-place">
-              {af
-                ? "'n Politegniese instituut vir Namibië"
-                : "A polytechnic for Namibia"}
-            </p>
-            <p className="text-sm text-[var(--ivory-70)] max-w-[28ch] leading-relaxed">
-              {af
-                ? "Namibiese besigheidsadvies, primêre marknavorsing en bedrywige ondernemings in Windhoek."
-                : "Namibian business counsel, primary market research and live Windhoek ventures."}
-            </p>
-            <div className="grid gap-1.5 pt-2 text-sm">
-              <a
-                href={`mailto:${OFFICE_CONTACT.email}`}
-                className="foot-contact-link"
-              >
-                {OFFICE_CONTACT.email}
-              </a>
-              <a
-                href={OFFICE_CONTACT.phoneHref}
-                aria-label={`Call Oryx Institute on ${OFFICE_CONTACT.phoneDisplay}`}
-                className="foot-contact-link tnum"
-              >
-                {OFFICE_CONTACT.phoneDisplay}
-              </a>
-            </div>
+            <AppLink href={`${prefix}/portal`} className="foot-ribbon-link">
+              {af ? "Studenteportaal" : "Student portal"}
+            </AppLink>
+            <AppLink href={`${prefix}/contact`} className="foot-ribbon-link">
+              {af ? "Kontak kantoor" : "Contact office"}
+            </AppLink>
           </div>
-
-          <nav aria-label="Footer" className="foot-columns">
-            {footerGroups.map((group) => (
-              <div key={group.title} className="foot-col">
-                <h2 className="foot-col-title">{group.title}</h2>
-                <ul className="foot-col-list">
-                  {group.links.map((item) => (
-                    <li key={`${group.title}-${item.label}`}>
-                      {item.external ? (
-                        <a
-                          href={item.path}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="foot-col-link inline-flex items-center gap-1"
-                        >
-                          <span>{item.label}</span>
-                          <ArrowUpRight
-                            className="w-3 h-3 opacity-65 shrink-0"
-                            aria-hidden="true"
-                          />
-                        </a>
-                      ) : (
-                        <AppLink href={item.path} className="foot-col-link">
-                          {item.label}
-                        </AppLink>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </nav>
         </div>
       </div>
 
-      {/* Bottom legal close row with quiet language & dark-theme switch */}
+      {/* Main Warm Charcoal Institutional Canvas + Subtle Watermark Crest */}
+      <div className="foot-canvas">
+        <div className="foot-watermark" aria-hidden="true">
+          <SafeImage
+            src="/brand/oryx-emblem-ivory.svg"
+            alt=""
+            className="w-full h-full object-contain"
+          />
+        </div>
+
+        <div className="shell foot-main">
+          <div className="foot-grid">
+            {/* Zone 1: Institutional Crest & Mandate */}
+            <div className="foot-brand">
+              <AppLink
+                href={homeHref}
+                aria-label={af ? "Oryx Instituut, tuis" : "Oryx Institute, home"}
+                className="inline-block w-fit"
+              >
+                <SafeImage
+                  src="/brand/oryx-lockup-ivory.svg"
+                  alt="Oryx Polytechnic Institute logo"
+                  className="h-16 md:h-20 w-auto object-contain"
+                />
+              </AppLink>
+              <p className="text-sm text-[var(--on-dark-75)] max-w-[30ch] leading-relaxed">
+                {af
+                  ? "Namibiese besigheidsadvies, primêre marknavorsing en bedrywige ondernemings in Windhoek."
+                  : "Namibian business counsel, primary market research and live Windhoek ventures."}
+              </p>
+              <ul
+                className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-2"
+                aria-label={af ? "Sosiale kanale" : "Social channels"}
+              >
+                {SOCIAL_CHANNELS.map((ch) => (
+                  <li key={ch.label}>
+                    <a
+                      href={ch.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="foot-social-link"
+                    >
+                      {ch.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Zone 2: Hairline-Separated 4-Column Architectural Index */}
+            <nav
+              aria-label={af ? "Voetskrifnavigasie" : "Footer"}
+              className="foot-columns"
+            >
+              {directoryGroups.map((group) => (
+                <div key={group.title} className="foot-col">
+                  <h2 className="foot-col-title">{group.title}</h2>
+                  <ul className="foot-col-list">
+                    {group.links.map((item) => (
+                      <li key={`${group.title}-${item.label}`}>
+                        {item.external ? (
+                          <a
+                            href={item.path}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="foot-col-link inline-flex items-center gap-1"
+                          >
+                            <span>{item.label}</span>
+                            <ArrowUpRight
+                              className="w-3 h-3 opacity-65 shrink-0"
+                              aria-hidden="true"
+                            />
+                          </a>
+                        ) : (
+                          <AppLink href={item.path} className="foot-col-link">
+                            {item.label}
+                          </AppLink>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </nav>
+
+            {/* Zone 3: Windhoek Office Desk & Regulatory Disclosure */}
+            <div className="foot-office">
+              <h2 className="foot-col-title">
+                {af ? "Kantoor en kontak" : "Contact office"}
+              </h2>
+              <div className="grid gap-1 text-sm">
+                <p className="text-[var(--on-dark)] font-medium">
+                  Windhoek, Namibia
+                </p>
+                <a
+                  href={`mailto:${OFFICE_CONTACT.email}`}
+                  className="foot-contact-link"
+                >
+                  {OFFICE_CONTACT.email}
+                </a>
+                <a
+                  href={OFFICE_CONTACT.phoneHref}
+                  aria-label={
+                    af
+                      ? `Skakel Oryx Instituut by ${OFFICE_CONTACT.phoneDisplay}`
+                      : `Call Oryx Institute on ${OFFICE_CONTACT.phoneDisplay}`
+                  }
+                  className="foot-contact-link tnum"
+                >
+                  {OFFICE_CONTACT.phoneDisplay}
+                </a>
+              </div>
+              <p className="text-xs text-[var(--on-dark-75)] leading-relaxed max-w-[30ch] pt-2">
+                {af
+                  ? "Werk aan NTA-opleidingsverskafferregistrasie; nog nie geregistreer of geakkrediteer nie."
+                  : "Working toward Namibia Training Authority provider registration; not yet registered or accredited."}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Legal & Utility Colophon */}
       <div className="foot-legal">
         <div className="shell foot-legal-inner">
           <div className="foot-legal-left">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-              <AppLink
-                href={`${prefix}/legal/privacy`}
-                className="foot-legal-link"
-              >
+              <AppLink href={`${prefix}/legal/privacy`} className="foot-legal-link">
                 {af ? "Privaatheid" : "Privacy"}
               </AppLink>
-              <AppLink
-                href={`${prefix}/legal/terms`}
-                className="foot-legal-link"
-              >
+              <AppLink href={`${prefix}/legal/terms`} className="foot-legal-link">
                 {af ? "Voorwaardes" : "Terms"}
               </AppLink>
-              <AppLink
-                href={`${prefix}/legal/cookies`}
-                className="foot-legal-link"
-              >
+              <AppLink href={`${prefix}/legal/cookies`} className="foot-legal-link">
                 {af ? "Koekies" : "Cookies"}
               </AppLink>
               <AppLink
@@ -136,6 +203,12 @@ export function Footer() {
                 className="foot-legal-link"
               >
                 {af ? "Terugbetalings" : "Refund policy"}
+              </AppLink>
+              <AppLink
+                href={`${prefix}/legal/accessibility`}
+                className="foot-legal-link"
+              >
+                {af ? "Toeganklikheid" : "Accessibility"}
               </AppLink>
               <button
                 type="button"
@@ -153,24 +226,14 @@ export function Footer() {
             <button
               type="button"
               onClick={toggleTheme}
-              aria-pressed={darkActive}
-              aria-label={
-                darkActive
-                  ? af
-                    ? "Skakel oor na ligte tema"
-                    : "Switch to light theme"
-                  : af
-                  ? "Skakel oor na donker tema"
-                  : "Switch to dark theme"
-              }
-              className="foot-pill-control"
+              className="foot-utility-btn"
             >
               <span className="hidden dark:inline-flex items-center gap-1.5">
-                <Sun className="w-3.5 h-3.5" strokeWidth={1.85} aria-hidden="true" />
-                <span>{af ? "Wit stelsel" : "White system"}</span>
+                <Sun className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <span>{af ? "Ligte tema" : "Light theme"}</span>
               </span>
               <span className="inline-flex dark:hidden items-center gap-1.5">
-                <Moon className="w-3.5 h-3.5" strokeWidth={1.85} aria-hidden="true" />
+                <Moon className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
                 <span>{af ? "Donker tema" : "Dark theme"}</span>
               </span>
             </button>
@@ -187,6 +250,9 @@ export function Footer() {
               >
                 English
               </AppLink>
+              <span className="text-white/25" aria-hidden="true">
+                /
+              </span>
               <AppLink
                 href={afHref}
                 aria-current={locale === "af" ? "true" : undefined}
@@ -208,10 +274,10 @@ export function Footer() {
             <button
               type="button"
               onClick={handleBackToTop}
-              className="foot-pill-control"
+              className="foot-utility-btn"
             >
               <span>{af ? "Terug na bo" : "Back to top"}</span>
-              <ArrowUp className="w-3.5 h-3.5" strokeWidth={1.85} aria-hidden="true" />
+              <ArrowUp className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
             </button>
           </div>
         </div>

@@ -2,13 +2,12 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useRef } from "react";
 import Link from "next/link";
-import { usePathname, useRouter as useNextRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter as useNextRouter } from "next/navigation";
 import { parseRoute, toLocalePath, type Locale } from "../lib/router";
 
 interface RouterContextValue {
   fullPath: string;
   basePath: string;
-  search: string;
   locale: Locale;
   navigate: (href: string) => void;
   switchLocale: (targetLocale: Locale) => void;
@@ -29,11 +28,7 @@ function scrollToElementWithOffset(el: HTMLElement) {
 
 export function RouterProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || "/";
-  const searchParams = useSearchParams();
   const nextRouter = useNextRouter();
-
-  const searchStr = searchParams ? searchParams.toString() : "";
-  const search = searchStr ? `?${searchStr}` : "";
 
   const parsed = parseRoute(pathname);
 
@@ -106,9 +101,10 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
   const switchLocale = useCallback(
     (targetLocale: Locale) => {
       const targetPath = toLocalePath(parsed.fullPath, targetLocale);
+      const search = typeof window !== "undefined" ? window.location.search : "";
       navigate(targetPath + search);
     },
-    [navigate, parsed.fullPath, search]
+    [navigate, parsed.fullPath]
   );
 
   return (
@@ -116,7 +112,6 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
       value={{
         fullPath: parsed.fullPath,
         basePath: parsed.basePath,
-        search,
         locale: parsed.locale,
         navigate,
         switchLocale,
@@ -137,9 +132,10 @@ export function useRouter(): RouterContextValue {
 
 interface AppLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   href: string;
+  prefetch?: boolean;
 }
 
-export function AppLink({ href, onClick, children, ...rest }: AppLinkProps) {
+export function AppLink({ href, prefetch = false, onClick, children, ...rest }: AppLinkProps) {
   const isExternal =
     href.startsWith("http://") ||
     href.startsWith("https://") ||
@@ -182,7 +178,7 @@ export function AppLink({ href, onClick, children, ...rest }: AppLinkProps) {
   }
 
   return (
-    <Link href={href} onClick={onClick} {...rest}>
+    <Link href={href} prefetch={prefetch} onClick={onClick} {...rest}>
       {children}
     </Link>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronUp, List } from "lucide-react";
 import { useRouter } from "../context/RouterContext";
 
@@ -18,6 +18,15 @@ export function SectionIndexNav() {
   const [visible, setVisible] = useState(false);
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
+
+  const closePanel = useCallback((restoreFocus: boolean) => {
+    setOpen(false);
+    if (restoreFocus) {
+      requestAnimationFrame(() => triggerRef.current?.focus());
+    }
+  }, []);
 
   useEffect(() => {
     setOpen(false);
@@ -26,11 +35,14 @@ export function SectionIndexNav() {
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closePanel(true);
+      }
     };
     const onPointerDown = (e: PointerEvent) => {
       if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
-        setOpen(false);
+        closePanel(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -39,7 +51,20 @@ export function SectionIndexNav() {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("pointerdown", onPointerDown);
     };
-  }, [open]);
+  }, [open, closePanel]);
+
+  useEffect(() => {
+    if (!open || !visible) return;
+    const raf = requestAnimationFrame(() => {
+      const panel = panelRef.current;
+      if (!panel) return;
+      const current =
+        panel.querySelector<HTMLButtonElement>('button[aria-current="location"]') ??
+        panel.querySelector<HTMLButtonElement>("button");
+      current?.focus();
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [open, visible]);
 
   useEffect(() => {
     const main = document.getElementById("main");
@@ -103,7 +128,7 @@ export function SectionIndexNav() {
   const jumpTo = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
-    setOpen(false);
+    closePanel(false);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const headerBar = document.querySelector<HTMLElement>(".site-header");
     const headerOffset = headerBar ? headerBar.getBoundingClientRect().bottom + 16 : 84;
@@ -117,6 +142,27 @@ export function SectionIndexNav() {
     });
   };
 
+  const handlePanelKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
+    const items = Array.from(
+      e.currentTarget.querySelectorAll<HTMLButtonElement>("button")
+    );
+    if (items.length === 0) return;
+    const idx = items.indexOf(document.activeElement as HTMLButtonElement);
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      items[(idx + 1 + items.length) % items.length]?.focus();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      items[(idx - 1 + items.length) % items.length]?.focus();
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      items[0]?.focus();
+    } else if (e.key === "End") {
+      e.preventDefault();
+      items[items.length - 1]?.focus();
+    }
+  };
+
   return (
     <div
       ref={wrapRef}
@@ -125,41 +171,14 @@ export function SectionIndexNav() {
       className="section-index-wrap"
       aria-label={locale === "af" ? "Afdeling-indeks" : "Page section index"}
     >
-      {open && visible && (
-        <div
-          className="section-index-menu"
-          role="menu"
-          aria-label={
-            locale === "af" ? "Spring na afdeling" : "Jump to section"
-          }
-        >
-          {chapters.map((ch) => (
-            <button
-              key={ch.id}
-              type="button"
-              role="menuitem"
-              aria-current={ch.id === activeChapter.id ? "location" : undefined}
-              onClick={() => jumpTo(ch.id)}
-              className="section-index-item"
-            >
-              <span className="truncate font-serif">{ch.label}</span>
-              {ch.id === activeChapter.id && (
-                <ArrowRight
-                  className="w-3.5 h-3.5 text-[var(--maroon-ink)] shrink-0"
-                  aria-hidden="true"
-                />
-              )}
-            </button>
-          ))}
-        </div>
-      )}
-
       <button
+        ref={triggerRef}
         type="button"
         tabIndex={visible ? 0 : -1}
         disabled={!visible}
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
+        aria-controls="section-index-panel"
         aria-label={
           locale === "af"
             ? `Huidige afdeling: ${activeChapter.label}`
@@ -185,6 +204,36 @@ export function SectionIndexNav() {
           aria-hidden="true"
         />
       </button>
+
+      {open && visible && (
+        <nav
+          ref={panelRef}
+          id="section-index-panel"
+          className="section-index-menu"
+          aria-label={
+            locale === "af" ? "Spring na afdeling" : "Jump to section"
+          }
+          onKeyDown={handlePanelKeyDown}
+        >
+          {chapters.map((ch) => (
+            <button
+              key={ch.id}
+              type="button"
+              aria-current={ch.id === activeChapter.id ? "location" : undefined}
+              onClick={() => jumpTo(ch.id)}
+              className="section-index-item"
+            >
+              <span className="truncate font-serif">{ch.label}</span>
+              {ch.id === activeChapter.id && (
+                <ArrowRight
+                  className="w-3.5 h-3.5 text-[var(--maroon-ink)] shrink-0"
+                  aria-hidden="true"
+                />
+              )}
+            </button>
+          ))}
+        </nav>
+      )}
     </div>
   );
 }

@@ -166,28 +166,35 @@ export function BlogCornerSpaPage() {
               </div>
             </div>
 
-            <div className="grid gap-1.5" role="table" aria-label={af ? "Behandelingspryse" : "Treatment prices"}>
-              <div className="px-4 py-2.5 flex justify-between meta" role="row">
-                <span role="columnheader">{af ? "Behandeling" : "Treatment"}</span>
-                <span role="columnheader">{af ? "Prys" : "Price"}</span>
+            <div aria-label={af ? "Behandelingspryse" : "Treatment prices"}>
+              <div className="px-4 py-2.5 flex justify-between meta" aria-hidden="true">
+                <span>{af ? "Behandeling" : "Treatment"}</span>
+                <span>{af ? "Prys" : "Price"}</span>
               </div>
-              {visiblePrices.map((row) => (
-                <a
-                  key={row.treatment}
-                  href={`https://wa.me/264816234788?text=${encodeURIComponent(
-                    `Hello Corner Spa, I would like to enquire about ${row.treatment}.`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  role="row"
-                  className="panel-interactive px-4 py-3.5 flex items-baseline justify-between gap-4"
-                >
-                  <span role="cell" className="text-[var(--ink)]">{row.treatment}</span>
-                  <span role="cell" className="tnum text-sm font-medium text-[var(--maroon-ink)] whitespace-nowrap">
-                    {row.price}
-                  </span>
-                </a>
-              ))}
+              <ul className="grid gap-1.5">
+                {visiblePrices.map((row) => (
+                  <li key={row.treatment}>
+                    <a
+                      href={`https://wa.me/264816234788?text=${encodeURIComponent(
+                        `Hello Corner Spa, I would like to enquire about ${row.treatment}.`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={
+                        af
+                          ? `Bespreek ${row.treatment} (${row.price}) op WhatsApp`
+                          : `Enquire about ${row.treatment} (${row.price}) on WhatsApp`
+                      }
+                      className="panel-interactive px-4 py-3.5 flex items-baseline justify-between gap-4"
+                    >
+                      <span className="text-[var(--ink)]">{row.treatment}</span>
+                      <span className="tnum text-sm font-medium text-[var(--maroon-ink)] whitespace-nowrap">
+                        {row.price}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
 
@@ -261,7 +268,7 @@ export function BlogCornerSpaPage() {
                   ? "Vir vrae oor Oryx Instituut self, bel of stuur 'n boodskap aan "
                   : "For questions about Oryx Institute itself, call or message "}
                 <a href={OFFICE_CONTACT.phoneHref} className="link-type tnum">
-                  {OFFICE_CONTACT.phoneDisplay}, +264 83 676 4338
+                  {OFFICE_CONTACT.phoneDisplay} (+264 83 676 4338)
                 </a>
                 {af
                   ? ". Vir besprekings by Corner Spa, gebruik +264 81 623 4788."

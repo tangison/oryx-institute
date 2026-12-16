@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { PageHead } from "../components/PageHead";
 import { AppLink, useRouter } from "../context/RouterContext";
@@ -13,6 +13,7 @@ export function AnnouncementsPage() {
   const af = locale === "af";
   const prefix = af ? "/af" : "";
   const [filter, setFilter] = useState<CategoryFilter>("all");
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const items = ANNOUNCEMENTS_DATA[locale];
 
@@ -68,14 +69,34 @@ export function AnnouncementsPage() {
             className="flex flex-wrap items-center gap-2.5"
             role="tablist"
             aria-label={af ? "Filter aankondigings" : "Filter announcements"}
+            onKeyDown={(e) => {
+              const curIdx = filterLabels.findIndex((t) => t.id === filter);
+              const count = filterLabels.length;
+              let nextIdx: number | null = null;
+              if (e.key === "ArrowRight") nextIdx = (curIdx + 1) % count;
+              else if (e.key === "ArrowLeft") nextIdx = (curIdx - 1 + count) % count;
+              else if (e.key === "Home") nextIdx = 0;
+              else if (e.key === "End") nextIdx = count - 1;
+              if (nextIdx !== null) {
+                e.preventDefault();
+                setFilter(filterLabels[nextIdx].id);
+                tabRefs.current[nextIdx]?.focus();
+              }
+            }}
           >
-            {filterLabels.map((tab) => {
+            {filterLabels.map((tab, idx) => {
               const active = filter === tab.id;
               return (
                 <button
                   key={tab.id}
+                  ref={(el) => {
+                    tabRefs.current[idx] = el;
+                  }}
+                  id={`ann-tab-${tab.id}`}
                   type="button"
                   role="tab"
+                  tabIndex={active ? 0 : -1}
+                  aria-controls="ann-tabpanel"
                   aria-selected={active}
                   onClick={() => setFilter(tab.id)}
                   className={active ? "btn btn--sm" : "btn btn--outline btn--sm"}
@@ -86,7 +107,13 @@ export function AnnouncementsPage() {
             })}
           </div>
 
-          <div className="grid gap-6" data-reveal>
+          <div
+            id="ann-tabpanel"
+            role="tabpanel"
+            aria-labelledby={`ann-tab-${filter}`}
+            className="grid gap-6"
+            data-reveal
+          >
             {visibleItems.map((item) => (
               <article key={item.id} className="news-row">
                 <div className="grid gap-1 content-start">

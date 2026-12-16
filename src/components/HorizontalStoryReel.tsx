@@ -66,12 +66,12 @@ export function HorizontalStoryReel() {
           cta: "Sien Die Eienaar se Lessenaars",
           href: `${prefix}/practice`,
           image: STORY_MEDIA.counselRoundtableStudy,
-          alt: "Twee Namibiese sake-eienaars wat finansiele planne oor 'n houttafel nagaan met terracotta- en bloudruk-argiefpapier",
+          alt: "Twee Namibiese sake-eienaars wat finansiële planne oor 'n houttafel nagaan met terracotta- en bloudruk-argiefpapier",
         },
         {
           index: "05",
           title: "Materiaal en bronne",
-          story: "Basalt, geelkoper en aangehaalde primere data bly in een openbare register wat enige tyd nagegaan kan word.",
+          story: "Basalt, geelkoper en aangehaalde primêre data bly in een openbare register wat enige tyd nagegaan kan word.",
           cta: "Open die register",
           href: `${prefix}/register`,
           image: STORY_MEDIA.oryxResearchMineral,
@@ -244,9 +244,10 @@ export function HorizontalStoryReel() {
     { scope: sectionRef, dependencies: [locale], revertOnUpdate: true }
   );
 
-  // Sync active chapter dot when scrolling natively on mobile/tablet
+  // Sync active chapter dot when scrolling natively on mobile/tablet, and reset desktop reduced-motion transform across breakpoints
   useEffect(() => {
     const stage = stageRef.current;
+    const track = trackRef.current;
     if (!stage) return;
 
     const onScroll = () => {
@@ -264,20 +265,45 @@ export function HorizontalStoryReel() {
       );
     };
 
+    const onResize = () => {
+      if (window.innerWidth < 1024 && track) {
+        track.style.transform = "";
+      }
+    };
+
     stage.addEventListener("scroll", onScroll, { passive: true });
-    return () => stage.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => {
+      stage.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+    };
   }, [chapters.length]);
 
   const jumpToChapter = useCallback(
     (targetIdx: number) => {
       const clamped = Math.max(0, Math.min(chapters.length - 1, targetIdx));
       const st = triggerRef.current;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      if (st && window.innerWidth >= 1024) {
-        const ratio = chapters.length > 1 ? clamped / (chapters.length - 1) : 0;
-        const y = st.start + ratio * (st.end - st.start);
-        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        window.scrollTo({ top: y, behavior: reduced ? "auto" : "smooth" });
+      if (window.innerWidth >= 1024) {
+        if (st) {
+          const ratio = chapters.length > 1 ? clamped / (chapters.length - 1) : 0;
+          const y = st.start + ratio * (st.end - st.start);
+          window.scrollTo({ top: y, behavior: reduced ? "auto" : "smooth" });
+          return;
+        }
+
+        const stage = stageRef.current;
+        const track = trackRef.current;
+        if (stage && track) {
+          const maxOffset = Math.max(0, track.scrollWidth - stage.clientWidth);
+          const ratio = chapters.length > 1 ? clamped / (chapters.length - 1) : 0;
+          track.style.transform = `translate3d(${-(ratio * maxOffset)}px, 0, 0)`;
+          if (fillRef.current) {
+            fillRef.current.style.transform = `scaleX(${Math.max(0.08, ratio).toFixed(4)})`;
+          }
+          setActiveIndex(clamped);
+        }
         return;
       }
 
@@ -285,7 +311,7 @@ export function HorizontalStoryReel() {
       if (!stage) return;
       const card = stage.querySelectorAll<HTMLElement>(".hscroll-card")[clamped];
       card?.scrollIntoView({
-        behavior: "smooth",
+        behavior: reduced ? "auto" : "smooth",
         block: "nearest",
         inline: "start",
       });

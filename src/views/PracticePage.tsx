@@ -122,7 +122,7 @@ export function PracticePage() {
               src={STORY_MEDIA.counselRoundtableStudy}
               alt={
                 af
-                  ? "Twee Namibiese sake-eienaars wat finansiele notas oor 'n houttafel bespreek met geskeurde terracotta-papier"
+                  ? "Twee Namibiese sake-eienaars wat finansiële notas oor 'n houttafel bespreek met geskeurde terracotta-papier"
                   : "Two Namibian business founders reviewing pricing sheets across a wooden table framed in torn terracotta and blueprint grid paper"
               }
               className="w-full h-full object-cover"
@@ -135,8 +135,8 @@ export function PracticePage() {
             </h2>
             <p className="measure text-[var(--ink)]">
               {af
-                ? "Elke adviessessie eindig met 'n skriftelike rekord van jou besluit en die volgende stap. Marknavorsingsopdragte lewer aangehaalde bevindinge, duidelike opsies en die besluitmaatstawwe wat jy nodig het. Die Oryx-kantoor bevestig alle fooie en tydlyne skriftelik voor ons begin."
-                : "Every counselling session ends with a written record of your decision and immediate next step. Market research commissions end with sourced findings, ranked options and clear criteria for your move. The Oryx office confirms fees and scope in writing before work starts."}
+                ? "Elke adviessessie eindig met 'n skriftelike rekord van jou besluit en die volgende stap. Marknavorsingsopdragte lewer aangehaalde bevindinge, duidelike opsies en die besluitmaatstawwe wat jy nodig het. Alle kwotasies word vooraf in Namibiese dollar (N$) met vaste lewerbares skriftelik bevestig voordat werk begin."
+                : "Every counselling session ends with a written record of your decision and immediate next step. Market research commissions end with sourced findings, ranked options and clear criteria for your move. Written quotations in Namibian dollars (NAD), scope limits and delivery dates are confirmed upfront before any mandate begins."}
             </p>
           </div>
         </div>

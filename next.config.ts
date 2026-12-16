@@ -3,8 +3,12 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV === "development";
 
 function buildCsp(frameSrc: string): string {
-  const scriptSrc = isDev ? "'self' 'unsafe-inline' 'unsafe-eval'" : "'self' 'unsafe-inline'";
-  const connectSrc = isDev ? "'self' ws: wss:" : "'self'";
+  const scriptSrc = isDev
+    ? "'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com"
+    : "'self' 'unsafe-inline' https://va.vercel-scripts.com";
+  const connectSrc = isDev
+    ? "'self' ws: wss: https://vitals.vercel-insights.com"
+    : "'self' https://vitals.vercel-insights.com";
   const directives = [
     "default-src 'self'",
     `script-src ${scriptSrc}`,
@@ -26,6 +30,10 @@ const DEFAULT_CSP = buildCsp("'none'");
 const CORNER_SPA_CSP = buildCsp("https://spa.mendozer.com");
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  experimental: {
+    globalNotFound: true,
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1920],
@@ -39,14 +47,16 @@ const nextConfig: NextConfig = {
       headers: [
         { key: "Content-Security-Policy", value: DEFAULT_CSP },
         { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         {
           key: "Permissions-Policy",
-          value: "camera=(), geolocation=(), microphone=(), payment=(), usb=()",
+          value: "camera=(), geolocation=(), microphone=(), payment=(), usb=(), browsing-topics=()",
         },
         {
           key: "Strict-Transport-Security",
-          value: "max-age=63072000",
+          value: "max-age=63072000; includeSubDomains",
         },
       ],
     },
@@ -98,8 +108,27 @@ const nextConfig: NextConfig = {
         },
       ],
     },
+    {
+      source: "/brand/:path*",
+      headers: [
+        {
+          key: "Cache-Control",
+          value: "public, max-age=31536000, immutable",
+        },
+      ],
+    },
   ],
   redirects: async () => [
+    { source: "/en", destination: "/", permanent: true },
+    { source: "/en/:path*", destination: "/:path*", permanent: true },
+    { source: "/programmes", destination: "/status", permanent: true },
+    { source: "/af/programmes", destination: "/af/status", permanent: true },
+    { source: "/bulletin", destination: "/announcements", permanent: true },
+    { source: "/af/bulletin", destination: "/af/announcements", permanent: true },
+    { source: "/resources", destination: "/research", permanent: true },
+    { source: "/af/resources", destination: "/af/research", permanent: true },
+    { source: "/accessibility", destination: "/legal/accessibility", permanent: true },
+    { source: "/af/accessibility", destination: "/af/legal/accessibility", permanent: true },
     { source: "/spa", destination: "/corner-spa", permanent: true },
     { source: "/cornerspa", destination: "/corner-spa", permanent: true },
     { source: "/af/spa", destination: "/af/corner-spa", permanent: true },
@@ -120,8 +149,8 @@ const nextConfig: NextConfig = {
     { source: "/af/cookie-policy", destination: "/af/legal/cookies", permanent: true },
     { source: "/af/refund-policy", destination: "/af/legal/refund-policy", permanent: true },
     { source: "/af/policy", destination: "/af/legal/refund-policy", permanent: true },
-    { source: "/zh", destination: "/", permanent: true },
-    { source: "/zh/:path*", destination: "/:path*", permanent: true },
+    { source: "/staff", destination: "/tangi", permanent: true },
+    { source: "/af/staff", destination: "/af/tangi", permanent: true },
   ],
 };
 

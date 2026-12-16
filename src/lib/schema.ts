@@ -71,7 +71,33 @@ export function buildBreadcrumbSchema(
     },
   ];
 
-  if (clean) {
+  if (clean.startsWith("/institutions/")) {
+    items.push({
+      "@type": "ListItem",
+      position: 2,
+      name: locale === "af" ? "Instellings" : "Institutions",
+      item: `${SITE_ORIGIN}${prefix}/institutions`,
+    });
+    items.push({
+      "@type": "ListItem",
+      position: 3,
+      name: pageTitle,
+      item: pageUrl,
+    });
+  } else if (clean.startsWith("/blog/")) {
+    items.push({
+      "@type": "ListItem",
+      position: 2,
+      name: "Blog",
+      item: `${SITE_ORIGIN}${prefix}/blog`,
+    });
+    items.push({
+      "@type": "ListItem",
+      position: 3,
+      name: pageTitle,
+      item: pageUrl,
+    });
+  } else if (clean) {
     items.push({
       "@type": "ListItem",
       position: 2,
@@ -133,6 +159,8 @@ export function buildArticleSchema(locale: Locale) {
         ? "Welstanddienste in Windhoek saam met Mendozer Investments, met duidelike N$-pryse."
         : "Wellness services in Windhoek with Mendozer Investments, transparent NAD pricing and direct booking.",
     image: `${SITE_ORIGIN}/images/stories/spa-minimal-linen-stone.webp`,
+    datePublished: "2026-11-05",
+    dateModified: "2026-11-05",
     author: {
       "@id": `${SITE_ORIGIN}/#organization`,
     },

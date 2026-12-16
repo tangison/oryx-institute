@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { Check, Copy, RotateCcw } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 import { PageHead } from "../components/PageHead";
 import { SafeImage } from "../components/SafeImage";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { OFFICE_CONTACT } from "../data/site";
+import { trackEvent } from "../lib/analytics";
 import {
   buildEnquiryMailto,
   MAX_MESSAGE_LENGTH,
@@ -18,29 +20,42 @@ import { copyToClipboard } from "../lib/clipboard";
 import { ScrollTrigger } from "../lib/gsap";
 import { STORY_MEDIA } from "../lib/media";
 
-function parseInterestParam(search: string): FieldOfInterest | null {
-  const param = new URLSearchParams(search).get("interest");
-  if (param === "owners-desk" || param === "market-rd" || param === "not-sure") {
-    return param;
+const APPLY_DRAFT_STORAGE_KEY = "oryx-apply-draft-v1";
+
+function parseInterestParam(raw: string | null): FieldOfInterest | null {
+  if (raw === "owners-desk" || raw === "market-rd" || raw === "not-sure") {
+    return raw;
   }
   return null;
 }
 
+function InterestQuerySync({
+  onSelect,
+}: {
+  onSelect: (value: FieldOfInterest) => void;
+}) {
+  const searchParams = useSearchParams();
+  const raw = searchParams ? searchParams.get("interest") : null;
+  useEffect(() => {
+    const matched = parseInterestParam(raw);
+    if (matched) onSelect(matched);
+  }, [raw, onSelect]);
+  return null;
+}
+
 export function ApplyPage() {
-  const { locale, search } = useRouter();
+  const { locale } = useRouter();
   const af = locale === "af";
   const prefix = af ? "/af" : "";
 
   const [name, setName] = useState("");
   const [replyChannel, setReplyChannel] = useState<ReplyChannel>("email");
   const [contact, setContact] = useState("");
-  const [interest, setInterest] = useState<FieldOfInterest>(
-    () => parseInterestParam(search) ?? "owners-desk"
-  );
+  const [interest, setInterest] = useState<FieldOfInterest>("owners-desk");
   const [message, setMessage] = useState("");
+  const [storageReady, setStorageReady] = useState(false);
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const submitTimerRef = useRef<number | null>(null);
   const [draft, setDraft] = useState<{
     href: string;
     subject: string;
@@ -53,6 +68,53 @@ export function ApplyPage() {
   const draftCopyTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
+    try {
+      const rawSaved = window.sessionStorage.getItem(APPLY_DRAFT_STORAGE_KEY);
+      if (rawSaved) {
+        const parsed = JSON.parse(rawSaved) as Partial<{
+          name: string;
+          replyChannel: ReplyChannel;
+          contact: string;
+          interest: FieldOfInterest;
+          message: string;
+        }>;
+        if (typeof parsed.name === "string") setName(parsed.name);
+        if (parsed.replyChannel === "email" || parsed.replyChannel === "phone") {
+          setReplyChannel(parsed.replyChannel);
+        }
+        if (typeof parsed.contact === "string") setContact(parsed.contact);
+        const paramInterest = parseInterestParam(
+          new URLSearchParams(window.location.search).get("interest")
+        );
+        if (!paramInterest && parseInterestParam(parsed.interest ?? null)) {
+          setInterest(parsed.interest as FieldOfInterest);
+        }
+        if (typeof parsed.message === "string") setMessage(parsed.message);
+      }
+    } catch {
+      // Ignore storage restrictions
+    } finally {
+      setStorageReady(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!storageReady) return;
+    try {
+      if (!name && !contact && !message && replyChannel === "email" && interest === "owners-desk") {
+        window.sessionStorage.removeItem(APPLY_DRAFT_STORAGE_KEY);
+      } else {
+        window.sessionStorage.setItem(
+          APPLY_DRAFT_STORAGE_KEY,
+          JSON.stringify({ name, replyChannel, contact, interest, message })
+        );
+      }
+    } catch {
+      // Ignore storage restrictions
+    }
+  }, [storageReady, name, replyChannel, contact, interest, message]);
+
+  useEffect(() => {
     return () => {
       if (emailCopyTimerRef.current !== null) {
         window.clearTimeout(emailCopyTimerRef.current);
@@ -62,13 +124,6 @@ export function ApplyPage() {
       }
     };
   }, []);
-
-  useEffect(() => {
-    const paramInterest = parseInterestParam(search);
-    if (paramInterest) {
-      setInterest(paramInterest);
-    }
-  }, [search]);
 
   useEffect(() => {
     requestAnimationFrame(() => ScrollTrigger.refresh());
@@ -90,9 +145,10 @@ export function ApplyPage() {
 
   const handleCopyDraft = () => {
     if (!draft) return;
-    const text = `${draft.subject}\n\n${draft.body}`;
+    const text = `To: ${OFFICE_CONTACT.email}\nSubject: ${draft.subject}\n\n${draft.body}`;
     void copyToClipboard(text).then((ok) => {
       if (!ok) return;
+      trackEvent("copy_draft", { locale });
       setCopiedDraft(true);
       if (draftCopyTimerRef.current !== null) {
         window.clearTimeout(draftCopyTimerRef.current);
@@ -108,10 +164,19 @@ export function ApplyPage() {
     setName("");
     setReplyChannel("email");
     setContact("");
-    setInterest(parseInterestParam(search) ?? "owners-desk");
+    const currentParam =
+      typeof window !== "undefined"
+        ? new URLSearchParams(window.location.search).get("interest")
+        : null;
+    setInterest(parseInterestParam(currentParam) ?? "owners-desk");
     setMessage("");
     setErrors({});
     setDraft(null);
+    try {
+      window.sessionStorage.removeItem(APPLY_DRAFT_STORAGE_KEY);
+    } catch {
+      // Ignore storage restrictions
+    }
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -136,6 +201,7 @@ export function ApplyPage() {
     }
 
     setIsSubmitting(true);
+    trackEvent("generate_email_draft", { interest, replyChannel, locale });
     setDraft(buildEnquiryMailto(input, locale));
     setIsSubmitting(false);
   };
@@ -148,6 +214,9 @@ export function ApplyPage() {
 
   return (
     <div>
+      <Suspense fallback={null}>
+        <InterestQuerySync onSelect={setInterest} />
+      </Suspense>
       <PageHead
         title={
           af
@@ -196,8 +265,8 @@ export function ApplyPage() {
             </h2>
             <p className="text-[var(--ink)] text-sm leading-relaxed">
               {af
-                ? "Die Oryx-kantoor antwoord deur die gepubliseerde openbare kontakroete."
-                : "The Oryx office replies through the published public contact channel."}
+                ? "Die Oryx-kantoor antwoord deur die gepubliseerde openbare kontakroete. Kantoorure: Ma–Vr 08:00–17:00 CAT; antwoorde binne 2 werksdae."
+                : "The Oryx office replies through the published public contact channel. Office hours: Mon–Fri 08:00–17:00 CAT; replies within 2 working days."}
             </p>
           </div>
         </div>
@@ -261,7 +330,11 @@ export function ApplyPage() {
               {af
                 ? "Vul dit in en dit open as 'n e-pos aan "
                 : "Fill it in and it opens as an email addressed to "}
-              <a href={`mailto:${OFFICE_CONTACT.email}`} className="link-type">
+              <a
+                href={`mailto:${OFFICE_CONTACT.email}`}
+                className="link-type"
+                onClick={() => trackEvent("mailto_click", { surface: "apply_intro", locale })}
+              >
                 {OFFICE_CONTACT.email}
               </a>
               {af
@@ -307,7 +380,10 @@ export function ApplyPage() {
                     className="field-input"
                     placeholder={af ? "Jou volle naam" : "Your full name"}
                     value={name}
-                    onChange={(e) => setName(e.target.value)}
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      if (draft) setDraft(null);
+                    }}
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? "apply-name-error" : undefined}
                   />
@@ -329,6 +405,7 @@ export function ApplyPage() {
                     onChange={(e) => {
                       setReplyChannel(e.target.value as ReplyChannel);
                       setErrors((prev) => ({ ...prev, contact: undefined }));
+                      if (draft) setDraft(null);
                     }}
                   >
                     <option value="email">{af ? "E-pos" : "Email"}</option>
@@ -359,7 +436,10 @@ export function ApplyPage() {
                         : "+264 81 000 0000"
                     }
                     value={contact}
-                    onChange={(e) => setContact(e.target.value)}
+                    onChange={(e) => {
+                      setContact(e.target.value);
+                      if (draft) setDraft(null);
+                    }}
                     aria-invalid={Boolean(errors.contact)}
                     aria-describedby={errors.contact ? "apply-contact-error" : undefined}
                   />
@@ -376,9 +456,10 @@ export function ApplyPage() {
                     id="apply-interest"
                     className="field-select"
                     value={interest}
-                    onChange={(e) =>
-                      setInterest(e.target.value as FieldOfInterest)
-                    }
+                    onChange={(e) => {
+                      setInterest(e.target.value as FieldOfInterest);
+                      if (draft) setDraft(null);
+                    }}
                   >
                     <option value="owners-desk">
                       {af ? "Die Eienaar se Lessenaars" : "Owner's Desk"}
@@ -406,7 +487,10 @@ export function ApplyPage() {
                       : "Tell us what you need and any useful context"
                   }
                   value={message}
-                  onChange={(e) => setMessage(e.target.value)}
+                  onChange={(e) => {
+                    setMessage(e.target.value);
+                    if (draft) setDraft(null);
+                  }}
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? "apply-message-error" : undefined}
                 />
@@ -501,14 +585,34 @@ export function ApplyPage() {
                   <h3 className="h-sub">
                     {af ? "Konsep gereed" : "Draft prepared"}
                   </h3>
-                  <p className="text-sm font-medium text-[var(--ink)]">
-                    {draft.subject}
-                  </p>
-                  <pre className="text-sm text-[var(--ink)] whitespace-pre-wrap font-sans leading-relaxed bg-[var(--paper)] p-4">
-                    {draft.body}
-                  </pre>
+                  <div className="grid gap-1 text-sm text-[var(--ink)]">
+                    <p>
+                      <span className="meta font-semibold">
+                        {af ? "Aan: " : "To: "}
+                      </span>
+                      <span className="font-medium">{OFFICE_CONTACT.email}</span>
+                    </p>
+                    <p>
+                      <span className="meta font-semibold">
+                        {af ? "Onderwerp: " : "Subject: "}
+                      </span>
+                      <span className="font-medium">{draft.subject}</span>
+                    </p>
+                  </div>
+                  <div className="grid gap-1.5">
+                    <span className="meta font-semibold">
+                      {af ? "Boodskap:" : "Body:"}
+                    </span>
+                    <pre className="text-sm text-[var(--ink)] whitespace-pre-wrap font-sans leading-relaxed bg-[var(--paper)] p-4 rounded-[var(--radius-sm)]">
+                      {draft.body}
+                    </pre>
+                  </div>
                   <div className="flex flex-wrap gap-3">
-                    <a href={draft.href} className="btn">
+                    <a
+                      href={draft.href}
+                      className="btn"
+                      onClick={() => trackEvent("mailto_click", { surface: "apply_draft", interest, locale })}
+                    >
                       {af ? "Open in e-posprogram" : "Open in mail client"}
                     </a>
                     <button
@@ -524,11 +628,11 @@ export function ApplyPage() {
                       <span>
                         {copiedDraft
                           ? af
-                            ? "Konsep gekopieer"
-                            : "Copied draft"
+                            ? "Volledige konsep gekopieer"
+                            : "Copied full draft"
                           : af
-                          ? "Kopieer konsep"
-                          : "Copy draft"}
+                          ? "Kopieer volledige konsep"
+                          : "Copy full draft"}
                       </span>
                     </button>
                     <a
@@ -536,6 +640,7 @@ export function ApplyPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn--outline"
+                      onClick={() => trackEvent("whatsapp_click", { surface: "apply_draft", interest, locale })}
                     >
                       {af ? "Stuur via WhatsApp" : "Send via WhatsApp"}
                     </a>
@@ -554,6 +659,7 @@ export function ApplyPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="link-type"
+                  onClick={() => trackEvent("whatsapp_click", { surface: "apply_fallback", locale })}
                 >
                   {af ? "WhatsApp Oryx" : "WhatsApp Oryx"}
                 </a>

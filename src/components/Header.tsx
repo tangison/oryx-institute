@@ -1,28 +1,22 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import {
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  Moon,
-  Search,
-  Sun,
-  X,
-} from "lucide-react";
+import { ArrowUpRight, LogIn, Moon, Search, Sun, X } from "lucide-react";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { useTheme } from "../context/ThemeContext";
 import {
+  INSTITUTIONS,
   OFFICE_CONTACT,
   PRIMARY_NAV,
   SEARCH_INDEX,
   SECONDARY_NAV,
   SOCIAL_CHANNELS,
 } from "../data/site";
+import { trackEvent } from "../lib/analytics";
 import { gsap, ScrollTrigger, useGSAP } from "../lib/gsap";
-import { STORY_MEDIA } from "../lib/media";
-import { isSameRoute } from "../lib/router";
+import { isSameRoute, toLocalePath } from "../lib/router";
 import { searchEntries } from "../lib/search";
+import { ROUTE_META } from "../lib/titles";
 import { SafeImage } from "./SafeImage";
 
 function getFocusableElements(container: HTMLElement | null): HTMLElement[] {
@@ -37,15 +31,15 @@ function getFocusableElements(container: HTMLElement | null): HTMLElement[] {
 const emptySubscribe = () => () => {};
 
 export function Header() {
-  const { fullPath, locale, navigate } = useRouter();
+  const { fullPath, basePath, locale, navigate } = useRouter();
   const { theme, toggleTheme } = useTheme();
   const hydrated = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const darkActive = hydrated && theme === "dark";
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
-  const [carouselIndex, setCarouselIndex] = useState(0);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const searchTriggerRef = useRef<HTMLButtonElement>(null);
@@ -56,6 +50,7 @@ export function Header() {
   const progressBarRef = useRef<HTMLDivElement>(null);
   const prevMenuOpen = useRef(false);
   const prevSearchOpen = useRef(false);
+  const skipTriggerFocusRef = useRef(false);
 
   const primaryNav = PRIMARY_NAV[locale];
   const barLinks = primaryNav.slice(0, 5);
@@ -65,6 +60,16 @@ export function Header() {
     () => searchEntries(SEARCH_INDEX, query, locale),
     [query, locale]
   );
+
+  // Track top-scroll state for seamless transparent-at-top hero headers
+  useEffect(() => {
+    const syncScroll = () => {
+      setScrolled(window.scrollY > 28);
+    };
+    syncScroll();
+    window.addEventListener("scroll", syncScroll, { passive: true });
+    return () => window.removeEventListener("scroll", syncScroll);
+  }, [fullPath]);
 
   // Reading progress hairline synced with scroll
   useGSAP(
@@ -89,46 +94,62 @@ export function Header() {
     { dependencies: [fullPath], revertOnUpdate: true }
   );
 
-  // Close drawers when route changes
+  // Close drawers when route changes without pulling focus back to header buttons
   useEffect(() => {
+    skipTriggerFocusRef.current = true;
     setMenuOpen(false);
     setSearchOpen(false);
   }, [fullPath]);
 
-  // Synchronized full-website push + scroll lock (prevents background scroll when open)
+  // Scroll lock and background inert isolation when Menu or Search is open
   useEffect(() => {
     const html = document.documentElement;
     const body = document.body;
+    const shell = document.querySelector<HTMLElement>(".page-push-shell");
+    const isModalOpen = menuOpen || searchOpen;
 
-    html.classList.toggle("menu-pushed", menuOpen);
-
-    if (menuOpen || searchOpen) {
+    if (isModalOpen) {
       body.classList.add("menu-locked");
       html.classList.add("scroll-locked");
+      if (shell) {
+        shell.inert = true;
+        shell.setAttribute("aria-hidden", "true");
+      }
     } else {
       body.classList.remove("menu-locked");
       html.classList.remove("scroll-locked");
+      if (shell) {
+        shell.inert = false;
+        shell.removeAttribute("aria-hidden");
+      }
     }
 
     return () => {
-      html.classList.remove("menu-pushed", "scroll-locked");
+      html.classList.remove("scroll-locked");
       body.classList.remove("menu-locked");
+      if (shell) {
+        shell.inert = false;
+        shell.removeAttribute("aria-hidden");
+      }
     };
   }, [menuOpen, searchOpen]);
+
+  // Debounced tracking for zero-result site searches
+  useEffect(() => {
+    const trimmed = query.trim();
+    if (!searchOpen || trimmed.length < 2 || results.length > 0) return;
+    const timer = window.setTimeout(() => {
+      trackEvent("search_zero_results", { locale, length: trimmed.length });
+    }, 650);
+    return () => window.clearTimeout(timer);
+  }, [searchOpen, query, results.length, locale]);
 
   // Reset highlighted search result when query changes
   useEffect(() => {
     setActiveIndex(0);
   }, [query, locale]);
 
-  // Reset carousel index when menu closes or language changes
-  useEffect(() => {
-    if (!menuOpen) {
-      setCarouselIndex(0);
-    }
-  }, [menuOpen, locale]);
-
-  // Keyboard shortcuts for Search, Escape, Carousel arrows, and Focus Trapping
+  // Keyboard shortcuts for Search, Escape, and Focus Trapping
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -173,30 +194,42 @@ export function Header() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen, searchOpen]);
 
+  // Keep active search result visible when stepping via Arrow keys / Home / End
+  useEffect(() => {
+    if (!searchOpen || results.length === 0) return;
+    const activeItem = results[activeIndex];
+    if (!activeItem) return;
+    document
+      .getElementById(`search-opt-${activeItem.id}`)
+      ?.scrollIntoView({ block: "nearest" });
+  }, [activeIndex, searchOpen, results]);
+
   // Focus management for Search modal
   useEffect(() => {
     if (searchOpen) {
+      skipTriggerFocusRef.current = false;
       const timer = window.setTimeout(() => searchInputRef.current?.focus(), 30);
       prevSearchOpen.current = true;
       return () => window.clearTimeout(timer);
     }
     setQuery("");
-    if (prevSearchOpen.current) {
+    if (prevSearchOpen.current && !skipTriggerFocusRef.current) {
       searchTriggerRef.current?.focus();
     }
     prevSearchOpen.current = false;
   }, [searchOpen]);
 
-  // Focus management for Off-Canvas Menu drawer
+  // Focus management for full-viewport editorial menu
   useEffect(() => {
     if (menuOpen) {
+      skipTriggerFocusRef.current = false;
       const timer = window.setTimeout(() => {
         menuCloseRef.current?.focus();
       }, 60);
       prevMenuOpen.current = true;
       return () => window.clearTimeout(timer);
     }
-    if (prevMenuOpen.current) {
+    if (prevMenuOpen.current && !skipTriggerFocusRef.current) {
       menuTriggerRef.current?.focus();
     }
     prevMenuOpen.current = false;
@@ -205,97 +238,26 @@ export function Header() {
   const af = locale === "af";
   const prefix = af ? "/af" : "";
   const homeHref = af ? "/af" : "/";
-  const applyHref = `${prefix}/apply`;
+  const portalHref = `${prefix}/portal`;
 
-  const featuredStories = af
-    ? [
-        {
-          title: "Navorsing",
-          subtitle: "Veldwerk, notas met bronne en markontwikkeling",
-          path: "/af/research",
-          image: STORY_MEDIA.namibiaArtifactsVertical,
-          alt: "Argiefcollage van 'n Owambo-kleipot, Erongo-kwartskristal, landmeters-teodoliet en Namib-duinkontoere",
-        },
-        {
-          title: "Praktyk",
-          subtitle: "Die Eienaar se Lessenaar en skriftelike advies",
-          path: "/af/practice",
-          image: STORY_MEDIA.servicemanTubesCompass,
-          alt: "Vintage tegnikus wat vakuumbuise toets naas 'n klassieke boogtekening en koperkompas",
-        },
-        {
-          title: "Ondernemings",
-          subtitle: "Corner Spa in Windhoek met Mendozer Investments",
-          path: "/af/ventures",
-          image: STORY_MEDIA.oryxVenturesSpace,
-          alt: "Minimalistiese Corner Spa-binnekant met klipwasbak, gevoude handdoeke en amberbottel",
-        },
-        {
-          title: "Aankondigings",
-          subtitle: "Bevestigde kennisgewings, sprekers en praktykopdaterings",
-          path: "/af/announcements",
-          image: STORY_MEDIA.oryxPlains,
-          alt: "Wilde Namibiese oriks wat waaksaam op ligte Namib-gruisvlaktes staan",
-        },
-        {
-          title: "Die Register",
-          subtitle: "Openbare rekords, datums en regulatoriese status",
-          path: "/af/register",
-          image: STORY_MEDIA.oryxSpecimenSeal,
-          alt: "Maroen Oryx-wasseël gedruk op gevoude handgeskepte katoenpapier",
-        },
-      ]
-    : [
-        {
-          title: "Research",
-          subtitle: "Field notes, Market R&D and published Namibian sources",
-          path: "/research",
-          image: STORY_MEDIA.namibiaArtifactsVertical,
-          alt: "Namibian archive collage pairing a coiled Owambo vessel, Erongo quartz cluster, brass theodolite and Namib dune contours",
-        },
-        {
-          title: "Practice",
-          subtitle: "Owner's Desk business counselling with written records",
-          path: "/practice",
-          image: STORY_MEDIA.servicemanTubesCompass,
-          alt: "Vintage uniformed serviceman testing vacuum-tube electronics beside an architectural arch drawing and brass compass",
-        },
-        {
-          title: "Ventures",
-          subtitle: "Corner Spa wellness operations with Mendozer in Windhoek",
-          path: "/ventures",
-          image: STORY_MEDIA.oryxVenturesSpace,
-          alt: "Quiet minimalist Corner Spa basin, folded white cotton towels and amber glass bottle in morning window light",
-        },
-        {
-          title: "Announcements",
-          subtitle: "Institutional notices, public speakers and schedule updates",
-          path: "/announcements",
-          image: STORY_MEDIA.oryxPlains,
-          alt: "Wild Namibian oryx standing calmly on open gravel Namib plains against mountain horizons",
-        },
-        {
-          title: "The Register",
-          subtitle: "Dated institutional updates and NTA regulatory record",
-          path: "/register",
-          image: STORY_MEDIA.oryxSpecimenSeal,
-          alt: "Deep maroon Oryx emblem embossed in wax across handmade cotton paper",
-        },
-      ];
+  const isDarkHeroRoute = basePath === "/" || basePath === "/portal";
+  const overHero = isDarkHeroRoute && !scrolled;
 
-  const activeSlide = featuredStories[carouselIndex] ?? featuredStories[0];
-  const prevSlide = () =>
-    setCarouselIndex(
-      (i) => (i - 1 + featuredStories.length) % featuredStories.length
-    );
-  const nextSlide = () =>
-    setCarouselIndex((i) => (i + 1) % featuredStories.length);
+  const isKnownRoute =
+    Boolean(ROUTE_META[basePath]) ||
+    INSTITUTIONS.en.some((inst) => `/institutions/${inst.slug}` === basePath);
+  const safeBasePath = isKnownRoute ? fullPath : "/";
+  const enHref = toLocalePath(safeBasePath, "en");
+  const afHref = toLocalePath(safeBasePath, "af");
 
-  const featuredPaths = new Set(featuredStories.map((s) => s.path));
-  const directoryLinks = [
+  const monumentalLinks = [
     ...primaryNav,
-    ...secondaryNav,
-  ].filter((item) => item.path !== applyHref && !featuredPaths.has(item.path));
+    { label: af ? "Studenteportaal" : "Student portal", path: portalHref },
+  ];
+  const monumentalPaths = new Set(monumentalLinks.map((item) => item.path));
+  const secondaryDirectoryLinks = secondaryNav.filter(
+    (item) => !monumentalPaths.has(item.path)
+  );
 
   return (
     <>
@@ -303,8 +265,14 @@ export function Header() {
         <div ref={progressBarRef} className="scroll-progress-bar" />
       </div>
 
-      {/* Boxy / Squarish Floating Glass Navigation Header */}
-      <header className="site-header">
+      {/* Borderless Architectural Masthead Header */}
+      <header
+        className="site-header"
+        data-hero-top={overHero ? "true" : "false"}
+        data-scrolled={scrolled ? "true" : "false"}
+        inert={menuOpen || searchOpen}
+        aria-hidden={menuOpen || searchOpen ? true : undefined}
+      >
         <a href="#main" className="skip-link">
           {af ? "Spring na inhoud" : "Skip to content"}
         </a>
@@ -315,21 +283,32 @@ export function Header() {
             aria-label={af ? "Oryx Instituut, tuis" : "Oryx Institute, home"}
             className="shrink-0 flex items-center min-h-[2.75rem]"
           >
-            <SafeImage
-              src="/brand/oryx-lockup.svg"
-              alt="Oryx Polytechnic Institute logo"
-              className="h-10 sm:h-11 w-auto object-contain dark:hidden"
-              loading="eager"
-            />
-            <SafeImage
-              src="/brand/oryx-lockup-ivory.svg"
-              alt="Oryx Polytechnic Institute logo"
-              className="hidden dark:block h-10 sm:h-11 w-auto object-contain"
-              loading="eager"
-            />
+            {overHero ? (
+              <SafeImage
+                src="/brand/oryx-lockup-ivory.svg"
+                alt="Oryx Polytechnic Institute logo"
+                className="h-10 sm:h-11 w-auto object-contain"
+                loading="eager"
+              />
+            ) : (
+              <>
+                <SafeImage
+                  src="/brand/oryx-lockup.svg"
+                  alt="Oryx Polytechnic Institute logo"
+                  className="h-10 sm:h-11 w-auto object-contain dark:hidden"
+                  loading="eager"
+                />
+                <SafeImage
+                  src="/brand/oryx-lockup-ivory.svg"
+                  alt="Oryx Polytechnic Institute logo"
+                  className="hidden dark:block h-10 sm:h-11 w-auto object-contain"
+                  loading="eager"
+                />
+              </>
+            )}
           </AppLink>
 
-          <nav aria-label="Primary" className="nav-links">
+          <nav aria-label={af ? "Hoofnavigasie" : "Primary"} className="nav-links">
             <ul className="flex items-center gap-1 xl:gap-3">
               {barLinks.map((item) => (
                 <li key={item.path}>
@@ -348,6 +327,32 @@ export function Header() {
           </nav>
 
           <div className="header-tools">
+            <div
+              className="header-lang-group hidden md:inline-flex"
+              role="group"
+              aria-label={af ? "Taal" : "Language"}
+            >
+              <AppLink
+                href={enHref}
+                aria-current={locale === "en" ? "true" : undefined}
+                aria-label="English"
+                className="header-lang-item"
+              >
+                EN
+              </AppLink>
+              <span className="header-lang-sep" aria-hidden="true">
+                /
+              </span>
+              <AppLink
+                href={afHref}
+                aria-current={locale === "af" ? "true" : undefined}
+                aria-label="Afrikaans"
+                className="header-lang-item"
+              >
+                AF
+              </AppLink>
+            </div>
+
             <button
               ref={searchTriggerRef}
               type="button"
@@ -360,11 +365,25 @@ export function Header() {
                 setSearchOpen(true);
               }}
             >
-              <Search className="w-4 h-4" strokeWidth={1.85} aria-hidden="true" />
+              <Search className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
             </button>
 
-            <AppLink href={applyHref} className="header-cta btn btn--sm">
-              {af ? "Doen navraag" : "Enquire"}
+            <AppLink
+              href={portalHref}
+              className="header-icon-btn"
+              aria-current={isSameRoute(fullPath, portalHref) ? "page" : undefined}
+              aria-label={
+                af
+                  ? "Studenteportaal-aanmelding (binnekort beskikbaar)"
+                  : "Student portal login (coming soon)"
+              }
+              title={
+                af
+                  ? "Studenteportaal (binnekort beskikbaar)"
+                  : "Student portal (coming soon)"
+              }
+            >
+              <LogIn className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
             </AppLink>
 
             <button
@@ -397,264 +416,230 @@ export function Header() {
         </div>
       </header>
 
-      {/* Pushed Backdrop Scrim (shows on left sliver on desktop, click to retract push) */}
-      <div
-        className="offcanvas-backdrop"
-        data-open={menuOpen ? "true" : "false"}
-        aria-hidden={!menuOpen}
-        onClick={() => setMenuOpen(false)}
-      />
-
-      {/* Full-Height Expansive Push-Canvas Navigation Drawer + Featured Carousel */}
+      {/* Full-Viewport Minimalist Editorial Navigation Overlay */}
       <div
         ref={menuPanelRef}
         id="site-menu-dialog"
         role="dialog"
         aria-modal="true"
         aria-hidden={!menuOpen}
-        aria-label={af ? "Webwerfkieslys" : "Site navigation drawer"}
-        className="offcanvas-drawer"
+        inert={!menuOpen}
+        aria-label={af ? "Webwerfkieslys" : "Site navigation overlay"}
+        className="menu-canvas"
         data-open={menuOpen ? "true" : "false"}
       >
-        <div className="offcanvas-head">
-          <AppLink
-            href={homeHref}
-            onClick={() => setMenuOpen(false)}
-            tabIndex={menuOpen ? 0 : -1}
-            aria-label={af ? "Oryx Instituut, tuis" : "Oryx Institute, home"}
-            className="flex items-center shrink-0"
-          >
-            <SafeImage
-              src="/brand/oryx-lockup.svg"
-              alt="Oryx Polytechnic Institute logo"
-              className="h-9 sm:h-10 w-auto object-contain dark:hidden"
-              loading="eager"
-            />
-            <SafeImage
-              src="/brand/oryx-lockup-ivory.svg"
-              alt="Oryx Polytechnic Institute logo"
-              className="hidden dark:block h-9 sm:h-10 w-auto object-contain"
-              loading="eager"
-            />
-          </AppLink>
-
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              tabIndex={menuOpen ? 0 : -1}
-              onClick={toggleTheme}
-              aria-pressed={darkActive}
-              aria-label={
-                darkActive
-                  ? af
-                    ? "Skakel oor na ligte tema"
-                    : "Switch to light theme"
-                  : af
-                  ? "Skakel oor na donker tema"
-                  : "Switch to dark theme"
-              }
-              className="header-icon-btn"
-            >
-              <Sun className="hidden dark:block w-4 h-4" strokeWidth={1.85} aria-hidden="true" />
-              <Moon className="block dark:hidden w-4 h-4" strokeWidth={1.85} aria-hidden="true" />
-            </button>
-            <button
-              ref={menuCloseRef}
-              type="button"
-              tabIndex={menuOpen ? 0 : -1}
-              onClick={() => setMenuOpen(false)}
-              aria-label={af ? "Sluit kieslys" : "Close menu"}
-              className="header-menu-btn"
-              data-open="true"
-            >
-              <span className="menu-lines" aria-hidden="true">
-                <span />
-                <span />
-              </span>
-            </button>
-          </div>
+        {/* Architectural bottom-right watermark shield */}
+        <div className="menu-canvas-watermark" aria-hidden="true">
+          <SafeImage
+            src="/brand/oryx-emblem-ivory.svg"
+            alt=""
+            className="w-full h-full object-contain"
+            loading="eager"
+          />
         </div>
 
-        <div className="offcanvas-body">
-          {/* Left / Major Stage: Expansive Featured Work Carousel */}
-          <div className="offcanvas-carousel-wrap">
-            <div className="flex items-center justify-between gap-4">
-              <p className="meta">
-                {af ? "Uitgeligte werk" : "Featured work"}
-              </p>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  tabIndex={menuOpen ? 0 : -1}
-                  onClick={prevSlide}
-                  aria-label={af ? "Vorige uitgeligte bladsy" : "Previous featured page"}
-                  className="header-icon-btn"
-                >
-                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  tabIndex={menuOpen ? 0 : -1}
-                  onClick={nextSlide}
-                  aria-label={af ? "Volgende uitgeligte bladsy" : "Next featured page"}
-                  className="header-icon-btn"
-                >
-                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-
-            <div className="offcanvas-carousel-stage">
+        <div className="menu-canvas-head">
+          <div className="shell menu-canvas-head-inner">
+            <AppLink
+              href={homeHref}
+              onClick={() => {
+                skipTriggerFocusRef.current = true;
+                setMenuOpen(false);
+              }}
+              tabIndex={menuOpen ? 0 : -1}
+              aria-label={af ? "Oryx Instituut, tuis" : "Oryx Institute, home"}
+              className="flex items-center shrink-0 min-h-[2.75rem]"
+            >
               <SafeImage
-                key={activeSlide.image}
-                src={activeSlide.image}
-                alt={activeSlide.alt}
-                className="w-full h-full object-cover transition-transform duration-500"
+                src="/brand/oryx-lockup-ivory.svg"
+                alt="Oryx Polytechnic Institute logo"
+                className="h-10 sm:h-11 w-auto object-contain"
                 loading="eager"
               />
-              <div className="img-aperture-glass">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                  <div className="grid gap-1 max-w-lg">
-                    <h2 className="font-serif text-2xl sm:text-3xl text-white leading-tight">
-                      {activeSlide.title}
-                    </h2>
-                    <p className="text-sm text-white/85 leading-snug">
-                      {activeSlide.subtitle}
-                    </p>
-                  </div>
-                  <AppLink
-                    href={activeSlide.path}
-                    tabIndex={menuOpen ? 0 : -1}
-                    onClick={() => setMenuOpen(false)}
-                    className="btn btn--hero-primary btn--sm shrink-0"
-                  >
-                    <span>{af ? "Open afdeling" : "Open section"}</span>
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </AppLink>
-                </div>
-              </div>
-            </div>
+            </AppLink>
 
-            {/* Carousel Thumbnail Selector Bar */}
-            <div className="offcanvas-carousel-tabs" role="tablist" aria-label="Featured navigation slides">
-              {featuredStories.map((story, idx) => {
-                const active = idx === carouselIndex;
-                return (
-                  <button
-                    key={story.path}
-                    type="button"
-                    role="tab"
-                    tabIndex={menuOpen ? 0 : -1}
-                    aria-selected={active}
-                    onClick={() => setCarouselIndex(idx)}
-                    className={`offcanvas-carousel-tab ${
-                      active ? "is-active" : ""
-                    }`}
-                  >
-                    <span className="font-serif text-sm text-[var(--ink)]">
-                      {story.title}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Right Column: Full Directory & Office Details */}
-          <div className="grid gap-6 content-between">
-            <div>
-              <p className="meta mb-3">
-                {af ? "Instituutgids" : "Institute directory"}
-              </p>
-              <nav aria-label="Full navigation">
-                <ul className="offcanvas-links-grid">
-                  {featuredStories.map((story) => (
-                    <li key={`nav-${story.path}`}>
-                      <AppLink
-                        href={story.path}
-                        tabIndex={menuOpen ? 0 : -1}
-                        aria-current={
-                          isSameRoute(fullPath, story.path) ? "page" : undefined
-                        }
-                        onClick={() => setMenuOpen(false)}
-                        className="offcanvas-dir-link font-medium"
-                      >
-                        <span>{story.title}</span>
-                        <ArrowRight
-                          className="w-3.5 h-3.5 opacity-60 shrink-0"
-                          strokeWidth={1.75}
-                          aria-hidden="true"
-                        />
-                      </AppLink>
-                    </li>
-                  ))}
-                  {directoryLinks.map((item) => (
-                    <li key={item.path}>
-                      <AppLink
-                        href={item.path}
-                        tabIndex={menuOpen ? 0 : -1}
-                        aria-current={
-                          isSameRoute(fullPath, item.path) ? "page" : undefined
-                        }
-                        onClick={() => setMenuOpen(false)}
-                        className="offcanvas-dir-link"
-                      >
-                        <span>{item.label}</span>
-                        <ArrowRight
-                          className="w-3.5 h-3.5 opacity-55 shrink-0"
-                          strokeWidth={1.75}
-                          aria-hidden="true"
-                        />
-                      </AppLink>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            </div>
-
-            <div className="glass-panel p-5 grid gap-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="grid gap-0.5 text-sm">
-                  <span className="font-semibold text-[var(--ink)]">
-                    Windhoek, Namibia
-                  </span>
-                  <a
-                    href={`mailto:${OFFICE_CONTACT.email}`}
-                    tabIndex={menuOpen ? 0 : -1}
-                    className="text-[var(--ink-60)] hover:text-[var(--maroon-ink)] transition-colors"
-                  >
-                    {OFFICE_CONTACT.email}
-                  </a>
-                </div>
+            <div className="flex items-center gap-3 sm:gap-5">
+              <div
+                className="menu-canvas-lang"
+                role="group"
+                aria-label={af ? "Taal" : "Language"}
+              >
                 <AppLink
-                  href={applyHref}
+                  href={enHref}
                   tabIndex={menuOpen ? 0 : -1}
-                  onClick={() => setMenuOpen(false)}
-                  className="btn btn--sm"
+                  aria-current={locale === "en" ? "true" : undefined}
+                  onClick={() => {
+                    skipTriggerFocusRef.current = true;
+                    setMenuOpen(false);
+                  }}
+                  className="menu-canvas-lang-item"
                 >
-                  {af ? "Doen navraag" : "Enquire"}
+                  English
+                </AppLink>
+                <span className="text-white/25" aria-hidden="true">
+                  /
+                </span>
+                <AppLink
+                  href={afHref}
+                  tabIndex={menuOpen ? 0 : -1}
+                  aria-current={locale === "af" ? "true" : undefined}
+                  onClick={() => {
+                    skipTriggerFocusRef.current = true;
+                    setMenuOpen(false);
+                  }}
+                  className="menu-canvas-lang-item"
+                >
+                  Afrikaans
                 </AppLink>
               </div>
 
-              <ul
-                className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-[var(--ink-60)]"
-                aria-label="Social channels"
+              <button
+                type="button"
+                tabIndex={menuOpen ? 0 : -1}
+                onClick={toggleTheme}
+                aria-pressed={darkActive}
+                aria-label={
+                  darkActive
+                    ? af
+                      ? "Skakel oor na ligte tema"
+                      : "Switch to light theme"
+                    : af
+                    ? "Skakel oor na donker tema"
+                    : "Switch to dark theme"
+                }
+                className="menu-canvas-icon-btn"
               >
-                {SOCIAL_CHANNELS.map((ch) => (
-                  <li key={ch.label}>
-                    <a
-                      href={ch.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                <Sun
+                  className="hidden dark:block w-4 h-4"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <Moon
+                  className="block dark:hidden w-4 h-4"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+              </button>
+
+              <button
+                ref={menuCloseRef}
+                type="button"
+                tabIndex={menuOpen ? 0 : -1}
+                aria-expanded={menuOpen}
+                aria-controls="site-menu-dialog"
+                onClick={() => setMenuOpen(false)}
+                aria-label={af ? "Sluit kieslys" : "Close menu"}
+                className="menu-canvas-icon-btn"
+              >
+                <X className="w-5 h-5" strokeWidth={1.6} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="menu-canvas-body">
+          <div className="shell menu-canvas-grid">
+            <nav aria-label={af ? "Hoofafdelings" : "Primary sections"}>
+              <ul className="menu-canvas-primary-list">
+                {monumentalLinks.map((item) => (
+                  <li key={item.path}>
+                    <AppLink
+                      href={item.path}
                       tabIndex={menuOpen ? 0 : -1}
-                      className="hover:text-[var(--ink)] transition-colors"
+                      aria-current={
+                        isSameRoute(fullPath, item.path) ? "page" : undefined
+                      }
+                      onClick={() => {
+                        skipTriggerFocusRef.current = true;
+                        setMenuOpen(false);
+                      }}
+                      className="menu-canvas-primary-link"
                     >
-                      {ch.label}
-                    </a>
+                      {item.label}
+                    </AppLink>
                   </li>
                 ))}
               </ul>
+            </nav>
+
+            <div className="menu-canvas-secondary">
+              <div className="grid gap-4">
+                <h2 className="menu-canvas-section-label">
+                  {af ? "Instituutgids" : "Institute directory"}
+                </h2>
+                <nav aria-label={af ? "Volledige navigasie" : "Directory navigation"}>
+                  <ul className="menu-canvas-dir-grid">
+                    {secondaryDirectoryLinks.map((item) => (
+                      <li key={item.path}>
+                        <AppLink
+                          href={item.path}
+                          tabIndex={menuOpen ? 0 : -1}
+                          aria-current={
+                            isSameRoute(fullPath, item.path) ? "page" : undefined
+                          }
+                          onClick={() => {
+                            skipTriggerFocusRef.current = true;
+                            setMenuOpen(false);
+                          }}
+                          className="menu-canvas-dir-link"
+                        >
+                          {item.label}
+                        </AppLink>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              </div>
+
+              <div className="pt-6 border-t border-white/12 grid gap-2 text-sm">
+                <h2 className="menu-canvas-section-label">
+                  {af ? "Kantoor in Windhoek" : "Windhoek office"}
+                </h2>
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[var(--on-dark-75)]">
+                  <a
+                    href={`mailto:${OFFICE_CONTACT.email}`}
+                    tabIndex={menuOpen ? 0 : -1}
+                    className="inline-flex items-center min-h-[2.75rem] hover:text-[var(--on-dark)] transition-colors"
+                  >
+                    {OFFICE_CONTACT.email}
+                  </a>
+                  <a
+                    href={OFFICE_CONTACT.phoneHref}
+                    tabIndex={menuOpen ? 0 : -1}
+                    className="inline-flex items-center min-h-[2.75rem] tnum hover:text-[var(--on-dark)] transition-colors"
+                  >
+                    {OFFICE_CONTACT.phoneDisplay}
+                  </a>
+                </div>
+              </div>
             </div>
+          </div>
+        </div>
+
+        <div className="menu-canvas-foot">
+          <div className="shell menu-canvas-foot-inner">
+            <p className="text-xs sm:text-sm text-[var(--on-dark-75)]">
+              © 2026 Oryx Polytechnic Institute.
+            </p>
+            <ul
+              className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-sm text-[var(--on-dark-75)]"
+              aria-label={af ? "Sosiale kanale" : "Social channels"}
+            >
+              {SOCIAL_CHANNELS.map((ch) => (
+                <li key={ch.label}>
+                  <a
+                    href={ch.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={menuOpen ? 0 : -1}
+                    className="inline-flex items-center gap-1 min-h-[2.75rem] lg:min-h-[2rem] hover:text-[var(--on-dark)] transition-colors"
+                  >
+                    <span>{ch.label}</span>
+                    <ArrowUpRight className="w-3 h-3 opacity-60" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
@@ -678,6 +663,7 @@ export function Header() {
                 e.preventDefault();
                 if (results.length > 0) {
                   const chosen = results[activeIndex] ?? results[0];
+                  skipTriggerFocusRef.current = true;
                   setSearchOpen(false);
                   navigate(chosen.path);
                 }
@@ -686,7 +672,15 @@ export function Header() {
               <input
                 ref={searchInputRef}
                 type="search"
-                role="searchbox"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded={query.trim() !== "" && results.length > 0}
+                aria-controls="site-search-results"
+                aria-activedescendant={
+                  query.trim() !== "" && results[activeIndex]
+                    ? `search-opt-${results[activeIndex].id}`
+                    : undefined
+                }
                 aria-label={af ? "Soek" : "Search"}
                 className="search-input"
                 placeholder={
@@ -704,6 +698,12 @@ export function Header() {
                     setActiveIndex(
                       (prev) => (prev - 1 + results.length) % results.length
                     );
+                  } else if (e.key === "Home") {
+                    e.preventDefault();
+                    setActiveIndex(0);
+                  } else if (e.key === "End") {
+                    e.preventDefault();
+                    setActiveIndex(results.length - 1);
                   }
                 }}
               />
@@ -742,7 +742,10 @@ export function Header() {
                     <AppLink
                       key={item.path}
                       href={item.path}
-                      onClick={() => setSearchOpen(false)}
+                      onClick={() => {
+                        skipTriggerFocusRef.current = true;
+                        setSearchOpen(false);
+                      }}
                       className="btn btn--outline btn--sm"
                     >
                       {item.label}
@@ -757,14 +760,24 @@ export function Header() {
                   : `No pages matched "${query}".`}
               </p>
             ) : (
-              <ul className="search-results">
+              <ul
+                id="site-search-results"
+                role="listbox"
+                aria-label={af ? "Soekresultate" : "Search results"}
+                className="search-results"
+              >
                 {results.map((item, idx) => (
-                  <li key={item.id}>
+                  <li key={item.id} role="presentation">
                     <AppLink
+                      id={`search-opt-${item.id}`}
                       href={item.path}
-                      aria-current={idx === activeIndex ? "true" : undefined}
+                      role="option"
+                      aria-selected={idx === activeIndex}
                       onMouseEnter={() => setActiveIndex(idx)}
-                      onClick={() => setSearchOpen(false)}
+                      onClick={() => {
+                        skipTriggerFocusRef.current = true;
+                        setSearchOpen(false);
+                      }}
                     >
                       <span className="search-group">{item.group}</span>
                       <span className="search-title">{item.title}</span>

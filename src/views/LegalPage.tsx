@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { PageHead } from "../components/PageHead";
 import { AppLink, useRouter } from "../context/RouterContext";
 import {
+  ACCESSIBILITY_SECTIONS,
   COOKIE_SECTIONS,
   OFFICE_CONTACT,
   PRIVACY_SECTIONS,
@@ -14,7 +15,12 @@ import {
 import { readConsent, subscribeConsent, writeConsent } from "../lib/consent";
 import { ScrollTrigger } from "../lib/gsap";
 
-export type LegalDocumentKind = "privacy" | "terms" | "cookies" | "refund";
+export type LegalDocumentKind =
+  | "privacy"
+  | "terms"
+  | "cookies"
+  | "refund"
+  | "accessibility";
 
 export function LegalPage({ kind }: { kind: LegalDocumentKind }) {
   const { locale } = useRouter();
@@ -33,6 +39,7 @@ export function LegalPage({ kind }: { kind: LegalDocumentKind }) {
     terms: TERMS_SECTIONS[locale],
     cookies: COOKIE_SECTIONS[locale],
     refund: REFUND_SECTIONS[locale],
+    accessibility: ACCESSIBILITY_SECTIONS[locale],
   };
 
   const sections = sectionsMap[kind];
@@ -113,6 +120,18 @@ export function LegalPage({ kind }: { kind: LegalDocumentKind }) {
         ? "Rig enige terugbetaling- of dispuutnavraag aan info@oryxinstitute.org."
         : "Send any billing question, cancellation or dispute notice to info@oryxinstitute.org.",
     },
+    accessibility: {
+      title: af ? "Toeganklikheidsverklaring." : "Accessibility statement.",
+      standfirst: af
+        ? "Ons verbintenis tot WCAG 2.2 Vlak AA oor alle Engelse en Afrikaanse bladsye, plus hoe om 'n probleem aan te meld."
+        : "Our commitment to WCAG 2.2 Level AA across every English and Afrikaans route, plus how to report an accessibility barrier.",
+      glance: af
+        ? "Ons bou met semantiese HTML, sleutelbordnavigasie, kontras van minstens 4.5:1 en volledige ondersteuning vir verminderde beweging."
+        : "Designed for keyboard navigation, screen-reader landmarks, AA colour contrast, 44px touch targets and prefers-reduced-motion.",
+      closing: af
+        ? "Meld enige hindernis aan by info@oryxinstitute.org of 083 676 4338; ons antwoord binne 2 werksdae."
+        : "Report any barrier to info@oryxinstitute.org or 083 676 4338; the office responds within 2 working days.",
+    },
   };
 
   const doc = metaByKind[kind];
@@ -138,6 +157,11 @@ export function LegalPage({ kind }: { kind: LegalDocumentKind }) {
       kind: "refund",
       label: af ? "Terugbetalingsbeleid" : "Refund & cancellation policy",
       href: `${prefix}/legal/refund-policy`,
+    },
+    {
+      kind: "accessibility",
+      label: af ? "Toeganklikheid" : "Accessibility statement",
+      href: `${prefix}/legal/accessibility`,
     },
   ];
 

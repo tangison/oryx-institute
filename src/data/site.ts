@@ -11,6 +11,11 @@ export interface RegisterEntry {
   text: string;
 }
 
+export interface ResearchSource {
+  label: string;
+  url: string;
+}
+
 export interface ResearchNote {
   id: string;
   number: string;
@@ -18,6 +23,7 @@ export interface ResearchNote {
   title: string;
   lede: string;
   paragraphs: string[];
+  sources: ResearchSource[];
 }
 
 export interface InstitutionItem {
@@ -48,7 +54,7 @@ export const SOCIAL_CHANNELS: SocialChannel[] = [
   { label: "Instagram", href: "https://instagram.com/oryx_institute" },
   {
     label: "TikTok",
-    href: "https://www.tiktok.com/@oryx.institute?_r=1&_t=ZS-9BoGG4NGL1I",
+    href: "https://www.tiktok.com/@oryx.institute",
   },
   { label: "Facebook", href: "https://facebook.com/oryxinstitute" },
   { label: "YouTube", href: "https://youtube.com/@oryx_institute" },
@@ -56,10 +62,10 @@ export const SOCIAL_CHANNELS: SocialChannel[] = [
     label: "LinkedIn",
     href: "https://www.linkedin.com/company/oryx-polytechnic-institute/",
   },
-  { label: "X", href: "https://x.com/oryx_institute?s=11" },
+  { label: "X", href: "https://x.com/oryx_institute" },
   {
     label: "Threads",
-    href: "https://www.threads.com/@oryx_institute?igshid=NTc4MTIwNjQ2YQ==",
+    href: "https://www.threads.com/@oryx_institute",
   },
   { label: "Pinterest", href: "https://pin.it/34CkR2oOi" },
 ];
@@ -96,6 +102,7 @@ export const PRIMARY_NAV: Record<Locale, NavItem[]> = {
 
 export const SECONDARY_NAV: Record<Locale, NavItem[]> = {
   en: [
+    { label: "Student portal", path: "/portal" },
     { label: "Corner Spa", path: "/corner-spa" },
     { label: "The Register", path: "/register" },
     { label: "About", path: "/about" },
@@ -111,8 +118,10 @@ export const SECONDARY_NAV: Record<Locale, NavItem[]> = {
     { label: "Terms", path: "/legal/terms" },
     { label: "Cookies", path: "/legal/cookies" },
     { label: "Refund policy", path: "/legal/refund-policy" },
+    { label: "Accessibility", path: "/legal/accessibility" },
   ],
   af: [
+    { label: "Studenteportaal", path: "/af/portal" },
     { label: "Corner Spa", path: "/af/corner-spa" },
     { label: "Die Register", path: "/af/register" },
     { label: "Oor ons", path: "/af/about" },
@@ -128,6 +137,7 @@ export const SECONDARY_NAV: Record<Locale, NavItem[]> = {
     { label: "Voorwaardes", path: "/af/legal/terms" },
     { label: "Koekies", path: "/af/legal/cookies" },
     { label: "Terugbetalings", path: "/af/legal/refund-policy" },
+    { label: "Toeganklikheid", path: "/af/legal/accessibility" },
   ],
 };
 
@@ -256,6 +266,7 @@ export const FOOTER_GROUPS: Record<Locale, FooterGroup[]> = {
       title: "Institute",
       links: [
         { label: "About", path: "/about" },
+        { label: "Student portal", path: "/portal" },
         { label: "The Register", path: "/register" },
         { label: "Status", path: "/status" },
         { label: "Tangi", path: "/tangi" },
@@ -314,6 +325,7 @@ export const FOOTER_GROUPS: Record<Locale, FooterGroup[]> = {
       title: "Instituut",
       links: [
         { label: "Oor ons", path: "/af/about" },
+        { label: "Studenteportaal", path: "/af/portal" },
         { label: "Die Register", path: "/af/register" },
         { label: "Status", path: "/af/status" },
         { label: "Tangi", path: "/af/tangi" },
@@ -403,6 +415,16 @@ export const RESEARCH_NOTES: ResearchNote[] = [
       "For Oryx, the institutional model is a direction, not a current qualification. Its working disciplines are science, engineering, technology and applied problem-solving.",
       "Oryx works toward NTA training-provider registration. Oryx will publish qualifications, cohorts and credentials only after formal approvals are confirmed.",
     ],
+    sources: [
+      {
+        label: "Namibia Training Authority (NTA)",
+        url: "https://www.nta.com.na/",
+      },
+      {
+        label: "Namibia Qualifications Authority (NQA)",
+        url: "https://www.namqa.org/",
+      },
+    ],
   },
   {
     id: "note-2",
@@ -414,6 +436,24 @@ export const RESEARCH_NOTES: ResearchNote[] = [
       "Namibia's youth unemployment rate stood at 38.05 percent in 2025, according to the International Labour Organization estimate carried by Statista and the St. Louis Fed. The Namibia Statistics Agency labour survey of January 2025 counted 1,018,529 Namibians aged 15 to 34. Of those, 563,499 were outside the labour force, and 202,144 looked for work that was not there.",
       "The Namibia Training Authority strategic plan set a target of 45,000 vocational enrolments, recorded in the World Bank skills policy note for Namibia. The authority reported admitting 13,500 new trainees against that 45,000 target.",
       "The figures raise a practical policy question about where applied learning can operate with verified quality and honest status. Oryx conducts research and practice while it pursues registration.",
+    ],
+    sources: [
+      {
+        label: "Namibia Statistics Agency (NSA)",
+        url: "https://nsa.org.na/",
+      },
+      {
+        label: "ILOSTAT Namibia Labour Profile",
+        url: "https://ilostat.ilo.org/data/country-profiles/?ref_area=NAM",
+      },
+      {
+        label: "World Bank Documents & Reports",
+        url: "https://documents.worldbank.org/",
+      },
+      {
+        label: "Namibia Training Authority (NTA)",
+        url: "https://www.nta.com.na/",
+      },
     ],
   },
   {
@@ -427,6 +467,16 @@ export const RESEARCH_NOTES: ResearchNote[] = [
       "Employers need clarity on how levy, grant and rebate rules operate inside the formal training system. Oryx does not claim eligibility for those routes. Employers should check official rules with the relevant authority.",
       "Oryx works toward NTA training-provider registration. It does not claim registration, accreditation or NQF-credit status before formal confirmation.",
     ],
+    sources: [
+      {
+        label: "UNESCO-UNEVOC Namibia TVET Profile",
+        url: "https://unevoc.unesco.org/home/Dynamic+TVET+Country+Profiles/country=NAM",
+      },
+      {
+        label: "Namibia Training Authority (NTA)",
+        url: "https://www.nta.com.na/",
+      },
+    ],
   },
   {
     id: "note-4",
@@ -438,6 +488,16 @@ export const RESEARCH_NOTES: ResearchNote[] = [
       "A business venture tests whether a service, product or process meets actual customer demand.",
       "Customer response shows whether a service holds up in practice. Corner Spa is Oryx's active operating venture. Other initiatives stay planned until confirmed in writing.",
       "Tools and analysis must withstand everyday customer use. A venture tests that work without presenting itself as a qualification.",
+    ],
+    sources: [
+      {
+        label: "Corner Spa service documentation",
+        url: "/blog/corner-spa",
+      },
+      {
+        label: "Corner Spa Windhoek booking site",
+        url: "https://spa.mendozer.com",
+      },
     ],
   },
 ];
@@ -1210,6 +1270,63 @@ export const REFUND_SECTIONS: Record<Locale, LegalSection[]> = {
   ],
 };
 
+export const ACCESSIBILITY_SECTIONS: Record<Locale, LegalSection[]> = {
+  en: [
+    {
+      title: "1. Conformance status and WCAG 2.2 AA target",
+      paragraphs: [
+        "Oryx Polytechnic Institute aims to conform to Web Content Accessibility Guidelines (WCAG) 2.2 Level AA across all public English and Afrikaans pages.",
+      ],
+    },
+    {
+      title: "2. Technical measures implemented across this site",
+      paragraphs: [
+        "Every route outputs full semantic document structure in initial server-rendered HTML with language-accurate attributes (lang=\"en\" on English pages and lang=\"af\" on /af pages), a skip-to-content bypass link, visible keyboard focus indicators, modal background inert isolation and prefers-reduced-motion respect.",
+        "Interactive controls maintain at least 44px touch targets on mobile layouts and colour combinations meet minimum WCAG AA contrast ratios.",
+      ],
+    },
+    {
+      title: "3. Third-party external booking frames",
+      paragraphs: [
+        "The interactive Corner Spa booking view loads Mendozer Investments' external platform at spa.mendozer.com only when requested. Because that storefront is maintained independently, we keep all core pricing, treatments and WhatsApp contact routes accessible natively inside Oryx Institute pages.",
+      ],
+    },
+    {
+      title: "4. Feedback and barrier reporting",
+      paragraphs: [
+        "If you encounter any accessibility barrier, screen-reader conflict or contrast issue, please contact info@oryxinstitute.org or call 083 676 4338 (Mon–Fri 08:00–17:00 CAT). The office acknowledges requests within 2 working days and aims to resolve verified issues promptly.",
+      ],
+    },
+  ],
+  af: [
+    {
+      title: "1. Nakomingstatus en WCAG 2.2 Vlak AA-teiken",
+      paragraphs: [
+        "Oryx Polytechnic Institute streef daarna om aan WCAG 2.2 Vlak AA oor alle openbare Engelse en Afrikaanse bladsye te voldoen.",
+      ],
+    },
+    {
+      title: "2. Tegniese maatreëls op hierdie webwerf",
+      paragraphs: [
+        "Elke roete lewer volledige semantiese HTML vanaf die bediener met die korrekte taalaanduiding (lang=\"en\" of lang=\"af\"), 'n spring-na-inhoud-skakel, sigbare fokusringe, dialoog-isolasie (inert) en volle ondersteuning vir verminderde beweging.",
+        "Interaktiewe kontroles hou minstens 44px-raakteikens op mobiele skerms en kleurkontras voldoen aan WCAG AA-standaarde.",
+      ],
+    },
+    {
+      title: "3. Eksterne platforms",
+      paragraphs: [
+        "Corner Spa se eksterne besprekingsplatform (spa.mendozer.com) laai slegs wanneer jy dit kies; basiese prys- en besprekingsinligting bly direk in toeganklike teks op ons eie bladsye beskikbaar.",
+      ],
+    },
+    {
+      title: "4. Meld 'n toeganklikheidsprobleem aan",
+      paragraphs: [
+        "Kontak info@oryxinstitute.org of 083 676 4338 (Ma–Vr 08:00–17:00 CAT) as jy enige probleem ondervind. Die kantoor reageer binne 2 werksdae.",
+      ],
+    },
+  ],
+};
+
 export const SEARCH_INDEX: SearchEntry[] = [
   // English pages
   {
@@ -1319,6 +1436,15 @@ export const SEARCH_INDEX: SearchEntry[] = [
     title: "Enquire About Oryx Practice and Research",
     excerpt: "Prepare an email to info@oryxinstitute.org for Owner's Desk or Market Research and Development.",
     keywords: "enquire apply form mailto office",
+  },
+  {
+    id: "en-portal",
+    path: "/portal",
+    locale: "en",
+    group: "Institute",
+    title: "Student Portal (Coming Soon)",
+    excerpt: "Dedicated workspace for enrolled learners, cohort timetables and verified records, currently in build.",
+    keywords: "student portal login sign in coming soon records cohorts",
   },
   {
     id: "en-careers",
@@ -1547,6 +1673,15 @@ export const SEARCH_INDEX: SearchEntry[] = [
     keywords: "navraag vorm e-pos",
   },
   {
+    id: "af-portal",
+    path: "/af/portal",
+    locale: "af",
+    group: "Instituut",
+    title: "Studenteportaal (Binnekort)",
+    excerpt: "Toegewyde werkspasie vir ingeskrewe studente, kohortroosters en rekords, tans in ontwikkeling.",
+    keywords: "studenteportaal aanmelding login binnekort rekords",
+  },
+  {
     id: "af-careers",
     path: "/af/careers",
     locale: "af",
@@ -1662,5 +1797,23 @@ export const SEARCH_INDEX: SearchEntry[] = [
     title: "Terugbetalings- en Kansellasiebeleid",
     excerpt: "Kansellasievensters, pro-rata opdragte en EFT-terugbetalingstydlyne.",
     keywords: "terugbetaling kansellasie beleid geskille",
+  },
+  {
+    id: "en-accessibility",
+    path: "/legal/accessibility",
+    locale: "en",
+    group: "Legal",
+    title: "Accessibility Statement",
+    excerpt: "WCAG 2.2 AA standards, keyboard navigation, contrast checks and feedback contact.",
+    keywords: "accessibility wcag statement screen reader contrast",
+  },
+  {
+    id: "af-accessibility",
+    path: "/af/legal/accessibility",
+    locale: "af",
+    group: "Regs",
+    title: "Toeganklikheidsverklaring",
+    excerpt: "WCAG 2.2 AA-verbintenis, sleutelbordnavigasie en kontak vir toeganklikheid.",
+    keywords: "toeganklikheid wcag verklaring",
   },
 ];

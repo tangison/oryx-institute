@@ -1,6 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { BRAND_SPECIMENS, FOOTER_GROUPS } from "../data/site";
+import {
+  ACCESSIBILITY_SECTIONS,
+  BRAND_SPECIMENS,
+  FOOTER_GROUPS,
+  SOCIAL_CHANNELS,
+} from "../data/site";
 
 test("FOOTER_GROUPS exposes 5 balanced thematic columns in both locales", () => {
   assert.equal(FOOTER_GROUPS.en.length, 5);
@@ -25,4 +30,16 @@ test("FOOTER_GROUPS prefixes internal Afrikaans routes with /af", () => {
 
 test("BRAND_SPECIMENS stays concise and curated", () => {
   assert.equal(BRAND_SPECIMENS.length, 4);
+});
+
+test("SOCIAL_CHANNELS omit tracking query strings", () => {
+  assert.ok(SOCIAL_CHANNELS.length > 0);
+  for (const ch of SOCIAL_CHANNELS) {
+    assert.equal(ch.href.includes("?"), false, `Unexpected query string in social URL: ${ch.href}`);
+  }
+});
+
+test("ACCESSIBILITY_SECTIONS exist in both English and Afrikaans", () => {
+  assert.ok(ACCESSIBILITY_SECTIONS.en.length >= 3);
+  assert.ok(ACCESSIBILITY_SECTIONS.af.length >= 3);
 });

@@ -49,7 +49,7 @@ const LETTERHEAD_HTML_TEMPLATE = `<!DOCTYPE html>
 <body>
   <header>
     <div class="wordmark">ORYX <span>理工</span> INSTITUTE</div>
-    <img class="shield" src="https://oryxinstitute.org/brand/oryx-emblem.svg" alt="Oryx shield" />
+    <img class="shield" src="https://www.oryxinstitute.org/brand/oryx-emblem.svg" alt="Oryx shield" />
   </header>
   <main>
     <p class="date">[Date]</p>
@@ -72,6 +72,7 @@ export function BrandPage() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [activePlateIndex, setActivePlateIndex] = useState(0);
   const copyTimerRef = useRef<number | null>(null);
+  const printTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
     return () => {
@@ -157,7 +158,7 @@ export function BrandPage() {
       {/* Full-width lockup specimen */}
       <section className="on-paper section-sm">
         <div className="shell">
-          <div className="bg-[var(--terracotta)] p-12 md:p-20 flex items-center justify-center rounded-[var(--radius-md)]">
+          <div className="bg-[#b5533a] p-12 md:p-20 flex items-center justify-center rounded-[var(--radius-md)]">
             <SafeImage
               src="/brand/oryx-lockup-ivory.svg"
               alt="The Oryx Institute lockup"
@@ -547,7 +548,12 @@ export function BrandPage() {
                   </span>
                 </button>
               </div>
-              <pre className="bg-[var(--paper-2)] p-4 rounded-[var(--radius-xs)] text-xs font-mono text-[var(--ink)] overflow-x-auto leading-relaxed">
+              <pre
+                tabIndex={0}
+                role="region"
+                aria-label={af ? "CSS-handelsmerktokens" : "CSS brand tokens"}
+                className="bg-[var(--paper-2)] p-4 rounded-[var(--radius-xs)] text-xs font-mono text-[var(--ink)] overflow-x-auto leading-relaxed focus-visible:outline-2 focus-visible:outline-[var(--focus)] focus-visible:outline-offset-2"
+              >
                 {CSS_TOKENS_SNIPPET}
               </pre>
             </div>
@@ -735,12 +741,31 @@ export function BrandPage() {
               className="flex flex-wrap gap-2"
               role="tablist"
               aria-label={af ? "Kies drukstuk" : "Select stationery specimen"}
+              onKeyDown={(e) => {
+                const count = printPlates.length;
+                let nextIdx: number | null = null;
+                if (e.key === "ArrowRight") nextIdx = (activePlateIndex + 1) % count;
+                else if (e.key === "ArrowLeft") nextIdx = (activePlateIndex - 1 + count) % count;
+                else if (e.key === "Home") nextIdx = 0;
+                else if (e.key === "End") nextIdx = count - 1;
+                if (nextIdx !== null) {
+                  e.preventDefault();
+                  setActivePlateIndex(nextIdx);
+                  printTabRefs.current[nextIdx]?.focus();
+                }
+              }}
             >
               {printPlates.map((plate, idx) => (
                 <button
                   key={plate.src}
+                  ref={(el) => {
+                    printTabRefs.current[idx] = el;
+                  }}
+                  id={`print-kit-tab-${idx}`}
                   type="button"
                   role="tab"
+                  tabIndex={activePlateIndex === idx ? 0 : -1}
+                  aria-controls="print-kit-tabpanel"
                   aria-selected={activePlateIndex === idx}
                   onClick={() => setActivePlateIndex(idx)}
                   className={
@@ -753,7 +778,12 @@ export function BrandPage() {
             </div>
           </div>
 
-          <div className="glass-panel p-6 md:p-8 grid gap-5">
+          <div
+            id="print-kit-tabpanel"
+            role="tabpanel"
+            aria-labelledby={`print-kit-tab-${activePlateIndex}`}
+            className="glass-panel p-6 md:p-8 grid gap-5"
+          >
             <div className="plate aspect-[16/9]">
               <SafeImage
                 src={activePlate.src}
@@ -881,7 +911,7 @@ export function BrandPage() {
                   <p
                     className={
                       sp.terracotta
-                        ? "text-sm font-medium text-[var(--ivory)]"
+                        ? "text-sm font-medium text-[var(--on-dark)]"
                         : "meta"
                     }
                   >

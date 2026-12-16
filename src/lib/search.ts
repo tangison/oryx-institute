@@ -10,12 +10,19 @@ export interface SearchEntry {
   keywords: string;
 }
 
+function foldDiacritics(value: string): string {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
 export function searchEntries(
   entries: SearchEntry[],
   query: string,
   locale: Locale
 ): SearchEntry[] {
-  const q = query.trim().toLowerCase();
+  const q = foldDiacritics(query.trim());
   const scoped = entries.filter((e) => e.locale === locale);
   if (!q) return [];
 
@@ -23,10 +30,10 @@ export function searchEntries(
 
   return scoped
     .map((entry) => {
-      const titleL = entry.title.toLowerCase();
-      const groupL = entry.group.toLowerCase();
-      const excerptL = entry.excerpt.toLowerCase();
-      const kwL = entry.keywords.toLowerCase();
+      const titleL = foldDiacritics(entry.title);
+      const groupL = foldDiacritics(entry.group);
+      const excerptL = foldDiacritics(entry.excerpt);
+      const kwL = foldDiacritics(entry.keywords);
       const haystack = `${titleL} ${groupL} ${excerptL} ${kwL}`;
 
       const matchesAll = tokens.every((t) => haystack.includes(t));

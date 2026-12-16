@@ -4,16 +4,71 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
-  useRef,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 
 export type ThemeMode = "light" | "dark";
 
 const STORAGE_KEY = "oryx-theme";
+const listeners = new Set<() => void>();
+
+function applyThemeToDom(next: ThemeMode) {
+  if (typeof document === "undefined") return;
+  const root = document.documentElement;
+  root.classList.toggle("dark", next === "dark");
+  root.dataset.theme = next;
+}
+
+function readThemeSnapshot(): ThemeMode {
+  if (typeof document === "undefined") return "light";
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved === "dark" || saved === "light") {
+      return saved;
+    }
+  } catch {
+    // Ignore storage access errors in restricted frames
+  }
+  return document.documentElement.classList.contains("dark") ? "dark" : "light";
+}
+
+function getServerThemeSnapshot(): ThemeMode {
+  return "light";
+}
+
+function subscribeTheme(callback: () => void) {
+  listeners.add(callback);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === STORAGE_KEY) {
+      const next = e.newValue === "dark" ? "dark" : "light";
+      applyThemeToDom(next);
+      callback();
+    }
+  };
+  if (typeof window !== "undefined") {
+    window.addEventListener("storage", onStorage);
+  }
+  return () => {
+    listeners.delete(callback);
+    if (typeof window !== "undefined") {
+      window.removeEventListener("storage", onStorage);
+    }
+  };
+}
+
+function commitTheme(next: ThemeMode) {
+  applyThemeToDom(next);
+  try {
+    window.localStorage.setItem(STORAGE_KEY, next);
+  } catch {
+    // Ignore storage access errors
+  }
+  for (const listener of listeners) {
+    listener();
+  }
+}
 
 interface ThemeContextValue {
   theme: ThemeMode;
@@ -24,42 +79,19 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeMode>("light");
-  const hydratedRef = useRef(false);
-
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved === "dark" || saved === "light") {
-        setThemeState(saved);
-      } else if (document.documentElement.classList.contains("dark")) {
-        setThemeState("dark");
-      }
-    } catch {
-      // Ignore storage access errors in restricted frames
-    } finally {
-      hydratedRef.current = true;
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!hydratedRef.current) return;
-    const root = document.documentElement;
-    root.classList.toggle("dark", theme === "dark");
-    root.dataset.theme = theme;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, theme);
-    } catch {
-      // Ignore storage access errors
-    }
-  }, [theme]);
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    readThemeSnapshot,
+    getServerThemeSnapshot
+  );
 
   const setTheme = useCallback((next: ThemeMode) => {
-    setThemeState(next);
+    commitTheme(next);
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setThemeState((prev) => (prev === "light" ? "dark" : "light"));
+    const current = readThemeSnapshot();
+    commitTheme(current === "light" ? "dark" : "light");
   }, []);
 
   const value = useMemo(

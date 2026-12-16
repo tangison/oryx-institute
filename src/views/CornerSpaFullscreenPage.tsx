@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowLeft, ExternalLink, X } from "lucide-react";
 import { AppLink, useRouter } from "../context/RouterContext";
+import { trackEvent } from "../lib/analytics";
 
 export function CornerSpaFullscreenPage() {
   const { locale } = useRouter();
@@ -70,7 +71,10 @@ export function CornerSpaFullscreenPage() {
               <button
                 type="button"
                 className="btn"
-                onClick={() => setLoaded(true)}
+                onClick={() => {
+                  trackEvent("spa_counter_load", { surface: "fullscreen", locale });
+                  setLoaded(true);
+                }}
               >
                 {af
                   ? "Laai die Corner Spa-toonbank"

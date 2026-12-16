@@ -22,26 +22,26 @@ export function LinksPage() {
               className="h-10 w-auto object-contain object-left"
               loading="eager"
             />
-            <h1 className="h-display text-[var(--ivory)]">
+            <h1 className="h-display text-[var(--on-dark)]">
               {af
                 ? "Die nuttige roetes. Alles op een plek."
                 : "The useful routes. All in one place."}
             </h1>
-            <p className="body-lg text-[var(--ivory-90)] measure">
+            <p className="body-lg links-standfirst measure">
               {af
                 ? "Amptelike kontakbesonderhede, werk, leeswerk en sosiale kanale op een plek."
                 : "Official contact details, work, reading and social channels in one place."}
             </p>
           </div>
 
-          <div className="bg-[var(--ivory)] p-5 grid gap-3 justify-items-center max-w-[14rem]">
+          <div className="bg-[var(--specimen-paper)] p-5 grid gap-3 justify-items-center max-w-[14rem] rounded-[var(--radius-sm)]">
             <SafeImage
               src="/images/links/oryx-links-qr.svg"
               alt="Scan for every official Oryx link"
               className="w-36 h-36 object-contain"
               loading="eager"
             />
-            <p className="meta text-center text-[var(--ink)]">
+            <p className="text-sm font-medium leading-snug text-center text-[#181713]">
               {af
                 ? "Skandeer vir elke amptelike Oryx-skakel"
                 : "Scan for every official Oryx link"}
@@ -269,11 +269,14 @@ export function LinksPage() {
               >
                 <div>
                   <p className="font-serif text-lg text-[var(--ink)]">
-                    Untag Guest House directory record
+                    {af
+                      ? "Untag Guest House-gidsrekord"
+                      : "Untag Guest House directory record"}
                   </p>
                   <p className="meta">
-                    Omatando Village, Okatana-Onamutyi Road, Oshana. Planned
-                    future site; not open.
+                    {af
+                      ? "Omatando-dorpie, Okatana-Onamutyi-pad, Oshana. Beplande toekomstige terrein; nog nie oop nie."
+                      : "Omatando Village, Okatana-Onamutyi Road, Oshana. Planned future site; not open."}
                   </p>
                 </div>
                 <ArrowUpRight className="w-4 h-4 text-[var(--maroon-ink)]" aria-hidden="true" />

@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { PageHead } from "../components/PageHead";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { OFFICE_CONTACT, SOCIAL_CHANNELS } from "../data/site";
+import { trackEvent } from "../lib/analytics";
 
 export function ContactPage() {
   const { locale } = useRouter();
@@ -49,6 +50,7 @@ export function ContactPage() {
                 href={OFFICE_CONTACT.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent("whatsapp_click", { surface: "contact", locale })}
                 className="panel-interactive p-6 flex items-center justify-between gap-4"
               >
                 <div>
@@ -62,6 +64,7 @@ export function ContactPage() {
 
               <a
                 href={`mailto:${OFFICE_CONTACT.email}`}
+                onClick={() => trackEvent("mailto_click", { surface: "contact", locale })}
                 className="panel-interactive p-6 flex items-center justify-between gap-4"
               >
                 <div>
@@ -81,6 +84,14 @@ export function ContactPage() {
               <div className="panel p-6 grid gap-2">
                 <p className="meta">{af ? "Webwerf" : "Website"}</p>
                 <p className="font-serif text-lg text-[var(--ink)]">oryxinstitute.org</p>
+              </div>
+              <div className="panel p-6 grid gap-2">
+                <p className="meta">{af ? "Kantoorure en antwoordtyd" : "Office hours & response SLA"}</p>
+                <p className="text-[var(--ink)] leading-relaxed">
+                  {af
+                    ? "Maandag tot Vrydag, 08:00–17:00 CAT; die kantoor antwoord binne 2 werksdae."
+                    : "Mon–Fri 08:00–17:00 CAT; replies within 2 working days."}
+                </p>
               </div>
               <div className="panel p-6 grid gap-2">
                 <p className="meta">Status</p>

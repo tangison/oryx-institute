@@ -51,3 +51,23 @@ test("searchEntries matches multi-word queries across keywords", () => {
   assert.equal(results.length, 1);
   assert.equal(results[0].path, "/research");
 });
+
+test("searchEntries matches ASCII queries against entries with diacritics", () => {
+  const accented: SearchEntry[] = [
+    {
+      id: "af-nam",
+      path: "/af/research",
+      locale: "af",
+      group: "Navorsing",
+      title: "Navorsing in Namibië",
+      excerpt: "Primêre marknavorsing vir besighede.",
+      keywords: "veldwerk",
+    },
+  ];
+  const byTitle = searchEntries(accented, "namibie", "af");
+  assert.equal(byTitle.length, 1);
+  assert.equal(byTitle[0].path, "/af/research");
+
+  const byExcerpt = searchEntries(accented, "primere", "af");
+  assert.equal(byExcerpt.length, 1);
+});
