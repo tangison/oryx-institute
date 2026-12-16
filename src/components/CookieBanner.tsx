@@ -44,7 +44,7 @@ export function CookieBanner() {
   return (
     <aside
       aria-label={af ? "Koekievoorkeur" : "Cookie preference"}
-      className="fixed bottom-2.5 left-2.5 right-2.5 sm:left-[clamp(0.85rem,2.5vw,1.75rem)] sm:right-auto sm:bottom-[max(1rem,env(safe-area-inset-bottom))] sm:w-[min(22rem,calc(100vw-19rem))] z-[76]"
+      className="cookie-banner-wrap fixed bottom-2.5 left-2.5 right-2.5 sm:left-[clamp(0.85rem,2.5vw,1.75rem)] sm:right-auto sm:bottom-[max(1rem,env(safe-area-inset-bottom))] sm:w-[min(22rem,calc(100vw-19rem))] z-[76]"
     >
       <div className="liquid-glass p-2.5 sm:p-3.5 flex flex-col gap-2">
         <p className="text-xs sm:text-[0.8125rem] text-[var(--ink)] leading-snug">

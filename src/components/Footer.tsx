@@ -24,9 +24,7 @@ export function Footer() {
   const footerGroups = FOOTER_GROUPS[locale];
   const directoryGroups = footerGroups.slice(0, 4);
 
-  const [openGroups, setOpenGroups] = useState<Record<number, boolean>>({
-    0: true,
-  });
+  const [openGroup, setOpenGroup] = useState<number | null>(0);
 
   const isKnownRoute =
     Boolean(ROUTE_META[basePath]) ||
@@ -44,7 +42,7 @@ export function Footer() {
   };
 
   const toggleGroup = (idx: number) => {
-    setOpenGroups((prev) => ({ ...prev, [idx]: !prev[idx] }));
+    setOpenGroup((prev) => (prev === idx ? null : idx));
   };
 
   return (
@@ -123,67 +121,89 @@ export function Footer() {
               </ul>
             </div>
 
-            {/* Zone 2: Compact Directory (Accordions on Mobile, 4 Columns on Tablet/Desktop) */}
+            {/* Zone 2: Interactive Accordion Directory (Desktop & Mobile) */}
             <nav
               aria-label={af ? "Voetskrifnavigasie" : "Footer"}
-              className="foot-columns"
+              className="foot-accordion"
             >
               {directoryGroups.map((group, idx) => {
-                const isOpen = Boolean(openGroups[idx]);
-                const listId = `foot-col-list-${idx}`;
+                const isOpen = openGroup === idx;
+                const listId = `foot-acc-panel-${idx}`;
                 return (
                   <div
                     key={group.title}
-                    className="foot-col"
+                    className="foot-acc-item"
                     data-open={isOpen ? "true" : "false"}
                   >
-                    <h2 className="foot-col-title hidden md:block">
-                      {group.title}
-                    </h2>
-                    <button
-                      type="button"
-                      className="foot-col-toggle md:hidden"
-                      aria-expanded={isOpen}
-                      aria-controls={listId}
-                      onClick={() => toggleGroup(idx)}
-                    >
-                      <span className="foot-col-title">{group.title}</span>
-                      {isOpen ? (
-                        <Minus
-                          className="w-4 h-4 text-[var(--on-dark-75)] shrink-0"
-                          aria-hidden="true"
-                        />
-                      ) : (
-                        <Plus
-                          className="w-4 h-4 text-[var(--on-dark-75)] shrink-0"
-                          aria-hidden="true"
-                        />
-                      )}
-                    </button>
-                    <ul id={listId} className="foot-col-list">
-                      {group.links.map((item) => (
-                        <li key={`${group.title}-${item.label}`}>
-                          {item.external ? (
-                            <a
-                              href={item.path}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="foot-col-link inline-flex items-center gap-1"
-                            >
-                              <span>{item.label}</span>
-                              <ArrowUpRight
-                                className="w-3 h-3 opacity-65 shrink-0"
-                                aria-hidden="true"
-                              />
-                            </a>
+                    <h2 className="foot-acc-heading">
+                      <button
+                        type="button"
+                        className="foot-acc-trigger"
+                        aria-expanded={isOpen}
+                        aria-controls={listId}
+                        onClick={() => toggleGroup(idx)}
+                      >
+                        <span className="foot-acc-title-wrap">
+                          <span className="foot-acc-index tnum">
+                            0{idx + 1}
+                          </span>
+                          <span className="foot-col-title">{group.title}</span>
+                        </span>
+                        <span className="foot-acc-meta">
+                          <span className="foot-acc-count tnum">
+                            {group.links.length}
+                          </span>
+                          {isOpen ? (
+                            <Minus
+                              className="w-3.5 h-3.5 text-[var(--brass)] shrink-0"
+                              aria-hidden="true"
+                            />
                           ) : (
-                            <AppLink href={item.path} className="foot-col-link">
-                              {item.label}
-                            </AppLink>
+                            <Plus
+                              className="w-3.5 h-3.5 text-[var(--on-dark-75)] shrink-0"
+                              aria-hidden="true"
+                            />
                           )}
-                        </li>
-                      ))}
-                    </ul>
+                        </span>
+                      </button>
+                    </h2>
+                    <div
+                      id={listId}
+                      className="foot-acc-panel"
+                      aria-hidden={!isOpen}
+                    >
+                      <div className="foot-acc-panel-inner">
+                        <ul className="foot-col-list">
+                          {group.links.map((item) => (
+                            <li key={`${group.title}-${item.label}`}>
+                              {item.external ? (
+                                <a
+                                  href={item.path}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  tabIndex={isOpen ? 0 : -1}
+                                  className="foot-col-link inline-flex items-center gap-1"
+                                >
+                                  <span>{item.label}</span>
+                                  <ArrowUpRight
+                                    className="w-3 h-3 opacity-65 shrink-0"
+                                    aria-hidden="true"
+                                  />
+                                </a>
+                              ) : (
+                                <AppLink
+                                  href={item.path}
+                                  tabIndex={isOpen ? 0 : -1}
+                                  className="foot-col-link"
+                                >
+                                  {item.label}
+                                </AppLink>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
                   </div>
                 );
               })}

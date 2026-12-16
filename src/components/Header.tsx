@@ -100,12 +100,14 @@ export function Header() {
     setSearchOpen(false);
   }, [fullPath]);
 
-  // Scroll lock and background inert isolation when Menu or Search is open
+  // Scroll lock, push-state synchronization, and background inert isolation
   useEffect(() => {
     const html = document.documentElement;
     const body = document.body;
     const shell = document.querySelector<HTMLElement>(".page-push-shell");
     const isModalOpen = menuOpen || searchOpen;
+
+    html.dataset.menuOpen = menuOpen ? "true" : "false";
 
     if (isModalOpen) {
       body.classList.add("menu-locked");
@@ -124,6 +126,7 @@ export function Header() {
     }
 
     return () => {
+      html.dataset.menuOpen = "false";
       html.classList.remove("scroll-locked");
       body.classList.remove("menu-locked");
       if (shell) {
@@ -371,7 +374,15 @@ export function Header() {
         </div>
       </header>
 
-      {/* Full-Viewport Minimalist Editorial Navigation Overlay */}
+      {/* Clickable dimming scrim over the pushed website */}
+      <div
+        className="menu-push-scrim"
+        data-open={menuOpen ? "true" : "false"}
+        aria-hidden="true"
+        onClick={() => setMenuOpen(false)}
+      />
+
+      {/* Push-In Editorial Navigation Drawer */}
       <div
         ref={menuPanelRef}
         id="site-menu-dialog"
@@ -379,7 +390,7 @@ export function Header() {
         aria-modal="true"
         aria-hidden={!menuOpen}
         inert={!menuOpen}
-        aria-label={af ? "Webwerfkieslys" : "Site navigation overlay"}
+        aria-label={af ? "Webwerfkieslys" : "Site navigation drawer"}
         className="menu-canvas"
         data-open={menuOpen ? "true" : "false"}
       >
@@ -394,7 +405,7 @@ export function Header() {
         </div>
 
         <div className="menu-canvas-head">
-          <div className="shell menu-canvas-head-inner">
+          <div className="menu-canvas-head-inner">
             <AppLink
               href={homeHref}
               onClick={() => {
@@ -408,12 +419,12 @@ export function Header() {
               <SafeImage
                 src="/brand/oryx-lockup-ivory.svg"
                 alt="Oryx Polytechnic Institute logo"
-                className="h-10 sm:h-11 w-auto object-contain"
+                className="h-9 sm:h-10 w-auto object-contain"
                 loading="eager"
               />
             </AppLink>
 
-            <div className="flex items-center gap-3 sm:gap-5">
+            <div className="flex items-center gap-2 sm:gap-3">
               <div
                 className="menu-canvas-lang"
                 role="group"
@@ -429,7 +440,7 @@ export function Header() {
                   }}
                   className="menu-canvas-lang-item"
                 >
-                  English
+                  EN
                 </AppLink>
                 <span className="text-white/25" aria-hidden="true">
                   /
@@ -444,7 +455,7 @@ export function Header() {
                   }}
                   className="menu-canvas-lang-item"
                 >
-                  Afrikaans
+                  AF
                 </AppLink>
               </div>
 
@@ -493,7 +504,7 @@ export function Header() {
         </div>
 
         <div className="menu-canvas-body">
-          <div className="shell menu-canvas-grid">
+          <div className="menu-canvas-stack">
             <nav aria-label={af ? "Hoofafdelings" : "Primary sections"}>
               <ul className="menu-canvas-primary-list">
                 {monumentalLinks.map((item) => (
@@ -518,7 +529,7 @@ export function Header() {
             </nav>
 
             <div className="menu-canvas-secondary">
-              <div className="grid gap-4">
+              <div className="grid gap-3">
                 <h2 className="menu-canvas-section-label">
                   {af ? "Instituutgids" : "Institute directory"}
                 </h2>
@@ -546,22 +557,22 @@ export function Header() {
                 </nav>
               </div>
 
-              <div className="pt-6 border-t border-white/12 grid gap-2 text-sm">
+              <div className="pt-5 border-t border-white/12 grid gap-1.5 text-sm">
                 <h2 className="menu-canvas-section-label">
                   {af ? "Kantoor in Windhoek" : "Windhoek office"}
                 </h2>
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[var(--on-dark-75)]">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[var(--on-dark-75)]">
                   <a
                     href={`mailto:${OFFICE_CONTACT.email}`}
                     tabIndex={menuOpen ? 0 : -1}
-                    className="inline-flex items-center min-h-[2.75rem] hover:text-[var(--on-dark)] transition-colors"
+                    className="inline-flex items-center min-h-[2.75rem] lg:min-h-[2rem] hover:text-[var(--on-dark)] transition-colors"
                   >
                     {OFFICE_CONTACT.email}
                   </a>
                   <a
                     href={OFFICE_CONTACT.phoneHref}
                     tabIndex={menuOpen ? 0 : -1}
-                    className="inline-flex items-center min-h-[2.75rem] tnum hover:text-[var(--on-dark)] transition-colors"
+                    className="inline-flex items-center min-h-[2.75rem] lg:min-h-[2rem] tnum hover:text-[var(--on-dark)] transition-colors"
                   >
                     {OFFICE_CONTACT.phoneDisplay}
                   </a>
@@ -572,12 +583,12 @@ export function Header() {
         </div>
 
         <div className="menu-canvas-foot">
-          <div className="shell menu-canvas-foot-inner">
-            <p className="text-xs sm:text-sm text-[var(--on-dark-75)]">
+          <div className="menu-canvas-foot-inner">
+            <p className="text-xs text-[var(--on-dark-75)]">
               © 2026 Oryx Polytechnic Institute.
             </p>
             <ul
-              className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-sm text-[var(--on-dark-75)]"
+              className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--on-dark-75)]"
               aria-label={af ? "Sosiale kanale" : "Social channels"}
             >
               {SOCIAL_CHANNELS.map((ch) => (
@@ -587,7 +598,7 @@ export function Header() {
                     target="_blank"
                     rel="noopener noreferrer"
                     tabIndex={menuOpen ? 0 : -1}
-                    className="inline-flex items-center gap-1 min-h-[2.75rem] lg:min-h-[2rem] hover:text-[var(--on-dark)] transition-colors"
+                    className="inline-flex items-center gap-1 min-h-[2.75rem] lg:min-h-[1.75rem] hover:text-[var(--on-dark)] transition-colors"
                   >
                     <span>{ch.label}</span>
                     <ArrowUpRight className="w-3 h-3 opacity-60" aria-hidden="true" />
