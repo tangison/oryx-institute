@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { ArrowUpRight, LogIn, Moon, Search, Sun, X } from "lucide-react";
+import { ArrowRight, LogIn, Moon, Search, Sun, X } from "lucide-react";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { useTheme } from "../context/ThemeContext";
 import {
@@ -9,11 +9,11 @@ import {
   OFFICE_CONTACT,
   PRIMARY_NAV,
   SEARCH_INDEX,
-  SECONDARY_NAV,
   SOCIAL_CHANNELS,
 } from "../data/site";
 import { trackEvent } from "../lib/analytics";
 import { gsap, ScrollTrigger, useGSAP } from "../lib/gsap";
+import { STORY_MEDIA } from "../lib/media";
 import { isSameRoute, toLocalePath } from "../lib/router";
 import { searchEntries } from "../lib/search";
 import { ROUTE_META } from "../lib/titles";
@@ -53,7 +53,6 @@ export function Header() {
   const skipTriggerFocusRef = useRef(false);
 
   const primaryNav = PRIMARY_NAV[locale];
-  const secondaryNav = SECONDARY_NAV[locale];
 
   const results = useMemo(
     () => searchEntries(SEARCH_INDEX, query, locale),
@@ -100,7 +99,7 @@ export function Header() {
     setSearchOpen(false);
   }, [fullPath]);
 
-  // Scroll lock, push-state synchronization, and background inert isolation
+  // Scroll lock, whole-site push-state synchronization, and background inert isolation
   useEffect(() => {
     const html = document.documentElement;
     const body = document.body;
@@ -221,7 +220,7 @@ export function Header() {
     prevSearchOpen.current = false;
   }, [searchOpen]);
 
-  // Focus management for full-viewport editorial menu
+  // Focus management for full-page editorial menu
   useEffect(() => {
     if (menuOpen) {
       skipTriggerFocusRef.current = false;
@@ -252,13 +251,70 @@ export function Header() {
   const enHref = toLocalePath(safeBasePath, "en");
   const afHref = toLocalePath(safeBasePath, "af");
 
-  const monumentalLinks = [
-    ...primaryNav,
-    { label: af ? "Studenteportaal" : "Student portal", path: portalHref },
+  // Ultra-minimalist core routes inside the full-page menu
+  const coreNavLinks = [
+    { label: af ? "Navorsing" : "Research", path: `${prefix}/research` },
+    { label: af ? "Praktyk" : "Practice", path: `${prefix}/practice` },
+    { label: af ? "Ondernemings" : "Ventures", path: `${prefix}/ventures` },
+    { label: af ? "Aankondigings" : "Announcements", path: `${prefix}/announcements` },
   ];
-  const monumentalPaths = new Set(monumentalLinks.map((item) => item.path));
-  const secondaryDirectoryLinks = secondaryNav.filter(
-    (item) => !monumentalPaths.has(item.path)
+
+  const quietUtilityLinks = [
+    { label: af ? "Oor ons" : "About", path: `${prefix}/about` },
+    { label: af ? "Portaal" : "Portal", path: portalHref },
+    { label: af ? "Kontak" : "Contact", path: `${prefix}/contact` },
+  ];
+
+  const featuredHighlights = af
+    ? [
+        {
+          kicker: "Navorsing",
+          title: "Navorsingsnotas 1 tot 4",
+          path: "/af/research",
+          image: STORY_MEDIA.studentMarketFieldwork,
+          alt: "Studente-navorsers voer veldwerk onderhoude in Windhoek",
+        },
+        {
+          kicker: "Praktyk",
+          title: "Die Eienaar se Lessenaars en Marknavorsing",
+          path: "/af/practice",
+          image: STORY_MEDIA.oryxPracticeDesk,
+          alt: "Skoon argitektoniese studiotafel met uitsig oor Namibiese heuwels",
+        },
+        {
+          kicker: "Ondernemings",
+          title: "Corner Spa-projek voltooi",
+          path: "/af/ventures",
+          image: STORY_MEDIA.oryxVenturesSpace,
+          alt: "Skoon klipwasbak en gevoude wit linne in Windhoek",
+        },
+      ]
+    : [
+        {
+          kicker: "Research",
+          title: "Research Notes 1 to 4",
+          path: "/research",
+          image: STORY_MEDIA.studentMarketFieldwork,
+          alt: "Namibian researchers conducting field interviews in Windhoek",
+        },
+        {
+          kicker: "Practice",
+          title: "Owner's Desk & Market R&D",
+          path: "/practice",
+          image: STORY_MEDIA.oryxPracticeDesk,
+          alt: "Sunlit architectural practice desk overlooking Namibian desert hills",
+        },
+        {
+          kicker: "Ventures",
+          title: "Completed Corner Spa record",
+          path: "/ventures",
+          image: STORY_MEDIA.oryxVenturesSpace,
+          alt: "Minimalist stone washbasin and folded cream towels inside Corner Spa",
+        },
+      ];
+
+  const menuSocials = SOCIAL_CHANNELS.filter((ch) =>
+    ["LinkedIn", "Instagram", "X"].includes(ch.label)
   );
 
   return (
@@ -267,7 +323,7 @@ export function Header() {
         <div ref={progressBarRef} className="scroll-progress-bar" />
       </div>
 
-      {/* Floating Liquid Glass Capsule Header */}
+      {/* Floating Square Liquid Glass Header */}
       <header
         className="site-header"
         data-hero-top={overHero ? "true" : "false"}
@@ -374,15 +430,7 @@ export function Header() {
         </div>
       </header>
 
-      {/* Clickable dimming scrim over the pushed website */}
-      <div
-        className="menu-push-scrim"
-        data-open={menuOpen ? "true" : "false"}
-        aria-hidden="true"
-        onClick={() => setMenuOpen(false)}
-      />
-
-      {/* Push-In Editorial Navigation Drawer */}
+      {/* Full-Page Push-In Ultra-Minimalist Menu */}
       <div
         ref={menuPanelRef}
         id="site-menu-dialog"
@@ -390,22 +438,13 @@ export function Header() {
         aria-modal="true"
         aria-hidden={!menuOpen}
         inert={!menuOpen}
-        aria-label={af ? "Webwerfkieslys" : "Site navigation drawer"}
+        aria-label={af ? "Webwerfkieslys" : "Site navigation"}
         className="menu-canvas"
         data-open={menuOpen ? "true" : "false"}
       >
-        {/* Architectural bottom-right watermark shield */}
-        <div className="menu-canvas-watermark" aria-hidden="true">
-          <SafeImage
-            src="/brand/oryx-emblem-ivory.svg"
-            alt=""
-            className="w-full h-full object-contain"
-            loading="eager"
-          />
-        </div>
-
+        {/* Top Bar aligned to shell */}
         <div className="menu-canvas-head">
-          <div className="menu-canvas-head-inner">
+          <div className="menu-canvas-head-inner shell">
             <AppLink
               href={homeHref}
               onClick={() => {
@@ -503,39 +542,15 @@ export function Header() {
           </div>
         </div>
 
+        {/* Center Balanced Editorial Composition */}
         <div className="menu-canvas-body">
-          <div className="menu-canvas-stack">
-            <nav aria-label={af ? "Hoofafdelings" : "Primary sections"}>
-              <ul className="menu-canvas-primary-list">
-                {monumentalLinks.map((item) => (
-                  <li key={item.path}>
-                    <AppLink
-                      href={item.path}
-                      tabIndex={menuOpen ? 0 : -1}
-                      aria-current={
-                        isSameRoute(fullPath, item.path) ? "page" : undefined
-                      }
-                      onClick={() => {
-                        skipTriggerFocusRef.current = true;
-                        setMenuOpen(false);
-                      }}
-                      className="menu-canvas-primary-link"
-                    >
-                      {item.label}
-                    </AppLink>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <div className="menu-canvas-secondary">
-              <div className="grid gap-3">
-                <h2 className="menu-canvas-section-label">
-                  {af ? "Instituutgids" : "Institute directory"}
-                </h2>
-                <nav aria-label={af ? "Volledige navigasie" : "Directory navigation"}>
-                  <ul className="menu-canvas-dir-grid">
-                    {secondaryDirectoryLinks.map((item) => (
+          <div className="shell w-full">
+            <div className="menu-canvas-grid">
+              {/* Primary Navigation Zone */}
+              <div className="menu-canvas-nav-col">
+                <nav aria-label={af ? "Hoofafdelings" : "Primary sections"}>
+                  <ul className="menu-canvas-primary-list">
+                    {coreNavLinks.map((item) => (
                       <li key={item.path}>
                         <AppLink
                           href={item.path}
@@ -547,7 +562,7 @@ export function Header() {
                             skipTriggerFocusRef.current = true;
                             setMenuOpen(false);
                           }}
-                          className="menu-canvas-dir-link"
+                          className="menu-canvas-primary-link"
                         >
                           {item.label}
                         </AppLink>
@@ -555,53 +570,118 @@ export function Header() {
                     ))}
                   </ul>
                 </nav>
+
+                <div className="menu-canvas-actions">
+                  <AppLink
+                    href={`${prefix}/apply`}
+                    tabIndex={menuOpen ? 0 : -1}
+                    onClick={() => {
+                      skipTriggerFocusRef.current = true;
+                      setMenuOpen(false);
+                    }}
+                    className="btn btn--cream"
+                  >
+                    {af ? "Doen navraag" : "Enquire"}
+                  </AppLink>
+
+                  <ul className="menu-canvas-utility-links">
+                    {quietUtilityLinks.map((item) => (
+                      <li key={item.path}>
+                        <AppLink
+                          href={item.path}
+                          tabIndex={menuOpen ? 0 : -1}
+                          aria-current={
+                            isSameRoute(fullPath, item.path) ? "page" : undefined
+                          }
+                          onClick={() => {
+                            skipTriggerFocusRef.current = true;
+                            setMenuOpen(false);
+                          }}
+                          className="menu-canvas-sub-link"
+                        >
+                          {item.label}
+                        </AppLink>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
 
-              <div className="pt-5 border-t border-white/12 grid gap-1.5 text-sm">
-                <h2 className="menu-canvas-section-label">
-                  {af ? "Kantoor in Windhoek" : "Windhoek office"}
-                </h2>
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[var(--on-dark-75)]">
-                  <a
-                    href={`mailto:${OFFICE_CONTACT.email}`}
+              {/* Right Zone: Three Quiet Editorial Highlights */}
+              <div className="menu-canvas-highlights">
+                {featuredHighlights.map((story) => (
+                  <AppLink
+                    key={story.path}
+                    href={story.path}
                     tabIndex={menuOpen ? 0 : -1}
-                    className="inline-flex items-center min-h-[2.75rem] lg:min-h-[2rem] hover:text-[var(--on-dark)] transition-colors"
+                    onClick={() => {
+                      skipTriggerFocusRef.current = true;
+                      setMenuOpen(false);
+                    }}
+                    className="menu-canvas-story"
                   >
-                    {OFFICE_CONTACT.email}
-                  </a>
-                  <a
-                    href={OFFICE_CONTACT.phoneHref}
-                    tabIndex={menuOpen ? 0 : -1}
-                    className="inline-flex items-center min-h-[2.75rem] lg:min-h-[2rem] tnum hover:text-[var(--on-dark)] transition-colors"
-                  >
-                    {OFFICE_CONTACT.phoneDisplay}
-                  </a>
-                </div>
+                    <div className="menu-canvas-story-thumb">
+                      <SafeImage
+                        src={story.image}
+                        alt={story.alt}
+                        className="w-full h-full object-cover"
+                        loading="eager"
+                      />
+                    </div>
+                    <div className="menu-canvas-story-copy">
+                      <span className="menu-canvas-story-kicker">
+                        {story.kicker}
+                      </span>
+                      <span className="menu-canvas-story-title">
+                        {story.title}
+                      </span>
+                    </div>
+                    <ArrowRight
+                      className="menu-canvas-story-arr w-4 h-4 shrink-0"
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                    />
+                  </AppLink>
+                ))}
               </div>
             </div>
           </div>
         </div>
 
+        {/* Quiet Bottom Strip */}
         <div className="menu-canvas-foot">
-          <div className="menu-canvas-foot-inner">
-            <p className="text-xs text-[var(--on-dark-75)]">
-              © 2026 Oryx Polytechnic Institute.
-            </p>
+          <div className="menu-canvas-foot-inner shell">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-[var(--on-dark-75)]">
+              <a
+                href={`mailto:${OFFICE_CONTACT.email}`}
+                tabIndex={menuOpen ? 0 : -1}
+                className="inline-flex items-center min-h-[2.75rem] lg:min-h-[2rem] hover:text-[var(--on-dark)] transition-colors"
+              >
+                {OFFICE_CONTACT.email}
+              </a>
+              <a
+                href={OFFICE_CONTACT.phoneHref}
+                tabIndex={menuOpen ? 0 : -1}
+                className="inline-flex items-center min-h-[2.75rem] lg:min-h-[2rem] tnum hover:text-[var(--on-dark)] transition-colors"
+              >
+                {OFFICE_CONTACT.phoneDisplay}
+              </a>
+            </div>
+
             <ul
-              className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--on-dark-75)]"
+              className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-[var(--on-dark-75)]"
               aria-label={af ? "Sosiale kanale" : "Social channels"}
             >
-              {SOCIAL_CHANNELS.map((ch) => (
+              {menuSocials.map((ch) => (
                 <li key={ch.label}>
                   <a
                     href={ch.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     tabIndex={menuOpen ? 0 : -1}
-                    className="inline-flex items-center gap-1 min-h-[2.75rem] lg:min-h-[1.75rem] hover:text-[var(--on-dark)] transition-colors"
+                    className="inline-flex items-center min-h-[2.75rem] lg:min-h-[2rem] hover:text-[var(--on-dark)] transition-colors"
                   >
-                    <span>{ch.label}</span>
-                    <ArrowUpRight className="w-3 h-3 opacity-60" aria-hidden="true" />
+                    {ch.label}
                   </a>
                 </li>
               ))}

@@ -91,7 +91,11 @@ export function SectionIndexNav() {
 
     const sync = () => {
       const y = window.scrollY || document.documentElement.scrollTop || 0;
-      const shouldShow = y >= SHOW_AFTER_PX;
+      const dock = document.querySelector<HTMLElement>(".foot-dock");
+      const dockNearBottom = dock
+        ? dock.getBoundingClientRect().top < window.innerHeight - 12
+        : false;
+      const shouldShow = y >= SHOW_AFTER_PX && !dockNearBottom;
       setVisible((prev) => {
         if (prev && !shouldShow) setOpen(false);
         return prev === shouldShow ? prev : shouldShow;

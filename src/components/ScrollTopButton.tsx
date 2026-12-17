@@ -13,7 +13,11 @@ export function ScrollTopButton() {
   useEffect(() => {
     const sync = () => {
       const y = window.scrollY || document.documentElement.scrollTop || 0;
-      const isVisible = y >= SHOW_AFTER_PX;
+      const dock = document.querySelector<HTMLElement>(".foot-dock");
+      const dockNearBottom = dock
+        ? dock.getBoundingClientRect().top < window.innerHeight - 12
+        : false;
+      const isVisible = y >= SHOW_AFTER_PX && !dockNearBottom;
       setVisible((prev) => (prev === isVisible ? prev : isVisible));
     };
 
