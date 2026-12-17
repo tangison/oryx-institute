@@ -55,29 +55,25 @@ const PARTNERS: PartnerItem[] = [
   },
 ];
 
-export function PartnerStrip({ compact = false }: { compact?: boolean }) {
+export function PartnerStrip({
+  compact = false,
+  cardOnly = false,
+}: {
+  compact?: boolean;
+  cardOnly?: boolean;
+}) {
   const { locale } = useRouter();
   const af = locale === "af";
 
-  return (
-    <div className={compact ? "grid gap-6" : "grid gap-10"}>
-      <div className="max-w-3xl grid gap-3" data-reveal>
-        <h2 className="h-section">
-          {af ? "Tegnologie- en stelselvennoot." : "Technology and systems partner."}
-        </h2>
-        <p className="text-[var(--ink)] measure leading-relaxed">
-          {af
-            ? "Oryx noem slegs aktiewe werksverhoudings wat in die openbaar funksioneer. Hierdie vennootskap ondersteun digitale stelsels en is nie 'n regulatoriese of NTA-akkreditasie-onderskrywing nie."
-            : "Oryx discloses active working partnerships where work operates publicly. This relationship supports digital engineering and platform systems and is not a regulatory or NTA endorsement."}
-        </p>
-      </div>
-
-      <div className="grid gap-6 max-w-3xl" data-reveal>
-        {PARTNERS.map((partner) => (
-          <article
-            key={partner.id}
-            className="glass-panel p-7 md:p-8 flex flex-col justify-between gap-6"
-          >
+  const cards = (
+    <div className={cardOnly ? "h-full" : "grid gap-6 max-w-3xl"} data-reveal>
+      {PARTNERS.map((partner) => (
+        <article
+          key={partner.id}
+          className={`glass-panel ${
+            cardOnly ? "h-full p-7 sm:p-10" : "p-7 md:p-8"
+          } flex flex-col justify-between gap-6`}
+        >
             <div className="grid gap-5">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--rule)] pb-5">
                 <a
@@ -139,9 +135,28 @@ export function PartnerStrip({ compact = false }: { compact?: boolean }) {
                 </a>
               )}
             </div>
-          </article>
-        ))}
+        </article>
+      ))}
+    </div>
+  );
+
+  if (cardOnly) {
+    return cards;
+  }
+
+  return (
+    <div className={compact ? "grid gap-6" : "grid gap-10"}>
+      <div className="max-w-3xl grid gap-3" data-reveal>
+        <h2 className="h-section">
+          {af ? "Tegnologie- en stelselvennoot." : "Technology and systems partner."}
+        </h2>
+        <p className="text-[var(--ink)] measure leading-relaxed">
+          {af
+            ? "Oryx noem slegs aktiewe werksverhoudings wat in die openbaar funksioneer. Hierdie vennootskap ondersteun digitale stelsels en is nie 'n regulatoriese of NTA-akkreditasie-onderskrywing nie."
+            : "Oryx discloses active working partnerships where work operates publicly. This relationship supports digital engineering and platform systems and is not a regulatory or NTA endorsement."}
+        </p>
       </div>
+      {cards}
     </div>
   );
 }

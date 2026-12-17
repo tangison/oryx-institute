@@ -1625,7 +1625,7 @@ html[data-cookie-pending="true"] .foot-card-shell {
 }
 
 .foot-glass-card {
-  border-radius: 1rem;
+  border-radius: 0;
   padding: clamp(1.85rem, 4vw, 3.25rem) clamp(1.5rem, 3.5vw, 3rem) clamp(1.35rem, 2.5vw, 1.85rem);
   background: linear-gradient(
     135deg,
@@ -1739,7 +1739,7 @@ html.dark .foot-glass-card {
   width: 100%;
   min-height: 2.85rem;
   padding: 0.6rem 0.9rem;
-  border-radius: 0.45rem;
+  border-radius: 0;
   background: rgba(255, 248, 238, 0.14);
   border: 1px solid rgba(255, 248, 238, 0.42);
   color: #ffffff;
@@ -1795,7 +1795,7 @@ html.dark .foot-glass-card {
 .foot-checkbox-box {
   width: 1.15rem;
   height: 1.15rem;
-  border-radius: 0.25rem;
+  border-radius: 0;
   border: 1px solid rgba(255, 248, 238, 0.68);
   background: rgba(255, 248, 238, 0.1);
   color: #181713;
@@ -1861,20 +1861,20 @@ html.dark .foot-glass-card {
   font-size: 0.8125rem;
   line-height: 1.45;
   padding: 0.5rem 0.75rem;
-  border-radius: 0.375rem;
-  border-left: 2px solid #fff8ee;
-  background: rgba(18, 13, 10, 0.52);
+  border-radius: 0;
+  border: 1px solid rgba(255, 248, 238, 0.35);
+  background: rgba(18, 13, 10, 0.56);
   text-shadow: none;
 }
 
 .foot-form-msg--err {
   color: #ffd7d7;
-  border-left-color: #ff9c9c;
+  border-color: rgba(255, 156, 156, 0.65);
 }
 
 .foot-form-msg--ok {
   color: #e6f9ec;
-  border-left-color: #9ae6b4;
+  border-color: rgba(154, 230, 180, 0.65);
 }
 
 /* Right Zone: 3 Open Navigation Columns */

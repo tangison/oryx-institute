@@ -5,7 +5,6 @@ import { ArrowRight, Pause, Play } from "lucide-react";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { SafeImage } from "../components/SafeImage";
 import { PartnerStrip } from "../components/PartnerStrip";
-import { HorizontalStoryReel } from "../components/HorizontalStoryReel";
 import { OFFICE_CONTACT, REGISTER_ENTRIES } from "../data/site";
 import { HERO_SLIDES, STORY_MEDIA } from "../lib/media";
 
@@ -38,7 +37,6 @@ export function HomePage() {
     });
   }, [heroIndex]);
 
-  // Automatic background crossfade carousel respecting reduced motion and pause controls
   useEffect(() => {
     if (heroPaused || heroControlsInteracting) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -51,10 +49,8 @@ export function HomePage() {
   }, [heroPaused, heroControlsInteracting]);
 
   const ledeStatement = af
-    ? "Oryx bou aan 'n politegniese instituut vir Namibië en werk aan NTA-registrasie. Geakkrediteerde kursusse bly stil tot formele goedkeuring; die openbare register teken elke mylpaal met sy datum aan."
-    : "Oryx is building a polytechnic for Namibia and working toward NTA registration. Accredited courses stay paused until formal approval; the public register logs every milestone with its date.";
-
-  const ledeWords = ledeStatement.split(/\s+/);
+    ? "Oryx bou aan 'n politegniese instituut vir Namibië en werk aan NTA-registrasie. Geakkrediteerde kursusse bly stil tot formele goedkeuring; elke mylpaal verskyn in die openbare register."
+    : "Oryx is building a polytechnic for Namibia and working toward NTA registration. Accredited courses stay paused until formal approval; every milestone enters the public register with its date.";
 
   const strandSlices = af
     ? [
@@ -62,7 +58,7 @@ export function HomePage() {
           title: "Navorsing",
           summary:
             "Veldwerknotas met direkte Namibiese bronne oor arbeid, heffings en markvraag.",
-          cta: "Lees navorsingsnotas",
+          cta: "Lees Navorsingsnotas 1 tot 4",
           href: `${prefix}/research`,
           image: STORY_MEDIA.studentMarketFieldwork,
           alt: "Twee jong Namibiese studentenavorsers met knipborde wat 'n plaaslike winkeleienaar in Windhoek ondervra op geskeurde seruleum- en ruitjespapier",
@@ -199,7 +195,7 @@ export function HomePage() {
 
   return (
     <div>
-      {/* Hero, full-bleed background fade carousel */}
+      {/* 1. Full-Bleed Fade Hero */}
       <section className="hero">
         <div className="hero-media">
           {HERO_SLIDES.map((slide, idx) => {
@@ -256,7 +252,6 @@ export function HomePage() {
                   </a>
                 </div>
 
-                {/* Minimal background slide dots + pause toggle */}
                 <div
                   className="flex items-center gap-3"
                   onMouseEnter={() => setHeroControlsInteracting(true)}
@@ -336,36 +331,15 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Public status summary, scrubbing word reveal */}
-      <section className="on-paper section">
-        <div className="shell grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
-          <p className="lede measure" data-scrub-text>
-            {ledeWords.map((word, idx) => (
-              <span key={`${word}-${idx}`} className="scrub-word">
-                {word}{" "}
-              </span>
-            ))}
-          </p>
-          <div className="flex flex-col sm:items-end gap-3" data-reveal>
-            <AppLink href={`${prefix}/about`} className="btn--quiet">
-              <span>{af ? "Lees hoe Oryx werk" : "Read how Oryx works"}</span>
-              <span className="arr" aria-hidden="true">
-                <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} />
-              </span>
-            </AppLink>
-          </div>
-        </div>
-      </section>
-
-      {/* How the institute works, inline typography image and expandable slices */}
+      {/* 2. Institutional Mandate & Four Strands */}
       <section
         id="how-it-works"
         data-chapter={af ? "Hoe dit werk" : "How it works"}
         className="on-paper-2 section-lg"
       >
         <div className="shell grid gap-10">
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] lg:items-end">
-            <h2 className="h-section max-w-4xl" data-reveal>
+          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:items-end border-b border-[var(--rule)] pb-9">
+            <h2 className="h-section max-w-4xl">
               {af ? "Vier dele " : "Four parts "}
               <span className="inline-type-badge" aria-hidden="true">
                 <SafeImage
@@ -375,14 +349,18 @@ export function HomePage() {
                 />
               </span>
               {af
-                ? " wat in een instituut saamwerk."
-                : " working inside one institution."}
+                ? " in een Namibiese instituut."
+                : " inside one institution."}
             </h2>
-            <p className="measure-sm text-[var(--ink)]" data-reveal>
-              {af
-                ? "Gepubliseerde navorsingsnotas, betaalde eienaarsadvies, 'n diensvloer in Windhoek en 'n gedateerde kennisgewingregister hou elke aanspraak by werklike kliënte en direkte bronne."
-                : "Published research notes, paid owner counsel, a Windhoek service floor and a dated notice ledger keep every claim grounded in real customers and primary sources."}
-            </p>
+            <div className="grid gap-3">
+              <p className="measure-sm text-[var(--ink)]">{ledeStatement}</p>
+              <AppLink href={`${prefix}/about`} className="btn--quiet w-fit">
+                <span>{af ? "Lees hoe Oryx werk" : "Read how Oryx works"}</span>
+                <span className="arr" aria-hidden="true">
+                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} />
+                </span>
+              </AppLink>
+            </div>
           </div>
 
           <div
@@ -436,26 +414,35 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* What runs today, 12-column dense grid */}
+      {/* 3. Available Work Today + Completed Venture Record */}
       <section
         id="what-runs"
         data-chapter={af ? "Wat nou werk" : "Available today"}
         className="on-paper section-lg"
       >
         <div className="shell grid gap-10">
-          <div className="max-w-3xl" data-reveal>
-            <h2 className="h-section">
-              {af ? "Beskikbare werk vandag." : "Available work today."}
-            </h2>
-            <p className="mt-4 measure text-[var(--ink)]">
-              {af
-                ? "Bespreek een-tot-een besigheidsadvies of versoek Namibiese marknavorsing vandag nog. Formele beroepskursusse open eers nadat NTA-registrasie bevestig is."
-                : "Book one-on-one business counselling or commission Namibian market research right now. Formal vocational courses open only after NTA registration is confirmed."}
-            </p>
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+            <div className="max-w-3xl">
+              <h2 className="h-section">
+                {af ? "Beskikbare werk vandag." : "Available work today."}
+              </h2>
+              <p className="mt-3 measure text-[var(--ink)]">
+                {af
+                  ? "Bespreek een-tot-een besigheidsadvies of versoek Namibiese marknavorsing vandag nog. Formele beroepskursusse open eers na NTA-registrasie."
+                  : "Book one-on-one business counsel or commission Namibian market research right now. Vocational courses open only after NTA registration."}
+              </p>
+            </div>
+            <AppLink href={`${prefix}/research#notes`} className="btn--quiet shrink-0">
+              <span>
+                {af ? "Lees Navorsingsnotas 1 tot 4" : "Read Research Notes 1 to 4"}
+              </span>
+              <span className="arr" aria-hidden="true">
+                <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+              </span>
+            </AppLink>
           </div>
 
-          <div className="bento-dense">
-            {/* Row 1, Span 7: Interactive Scope Selector */}
+          <div className="bento-dense items-stretch">
             <div
               className="liquid-glass tone-card--sky lg:col-span-7 p-7 md:p-9 flex flex-col justify-between gap-6"
               role="region"
@@ -544,7 +531,7 @@ export function HomePage() {
                 </div>
               </div>
 
-              <div className="pt-1 flex flex-wrap items-center gap-5">
+              <div className="pt-5 border-t border-[var(--rule)] flex flex-wrap items-center gap-5">
                 <AppLink href={activeDesk.href} className="btn">
                   {activeDesk.ctaLabel}
                 </AppLink>
@@ -559,253 +546,56 @@ export function HomePage() {
               </div>
             </div>
 
-            {/* Row 1, Span 5: Owner's Desk Visual Aperture Plate */}
-            <div className="plate lg:col-span-5 min-h-[21rem]">
-              <SafeImage
-                src={STORY_MEDIA.servicemanTubesCompass}
-                alt={
-                  af
-                    ? "Vintage tegnikus wat vakuumbuise toets langs 'n argitektuurboogtekening, koperkompas en geskeurde terracotta-papier"
-                    : "Vintage uniformed serviceman calibrating vacuum tubes beside a sandstone arch elevation, brass compass and torn terracotta paper"
-                }
-                className="w-full h-full object-cover"
-              />
-              <div className="img-aperture" aria-hidden="true" />
-              <div className="img-aperture-glass">
-                <p className="font-serif text-xl text-white">
-                  {af ? "Die Eienaar se Lessenaars" : "Owner's Desk"}
-                </p>
-                <p className="text-sm text-white/85 mt-1">
-                  {af
-                    ? "Een-tot-een besigheidsadvies met 'n skriftelike uitkoms."
-                    : "Written decision counsel for Namibian owners on pricing, hiring and setup."}
-                </p>
-              </div>
-            </div>
+            <div className="lg:col-span-5 grid gap-5 content-start">
+              <figure className="plate aspect-[2/1]">
+                <SafeImage
+                  src={STORY_MEDIA.oryxVenturesSpace}
+                  alt={
+                    af
+                      ? "Skoon Corner Spa-interieur met klipwasbak en gevoude wit handdoeke in Windhoek"
+                      : "Clean minimalist Corner Spa interior featuring stone washbasin and folded cream towels in Windhoek"
+                  }
+                  className="w-full h-full object-cover"
+                />
+                <div className="img-aperture" aria-hidden="true" />
+              </figure>
 
-            {/* Row 2, Span 5: Market R&D Material Specimen Plate */}
-            <div className="plate lg:col-span-5 min-h-[20rem]">
-              <SafeImage
-                src={STORY_MEDIA.intelligenceComputeCollage}
-                alt={
-                  af
-                    ? "Meganisme-bloudrukke, witlyn-oriksdiagram op liniertpapier en 'n hoofrekenaar-bedienerrak collage"
-                    : "Mechanical gear blueprints, white-line oryx sketch on ruled paper and a mainframe server rack collage"
-                }
-                className="w-full h-full object-cover"
-              />
-              <div className="img-aperture" aria-hidden="true" />
-              <div className="img-aperture-glass">
-                <p className="font-serif text-xl text-white">
-                  {af ? "Marknavorsing en ontwikkeling" : "Market R&D"}
-                </p>
-                <p className="text-sm text-white/85 mt-1">
-                  {af
-                    ? "Uitvoerbaarheid, groottebepaling en mededingerlesings op Namibiese grond."
-                    : "Primary demand sizing, competitor reads and feasibility studies across Namibia."}
-                </p>
-              </div>
-            </div>
-
-            {/* Row 2, Span 7: Corner Spa venture and announcements card */}
-            <div className="liquid-glass tone-card--terracotta lg:col-span-7 p-7 md:p-9 flex flex-col justify-between gap-6">
-              <div className="grid gap-3">
+              <div className="panel tone-card--ochre p-6 md:p-7 grid gap-3">
                 <h3 className="h-sub">
                   {af
-                    ? "Voltooide onderneming en openbare kennisgewings"
-                    : "Completed venture project and public notices"}
+                    ? "Corner Spa (Voltooide projek)"
+                    : "Corner Spa (Completed project)"}
                 </h3>
-                <p className="text-[var(--ink)] measure leading-relaxed">
+                <p className="text-sm md:text-base text-[var(--ink)] leading-relaxed">
                   {af
-                    ? "Die Corner Spa-projek in Windhoek is nou voltooi; Oryx Instituut verlaat die projek en staak sy werk daar. Institusionele kennisgewings en toekomstige sprekers verskyn op die aankondigingsblad."
-                    : "The Corner Spa project in Windhoek is now complete; Oryx Institute is exiting the project and discontinuing its work there. Institutional notices and upcoming talk dates publish directly to Announcements."}
+                    ? "Die Corner Spa-projek in Windhoek is nou voltooi. Oryx Instituut verlaat die projek en staak sy werk daar; aangetekende pryse bly in die argief."
+                    : "The Corner Spa project in Windhoek is now complete. Oryx Institute is exiting the project and discontinuing its work there; documented pricing remains on archive."}
                 </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-5 pt-2">
-                <AppLink href={`${prefix}/ventures`} className="btn">
-                  {af ? "Sien ondernemingsrekord" : "See venture record"}
-                </AppLink>
-                <AppLink href={`${prefix}/announcements`} className="btn btn--outline">
-                  {af ? "Bekyk kennisgewings en sprekers" : "View notices and speakers"}
-                </AppLink>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Practice full-bleed peak plate: serene ultra-minimalist lone wild Oryx */}
-      <section
-        id="practice-peak"
-        data-chapter={af ? "Praktyk" : "Practice"}
-        className="divider divider--oryx divider--full peak"
-      >
-        <div className="peak-media">
-          <SafeImage
-            src={STORY_MEDIA.oryxMinimalHorizon}
-            alt={
-              af
-                ? "Ultra-minimalistiese foto van 'n enkele wilde Namibiese oriks op goue gruisvlaktes onder 'n oop roomkleurige oggendlug"
-                : "Ultra-minimalist photograph of a lone wild Namibian oryx standing calmly on warm gravel plains beneath a wide clear morning sky"
-            }
-            className="w-full h-full object-cover"
-            sizes="100vw"
-          />
-          <div className="img-aperture" aria-hidden="true" />
-        </div>
-        <div className="peak-scrim">
-          <h2 className="h-section">{af ? "Praktyk." : "Practice."}</h2>
-          <p className="peak-line">
-            {af
-              ? "Elke opdrag begin met 'n duidelike omvang en eindig op papier met bruikbare volgende stappe."
-              : "Every client engagement starts with an agreed brief and ends on paper with actionable next steps."}
-          </p>
-        </div>
-      </section>
-
-      {/* Pinned Horizontal Story Showcase powered by GSAP ScrollTrigger + containerAnimation */}
-      <HorizontalStoryReel />
-
-      {/* Research runs from day one */}
-      <section
-        id="research-day-one"
-        data-chapter={af ? "Navorsing" : "Research"}
-        className="on-paper-2 section-lg"
-      >
-        <div className="shell grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16 items-center">
-          <figure className="plate aspect-[4/5]">
-            <SafeImage
-              src={STORY_MEDIA.crtMonolithMonograph}
-              alt={
-                af
-                  ? "1970's-rekenaar en ponskaartstrook teen rooi Namibduine en 'n uitgekerfde klipmonoliet met oker- en blouskywe"
-                  : "1970s desktop microcomputer and punched card strip beside torn red Namib dunes and a carved stone monolith stamped in sage"
-              }
-              className="w-full h-full object-cover"
-            />
-            <div className="img-aperture" aria-hidden="true" />
-          </figure>
-
-          <div className="grid gap-7" data-reveal>
-            <h2 className="h-section">
-              {af ? "Navorsing begin by direkte bronne." : "Research starts with primary sources."}
-            </h2>
-            <p className="measure text-[var(--ink)]">
-              {af
-                ? "Elke syfer op hierdie webwerf wys na sy onderliggende bron of verskyn nie."
-                : "Every figure on this site links to its underlying data or stays off the page."}
-            </p>
-
-            <div className="panel tone-card--sage p-7 md:p-9 grid gap-4">
-              <h3 className="h-sub">
-                {af
-                  ? "Toets gereedskap onder werklike vraag"
-                  : "Testing tools under paying demand"}
-              </h3>
-              <p className="measure-sm text-[var(--ink)]">
-                {af
-                  ? "In Navorsingsnota 4 ondersoek Oryx of prysbepaling, bedrywighede en opleidingstaak gereed is wanneer werklike kliënte vir die diens betaal."
-                  : "In Research Note 4, Oryx checks whether pricing, operations and training tools hold up when real customers pay for the service."}
-              </p>
-              <div className="pt-2">
-                <AppLink
-                  href={`${prefix}/research#notes`}
-                  className="btn--quiet"
-                >
-                  <span>
-                    {af
-                      ? "Lees Navorsingsnotas 1 tot 4"
-                      : "Read Research Notes 1 to 4"}
-                  </span>
-                  <span className="arr" aria-hidden="true">
-                    <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
-                  </span>
-                </AppLink>
-              </div>
-            </div>
-
-            <p className="lede">
-              {af
-                ? "Navorsing begin op die grond voordat 'n kampus open."
-                : "Research starts on the ground before a campus opens."}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Small companies, real customers */}
-      <section
-        id="corner-spa-venture"
-        data-chapter={af ? "Ondernemings" : "Ventures"}
-        className="on-paper section-lg"
-      >
-        <div className="shell grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16 items-center">
-          <div className="grid gap-6 lg:order-1 order-2" data-reveal>
-            <h2 className="h-section">
-              {af
-                ? "Werklike kliënte toets die model."
-                : "Real customers test the model."}
-            </h2>
-            <p className="measure text-[var(--ink)]">
-              {af
-                ? "Eerder as om slegs teorie op papier aan te bied, bedryf Oryx klein ondernemings om prysbepaling, personeel en diensgehalte eerstehands te leer ken. Elke onderneming kom met sy datum in die register."
-                : "Rather than teaching theory on paper alone, Oryx operates small businesses to learn pricing, staffing and service quality firsthand. Each venture enters the public register with its date."}
-            </p>
-
-            <div className="panel tone-card--ochre p-7 grid gap-3">
-              <h3 className="h-sub">
-                {af ? "Corner Spa (Voltooide projek)" : "Corner Spa (Completed project)"}
-              </h3>
-              <p className="text-[var(--ink)]">
-                {af
-                  ? "Die Corner Spa-projek in Windhoek is nou voltooi. Oryx Instituut verlaat die projek en staak sy werk daar, terwyl die aangetekende pryse- en diensrekord in die argief bly."
-                  : "The Corner Spa project in Windhoek is now complete. Oryx Institute is exiting the project and discontinuing its work there, keeping the documented pricing record on archive."}
-              </p>
-              <div className="flex flex-wrap gap-6 pt-2">
-                <AppLink href={`${prefix}/ventures`} className="btn--quiet">
-                  <span>
-                    {af ? "Lees die Corner Spa-rekord" : "Read the Corner Spa record"}
-                  </span>
-                  <span className="arr" aria-hidden="true">
-                    <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
-                  </span>
-                </AppLink>
-                <AppLink
-                  href={`${prefix}/blog/corner-spa`}
-                  className="link-type text-sm font-medium self-center"
-                >
-                  {af ? "Sien argiefnota en pryse" : "View archive note and prices"}
-                </AppLink>
+                <div className="flex flex-wrap items-center gap-5 pt-1">
+                  <AppLink href={`${prefix}/ventures`} className="btn btn--sm">
+                    {af ? "Sien ondernemingsrekord" : "See venture record"}
+                  </AppLink>
+                  <AppLink
+                    href={`${prefix}/blog/corner-spa`}
+                    className="link-type text-sm font-medium"
+                  >
+                    {af ? "Argiefnota en pryse" : "Archive note and prices"}
+                  </AppLink>
+                </div>
               </div>
             </div>
           </div>
-
-          <figure className="plate aspect-[4/3]">
-            <SafeImage
-              src={STORY_MEDIA.oryxVenturesSpace}
-              alt={
-                af
-                  ? "Ultra-minimalistiese Corner Spa-hoek met klipwasbak, netjies gevoude wit handdoeke en een amberbottel in warm oggendlig"
-                  : "Clean minimalist Corner Spa interior featuring a stone washbasin, stacked cream towels and an amber bottle in morning sunlight"
-              }
-              className="w-full h-full object-cover"
-            />
-            <div className="img-aperture" aria-hidden="true" />
-          </figure>
         </div>
       </section>
 
-      {/* The register */}
+      {/* 4. The Public Register */}
       <section
         id="the-register"
         data-chapter={af ? "Die register" : "The register"}
         className="on-paper-2 section-lg"
       >
         <div className="shell">
-          <div
-            className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10"
-            data-reveal
-          >
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-9">
             <h2 className="h-section">
               {af ? "Die register." : "The register."}
             </h2>
@@ -825,7 +615,7 @@ export function HomePage() {
             ))}
           </div>
 
-          <div className="mt-8" data-reveal>
+          <div className="mt-8">
             <AppLink href={`${prefix}/register`} className="btn--quiet">
               <span>
                 {af ? "Lees alle gedateerde inskrywings" : "Read all dated entries"}
@@ -838,28 +628,14 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Operating & technology partners */}
-      <section
-        id="collaborations"
-        data-chapter={af ? "Vennote" : "Partners"}
-        className="on-paper section-lg"
-      >
-        <div className="shell">
-          <PartnerStrip />
-        </div>
-      </section>
-
-      {/* One email starts it */}
+      {/* 5. Office Brief & Technology Partner */}
       <section
         id="office-contact"
-        data-chapter={af ? "Kontak" : "Contact"}
-        className="on-paper-2 section-lg"
+        data-chapter={af ? "Kontak & vennote" : "Contact & partners"}
+        className="on-paper section-lg"
       >
-        <div className="shell">
-          <div
-            className="glass-panel p-8 sm:p-12 lg:p-14 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center"
-            data-reveal
-          >
+        <div className="shell grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-stretch">
+          <div className="glass-panel p-7 sm:p-10 flex flex-col justify-between gap-7">
             <div className="grid gap-4">
               <h2 className="h-section">
                 {af ? "Begin met jou navraag." : "Start with your brief."}
@@ -870,7 +646,7 @@ export function HomePage() {
                   : "Write to the Oryx office with the decision, market question or partnership on your desk. Our office replies directly with availability, scope and fees."}
               </p>
             </div>
-            <div className="flex flex-wrap gap-4 shrink-0">
+            <div className="flex flex-wrap gap-4">
               <a href={`mailto:${OFFICE_CONTACT.email}`} className="btn">
                 {af ? "Skryf aan die kantoor" : "Write to the office"}
               </a>
@@ -879,6 +655,8 @@ export function HomePage() {
               </AppLink>
             </div>
           </div>
+
+          <PartnerStrip cardOnly />
         </div>
       </section>
     </div>
