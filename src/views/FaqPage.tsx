@@ -2,12 +2,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, X } from "lucide-react";
-import { JsonLd } from "../components/JsonLd";
 import { PageHead } from "../components/PageHead";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { FAQ_ITEMS, OFFICE_CONTACT } from "../data/site";
 import { ScrollTrigger } from "../lib/gsap";
-import { buildFaqSchema } from "../lib/schema";
 
 export function FaqPage() {
   const { locale } = useRouter();
@@ -54,7 +52,6 @@ export function FaqPage() {
 
   return (
     <div>
-      <JsonLd data={buildFaqSchema(items)} />
       <PageHead
         title={af ? "Vrae, beantwoord." : "Questions, answered."}
         standfirst={

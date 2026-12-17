@@ -72,31 +72,32 @@ export function VenturesPage() {
             </h2>
             <p className="measure text-[var(--ink)]">
               {af
-                ? "Corner Spa is Oryx se eerste bedrywige onderneming, saam met Mendozer Investments bedryf. Dit is 'n bedrywige omgewing vir praktiese besigheids- en dienswerk. Besprekings- en diensbesonderhede bly op die spa se eie webwerf."
-                : "Corner Spa is Oryx's first operating venture, run with Mendozer Investments. It is an operating setting for practical business and service work. Booking and service details stay on the spa's own site."}
+                ? "Corner Spa was Oryx se eerste bedrywige onderneming in Windhoek om praktiese besigheids- en dienswerk onder betalende vraag te toets. Die Corner Spa-projek is nou voltooi. Oryx Instituut verlaat die projek en staak sy werk daar."
+                : "Corner Spa was Oryx's first operating venture in Windhoek to test practical business and service work under paying demand. The Corner Spa project is now complete. Oryx Institute is exiting the project and discontinuing its work there."}
             </p>
           </div>
 
           <div className="panel p-8 grid gap-4">
-            <h3 className="h-sub">Corner Spa</h3>
+            <h3 className="h-sub">
+              {af ? "Corner Spa (Voltooi · Uittrede)" : "Corner Spa (Complete · Exiting)"}
+            </h3>
             <p className="text-[var(--ink)] text-sm leading-relaxed">
               {af
-                ? "Corner Spa bedien daagliks kliënte in Windhoek saam met Mendozer Investments, met gepubliseerde behandelingspryse in Namibiese dollar en WhatsApp-besprekings. Die spa se eie toonbank leef op Mendozer se platform by spa.mendozer.com en kan regstreeks op hierdie webwerf oopgemaak word."
-                : "Corner Spa serves daily clients in Windhoek alongside Mendozer Investments, with a published Namibian dollar treatment menu and WhatsApp booking. Its live counter runs on Mendozer's platform at spa.mendozer.com and opens directly on this site."}
+                ? "Die Corner Spa-projek is nou voltooi. Oryx Instituut verlaat die projek en staak sy werk daar. Die gedokumenteerde Namibiese dollar-dienslys en publieke rekord bly ter verwysing in Oryx se argief."
+                : "The Corner Spa project is now complete. Oryx Institute is exiting the project and discontinuing its work there. The documented Namibian dollar treatment menu and public milestone record remain in Oryx's archive."}
             </p>
             <div className="flex flex-wrap gap-6 pt-2">
-              <AppLink href={`${prefix}/corner-spa`} className="btn--quiet">
-                <span>{af ? "Verken Corner Spa" : "Explore Corner Spa"}</span>
+              <AppLink href={`${prefix}/ventures/corner-spa`} className="btn--quiet">
+                <span>
+                  {af ? "Lees voltooiingsrekord" : "Read completion record"}
+                </span>
                 <span className="arr" aria-hidden="true">
                   <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
                 </span>
               </AppLink>
-              <AppLink
-                href={`${prefix}/ventures/corner-spa`}
-                className="btn--quiet"
-              >
+              <AppLink href={`${prefix}/blog/corner-spa`} className="btn--quiet">
                 <span>
-                  {af ? "Die onderneming-bladsy" : "The venture page"}
+                  {af ? "Argiefnota en pryslys" : "Archive note & menu"}
                 </span>
                 <span className="arr" aria-hidden="true">
                   <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />

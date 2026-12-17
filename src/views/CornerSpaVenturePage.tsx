@@ -1,17 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowRight, ExternalLink, X } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { PageHead } from "../components/PageHead";
 import { AppLink, useRouter } from "../context/RouterContext";
-import { trackEvent } from "../lib/analytics";
 
 export function CornerSpaVenturePage() {
   const { locale } = useRouter();
   const af = locale === "af";
   const prefix = af ? "/af" : "";
-  const [counterLoaded, setCounterLoaded] = useState(false);
-
   const homeHref = af ? "/af" : "/";
 
   return (
@@ -25,189 +21,99 @@ export function CornerSpaVenturePage() {
         title="Corner Spa"
         standfirst={
           af
-            ? "Oryx se eerste bedrywige onderneming, saam met Mendozer Investments in Windhoek bedryf."
-            : "Oryx's first operating venture, run with Mendozer Investments in Windhoek."
+            ? "Die Corner Spa-projek in Windhoek is nou voltooi. Oryx Instituut verlaat die projek en staak sy werk daar."
+            : "The Corner Spa project in Windhoek is now complete. Oryx Institute is exiting the project and discontinuing its work there."
         }
       >
         <p className="meta mt-4">
-          {af ? "Bedrywende onderneming" : "Operating venture"}
+          {af ? "Projek voltooi · Uittrede aangeteken" : "Project complete · Exit recorded"}
         </p>
       </PageHead>
 
       <section
         id="corner-spa-overview"
-        data-chapter={af ? "Die onderneming" : "The venture"}
+        data-chapter={af ? "Die onderneming" : "Completion record"}
         className="on-paper section"
       >
         <div className="shell grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-start">
           <div className="grid gap-4" data-reveal>
             <h2 className="h-section">
               {af
-                ? "'n Bedrywige onderneming met sy eie toonbank."
-                : "An operating venture with its own counter."}
+                ? "Projek voltooi; Oryx staak werk."
+                : "Project complete; Oryx discontinuing work."}
             </h2>
             <p className="measure text-[var(--ink)]">
               {af
-                ? "Corner Spa is Oryx se eerste bedrywige onderneming, saam met Mendozer Investments bedryf. Mendozer se platform bedien die spa se eie webwerf by spa.mendozer.com. Daardie toonbank is hieronder ingebed en open ook volskerm by oryxinstitute.org/corner-spa. Besprekings- en diensbesonderhede bly op die spa se eie webwerf."
-                : "Corner Spa is Oryx's first operating venture, run with Mendozer Investments. Mendozer's platform serves the spa's own website at spa.mendozer.com. That counter is embedded below, and it also opens full screen at oryxinstitute.org/corner-spa. Booking and service details stay on the spa's own site."}
+                ? "Corner Spa het gedien as Oryx se eerste bedrywige onderneming in Windhoek om diensprysbepaling, operasionele werkvloeie en klantvraag op die vloer te toets. Met die voltooiing van die projek verlaat Oryx Instituut die onderneming en staak alle verdere werk by Corner Spa."
+                : "Corner Spa served as Oryx's first operating venture in Windhoek to test service pricing, floor operations and direct client demand. With the completion of this project phase, Oryx Institute is exiting the Corner Spa project and discontinuing all ongoing work there."}
             </p>
           </div>
 
           <div className="grid gap-6">
             <div className="panel p-6">
               <h3 className="h-sub mb-2">
-                {af ? "Die toonbank" : "The counter"}
+                {af ? "Huidige status" : "Current status"}
               </h3>
               <p className="text-[var(--ink)] text-sm leading-relaxed">
                 {af
-                  ? "Mendozer se platform bedien die winkelvenster, en hierdie bladsy bed dit in. Die spa-adres bly onder die raam beskikbaar as dit nie kan laai nie."
-                  : "Mendozer's platform serves the storefront, and this page embeds it. The spa address remains available below the frame if it cannot load."}
+                  ? "Die Corner Spa-projek is voltooi (17 Des. 2026). Oryx Instituut neem nie meer kliëntbesprekings of operasionele bestuur vir Corner Spa waar nie."
+                  : "The Corner Spa project is complete (17 Dec 2026). Oryx Institute no longer handles client bookings or ongoing operational work for Corner Spa."}
               </p>
             </div>
             <div className="panel p-6">
               <h3 className="h-sub mb-2">
-                {af ? "Die werkomgewing" : "The working setting"}
+                {af ? "Wat bewaar word" : "Archive & menu study"}
               </h3>
               <p className="text-[var(--ink)] text-sm leading-relaxed">
                 {af
-                  ? "Corner Spa is 'n bedrywige omgewing vir praktiese besigheids- en dienswerk. Die spa se eie kliëntbesprekings- en diensbesonderhede bly op sy eie webwerf."
-                  : "Corner Spa is an operating setting for practical business and service work. The spa's own customer-facing booking and service details remain on its own site."}
+                  ? "Die gedokumenteerde behandelingslys en Namibiese dollarpryse wat tydens die projek aangeteken is, bly beskikbaar op Oryx se blog as deel van sy publieke navorsingsargief."
+                  : "The documented service menu and Namibian dollar pricing recorded during the project remain available on Oryx's blog as part of its public field archive."}
               </p>
             </div>
             <div className="panel p-6">
               <h3 className="h-sub mb-2">
-                {af ? "Die openbare rekord" : "The public record"}
+                {af ? "Openbare register" : "Public record"}
               </h3>
               <p className="text-[var(--ink)] text-sm leading-relaxed">
                 {af
-                  ? "Corner Spa is in bedryf. Oryx publiseer nie 'n openingsdatum of openbare straatadres vir die spa nie."
-                  : "Corner Spa is operating. Oryx does not publish an opening date or public street address for the spa."}
+                  ? "Hierdie oorgang word met datums in die Openbare Register aangeteken sodat vennote, kliënte en reguleerders duidelikheid oor Oryx se omvang behou."
+                  : "This transition is dated and logged in Oryx's Public Register so partners, clients and regulators maintain an exact record of Oryx's active scope."}
               </p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Embedded Corner Spa Counter */}
-      <section
-        id="corner-spa-counter"
-        data-chapter={af ? "Die toonbank" : "The counter"}
-        className="on-paper-2 section"
-      >
-        <div className="shell grid gap-6">
-          <div className="flex flex-wrap items-end justify-between gap-4" data-reveal>
-            <div>
-              <h2 className="h-section">
-                {af
-                  ? "Die Corner Spa-toonbank"
-                  : "The Corner Spa counter"}
-              </h2>
-              <p className="meta mt-1">spa.mendozer.com</p>
-            </div>
-            {counterLoaded && (
-              <button
-                type="button"
-                className="btn btn--outline btn--sm inline-flex items-center gap-1.5"
-                onClick={() => setCounterLoaded(false)}
-              >
-                <X className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{af ? "Sluit toonbank" : "Close counter"}</span>
-              </button>
-            )}
-          </div>
-
-          <div className="panel p-8 md:p-10 grid gap-5">
-            {!counterLoaded ? (
-              <div className="grid gap-4 max-w-xl">
-                <p className="text-[var(--ink)] leading-relaxed">
-                  {af
-                    ? "Corner Spa word deur Mendozer by spa.mendozer.com bedien. Om die toonbank oop te maak, laai daardie afsonderlike diens."
-                    : "Corner Spa is served by Mendozer at spa.mendozer.com. Opening the counter loads that separate service."}
-                </p>
-                <div className="flex flex-wrap gap-4 pt-2">
-                  <button
-                    type="button"
-                    className="btn"
-                    onClick={() => {
-                      trackEvent("spa_counter_load", { surface: "venture", locale });
-                      setCounterLoaded(true);
-                    }}
-                  >
-                    {af
-                      ? "Laai die Corner Spa-toonbank"
-                      : "Load the Corner Spa counter"}
-                  </button>
-                  <a
-                    href="https://spa.mendozer.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn--outline"
-                  >
-                    <span>spa.mendozer.com</span>
-                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-            ) : (
-              <div className="grid gap-4" data-ui>
-                <div className="bg-white overflow-hidden">
-                  <iframe
-                    src="https://spa.mendozer.com"
-                    title="Corner Spa counter at spa.mendozer.com"
-                    sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allow="clipboard-write"
-                    className="w-full h-[36rem] border-0"
-                  />
-                </div>
-                <p className="text-sm text-[var(--ink)]">
-                  {af
-                    ? "Die toonbank word deur Mendozer bedien. As dit nie hier gelaai het nie, is die spa se eie adres "
-                    : "The counter is served by Mendozer. If it has not loaded here, the spa's own address is "}
-                  <a
-                    href="https://spa.mendozer.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link-type inline-flex items-center gap-1"
-                  >
-                    <span>spa.mendozer.com</span>
-                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                  </a>
-                </p>
-              </div>
-            )}
           </div>
         </div>
       </section>
 
       <section
         id="corner-spa-status"
-        data-chapter={af ? "Status" : "Status"}
-        className="on-paper section"
+        data-chapter={af ? "Argief" : "Archive"}
+        className="on-paper-2 section"
       >
         <div className="shell grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
           <div className="grid gap-3" data-reveal>
-            <h2 className="h-section">{af ? "Status" : "Status"}</h2>
+            <h2 className="h-section">
+              {af ? "Gedokumenteerde pryslys en volgende stappe" : "Documented study and next steps"}
+            </h2>
             <p className="measure text-[var(--ink)]">
               {af
-                ? "Corner Spa is Oryx se eerste bedrywige onderneming, saam met Mendozer Investments bedryf. Die spa se eie webwerf, spa.mendozer.com, bevat die spyskaart en pryse; besprekings werk op WhatsApp. Die volledige nota met die pryslys is op die blog."
-                : "Corner Spa is Oryx's first operating venture, run with Mendozer Investments. It is an operating setting for practical business and service work. The spa's own site, spa.mendozer.com, carries the menu and the prices; bookings run on WhatsApp. The full note with the price list is on the blog."}
+                ? "Lees die volledige argiefnota oor die Corner Spa-prysstruktuur of kyk na die Openbare Register vir nuwe ondernemings."
+                : "Read the documented archive note on the Corner Spa service pricing study or check the Public Register for upcoming ventures."}
             </p>
             <div className="flex flex-wrap gap-6 pt-2">
-              <AppLink href={`${prefix}/corner-spa`} className="btn--quiet">
-                <span>
-                  {af ? "Open Corner Spa volskerm" : "Open Corner Spa full screen"}
-                </span>
-                <span className="arr" aria-hidden="true">
-                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
-                </span>
-              </AppLink>
               <AppLink
                 href={`${prefix}/blog/corner-spa`}
                 className="btn--quiet"
               >
                 <span>
-                  {af ? "Lees die blognota" : "Read the blog note"}
+                  {af ? "Lees die argiefnota" : "Read the archive note"}
+                </span>
+                <span className="arr" aria-hidden="true">
+                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+                </span>
+              </AppLink>
+              <AppLink href={`${prefix}/register`} className="btn--quiet">
+                <span>
+                  {af ? "Sien Openbare Register" : "View Public Register"}
                 </span>
                 <span className="arr" aria-hidden="true">
                   <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
@@ -217,11 +123,11 @@ export function CornerSpaVenturePage() {
           </div>
 
           <div className="flex flex-wrap gap-4" data-reveal>
-            <AppLink href={`${prefix}/apply`} className="btn">
-              {af ? "Skryf aan die kantoor" : "Write to the office"}
-            </AppLink>
-            <AppLink href={`${prefix}/ventures`} className="btn btn--outline">
+            <AppLink href={`${prefix}/ventures`} className="btn">
               {af ? "Terug na ondernemings" : "Back to ventures"}
+            </AppLink>
+            <AppLink href={`${prefix}/contact`} className="btn btn--outline">
+              {af ? "Kontak kantoor" : "Contact office"}
             </AppLink>
           </div>
         </div>

@@ -51,28 +51,28 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       af: "Oryx Ondernemings en Corner Spa Windhoek | Oryx Instituut",
     },
     description: {
-      en: "Explore how Oryx operates Corner Spa in Windhoek with Mendozer Investments to test pricing, staffing and service standards under paying demand.",
-      af: "Verken hoe Oryx Corner Spa in Windhoek saam met Mendozer Investments bedryf om pryse, personeel en diensgehalte onder werklike vraag te toets.",
+      en: "Explore Oryx Institute ventures in Windhoek, including the completed Corner Spa project and how Oryx tests real demand before scaling ventures.",
+      af: "Verken Oryx Instituut se ondernemings in Windhoek, insluitend die voltooide Corner Spa-projek en hoe Oryx werklike vraag in die praktyk toets.",
     },
   },
   "/ventures/corner-spa": {
     title: {
-      en: "Corner Spa Operating Venture in Windhoek | Oryx Institute",
-      af: "Corner Spa-onderneming in Windhoek | Oryx Instituut",
+      en: "Corner Spa Completed Venture Record | Oryx Institute",
+      af: "Corner Spa Voltooide Projekrekord | Oryx Instituut",
     },
     description: {
-      en: "Inside Corner Spa, the Windhoek wellness business operated by Oryx Institute and Mendozer Investments with transparent NAD pricing and direct booking.",
-      af: "Binne Corner Spa, die Windhoek-welstandsonderneming wat deur Oryx Instituut en Mendozer Investments bedryf word met duidelike N$-pryse.",
+      en: "Public completion record for Corner Spa in Windhoek, Oryx Institute's first operating venture as Oryx exits and discontinues work on the project.",
+      af: "Openbare voltooiingsrekord vir Corner Spa in Windhoek, Oryx Instituut se eerste onderneming terwyl Oryx onttrek en sy werk daar staak.",
     },
   },
   "/corner-spa": {
     title: {
-      en: "Corner Spa Live View | Oryx Institute Windhoek",
-      af: "Corner Spa Regstreekse Aansig | Oryx Instituut Windhoek",
+      en: "Corner Spa Archive Notice | Oryx Institute Windhoek",
+      af: "Corner Spa Argiefkennisgewing | Oryx Instituut Windhoek",
     },
     description: {
-      en: "View the live Corner Spa Windhoek site, treatment menu and NAD pricing directly within Oryx Institute's first operating venture showcase.",
-      af: "Bekyk die regstreekse Corner Spa Windhoek-webwerf, behandelingslys en N$-pryse binne Oryx Instituut se eerste bedrywige onderneming.",
+      en: "Archive record for Corner Spa Windhoek. The Corner Spa project is now complete and Oryx Institute has discontinued its operational work there.",
+      af: "Argiefrekord vir Corner Spa Windhoek. Die Corner Spa-projek is nou voltooi en Oryx Instituut het sy werk by die onderneming gestaak.",
     },
   },
   "/register": {
@@ -228,12 +228,12 @@ export const ROUTE_META: Record<string, RouteMeta> = {
   },
   "/blog/corner-spa": {
     title: {
-      en: "Corner Spa Menu, NAD Pricing and Booking | Oryx Institute",
-      af: "Corner Spa Spyskaart, Pryse en Bespreking | Oryx Instituut",
+      en: "Corner Spa Archive Menu and NAD Pricing | Oryx Institute",
+      af: "Corner Spa Argiefspyskaart en Pryse | Oryx Instituut",
     },
     description: {
-      en: "Published treatment menu, Namibian dollar prices and WhatsApp booking details for Corner Spa in Windhoek, operated with Mendozer Investments.",
-      af: "Gepubliseerde behandelingslys, Namibiese dollarpryse en WhatsApp-besprekingsinligting vir Corner Spa in Windhoek saam met Mendozer Investments.",
+      en: "Archive note recording the documented service menu and Namibian dollar pricing from Oryx Institute's completed Corner Spa project in Windhoek.",
+      af: "Argiefnota met die gedokumenteerde behandelingslys en Namibiese dollarpryse van Oryx Instituut se voltooide Corner Spa-projek in Windhoek.",
     },
     type: "article",
   },

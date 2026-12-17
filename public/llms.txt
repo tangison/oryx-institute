@@ -1,6 +1,6 @@
 # Oryx Polytechnic Institute (Oryx Institute)
 
-> Oryx Polytechnic Institute (legal registration CC/2026/12517, also trading as Oryx Institute) is a Namibian polytechnic in preparation based in Windhoek. Until formal registration with the Namibia Training Authority (NTA) and accreditation with the Namibia Qualifications Authority (NQA) are confirmed, Oryx publishes open market research notes, delivers fee-for-service business counselling (Owner's Desk) and Market R&D engagements, and operates Corner Spa in Windhoek with Mendozer Investments. Accredited training programmes, NQF credits, and public campus enrolment remain paused until formal regulatory confirmation.
+> Oryx Polytechnic Institute (legal registration CC/2026/12517, also trading as Oryx Institute) is a Namibian polytechnic in preparation based in Windhoek. Until formal registration with the Namibia Training Authority (NTA) and accreditation with the Namibia Qualifications Authority (NQA) are confirmed, Oryx publishes open market research notes and delivers fee-for-service business counselling (Owner's Desk) and Market R&D engagements. Its initial operating-venture project, Corner Spa in Windhoek, is now complete, and Oryx Institute is exiting the project and discontinuing its work there. Accredited training programmes, NQF credits, and public campus enrolment remain paused until formal regulatory confirmation.
 
 ## Key Institutional Facts
 - Legal identity: Oryx Polytechnic Institute CC/2026/12517 (trading as Oryx Institute)
@@ -14,7 +14,7 @@
 - Home & overview: https://www.oryxinstitute.org/
 - Practice (Owner's Desk & Market R&D): https://www.oryxinstitute.org/practice
 - Namibian Research Notes (1–4): https://www.oryxinstitute.org/research
-- Operating Ventures & Corner Spa: https://www.oryxinstitute.org/ventures/corner-spa
+- Operating Ventures & Corner Spa (Completed Project Archive): https://www.oryxinstitute.org/ventures/corner-spa
 - The Public Register (dated milestones): https://www.oryxinstitute.org/register
 - Institutional & NTA Status: https://www.oryxinstitute.org/status
 - Scope Enquiry Composer (mailto-native): https://www.oryxinstitute.org/apply

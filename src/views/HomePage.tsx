@@ -79,8 +79,8 @@ export function HomePage() {
         {
           title: "Ondernemings",
           summary:
-            "Corner Spa in Windhoek toets daagliks pryse en diensgehalte by betalende kliënte.",
-          cta: "Sien Corner Spa-bedrywighede",
+            "Corner Spa in Windhoek se voltooide ondernemingstudie; Oryx verlaat die projek nou en staak werk daar.",
+          cta: "Sien ondernemingsrekord",
           href: `${prefix}/ventures`,
           image: STORY_MEDIA.studentVentureWorkshop,
           alt: "Twee Namibiese politegniese studente wat handgemaakte balsemhouers by 'n houtwerkbank pak met terracotta- en saliepapier",
@@ -117,8 +117,8 @@ export function HomePage() {
         {
           title: "Ventures",
           summary:
-            "Corner Spa in Windhoek tests real pricing, staffing and care with paying clients daily.",
-          cta: "See Corner Spa operations",
+            "The Corner Spa venture project in Windhoek is now complete; Oryx is exiting and discontinuing its work there.",
+          cta: "See venture record",
           href: `${prefix}/ventures`,
           image: STORY_MEDIA.studentVentureWorkshop,
           alt: "Two young Namibian students packing handmade botanical jars at a sunlit workshop bench framed with torn terracotta paper and sage disc",
@@ -281,7 +281,7 @@ export function HomePage() {
                         ? "Onderbreek agtergrondskyfies"
                         : "Pause background slides"
                     }
-                    className="hero-slide-tab text-white/85 hover:text-white"
+                    className="hero-play-btn"
                   >
                     {heroPaused ? (
                       <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -612,18 +612,18 @@ export function HomePage() {
               <div className="grid gap-3">
                 <h3 className="h-sub">
                   {af
-                    ? "Bedrywige onderneming en openbare kennisgewings"
-                    : "Live Windhoek venture and public notices"}
+                    ? "Voltooide onderneming en openbare kennisgewings"
+                    : "Completed venture project and public notices"}
                 </h3>
                 <p className="text-[var(--ink)] measure leading-relaxed">
                   {af
-                    ? "Corner Spa bedien betalende welstandkliënte in Windhoek saam met Mendozer Investments om werklike diensstandaarde daagliks te toets. Institusionele kennisgewings en toekomstige sprekers verskyn op die aankondigingsblad."
-                    : "Corner Spa serves paying wellness clients in Windhoek with Mendozer Investments, testing real service standards daily. Institutional notices and upcoming talk dates publish directly to Announcements."}
+                    ? "Die Corner Spa-projek in Windhoek is nou voltooi; Oryx Instituut verlaat die projek en staak sy werk daar. Institusionele kennisgewings en toekomstige sprekers verskyn op die aankondigingsblad."
+                    : "The Corner Spa project in Windhoek is now complete; Oryx Institute is exiting the project and discontinuing its work there. Institutional notices and upcoming talk dates publish directly to Announcements."}
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-5 pt-2">
                 <AppLink href={`${prefix}/ventures`} className="btn">
-                  {af ? "Sien Corner Spa in Windhoek" : "See Corner Spa in Windhoek"}
+                  {af ? "Sien ondernemingsrekord" : "See venture record"}
                 </AppLink>
                 <AppLink href={`${prefix}/announcements`} className="btn btn--outline">
                   {af ? "Bekyk kennisgewings en sprekers" : "View notices and speakers"}
@@ -753,16 +753,18 @@ export function HomePage() {
             </p>
 
             <div className="panel tone-card--ochre p-7 grid gap-3">
-              <h3 className="h-sub">Corner Spa</h3>
+              <h3 className="h-sub">
+                {af ? "Corner Spa (Voltooide projek)" : "Corner Spa (Completed project)"}
+              </h3>
               <p className="text-[var(--ink)]">
                 {af
-                  ? "Ons eerste bedrywige onderneming bied welstanddienste in Windhoek saam met Mendozer Investments, met deursigtige N$-pryse en direkte WhatsApp-besprekings."
-                  : "Our first operating venture runs wellness services in Windhoek with Mendozer Investments, publishing clear Namibian dollar prices and direct WhatsApp booking."}
+                  ? "Die Corner Spa-projek in Windhoek is nou voltooi. Oryx Instituut verlaat die projek en staak sy werk daar, terwyl die aangetekende pryse- en diensrekord in die argief bly."
+                  : "The Corner Spa project in Windhoek is now complete. Oryx Institute is exiting the project and discontinuing its work there, keeping the documented pricing record on archive."}
               </p>
               <div className="flex flex-wrap gap-6 pt-2">
                 <AppLink href={`${prefix}/ventures`} className="btn--quiet">
                   <span>
-                    {af ? "Lees die Corner Spa-oorsig" : "Read the Corner Spa breakdown"}
+                    {af ? "Lees die Corner Spa-rekord" : "Read the Corner Spa record"}
                   </span>
                   <span className="arr" aria-hidden="true">
                     <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
@@ -772,7 +774,7 @@ export function HomePage() {
                   href={`${prefix}/blog/corner-spa`}
                   className="link-type text-sm font-medium self-center"
                 >
-                  {af ? "Sien spyskaart en pryse" : "View menu and prices"}
+                  {af ? "Sien argiefnota en pryse" : "View archive note and prices"}
                 </AppLink>
               </div>
             </div>

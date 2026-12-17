@@ -55,6 +55,8 @@ export function ApplyPage() {
   const [message, setMessage] = useState("");
   const [storageReady, setStorageReady] = useState(false);
   const [errors, setErrors] = useState<EnquiryErrors>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [draft, setDraft] = useState<{
     href: string;
@@ -171,6 +173,8 @@ export function ApplyPage() {
     setInterest(parseInterestParam(currentParam) ?? "owners-desk");
     setMessage("");
     setErrors({});
+    setSubmitError(null);
+    setSubmittedRef(null);
     setDraft(null);
     try {
       window.sessionStorage.removeItem(APPLY_DRAFT_STORAGE_KEY);
@@ -179,13 +183,15 @@ export function ApplyPage() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isSubmitting) return;
 
     const input = { name, replyChannel, contact, interest, message };
     const nextErrors = validateEnquiry(input, locale);
     setErrors(nextErrors);
+    setSubmitError(null);
+    setSubmittedRef(null);
 
     if (Object.keys(nextErrors).length > 0) {
       setDraft(null);
@@ -201,9 +207,49 @@ export function ApplyPage() {
     }
 
     setIsSubmitting(true);
-    trackEvent("generate_email_draft", { interest, replyChannel, locale });
-    setDraft(buildEnquiryMailto(input, locale));
-    setIsSubmitting(false);
+    const preparedDraft = buildEnquiryMailto(input, locale);
+    setDraft(preparedDraft);
+    trackEvent("apply_enquiry_submit", { interest, replyChannel, locale });
+
+    try {
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ ...input, locale }),
+      });
+      const json = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        referenceId?: string;
+        errors?: EnquiryErrors;
+        error?: string;
+      };
+
+      if (!res.ok || !json.ok) {
+        if (json.errors) setErrors(json.errors);
+        setSubmitError(
+          json.error ||
+            (af
+              ? "Kon nie die navraag elektronies aflewer nie. Gebruik gerus die e-poskonsep of WhatsApp hieronder."
+              : "Could not deliver electronically right now. You can use the mail client or WhatsApp buttons below.")
+        );
+        return;
+      }
+
+      setSubmittedRef(json.referenceId ?? "SENT");
+      try {
+        window.sessionStorage.removeItem(APPLY_DRAFT_STORAGE_KEY);
+      } catch {
+        // Ignore storage restrictions
+      }
+    } catch {
+      setSubmitError(
+        af
+          ? "Netwerkfout tydens aflewering. Gebruik gerus jou e-posprogram of WhatsApp hieronder."
+          : "Network error while sending. You can send the prepared draft via mail client or WhatsApp below."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const whatsappDraftHref = draft
@@ -220,13 +266,13 @@ export function ApplyPage() {
       <PageHead
         title={
           af
-            ? "Stel jou opdrag vir die Oryx-kantoor op."
-            : "Write your brief for the Oryx office."
+            ? "Stuur jou opdrag aan die Oryx-kantoor."
+            : "Send your brief to the Oryx office."
         }
         standfirst={
           af
-            ? "Stel 'n navraag op vir Eienaar se Lessenaar-besigheidsadvies, Marknavorsing en Ontwikkeling of vrae oor toekomstige opleidingsareas. Stuur direk uit jou eie e-pos of WhatsApp."
-            : "Draft an enquiry for Owner's Desk business counsel, Market R&D studies or future programme questions. Send directly from your own email or WhatsApp."
+            ? "Dien 'n navraag vir Eienaar se Lessenaar-besigheidsadvies, Marknavorsing en Ontwikkeling of vrae oor toekomstige opleidingsareas regstreeks aan ons Windhoek-kantoor in."
+            : "Submit an enquiry for Owner's Desk business counsel, Market R&D studies or future programme questions directly to our Windhoek office."
         }
       />
 
@@ -243,20 +289,20 @@ export function ApplyPage() {
             </h2>
             <p className="text-[var(--ink)] text-sm leading-relaxed">
               {af
-                ? "Sluit jou naam, 'n kontakbesonderheid en die area wat jy wil bespreek in. Die samesteller hieronder berei die e-pos voor."
-                : "Include your name, a contact detail and the area you want to discuss. The composer below prepares the email."}
+                ? "Sluit jou naam, 'n voorkeur-antwoorkanaal en die werkarea wat jy wil bespreek hieronder in."
+                : "Include your name, a preferred reply channel and the practice or research area you want to discuss."}
             </p>
           </div>
           <div className="panel p-7 grid gap-2.5 content-start">
             <h2 className="h-sub">
               {af
-                ? "Stuur dit uit jou e-posprogram"
-                : "Send it from your mail client"}
+                ? "Stuur regstreeks of per e-posprogram"
+                : "Deliver directly to Windhoek"}
             </h2>
             <p className="text-[var(--ink)] text-sm leading-relaxed">
               {af
-                ? "Die webwerf dien nie die vorm in nie. Jy besluit of jy die konsep stuur."
-                : "The website does not submit the form. You decide whether to send the draft."}
+                ? "Stuur die opdrag regstreeks deur hierdie vorm aan info@oryxinstitute.org, of maak dit in jou eie e-posprogram of WhatsApp oop."
+                : "Submit directly through this form to info@oryxinstitute.org, or copy and open the brief in your own email or WhatsApp."}
             </p>
           </div>
           <div className="panel p-7 grid gap-2.5 content-start">
@@ -265,8 +311,8 @@ export function ApplyPage() {
             </h2>
             <p className="text-[var(--ink)] text-sm leading-relaxed">
               {af
-                ? "Die Oryx-kantoor antwoord deur die gepubliseerde openbare kontakroete. Kantoorure: Ma–Vr 08:00–17:00 CAT; antwoorde binne 2 werksdae."
-                : "The Oryx office replies through the published public contact channel. Office hours: Mon–Fri 08:00–17:00 CAT; replies within 2 working days."}
+                ? "Die Oryx-kantoor bevestig ontvangs met 'n verwysing. Kantoorure: Ma–Vr 08:00–17:00 CAT; antwoorde binne 2 werksdae."
+                : "You receive a confirmation receipt with reference number. Office hours: Mon–Fri 08:00–17:00 CAT; replies within 2 working days."}
             </p>
           </div>
         </div>
@@ -328,8 +374,8 @@ export function ApplyPage() {
             </h2>
             <p className="text-[var(--ink)] measure mb-4 leading-relaxed">
               {af
-                ? "Vul dit in en dit open as 'n e-pos aan "
-                : "Fill it in and it opens as an email addressed to "}
+                ? "Dien jou navraag regstreeks hieronder aan "
+                : "Submit your brief directly below to "}
               <a
                 href={`mailto:${OFFICE_CONTACT.email}`}
                 className="link-type"
@@ -338,8 +384,8 @@ export function ApplyPage() {
                 {OFFICE_CONTACT.email}
               </a>
               {af
-                ? ". Niks word op hierdie webwerf gestoor nie; niks word gestuur voordat jy in jou eie e-posprogram stuur nie."
-                : ". Nothing is stored on this site; nothing is sent until you press send in your own mail client."}
+                ? ". 'n Afskrif word ook gestuur as jy e-pos gekies het."
+                : ". An acknowledgement copy is also sent if you choose email reply."}
             </p>
 
             <div className="mb-8 flex flex-wrap items-center gap-3">
@@ -540,11 +586,11 @@ export function ApplyPage() {
                   >
                     {isSubmitting
                       ? af
-                        ? "Stel opdrag saam..."
-                        : "Preparing brief..."
+                        ? "Stuur navraag..."
+                        : "Sending enquiry..."
                       : af
-                      ? "Skep e-poskonsep"
-                      : "Generate email draft"}
+                      ? "Stuur navraag"
+                      : "Send enquiry"}
                   </button>
                   <button
                     type="button"
@@ -557,8 +603,8 @@ export function ApplyPage() {
                 </div>
                 <p className="meta leading-relaxed">
                   {af
-                    ? "Maak jou eie e-posprogram oop met die navraag aan info@oryxinstitute.org. Lees ons "
-                    : "Opens your own mail client addressed to info@oryxinstitute.org. Read our "}
+                    ? "Lewering geskied aan info@oryxinstitute.org. Lees ons "
+                    : "Delivered directly to info@oryxinstitute.org. Read our "}
                   <AppLink
                     href={`${prefix}/legal/privacy`}
                     className="link-type font-medium"
@@ -576,15 +622,48 @@ export function ApplyPage() {
                 </p>
               </div>
 
+              {submitError && (
+                <div
+                  role="alert"
+                  className="panel tone-card--terracotta p-4 text-sm text-[var(--terracotta-ink)]"
+                >
+                  {submitError}
+                </div>
+              )}
+
               {draft && (
                 <div
                   className="panel p-6 grid gap-4"
                   role="status"
                   aria-live="polite"
                 >
-                  <h3 className="h-sub">
-                    {af ? "Konsep gereed" : "Draft prepared"}
-                  </h3>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="h-sub">
+                      {submittedRef
+                        ? af
+                          ? "Navraag afgelewer"
+                          : "Enquiry delivered"
+                        : af
+                        ? "Konsep gereed"
+                        : "Draft prepared"}
+                    </h3>
+                    {submittedRef && (
+                      <span className="meta font-semibold tnum text-[var(--maroon-ink)]">
+                        {submittedRef}
+                      </span>
+                    )}
+                  </div>
+                  {submittedRef && (
+                    <p className="text-sm text-[var(--ink)] leading-relaxed">
+                      {replyChannel === "email"
+                        ? af
+                          ? "Jou opdrag is aan info@oryxinstitute.org afgelewer en 'n bevestigings-e-pos is aan jou gestuur."
+                          : "Your brief has been delivered to info@oryxinstitute.org and a confirmation email has been sent to you."
+                        : af
+                        ? "Jou opdrag is aan info@oryxinstitute.org afgelewer. Die kantoor sal telefonies reageer."
+                        : "Your brief has been delivered to info@oryxinstitute.org. The office will follow up by phone."}
+                    </p>
+                  )}
                   <div className="grid gap-1 text-sm text-[var(--ink)]">
                     <p>
                       <span className="meta font-semibold">
@@ -685,13 +764,13 @@ export function ApplyPage() {
             <div className="panel p-7 grid gap-2">
               <h3 className="h-sub">
                 {af
-                  ? "Jou boodskap bly by jou totdat jy dit stuur"
-                  : "Your message stays with you until you send it"}
+                  ? "Direkte aflewering sonder rekeninge"
+                  : "Direct delivery without user accounts"}
               </h3>
               <p className="text-[var(--ink)] text-sm leading-relaxed">
                 {af
-                  ? "Hierdie webwerf het geen rekeninge of berging van navrae nie. Die samesteller open 'n konsep in jou e-posprogram; die kantoor ontvang dit eers as jy dit stuur."
-                  : "This site has no accounts or enquiry storage. The composer opens a draft in your mail client; the office receives it only if you send it."}
+                  ? "Hierdie webwerf hou geen studenteportaal-rekeninge of profiele oop nie. Jou navraag word regstreeks per amptelike transaksie-e-pos na die Windhoek-kantoor gestuur."
+                  : "This site keeps no user accounts or public enquiry logs. Submitting sends your brief directly by official office email to Windhoek and confirms delivery to your inbox."}
               </p>
             </div>
             <p className="meta leading-relaxed">

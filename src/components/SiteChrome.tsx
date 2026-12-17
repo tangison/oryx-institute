@@ -3,8 +3,8 @@
 import { useRef } from "react";
 import { useRouter } from "../context/RouterContext";
 import { useEditorialScroll } from "../hooks/useEditorialScroll";
-import { buildBreadcrumbSchema } from "../lib/schema";
 import { INSTITUTIONS } from "../data/site";
+import { buildPageSchema } from "../lib/schema";
 import { ROUTE_META } from "../lib/titles";
 import { CookieBanner } from "./CookieBanner";
 import { Footer } from "./Footer";
@@ -26,7 +26,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     : undefined;
 
   const pageTitle =
-    institutionMatch?.code ??
+    institutionMatch?.name ??
     (basePath === "/blog/corner-spa"
       ? "Corner Spa"
       : ROUTE_META[basePath]?.title[locale] ??
@@ -34,9 +34,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-[100dvh] flex flex-col">
-      {basePath !== "/" && (
-        <JsonLd data={buildBreadcrumbSchema(basePath, pageTitle, locale)} />
-      )}
+      <JsonLd data={buildPageSchema(basePath, pageTitle, locale)} />
       <Header />
       <div className="page-push-shell">
         <main

@@ -18,7 +18,7 @@ const SAMPLE: SearchEntry[] = [
     locale: "en",
     group: "Ventures",
     title: "Corner Spa Venture in Windhoek",
-    excerpt: "Wellness and service operations with Mendozer Investments.",
+    excerpt: "Completed wellness venture project record in Windhoek.",
     keywords: "massage nails waxing",
   },
   {
@@ -27,7 +27,7 @@ const SAMPLE: SearchEntry[] = [
     locale: "af",
     group: "Ondernemings",
     title: "Corner Spa-onderneming in Windhoek",
-    excerpt: "Welstand en diensbedrywighede saam met Mendozer Investments.",
+    excerpt: "Voltooide welstandprojekrekord in Windhoek.",
     keywords: "massering naels",
   },
 ];

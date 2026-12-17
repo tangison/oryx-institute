@@ -27,7 +27,6 @@ function buildCsp(frameSrc: string): string {
 }
 
 const DEFAULT_CSP = buildCsp("'none'");
-const CORNER_SPA_CSP = buildCsp("https://spa.mendozer.com");
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
@@ -59,22 +58,6 @@ const nextConfig: NextConfig = {
           value: "max-age=63072000; includeSubDomains",
         },
       ],
-    },
-    {
-      source: "/corner-spa",
-      headers: [{ key: "Content-Security-Policy", value: CORNER_SPA_CSP }],
-    },
-    {
-      source: "/ventures/corner-spa",
-      headers: [{ key: "Content-Security-Policy", value: CORNER_SPA_CSP }],
-    },
-    {
-      source: "/af/corner-spa",
-      headers: [{ key: "Content-Security-Policy", value: CORNER_SPA_CSP }],
-    },
-    {
-      source: "/af/ventures/corner-spa",
-      headers: [{ key: "Content-Security-Policy", value: CORNER_SPA_CSP }],
     },
     {
       source: "/:path*",

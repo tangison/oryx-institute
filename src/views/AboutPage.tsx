@@ -336,8 +336,8 @@ export function AboutPage() {
                 >
                   <p className="faq-a">
                     {af
-                      ? "Oryx noem medewerkers slegs waar die werk openbaar is. Tangison verskaf identiteit-, tegnologie- en leerplatformdienste ingevolge ooreenkoms. Corner Spa werk saam met Mendozer."
-                      : "Oryx names collaborators only where the work is public. Tangison provides identity, technology and learning-platform services under agreement. Corner Spa operates with Mendozer."}
+                      ? "Oryx noem aktiewe medewerkers slegs waar die werk openbaar is. Tangison verskaf identiteit-, tegnologie- en leerplatformdienste ingevolge ooreenkoms. Die Corner Spa-projek is nou voltooi en Oryx Instituut verlaat die projek."
+                      : "Oryx names active collaborators only where the work is public. Tangison provides identity, technology and learning-platform services under agreement. The Corner Spa project is now complete and Oryx Institute is exiting the project."}
                   </p>
                 </div>
               )}

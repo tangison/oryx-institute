@@ -11,6 +11,7 @@ import {
   buildBreadcrumbSchema,
   buildFaqSchema,
   buildOrganizationSchema,
+  buildPageSchema,
   buildPersonSchema,
 } from "./schema";
 import { buildRouteMetadata, ROUTE_META, SITE_ORIGIN } from "./titles";
@@ -48,19 +49,40 @@ test("every STORY_MEDIA key is referenced across components, views, or media sli
   }
 });
 
-test("brand OG, PNG icon, and partner logo assets exist on disk", () => {
+test("brand OG, PNG icon, footer backdrop, and partner logo assets exist on disk", () => {
   for (const asset of [
     "/brand/og-default.png",
     "/brand/icon-192.png",
     "/brand/icon-512.png",
     "/brand/apple-touch-icon.png",
-    "/images/partners/mendozer-light.svg",
-    "/images/partners/mendozer-dark.svg",
+    "/images/oryx/oryx-dune-footer.webp",
     "/images/partners/tangison-light.svg",
     "/images/partners/tangison-dark.svg",
   ]) {
     const diskPath = path.join(process.cwd(), "public", asset);
     assert.ok(fs.existsSync(diskPath), `Missing brand/partner asset: ${diskPath}`);
+  }
+});
+
+test("zero Mendozer references remain anywhere in src/ or public/", () => {
+  const roots = [path.join(process.cwd(), "src"), path.join(process.cwd(), "public")];
+  const walk = (dir: string, acc: string[]) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full, acc);
+      else if (/\.(ts|tsx|css|txt|json|svg)$/i.test(entry.name)) acc.push(full);
+    }
+  };
+  const files: string[] = [];
+  for (const root of roots) walk(root, files);
+  for (const file of files) {
+    if (file.endsWith("seo.test.ts")) continue;
+    const text = fs.readFileSync(file, "utf8");
+    assert.equal(
+      /mendozer/i.test(text),
+      false,
+      `Unexpected Mendozer reference in ${path.relative(process.cwd(), file)}`
+    );
   }
 });
 
@@ -150,10 +172,10 @@ test("buildRouteMetadata emits self-referencing canonicals, reciprocal hreflang 
   });
 });
 
-test("Schema.org builders output valid structured data types", () => {
+test("Schema.org builders output valid structured data @graph types", () => {
   const org = buildOrganizationSchema();
   assert.equal(org["@context"], "https://schema.org");
-  assert.equal(org["@graph"].length, 2);
+  assert.equal(org["@graph"].length, 3);
 
   const crumb = buildBreadcrumbSchema("/practice", "Business Counselling | Oryx Institute", "en");
   assert.equal(crumb["@type"], "BreadcrumbList");
@@ -167,9 +189,9 @@ test("Schema.org builders output valid structured data types", () => {
   assert.equal(person["@type"], "Person");
 
   const article = buildArticleSchema("en");
-  assert.equal(article["@type"], "Article");
-  assert.equal(article.datePublished, "2026-11-05");
-  assert.equal(article.dateModified, "2026-11-05");
+  assert.equal(article["@type"], "BlogPosting");
+  assert.equal(article.datePublished, "2026-11-05T00:00:00Z");
+  assert.equal(article.dateModified, "2026-12-17T00:00:00Z");
 
   const instCrumb = buildBreadcrumbSchema("/institutions/unam", "UNAM", "en");
   assert.equal(instCrumb.itemListElement.length, 3);
@@ -180,6 +202,25 @@ test("Schema.org builders output valid structured data types", () => {
   assert.equal(blogCrumb.itemListElement.length, 3);
   assert.equal(blogCrumb.itemListElement[1].name, "Blog");
   assert.equal(blogCrumb.itemListElement[2].name, "Corner Spa");
+
+  const faqPageGraph = buildPageSchema("/faq", "FAQ", "en");
+  assert.equal(faqPageGraph["@context"], "https://schema.org");
+  assert.ok(faqPageGraph["@graph"].some((n) => n["@type"] === "FAQPage"));
+  assert.ok(faqPageGraph["@graph"].some((n) => n["@type"] === "BreadcrumbList"));
+
+  const researchGraph = buildPageSchema("/research", "Research", "en");
+  assert.ok(researchGraph["@graph"].some((n) => n["@type"] === "CollectionPage"));
+  assert.ok(researchGraph["@graph"].some((n) => n["@type"] === "ItemList"));
+
+  const spaBlogGraph = buildPageSchema("/blog/corner-spa", "Corner Spa", "en");
+  assert.ok(spaBlogGraph["@graph"].some((n) => n["@type"] === "BlogPosting"));
+  assert.equal(/mendozer/i.test(JSON.stringify(spaBlogGraph)), false);
+  assert.ok(JSON.stringify(spaBlogGraph).includes("https://schema.org/Discontinued"));
+
+  const applyGraph = buildPageSchema("/apply", "Enquire", "en");
+  assert.ok(applyGraph["@graph"].some((n) => n["@type"] === "ContactPage"));
+  assert.ok(applyGraph["@graph"].some((n) => n["@type"] === "ContactPoint"));
+  assert.equal(applyGraph["@graph"].some((n) => n["@type"] === "HowTo"), false);
 });
 
 test("every published research note links to at least one underlying data source", () => {

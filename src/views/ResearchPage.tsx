@@ -318,24 +318,16 @@ export function ResearchPage() {
           <div className="mt-16 grid gap-8" data-reveal>
             <p className="text-[var(--ink)]">
               {af
-                ? "Tegniese en ondernemingverhoudings word genoem vir die werk wat dit ondersteun."
-                : "Technical and venture collaborations are named for the work they support."}
+                ? "Tegniese verhoudings word genoem vir die werk wat dit ondersteun. Die Corner Spa-projek is voltooi; Oryx Instituut verlaat die projek en staak sy werk daar."
+                : "Active technical relationships are named for the work they support. The Corner Spa project is now complete; Oryx Institute is exiting the project and discontinuing its work there."}
             </p>
-            <div className="grid md:grid-cols-2 gap-8">
+            <div className="grid max-w-xl gap-8">
               <div className="panel p-7 grid gap-2">
                 <h3 className="h-sub">Tangison Technologies</h3>
                 <p className="text-[var(--ink)] text-sm">
                   {af
                     ? "Samewerking vir identiteit-, tegnologie- en leerplatformdienste ingevolge ooreenkoms."
                     : "Collaboration covering identity, technology and learning-platform services under agreement."}
-                </p>
-              </div>
-              <div className="panel p-7 grid gap-2">
-                <h3 className="h-sub">Mendozer</h3>
-                <p className="text-[var(--ink)] text-sm">
-                  {af
-                    ? "Samewerking vir bedryfsverhouding met Corner Spa."
-                    : "Collaboration covering the Corner Spa operating relationship."}
                 </p>
               </div>
             </div>

@@ -156,6 +156,16 @@ export interface AnnouncementItem {
 export const ANNOUNCEMENTS_DATA: Record<Locale, AnnouncementItem[]> = {
   en: [
     {
+      id: "ann-corner-spa-exit",
+      date: "17 Dec 2026",
+      category: "practice",
+      title: "Corner Spa project completed; Oryx exiting project",
+      summary:
+        "Oryx Polytechnic Institute records that the Corner Spa operating-venture project in Windhoek is now complete. Oryx Institute is exiting the project and discontinuing its work there.",
+      ctaLabel: "Read Corner Spa record",
+      href: "/ventures/corner-spa",
+    },
+    {
       id: "ann-status-nov",
       date: "13 Nov 2026",
       category: "notice",
@@ -169,10 +179,10 @@ export const ANNOUNCEMENTS_DATA: Record<Locale, AnnouncementItem[]> = {
       id: "ann-corner-spa",
       date: "5 Nov 2026",
       category: "practice",
-      title: "Corner Spa operating venture note published",
+      title: "Corner Spa venture archive note published",
       summary:
-        "Full service menu, Namibian dollar pricing and booking counter documentation for Corner Spa, Oryx's first operating venture with Mendozer Investments in Windhoek.",
-      ctaLabel: "Read Corner Spa note",
+        "Service menu and Namibian dollar pricing study documented during Oryx's completed Corner Spa project in Windhoek.",
+      ctaLabel: "Read Corner Spa archive note",
       href: "/blog/corner-spa",
     },
     {
@@ -198,6 +208,16 @@ export const ANNOUNCEMENTS_DATA: Record<Locale, AnnouncementItem[]> = {
   ],
   af: [
     {
+      id: "ann-corner-spa-exit",
+      date: "17 Des. 2026",
+      category: "practice",
+      title: "Corner Spa-projek voltooi; Oryx onttrek uit die projek",
+      summary:
+        "Oryx Polytechnic Institute teken aan dat die Corner Spa-projek in Windhoek nou voltooi is. Oryx Instituut verlaat die projek en staak sy werk daar.",
+      ctaLabel: "Lees Corner Spa-rekord",
+      href: "/af/ventures/corner-spa",
+    },
+    {
       id: "ann-status-nov",
       date: "13 Nov. 2026",
       category: "notice",
@@ -211,10 +231,10 @@ export const ANNOUNCEMENTS_DATA: Record<Locale, AnnouncementItem[]> = {
       id: "ann-corner-spa",
       date: "5 Nov. 2026",
       category: "practice",
-      title: "Corner Spa-bedryfsnota gepubliseer",
+      title: "Corner Spa-argiefnota gepubliseer",
       summary:
-        "Volledige dienslys, pryse in Namibiese dollar en besprekingsinligting vir Corner Spa, Oryx se eerste bedrywige onderneming saam met Mendozer Investments in Windhoek.",
-      ctaLabel: "Lees Corner Spa-nota",
+        "Dienslys en pryse in Namibiese dollar wat tydens Oryx se voltooide Corner Spa-projek in Windhoek aangeteken is.",
+      ctaLabel: "Lees Corner Spa-argiefnota",
       href: "/af/blog/corner-spa",
     },
     {
@@ -375,6 +395,10 @@ export const FOOTER_GROUPS: Record<Locale, FooterGroup[]> = {
 export const REGISTER_ENTRIES: Record<Locale, RegisterEntry[]> = {
   en: [
     {
+      date: "17 Dec 2026",
+      text: "The Corner Spa project is now complete. Oryx Institute is exiting the project and discontinuing its work there.",
+    },
+    {
       date: "13 Nov 2026",
       text: "Oryx updated its public status to state that it is working toward NTA training-provider registration and is not registered or accredited.",
     },
@@ -388,6 +412,10 @@ export const REGISTER_ENTRIES: Record<Locale, RegisterEntry[]> = {
     },
   ],
   af: [
+    {
+      date: "17 Des. 2026",
+      text: "Die Corner Spa-projek is nou voltooi. Oryx Instituut verlaat die projek en staak sy werk daar.",
+    },
     {
       date: "13 Nov. 2026",
       text: "Oryx het sy openbare status bygewerk om te stel dat dit aan NTA-opleidingsverskafferregistrasie werk en nie geregistreer of geakkrediteer is nie.",
@@ -486,17 +514,17 @@ export const RESEARCH_NOTES: ResearchNote[] = [
     lede: "A venture can test whether a service meets real conditions.",
     paragraphs: [
       "A business venture tests whether a service, product or process meets actual customer demand.",
-      "Customer response shows whether a service holds up in practice. Corner Spa is Oryx's active operating venture. Other initiatives stay planned until confirmed in writing.",
+      "Customer response shows whether a service holds up in practice. Corner Spa was Oryx's initial completed venture project; Oryx Institute is now exiting the project and discontinuing its work there. Other initiatives stay planned until confirmed in writing.",
       "Tools and analysis must withstand everyday customer use. A venture tests that work without presenting itself as a qualification.",
     ],
     sources: [
       {
-        label: "Corner Spa service documentation",
-        url: "/blog/corner-spa",
+        label: "Corner Spa project record",
+        url: "/ventures/corner-spa",
       },
       {
-        label: "Corner Spa Windhoek booking site",
-        url: "https://spa.mendozer.com",
+        label: "Corner Spa archive pricing study",
+        url: "/blog/corner-spa",
       },
     ],
   },
@@ -644,17 +672,17 @@ export const FAQ_ITEMS: Record<Locale, FaqItem[]> = {
     {
       question: "Does Oryx work with partners?",
       answer:
-        "Oryx names working relationships only where the work is public. Tangison Technologies provides identity, technology and learning-platform services. Corner Spa operates with Mendozer Investments. Neither relationship is an accreditation or regulatory endorsement.",
+        "Oryx names active working relationships only where the work is public. Tangison Technologies provides identity, technology and learning-platform services. This relationship is not an accreditation or regulatory endorsement.",
     },
     {
       question: "What is a venture?",
       answer:
-        "A venture is an operating company Oryx runs to understand a sector through real service and real customers. Each venture is marked as planned or operating.",
+        "A venture is an operating company Oryx runs to understand a sector through real service and real customers. Each venture is marked as planned, operating or completed.",
     },
     {
-      question: "What is Corner Spa?",
+      question: "What is the status of Corner Spa?",
       answer:
-        "Corner Spa is Oryx's first operating venture, run with Mendozer Investments in Windhoek. Booking and service details stay on the Corner Spa site.",
+        "The Corner Spa project in Windhoek is now complete. Oryx Institute is exiting the project and discontinuing its work there.",
     },
     {
       question: "Where are future learning sites planned?",
@@ -706,17 +734,17 @@ export const FAQ_ITEMS: Record<Locale, FaqItem[]> = {
     {
       question: "Werk Oryx met vennote?",
       answer:
-        "Oryx noem werksverhoudings slegs waar die werk openbaar is. Tangison Technologies verskaf identiteit-, tegnologie- en leerplatformdienste. Corner Spa werk met Mendozer Investments. Geen verhouding is 'n akkreditasie- of regulatoriese onderskrywing nie.",
+        "Oryx noem aktiewe werksverhoudings slegs waar die werk openbaar is. Tangison Technologies verskaf identiteit-, tegnologie- en leerplatformdienste. Hierdie verhouding is nie 'n akkreditasie- of regulatoriese onderskrywing nie.",
     },
     {
       question: "Wat is 'n onderneming?",
       answer:
-        "'n Onderneming is 'n bedryfsmaatskappy waarmee Oryx 'n sektor deur werklike diens en werklike kliënte verstaan. Elke onderneming word eerlik as 'n konsep of bedrywige werk gestel.",
+        "'n Onderneming is 'n bedryfsmaatskappy waarmee Oryx 'n sektor deur werklike diens en werklike kliënte verstaan. Elke onderneming word eerlik as beplan, bedrywend of voltooi aangeteken.",
     },
     {
-      question: "Wat is Corner Spa?",
+      question: "Wat is die status van Corner Spa?",
       answer:
-        "Corner Spa is Oryx se eerste bedrywige onderneming, saam met Mendozer Investments in Windhoek bedryf. Besprekings- en diensbesonderhede bly op die spa se eie webwerf.",
+        "Die Corner Spa-projek in Windhoek is nou voltooi. Oryx Instituut verlaat die projek en staak sy werk daar.",
     },
     {
       question: "Waar word toekomstige leerterreine beplan?",
@@ -948,7 +976,6 @@ export const PRIVACY_SECTIONS: Record<Locale, LegalSection[]> = {
       title: "3. Third-party service providers and infrastructure",
       paragraphs: [
         "This website is hosted on Vercel infrastructure, which processes standard technical request logs (such as IP address, user agent and HTTP timestamps) strictly to deliver pages reliably and mitigate abuse.",
-        "The Corner Spa booking view opens Mendozer Investments' external platform at spa.mendozer.com only when you explicitly launch it. From that point, booking records are governed by Mendozer Investments' service handling.",
         "When you initiate messages using your own email software or WhatsApp, transmission is subject to the terms of those communications providers.",
       ],
     },
@@ -995,7 +1022,6 @@ export const PRIVACY_SECTIONS: Record<Locale, LegalSection[]> = {
       title: "3. Derdeparty-diensverskaffers en infrastruktuur",
       paragraphs: [
         "Hierdie webwerf loop op Vercel-infrastruktuur, wat standaard tegniese versoekrekords (soos IP-adres en tydstempel) streng vir betroubare bladsy-aflewering en misbruikvoorkoming verwerk.",
-        "Die Corner Spa-aansig open Mendozer Investments se platform by spa.mendozer.com slegs wanneer jy kies om dit oop te maak. Van daar af geld Mendozer Investments se eie diens- en datahantering.",
       ],
     },
     {
@@ -1037,7 +1063,7 @@ export const TERMS_SECTIONS: Record<Locale, LegalSection[]> = {
       title: "2. Quotes, pricing and scoped engagements",
       paragraphs: [
         "Sending an enquiry opens a scope conversation; it does not bind either party into a paid mandate. Fees, deliverables, payment schedules and timelines for Owner's Desk counsel or Market R&D studies are confirmed in Namibian dollars (NAD) in a written agreement or invoice before work commences.",
-        "Corner Spa services publish indicative NAD treatment prices directly at Windhoek counters and via spa.mendozer.com.",
+        "The Corner Spa operating project is now complete and Oryx Institute is exiting the project and discontinuing its work there; archived treatment pricing remains on the record solely as historical documentation.",
       ],
     },
     {
@@ -1061,7 +1087,7 @@ export const TERMS_SECTIONS: Record<Locale, LegalSection[]> = {
     {
       title: "6. Limitation of liability and external channels",
       paragraphs: [
-        "Published website notes are provided in good faith as informational material. To the fullest extent permitted under Namibian law, Oryx disclaims liability for indirect or consequential losses arising from site downtime or reliance on general articles without a signed written engagement letter. External platforms (such as spa.mendozer.com, email and WhatsApp) are governed by their operators' terms.",
+        "Published website notes are provided in good faith as informational material. To the fullest extent permitted under Namibian law, Oryx disclaims liability for indirect or consequential losses arising from site downtime or reliance on general articles without a signed written engagement letter. External communications channels (such as email and WhatsApp) are governed by their operators' terms.",
       ],
     },
     {
@@ -1075,14 +1101,14 @@ export const TERMS_SECTIONS: Record<Locale, LegalSection[]> = {
     {
       title: "1. Doel van die webwerf en gebruiksreëls",
       paragraphs: [
-        "Hierdie webwerf verskaf openbare inligting oor Oryx Polytechnic Institute, ons aktiewe advies- en navorsingspraktyk en bedrywige ondernemings. Jy stem in om die webwerf wettig te gebruik en nie sekuriteitsmaatreëls of beskikbaarheid te belemmer nie.",
+        "Hierdie webwerf verskaf openbare inligting oor Oryx Polytechnic Institute, ons aktiewe advies- en navorsingspraktyk en ondernemingsrekord. Jy stem in om die webwerf wettig te gebruik en nie sekuriteitsmaatreëls of beskikbaarheid te belemmer nie.",
       ],
     },
     {
       title: "2. Kwotasies, pryse en skriftelike opdragte",
       paragraphs: [
         "'n Navraag open 'n gesprek oor omvang en skep op sigself geen betaalde verpligting nie. Fooie in Namibiese dollar (N$), lewerbares en tydlyne vir Die Eienaar se Lessenaars of Marknavorsing word vooraf skriftelik bevestig voordat werk begin.",
-        "Corner Spa publiseer sy N$-behandelingspryse op die spyskaart en by spa.mendozer.com.",
+        "Die Corner Spa-projek is nou voltooi en Oryx Instituut verlaat die projek en staak sy werk daar; geargiveerde pryse word slegs as historiese rekord getoon.",
       ],
     },
     {
@@ -1106,7 +1132,7 @@ export const TERMS_SECTIONS: Record<Locale, LegalSection[]> = {
     {
       title: "6. Beperking van aanspreeklikheid en eksterne skakels",
       paragraphs: [
-        "Inhoud word ter goeder trou as openbare inligting aangebied. Sover die Namibiese reg dit toelaat, word aanspreeklikheid vir indirekte verliese sonder 'n getekende skriftelike ooreenkoms uitgesluit. Eksterne dienste soos spa.mendozer.com werk volgens hul eie voorwaardes.",
+        "Inhoud word ter goeder trou as openbare inligting aangebied. Sover die Namibiese reg dit toelaat, word aanspreeklikheid vir indirekte verliese sonder 'n getekende skriftelike ooreenkoms uitgesluit. Eksterne kanale soos e-pos en WhatsApp werk volgens hul eie voorwaardes.",
       ],
     },
     {
@@ -1140,9 +1166,9 @@ export const COOKIE_SECTIONS: Record<Locale, LegalSection[]> = {
       ],
     },
     {
-      title: "4. External embeds and booking counters",
+      title: "4. External links and completed venture pages",
       paragraphs: [
-        "Pages such as Corner Spa (/corner-spa and /ventures/corner-spa) do not load third-party iframes or external booking cookies until you explicitly choose to interact with the external spa.mendozer.com portal.",
+        "No third-party booking portals or external frames are loaded anywhere on Oryx Institute pages.",
       ],
     },
     {
@@ -1175,7 +1201,7 @@ export const COOKIE_SECTIONS: Record<Locale, LegalSection[]> = {
     {
       title: "4. Eksterne platforms",
       paragraphs: [
-        "Corner Spa (/af/corner-spa) laai geen eksterne besprekingskoekies van spa.mendozer.com voordat jy self kies om daardie platform oop te maak nie.",
+        "Geen derdeparty-besprekingsportale of eksterne rame word op Oryx Instituut se bladsye gelaai nie.",
       ],
     },
     {
@@ -1192,7 +1218,7 @@ export const REFUND_SECTIONS: Record<Locale, LegalSection[]> = {
     {
       title: "1. Scope of this policy",
       paragraphs: [
-        "This policy governs cancellations, rescheduling, modifications, disputes and refunds across Oryx Institute's active services: Owner's Desk business counselling, Market R&D engagements and published operating-venture policies.",
+        "This policy governs cancellations, rescheduling, modifications, disputes and refunds across Oryx Institute's active services: Owner's Desk business counselling and Market R&D engagements.",
       ],
     },
     {
@@ -1210,9 +1236,9 @@ export const REFUND_SECTIONS: Record<Locale, LegalSection[]> = {
       ],
     },
     {
-      title: "4. Operating ventures (Corner Spa Windhoek)",
+      title: "4. Completed ventures (Corner Spa exit notice)",
       paragraphs: [
-        "Corner Spa wellness bookings placed through spa.mendozer.com or WhatsApp may be modified or cancelled at least 12 hours prior to appointment time without charge. Completed spa services are non-refundable unless a verified service defect was raised directly with the counter manager on the same day.",
+        "The Corner Spa project in Windhoek is now complete. Oryx Institute is exiting the project and discontinuing its work there. Queries regarding prior Oryx advisory documentation can be sent to info@oryxinstitute.org.",
       ],
     },
     {
@@ -1233,7 +1259,7 @@ export const REFUND_SECTIONS: Record<Locale, LegalSection[]> = {
     {
       title: "1. Omvang van hierdie beleid",
       paragraphs: [
-        "Hierdie beleid dek kansellasies, verskuiwings, wysigings, geskille en terugbetalings vir Oryx Instituut se aktiewe dienste: Die Eienaar se Lessenaars, Marknavorsingsopdragte en gepubliseerde ondernemingsdienste.",
+        "Hierdie beleid dek kansellasies, verskuiwings, wysigings, geskille en terugbetalings vir Oryx Instituut se aktiewe dienste: Die Eienaar se Lessenaars en Marknavorsingsopdragte.",
       ],
     },
     {
@@ -1250,9 +1276,9 @@ export const REFUND_SECTIONS: Record<Locale, LegalSection[]> = {
       ],
     },
     {
-      title: "4. Corner Spa Windhoek",
+      title: "4. Voltooide onderneming (Corner Spa-onttrekking)",
       paragraphs: [
-        "Corner Spa-besprekings via spa.mendozer.com of WhatsApp kan tot 12 uur vooraf sonder koste geskuif word. Voltooide behandelings is nie terugbetaalbaar nie tensy 'n diensfout dieselfde dag by bestuur aangemeld word.",
+        "Die Corner Spa-projek in Windhoek is nou voltooi. Oryx Instituut verlaat die projek en staak sy werk daar. Navrae oor vorige dokumentasie kan aan info@oryxinstitute.org gerig word.",
       ],
     },
     {
@@ -1286,9 +1312,9 @@ export const ACCESSIBILITY_SECTIONS: Record<Locale, LegalSection[]> = {
       ],
     },
     {
-      title: "3. Third-party external booking frames",
+      title: "3. Venture archive pages",
       paragraphs: [
-        "The interactive Corner Spa booking view loads Mendozer Investments' external platform at spa.mendozer.com only when requested. Because that storefront is maintained independently, we keep all core pricing, treatments and WhatsApp contact routes accessible natively inside Oryx Institute pages.",
+        "Completed venture archive documentation (such as the Corner Spa exit record and historical service summary) is rendered natively in clean, accessible HTML text and structured lists inside Oryx Institute pages.",
       ],
     },
     {
@@ -1313,9 +1339,9 @@ export const ACCESSIBILITY_SECTIONS: Record<Locale, LegalSection[]> = {
       ],
     },
     {
-      title: "3. Eksterne platforms",
+      title: "3. Argiefbladsye vir ondernemings",
       paragraphs: [
-        "Corner Spa se eksterne besprekingsplatform (spa.mendozer.com) laai slegs wanneer jy dit kies; basiese prys- en besprekingsinligting bly direk in toeganklike teks op ons eie bladsye beskikbaar.",
+        "Voltooide projekdokumentasie (soos die Corner Spa-onttrekkingsrekord) word regstreeks in toeganklike HTML-teks op Oryx Instituut se bladsye aangebied.",
       ],
     },
     {
@@ -1361,27 +1387,27 @@ export const SEARCH_INDEX: SearchEntry[] = [
     path: "/ventures",
     locale: "en",
     group: "Ventures",
-    title: "Oryx Ventures and Corner Spa in Namibia",
-    excerpt: "Small operating companies through which the institute learns a sector with real customers.",
-    keywords: "ventures corner spa mendozer windhoek",
+    title: "Oryx Ventures and Corner Spa Completion Record",
+    excerpt: "Small operating companies through which the institute studies sectors, including the completed Corner Spa project from which Oryx is exiting.",
+    keywords: "ventures corner spa windhoek exit completed",
   },
   {
     id: "en-ventures-spa",
     path: "/ventures/corner-spa",
     locale: "en",
     group: "Ventures",
-    title: "Corner Spa Venture in Windhoek",
-    excerpt: "Oryx's first operating venture, run with Mendozer Investments at spa.mendozer.com.",
-    keywords: "corner spa mendozer booking whatsapp counter",
+    title: "Corner Spa Completed Project & Exit Record",
+    excerpt: "The Corner Spa project in Windhoek is now complete. Oryx Institute is exiting the project and discontinuing its work there.",
+    keywords: "corner spa completed exit windhoek venture archive",
   },
   {
     id: "en-corner-spa",
     path: "/corner-spa",
     locale: "en",
-    group: "Counter",
-    title: "Corner Spa Counter",
-    excerpt: "Full-screen Corner Spa counter served by Mendozer at spa.mendozer.com.",
-    keywords: "corner spa counter fullscreen",
+    group: "Ventures",
+    title: "Corner Spa Project Archive",
+    excerpt: "Archive notice recording that the Corner Spa project is complete and Oryx Institute is exiting the project.",
+    keywords: "corner spa archive exit completed",
   },
   {
     id: "en-register",
@@ -1596,27 +1622,27 @@ export const SEARCH_INDEX: SearchEntry[] = [
     path: "/af/ventures",
     locale: "af",
     group: "Ondernemings",
-    title: "Oryx Ondernemings en Corner Spa in Namibië",
-    excerpt: "Klein maatskappye waardeur die instituut 'n sektor deur werklike kliënte leer ken.",
-    keywords: "ondernemings corner spa mendozer",
+    title: "Oryx Ondernemings en Corner Spa-voltooiingsrekord",
+    excerpt: "Klein maatskappye waardeur die instituut sektore ondersoek, insluitend die voltooide Corner Spa-projek waaruit Oryx nou onttrek.",
+    keywords: "ondernemings corner spa voltooi onttrek windhoek",
   },
   {
     id: "af-ventures-spa",
     path: "/af/ventures/corner-spa",
     locale: "af",
     group: "Ondernemings",
-    title: "Corner Spa-onderneming in Windhoek",
-    excerpt: "Oryx se eerste bedrywige onderneming, saam met Mendozer Investments bedryf.",
-    keywords: "corner spa mendozer",
+    title: "Corner Spa Voltooide Projek & Onttrekkingsrekord",
+    excerpt: "Die Corner Spa-projek in Windhoek is nou voltooi. Oryx Instituut verlaat die projek en staak sy werk daar.",
+    keywords: "corner spa voltooi onttrek",
   },
   {
     id: "af-corner-spa",
     path: "/af/corner-spa",
     locale: "af",
     group: "Ondernemings",
-    title: "Corner Spa by Oryx",
-    excerpt: "Bespreek masserings-, nael- en wasbehandelings in Windhoek by Oryx se eerste bedrywige onderneming.",
-    keywords: "corner spa mendozer massering naels was bespreking",
+    title: "Corner Spa Argiefrekord",
+    excerpt: "Argiefkennisgewing dat die Corner Spa-projek voltooi is en Oryx Instituut sy werk daar staak.",
+    keywords: "corner spa argief voltooi onttrek",
   },
   {
     id: "af-register",

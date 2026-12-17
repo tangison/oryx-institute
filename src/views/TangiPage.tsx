@@ -1,11 +1,9 @@
 "use client";
 
 import { ArrowRight, ExternalLink } from "lucide-react";
-import { JsonLd } from "../components/JsonLd";
 import { PageHead } from "../components/PageHead";
 import { SafeImage } from "../components/SafeImage";
 import { AppLink, useRouter } from "../context/RouterContext";
-import { buildPersonSchema } from "../lib/schema";
 
 export function TangiPage() {
   const { locale } = useRouter();
@@ -14,7 +12,6 @@ export function TangiPage() {
 
   return (
     <div>
-      <JsonLd data={buildPersonSchema(locale)} />
       <PageHead
         title="Tangi Iigonda"
         standfirst={

@@ -24,29 +24,6 @@ interface PartnerItem {
 
 const PARTNERS: PartnerItem[] = [
   {
-    id: "mendozer",
-    name: "Mendozer Investments",
-    href: "https://mendozer.com",
-    lightLogo: "/images/partners/mendozer-light.svg",
-    darkLogo: "/images/partners/mendozer-dark.svg",
-    logoAlt: "Mendozer Investments official logo",
-    width: 1024,
-    height: 401,
-    logoClass: "h-10 sm:h-11 w-auto object-contain",
-    role: {
-      en: "Operating venture partner",
-      af: "Bedryfsonderneming-vennoot",
-    },
-    detail: {
-      en: "Co-operates Corner Spa in Windhoek with Oryx Institute and runs the booking platform at spa.mendozer.com for daily wellness services under real buyer demand.",
-      af: "Bedryf Corner Spa in Windhoek saam met Oryx Instituut en ondersteun die besprekingsplatform by spa.mendozer.com vir daaglikse welstandsdienste onder werklike vraag.",
-    },
-    linkLabel: {
-      en: "Visit mendozer.com",
-      af: "Besoek mendozer.com",
-    },
-  },
-  {
     id: "tangison",
     name: "Tangison Technologies",
     href: "https://tangison.com",
@@ -86,23 +63,23 @@ export function PartnerStrip({ compact = false }: { compact?: boolean }) {
     <div className={compact ? "grid gap-6" : "grid gap-10"}>
       <div className="max-w-3xl grid gap-3" data-reveal>
         <h2 className="h-section">
-          {af ? "Bedryfs- en tegnologievennote." : "Operating and technology partners."}
+          {af ? "Tegnologie- en stelselvennoot." : "Technology and systems partner."}
         </h2>
         <p className="text-[var(--ink)] measure leading-relaxed">
           {af
-            ? "Oryx noem slegs aktiewe werksverhoudings wat in die openbaar funksioneer. Hierdie vennootskappe ondersteun ondernemingsbedrywighede en digitale stelsels en is nie regulatoriese of NTA-akkreditasie-onderskrywings nie."
-            : "Oryx discloses active working partnerships where work operates publicly. These relationships support operating ventures and engineering systems and are not regulatory or NTA endorsements."}
+            ? "Oryx noem slegs aktiewe werksverhoudings wat in die openbaar funksioneer. Hierdie vennootskap ondersteun digitale stelsels en is nie 'n regulatoriese of NTA-akkreditasie-onderskrywing nie."
+            : "Oryx discloses active working partnerships where work operates publicly. This relationship supports digital engineering and platform systems and is not a regulatory or NTA endorsement."}
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2" data-reveal>
+      <div className="grid gap-6 max-w-3xl" data-reveal>
         {PARTNERS.map((partner) => (
           <article
             key={partner.id}
             className="glass-panel p-7 md:p-8 flex flex-col justify-between gap-6"
           >
             <div className="grid gap-5">
-              <div className="flex items-center justify-between gap-4 border-b border-[var(--rule)] pb-5">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--rule)] pb-5">
                 <a
                   href={partner.href}
                   target="_blank"

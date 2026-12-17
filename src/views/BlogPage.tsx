@@ -25,20 +25,22 @@ export function BlogPage() {
         <div className="shell grid gap-10" data-reveal>
           <article className="news-row">
             <div>
-              <p className="meta">5 November 2026</p>
+              <p className="meta">
+                {af ? "5 Nov. 2026 · Opgedateer 17 Des. 2026" : "5 Nov 2026 · Updated 17 Dec 2026"}
+              </p>
             </div>
             <div className="grid gap-3">
               <h2 className="news-title">
                 <AppLink href={`${prefix}/blog/corner-spa`}>
                   {af
-                    ? "Corner Spa, Oryx se eerste bedrywige onderneming"
-                    : "Corner Spa, Oryx's first operating venture"}
+                    ? "Corner Spa, Oryx se eerste bedrywige onderneming (Voltooi)"
+                    : "Corner Spa, Oryx's first operating venture (Completed)"}
                 </AppLink>
               </h2>
               <p className="text-[var(--ink)] measure leading-relaxed">
                 {af
-                  ? "Corner Spa is Oryx se eerste bedrywige onderneming, saam met Mendozer Investments bedryf. Sien die huidige dienslys en hoe om te bespreek."
-                  : "Corner Spa is Oryx's first operating venture, run with Mendozer Investments. See the current service menu and how to book."}
+                  ? "Argiefnota vir Corner Spa, Oryx se eerste onderneming in Windhoek. Die projek is nou voltooi en Oryx Instituut staak sy werk daar."
+                  : "Archive study for Corner Spa, Oryx's first operating venture in Windhoek. The project is now complete and Oryx Institute is discontinuing its work there."}
               </p>
               <div className="pt-1">
                 <AppLink

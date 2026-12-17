@@ -1,14 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowRight, ExternalLink } from "lucide-react";
-import { JsonLd } from "../components/JsonLd";
+import { ArrowRight } from "lucide-react";
 import { PageHead } from "../components/PageHead";
 import { SafeImage } from "../components/SafeImage";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { CORNER_SPA_PRICES, OFFICE_CONTACT } from "../data/site";
 import { STORY_MEDIA } from "../lib/media";
-import { buildArticleSchema } from "../lib/schema";
 
 type TreatmentFilter = "all" | "massage" | "nails-waxing";
 
@@ -34,7 +32,6 @@ export function BlogCornerSpaPage() {
 
   return (
     <div>
-      <JsonLd data={buildArticleSchema(locale)} />
       <PageHead
         breadcrumbs={[
           { label: af ? "Tuis" : "Home", href: homeHref },
@@ -48,15 +45,28 @@ export function BlogCornerSpaPage() {
         }
         standfirst={
           af
-            ? "Corner Spa is Oryx se eerste bedrywige onderneming, saam met Mendozer Investments bedryf. Sien die huidige dienslys en hoe om te bespreek."
-            : "Corner Spa is Oryx's first operating venture, run with Mendozer Investments. See the current service menu and how to book."
+            ? "Argiefrekord: die Corner Spa-projek is nou voltooi. Oryx Instituut verlaat die projek en staak sy werk daar."
+            : "Archive record: the Corner Spa project is now complete. Oryx Institute is exiting the project and discontinuing its work there."
         }
       >
-        <p className="meta">5 November 2026</p>
+        <p className="meta">
+          {af ? "5 November 2026 · Projek voltooi 17 Des. 2026" : "5 November 2026 · Project completed 17 Dec 2026"}
+        </p>
       </PageHead>
 
       <article className="on-paper section">
         <div className="shell grid gap-14 max-w-4xl">
+          <div className="panel p-6 md:p-8 grid gap-2 border-l-4 border-l-[var(--maroon)]">
+            <p className="meta text-[var(--maroon-ink)]">
+              {af ? "Projekstatus · 17 Desember 2026" : "Project notice · 17 December 2026"}
+            </p>
+            <p className="text-[var(--ink)] leading-relaxed">
+              {af
+                ? "Die Corner Spa-projek is nou voltooi. Oryx Instituut verlaat die projek en staak alle bedryfswerk daar. Die behandelingslys en pryse hieronder word uitsluitlik as 'n historiese veldargief bewaar."
+                : "The Corner Spa project is now complete. Oryx Institute is exiting the project and discontinuing its work there. The treatment menu and pricing schedule below are retained strictly as a completed field archive."}
+            </p>
+          </div>
+
           <div className="plate aspect-[16/9]">
             <SafeImage
               src={STORY_MEDIA.spaMinimalLinenStone}
@@ -74,23 +84,23 @@ export function BlogCornerSpaPage() {
           <div className="article">
             <p>
               {af
-                ? "Corner Spa is Oryx se eerste bedrywige onderneming, saam met Mendozer Investments bedryf. Dit is 'n bedrywige omgewing vir praktiese besigheids- en dienswerk in Windhoek. Hierdie nota verduidelik die behandelings, hoe om te bespreek en waar om dit aanlyn te vind."
-                : "Corner Spa is Oryx's first operating venture, run with Mendozer Investments. It is an operating setting for practical business and service work in Windhoek. This post explains what it offers, how to book, and where to find it online."}
+                ? "Corner Spa was Oryx se eerste bedrywige onderneming in Windhoek om diensprysbepaling, skedulering en kliëntevraag onder werklike toestande te bestudeer. Hierdie argiefnota dokumenteer die behandelingslys en pryse wat tydens die projek getoets is."
+                : "Corner Spa was Oryx's first operating venture in Windhoek to test service pricing, scheduling and client demand under real operating conditions. This archive note documents the service menu and price points examined during the project."}
             </p>
           </div>
 
           <section
             id="blog-spa-menu"
-            data-chapter={af ? "Wat jy kan bespreek" : "What you can book"}
+            data-chapter={af ? "Gedokumenteerde spyskaart" : "Documented menu"}
             className="grid gap-6"
           >
             <h2 className="h-section">
-              {af ? "Wat jy kan bespreek" : "What you can book"}
+              {af ? "Gedokumenteerde dienste" : "Documented services"}
             </h2>
             <p className="text-[var(--ink)] measure leading-relaxed">
               {af
-                ? "Die spyskaart lys vier masserings, twee naelbehandelings en ses wasbehandelings, elk met 'n gepubliseerde prys. Gesigsbehandelings is op versoek beskikbaar. Masserings duur 30 minute teen N$ 250 of 60 minute teen N$ 450 en N$ 500, plus 'n lemoengras vollyfmassering teen N$ 700. Naels dek jel-oorleggings en volle jel met punte. Was dek bolip, ken, halwe bene, volle bene en onderarms."
-                : "The menu lists four massages, two nail treatments and six waxing services, each with a published price. Facials are also available on request. Massages run for 30 minutes at N$ 250 or 60 minutes at N$ 450 and N$ 500, plus a lemon grass full body massage at N$ 700. Nails cover gel overlays and full cover gel with tips. Waxing covers the upper lip, chin, half legs, full legs and underarms."}
+                ? "Die gedokumenteerde spyskaart het vier masserings, twee naelbehandelings en ses wasbehandelings gelys, elk met 'n gepubliseerde prys in Namibiese dollar. Masserings het 30 minute teen N$ 250 of 60 minute teen N$ 450 en N$ 500 geduur, plus 'n lemoengras vollyfmassering teen N$ 700."
+                : "The documented menu listed four massages, two nail treatments and six waxing services, each with a published Namibian dollar rate. Massages ran 30 minutes at N$ 250 or 60 minutes at N$ 450 and N$ 500, alongside a lemon grass full body massage at N$ 700."}
             </p>
             <div className="plate aspect-[16/9] mt-2">
               <SafeImage
@@ -106,19 +116,20 @@ export function BlogCornerSpaPage() {
             </div>
           </section>
 
-          {/* Prices */}
           <section
             id="blog-spa-prices"
-            data-chapter={af ? "Pryse" : "Prices"}
+            data-chapter={af ? "Argiefpryse" : "Archive prices"}
             className="grid gap-5"
           >
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
-                <h2 className="h-section">{af ? "Pryse" : "Prices"}</h2>
+                <h2 className="h-section">
+                  {af ? "Gedokumenteerde pryse (Argief)" : "Documented prices (Archive)"}
+                </h2>
                 <p className="meta mt-1">
                   {af
-                    ? "Alle pryse is in Namibiese dollar."
-                    : "All prices are in Namibian dollars."}
+                    ? "Historiese Namibiese dollar-verwysing · Besprekings gesluit."
+                    : "Historical Namibian dollar schedule · Oryx project complete."}
                 </p>
               </div>
 
@@ -166,32 +177,21 @@ export function BlogCornerSpaPage() {
               </div>
             </div>
 
-            <div aria-label={af ? "Behandelingspryse" : "Treatment prices"}>
+            <div aria-label={af ? "Gedokumenteerde behandelingspryse" : "Documented archive treatment prices"}>
               <div className="px-4 py-2.5 flex justify-between meta" aria-hidden="true">
                 <span>{af ? "Behandeling" : "Treatment"}</span>
-                <span>{af ? "Prys" : "Price"}</span>
+                <span>{af ? "Prys (Argief)" : "Price (Archive)"}</span>
               </div>
               <ul className="grid gap-1.5">
                 {visiblePrices.map((row) => (
-                  <li key={row.treatment}>
-                    <a
-                      href={`https://wa.me/264816234788?text=${encodeURIComponent(
-                        `Hello Corner Spa, I would like to enquire about ${row.treatment}.`
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={
-                        af
-                          ? `Bespreek ${row.treatment} (${row.price}) op WhatsApp`
-                          : `Enquire about ${row.treatment} (${row.price}) on WhatsApp`
-                      }
-                      className="panel-interactive px-4 py-3.5 flex items-baseline justify-between gap-4"
-                    >
-                      <span className="text-[var(--ink)]">{row.treatment}</span>
-                      <span className="tnum text-sm font-medium text-[var(--maroon-ink)] whitespace-nowrap">
-                        {row.price}
-                      </span>
-                    </a>
+                  <li
+                    key={row.treatment}
+                    className="panel px-4 py-3.5 flex items-baseline justify-between gap-4"
+                  >
+                    <span className="text-[var(--ink)]">{row.treatment}</span>
+                    <span className="tnum text-sm font-medium text-[var(--maroon-ink)] whitespace-nowrap">
+                      {row.price}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -199,62 +199,17 @@ export function BlogCornerSpaPage() {
           </section>
 
           <section
-            id="blog-spa-booking"
-            data-chapter={af ? "Hoe om te bespreek" : "How to book"}
+            id="blog-spa-exit"
+            data-chapter={af ? "Projek-uittrede" : "Project exit"}
             className="grid gap-6"
           >
             <h2 className="h-section">
-              {af ? "Hoe om te bespreek" : "How to book"}
+              {af ? "Voltooiing en uittrede" : "Completion and exit"}
             </h2>
             <p className="text-[var(--ink)] measure leading-relaxed">
               {af
-                ? "Bespreking werk op WhatsApp. Kies enige behandeling op die pryslys en 'n boodskap open met daardie behandeling reeds ingevul. Jy druk net stuur. Niks wat jy tik word op die webwerf gestoor nie. Jy kan ook bel of 'n boodskap stuur by "
-                : "Booking happens on WhatsApp. Tap any treatment on the price list and a message opens with that treatment already filled in. You only press send. Nothing you type is stored on the site. You can also call or message on "}
-              <a href="tel:+264816234788" className="link-type tnum">
-                +264 81 623 4788
-              </a>
-              .
-            </p>
-          </section>
-
-          <div className="grid gap-4">
-            <h2 className="h-section">
-              {af ? "Wie is daaragter" : "Who is behind it"}
-            </h2>
-            <p className="text-[var(--ink)] measure leading-relaxed">
-              {af
-                ? "Corner Spa is Oryx se eerste bedrywige onderneming, saam met Mendozer Investments bedryf. Dit is 'n bedrywige omgewing vir praktiese besigheids- en dienswerk."
-                : "Corner Spa is Oryx's first operating venture, run with Mendozer Investments. It is an operating setting for practical business and service work."}
-            </p>
-          </div>
-
-          <section
-            id="blog-spa-addresses"
-            data-chapter={af ? "Een webwerf, twee adresse" : "One site, two addresses"}
-            className="grid gap-6"
-          >
-            <h2 className="h-section">
-              {af ? "Een webwerf, twee adresse" : "One site, two addresses"}
-            </h2>
-            <p className="text-[var(--ink)] measure leading-relaxed">
-              {af
-                ? "Die Corner Spa-webwerf leef by "
-                : "The Corner Spa website lives at "}
-              <a
-                href="https://spa.mendozer.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-type"
-              >
-                spa.mendozer.com
-              </a>
-              {af ? ". Jy kan dit ook besoek vanaf " : ". You can also visit it from "}
-              <AppLink href={`${prefix}/corner-spa`} className="link-type">
-                oryxinstitute.org/corner-spa
-              </AppLink>
-              {af
-                ? ", waar dieselfde webwerf volskerm binne die Oryx-webwerf vertoon word."
-                : ", where the same site is shown full screen inside the Oryx website."}
+                ? "Die Corner Spa-projek is nou voltooi. Oryx Instituut verlaat die projek en staak alle verdere werk by Corner Spa vanaf Desember 2026. Navrae oor Oryx Instituut se navorsing en nuwe ondernemings kan direk aan die Windhoek-kantoor gerig word."
+                : "The Corner Spa project is now complete. Oryx Institute is exiting the project and discontinuing its work there as of December 2026. Enquiries regarding Oryx Institute's ongoing research, practice or future ventures go directly to the Windhoek office."}
             </p>
           </section>
 
@@ -265,61 +220,36 @@ export function BlogCornerSpaPage() {
               </h3>
               <p className="text-[var(--ink)] text-sm leading-relaxed">
                 {af
-                  ? "Vir vrae oor Oryx Instituut self, bel of stuur 'n boodskap aan "
-                  : "For questions about Oryx Institute itself, call or message "}
+                  ? "Vir vrae oor Oryx Instituut se publieke register of navorsing, skakel of stuur 'n boodskap aan "
+                  : "For questions about Oryx Institute's public register or research archive, call or message "}
                 <a href={OFFICE_CONTACT.phoneHref} className="link-type tnum">
                   {OFFICE_CONTACT.phoneDisplay} (+264 83 676 4338)
                 </a>
-                {af
-                  ? ". Vir besprekings by Corner Spa, gebruik +264 81 623 4788."
-                  : ". For bookings at Corner Spa, use +264 81 623 4788."}
+                .
               </p>
             </div>
             <div className="grid gap-2 text-sm content-start">
-              <p className="meta">{af ? "Amptelike skakels" : "Official links"}</p>
-              <a
-                href="https://spa.mendozer.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-type"
-              >
-                Corner Spa, spa.mendozer.com
-              </a>
-              <a
-                href="https://mendozer.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-type"
-              >
-                Mendozer Investments, mendozer.com
-              </a>
-              <a
-                href="https://wa.me/264816234788"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-type"
-              >
-                {af
-                  ? "Bespreek op WhatsApp, wa.me/264816234788"
-                  : "Book on WhatsApp, wa.me/264816234788"}
-              </a>
+              <p className="meta">{af ? "Argiefskakels" : "Archive links"}</p>
+              <AppLink href={`${prefix}/ventures/corner-spa`} className="link-type">
+                {af ? "Corner Spa voltooiingsrekord" : "Corner Spa completion record"}
+              </AppLink>
+              <AppLink href={`${prefix}/register`} className="link-type">
+                {af ? "Die Openbare Register" : "The Public Register"}
+              </AppLink>
+              <AppLink href={`${prefix}/ventures`} className="link-type">
+                {af ? "Oryx Ondernemings" : "Oryx Ventures"}
+              </AppLink>
             </div>
           </div>
 
           <div className="flex flex-wrap gap-4 pt-2">
-            <AppLink href={`${prefix}/corner-spa`} className="btn">
-              <span>{af ? "Open Corner Spa" : "Open Corner Spa"}</span>
+            <AppLink href={`${prefix}/ventures/corner-spa`} className="btn">
+              <span>{af ? "Lees voltooiingsrekord" : "Read completion record"}</span>
               <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
             </AppLink>
-            <a
-              href="https://spa.mendozer.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn--outline inline-flex items-center gap-2"
-            >
-              <span>spa.mendozer.com</span>
-              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
+            <AppLink href={`${prefix}/ventures`} className="btn btn--outline">
+              {af ? "Alle ondernemings" : "All ventures"}
+            </AppLink>
             <AppLink
               href={`${prefix}/blog`}
               className="btn--quiet self-center ml-auto"
