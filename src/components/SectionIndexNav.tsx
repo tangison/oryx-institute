@@ -91,7 +91,7 @@ export function SectionIndexNav() {
 
     const sync = () => {
       const y = window.scrollY || document.documentElement.scrollTop || 0;
-      const dock = document.querySelector<HTMLElement>(".foot-dock");
+      const dock = document.querySelector<HTMLElement>(".foot-card");
       const dockNearBottom = dock
         ? dock.getBoundingClientRect().top < window.innerHeight - 12
         : false;

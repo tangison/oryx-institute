@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ArrowUp, ChevronDown, Moon, Phone, Sun } from "lucide-react";
+import { ArrowUp, Moon, Sun } from "lucide-react";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { useTheme } from "../context/ThemeContext";
 import {
@@ -64,32 +63,6 @@ export function Footer() {
   const af = locale === "af";
   const homeHref = af ? "/af" : "/";
 
-  const [openGroup, setOpenGroup] = useState<string | null>(null);
-  const dockRef = useRef<HTMLDivElement>(null);
-
-  // Close popup accordion on outside click, Escape, or navigation
-  useEffect(() => {
-    setOpenGroup(null);
-  }, [fullPath]);
-
-  useEffect(() => {
-    if (!openGroup) return;
-    const onPointerDown = (e: PointerEvent) => {
-      if (dockRef.current && !dockRef.current.contains(e.target as Node)) {
-        setOpenGroup(null);
-      }
-    };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpenGroup(null);
-    };
-    document.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", onPointerDown);
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [openGroup]);
-
   const isKnownRoute =
     Boolean(ROUTE_META[basePath]) ||
     INSTITUTIONS.en.some((inst) => `/institutions/${inst.slug}` === basePath);
@@ -97,41 +70,31 @@ export function Footer() {
   const enHref = toLocalePath(safeBasePath, "en");
   const afHref = toLocalePath(safeBasePath, "af");
 
-  // Secondary / less attractive / utility / directory pages neatly tucked into popup accordions
-  const accordionGroups = af
+  // Uncluttered 3-column layout matching Visit Namibia's clean rhythm
+  const columns = af
     ? [
         {
-          id: "institute",
-          title: "Instituut",
-          links: [
-            { label: "Oor ons", path: "/af/about" },
-            { label: "Die Register", path: "/af/register" },
-            { label: "Status", path: "/af/status" },
-            { label: "Studenteportaal", path: "/af/portal" },
-            { label: "Instellings", path: "/af/institutions" },
-            { label: "Tangi", path: "/af/tangi" },
-            { label: "Loopbane", path: "/af/careers" },
-            { label: "Dankie", path: "/af/thanks" },
-          ],
-        },
-        {
-          id: "resources",
-          title: "Argief & Hulp",
+          title: "Navigasie",
           links: [
             { label: "Navorsing", path: "/af/research" },
             { label: "Praktyk", path: "/af/practice" },
             { label: "Ondernemings", path: "/af/ventures" },
-            { label: "Corner Spa (Voltooi)", path: "/af/corner-spa" },
             { label: "Aankondigings", path: "/af/announcements" },
-            { label: "Blog", path: "/af/blog" },
-            { label: "Handelsmerkregister", path: "/af/brand" },
-            { label: "Gereelde vrae", path: "/af/faq" },
-            { label: "Skakels", path: "/af/links" },
-            { label: "Kontak ons", path: "/af/contact" },
+            { label: "Oor ons", path: "/af/about" },
           ],
         },
         {
-          id: "legal",
+          title: "Instituut",
+          links: [
+            { label: "Status", path: "/af/status" },
+            { label: "Studenteportaal", path: "/af/portal" },
+            { label: "Die Register", path: "/af/register" },
+            { label: "Loopbane", path: "/af/careers" },
+            { label: "Kontak ons", path: "/af/contact" },
+            { label: "Gereelde vrae", path: "/af/faq" },
+          ],
+        },
+        {
           title: "Regsinligting",
           links: [
             { label: "Voorwaardes", path: "/af/legal/terms" },
@@ -144,38 +107,28 @@ export function Footer() {
       ]
     : [
         {
-          id: "institute",
-          title: "Institute",
-          links: [
-            { label: "About", path: "/about" },
-            { label: "The Register", path: "/register" },
-            { label: "Status", path: "/status" },
-            { label: "Student Portal", path: "/portal" },
-            { label: "Institutions", path: "/institutions" },
-            { label: "Tangi", path: "/tangi" },
-            { label: "Careers", path: "/careers" },
-            { label: "Thank you", path: "/thanks" },
-          ],
-        },
-        {
-          id: "resources",
-          title: "Archive & Help",
+          title: "Navigation",
           links: [
             { label: "Research", path: "/research" },
             { label: "Practice", path: "/practice" },
             { label: "Ventures", path: "/ventures" },
-            { label: "Corner Spa (Completed)", path: "/corner-spa" },
             { label: "Announcements", path: "/announcements" },
-            { label: "Blog", path: "/blog" },
-            { label: "Brand Register", path: "/brand" },
-            { label: "FAQs", path: "/faq" },
-            { label: "Links", path: "/links" },
-            { label: "Contact Us", path: "/contact" },
+            { label: "About", path: "/about" },
           ],
         },
         {
-          id: "legal",
-          title: "Legal",
+          title: "Institute",
+          links: [
+            { label: "Status", path: "/status" },
+            { label: "Student Portal", path: "/portal" },
+            { label: "The Register", path: "/register" },
+            { label: "Careers", path: "/careers" },
+            { label: "Contact Us", path: "/contact" },
+            { label: "FAQs", path: "/faq" },
+          ],
+        },
+        {
+          title: "Legal Information",
           links: [
             { label: "Terms & Conditions", path: "/legal/terms" },
             { label: "Privacy Policy", path: "/legal/privacy" },
@@ -198,195 +151,173 @@ export function Footer() {
 
   return (
     <footer className="site-footer" aria-label={af ? "Voetskrif" : "Site footer"}>
-      {/* Namib Dune + Wild Oryx Horizon dissolving seamlessly into page canvas above */}
-      <div className="foot-backdrop" aria-hidden="true">
+      {/* Crisp transparent-sky Sossusvlei dunes + wild Oryx rising directly out of var(--paper) */}
+      <div className="foot-dune-stage" aria-hidden="true">
         <SafeImage
           src={STORY_MEDIA.oryxDuneFooter}
           alt=""
-          className="foot-backdrop-img"
+          className="foot-dune-img"
           loading="eager"
           sizes="100vw"
         />
-        <div className="foot-backdrop-fade" />
       </div>
 
-      {/* Tucked Ultra-Minimalist Dock Matching Header Restraint */}
-      <div className="foot-card-shell">
-        <div ref={dockRef} className="foot-dock">
-          <div className="foot-dock-main">
-            <div className="foot-dock-brand">
-              <AppLink
-                href={homeHref}
-                aria-label={af ? "Oryx Instituut, tuis" : "Oryx Institute, home"}
-                className="inline-flex items-center w-fit min-h-[2.75rem]"
-              >
-                <SafeImage
-                  src="/brand/oryx-lockup-ivory.svg"
-                  alt="Oryx Polytechnic Institute logo"
-                  className="h-8 sm:h-9 w-auto object-contain"
-                />
-              </AppLink>
-              <span className="foot-dock-sub">
-                {af
-                  ? "Windhoek · Advies & Navorsing"
-                  : "Windhoek · Counsel & Research"}
-              </span>
-            </div>
-
-            <nav
-              aria-label={af ? "Voetskrifnavigasie" : "Footer"}
-              className="foot-accordion-row"
-            >
-              {accordionGroups.map((group) => {
-                const isOpen = openGroup === group.id;
-                const panelId = `foot-panel-${group.id}`;
-                return (
-                  <div key={group.id} className="foot-accordion-item">
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                      onClick={() =>
-                        setOpenGroup((prev) =>
-                          prev === group.id ? null : group.id
-                        )
-                      }
-                      className="foot-accordion-btn"
-                    >
-                      <span>{group.title}</span>
-                      <ChevronDown
-                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
-                        strokeWidth={1.75}
-                        aria-hidden="true"
-                      />
-                    </button>
-
-                    {isOpen && (
-                      <div
-                        id={panelId}
-                        role="region"
-                        aria-label={group.title}
-                        className="foot-accordion-popup"
-                      >
-                        <ul className="foot-accordion-list">
-                          {group.links.map((item) => (
-                            <li key={item.path}>
-                              <AppLink
-                                href={item.path}
-                                aria-current={
-                                  isSameRoute(fullPath, item.path)
-                                    ? "page"
-                                    : undefined
-                                }
-                                onClick={() => setOpenGroup(null)}
-                                className="foot-accordion-link"
-                              >
-                                {item.label}
-                              </AppLink>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </nav>
-
-            <a
-              href={OFFICE_CONTACT.phoneHref}
-              className="foot-phone-link"
-            >
-              <Phone className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-              <span className="tnum">{OFFICE_CONTACT.phoneDisplay}</span>
-            </a>
-          </div>
-
-          <div className="foot-bottom-bar">
-            <div className="foot-bottom-controls">
-              <span className="foot-bottom-copy">
-                © 2026 Oryx Polytechnic Institute
-              </span>
-
-              <button
-                type="button"
-                onClick={() => writeConsent(null)}
-                className="foot-bottom-btn"
-              >
-                {af ? "Koekie-instellings" : "Cookie settings"}
-              </button>
-
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className="foot-bottom-btn"
-              >
-                <span className="hidden dark:inline-flex items-center gap-1.5">
-                  <Sun className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-                  <span>{af ? "Ligte tema" : "Light"}</span>
-                </span>
-                <span className="inline-flex dark:hidden items-center gap-1.5">
-                  <Moon className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-                  <span>{af ? "Donker tema" : "Dark"}</span>
-                </span>
-              </button>
-
-              <div
-                className="foot-lang-switch"
-                role="group"
-                aria-label={af ? "Taal" : "Language"}
-              >
+      {/* Desert earth ground & Visit Namibia-style frosted square card */}
+      <div className="foot-ground">
+        <div className="foot-card-shell">
+          <div className="foot-card">
+            <div className="foot-card-main">
+              <div className="foot-company">
                 <AppLink
-                  href={enHref}
-                  aria-current={locale === "en" ? "true" : undefined}
-                  className="foot-lang-btn"
+                  href={homeHref}
+                  aria-label={af ? "Oryx Instituut, tuis" : "Oryx Institute, home"}
+                  className="inline-flex items-center w-fit min-h-[2.75rem]"
                 >
-                  EN
+                  <SafeImage
+                    src="/brand/oryx-lockup-ivory.svg"
+                    alt="Oryx Polytechnic Institute logo"
+                    className="h-11 sm:h-12 w-auto object-contain"
+                  />
                 </AppLink>
-                <span className="opacity-45" aria-hidden="true">
-                  /
-                </span>
-                <AppLink
-                  href={afHref}
-                  aria-current={locale === "af" ? "true" : undefined}
-                  className="foot-lang-btn"
-                >
-                  AF
-                </AppLink>
+
+                <p className="foot-tagline">
+                  {af
+                    ? "Toegepaste navorsing, sakeadvies en onafhanklike ondernemings in Windhoek, Namibië."
+                    : "Applied research, business counsel and independent ventures in Windhoek, Namibia."}
+                </p>
+
+                <div className="foot-direct-contact">
+                  <a
+                    href={`mailto:${OFFICE_CONTACT.email}`}
+                    className="foot-contact-link"
+                  >
+                    {OFFICE_CONTACT.email}
+                  </a>
+                  <span className="foot-contact-sep" aria-hidden="true">
+                    ·
+                  </span>
+                  <a
+                    href={OFFICE_CONTACT.phoneHref}
+                    className="foot-contact-link tnum"
+                  >
+                    {OFFICE_CONTACT.phoneDisplay}
+                  </a>
+                </div>
               </div>
 
-              <button
-                type="button"
-                onClick={handleBackToTop}
-                className="foot-bottom-btn"
-                aria-label={af ? "Terug na bo" : "Back to top"}
+              <nav
+                aria-label={af ? "Voetskrifnavigasie" : "Footer"}
+                className="foot-cols"
               >
-                <span>{af ? "Na bo" : "Top"}</span>
-                <ArrowUp className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-              </button>
+                {columns.map((col) => (
+                  <div key={col.title} className="foot-col">
+                    <h2 className="foot-heading">{col.title}</h2>
+                    <ul className="foot-list">
+                      {col.links.map((item) => (
+                        <li key={item.path}>
+                          <AppLink
+                            href={item.path}
+                            aria-current={
+                              isSameRoute(fullPath, item.path)
+                                ? "page"
+                                : undefined
+                            }
+                            className="foot-link"
+                          >
+                            {item.label}
+                          </AppLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </nav>
             </div>
 
-            <ul
-              className="foot-social-icons"
-              aria-label={af ? "Sosiale kanale" : "Social channels"}
-            >
-              {primarySocials.map((ch) => (
-                <li key={ch.label}>
-                  <a
-                    href={ch.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={ch.label}
-                    title={ch.label}
-                    className="foot-social-icon-link"
+            <div className="foot-bottom-bar">
+              <div className="foot-bottom-controls">
+                <span className="foot-bottom-copy">
+                  © 2026 Oryx Polytechnic Institute
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() => writeConsent(null)}
+                  className="foot-bottom-btn"
+                >
+                  {af ? "Koekie-instellings" : "Cookie settings"}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  className="foot-bottom-btn"
+                >
+                  <span className="hidden dark:inline-flex items-center gap-1.5">
+                    <Sun className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    <span>{af ? "Ligte tema" : "Light"}</span>
+                  </span>
+                  <span className="inline-flex dark:hidden items-center gap-1.5">
+                    <Moon className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    <span>{af ? "Donker tema" : "Dark"}</span>
+                  </span>
+                </button>
+
+                <div
+                  className="foot-lang-switch"
+                  role="group"
+                  aria-label={af ? "Taal" : "Language"}
+                >
+                  <AppLink
+                    href={enHref}
+                    aria-current={locale === "en" ? "true" : undefined}
+                    className="foot-lang-btn"
                   >
-                    <SocialGlyph label={ch.label} />
-                  </a>
-                </li>
-              ))}
-            </ul>
+                    EN
+                  </AppLink>
+                  <span className="opacity-45" aria-hidden="true">
+                    /
+                  </span>
+                  <AppLink
+                    href={afHref}
+                    aria-current={locale === "af" ? "true" : undefined}
+                    className="foot-lang-btn"
+                  >
+                    AF
+                  </AppLink>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleBackToTop}
+                  className="foot-bottom-btn"
+                  aria-label={af ? "Terug na bo" : "Back to top"}
+                >
+                  <span>{af ? "Na bo" : "Top"}</span>
+                  <ArrowUp className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                </button>
+              </div>
+
+              <ul
+                className="foot-social-icons"
+                aria-label={af ? "Sosiale kanale" : "Social channels"}
+              >
+                {primarySocials.map((ch) => (
+                  <li key={ch.label}>
+                    <a
+                      href={ch.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={ch.label}
+                      title={ch.label}
+                      className="foot-social-icon-link"
+                    >
+                      <SocialGlyph label={ch.label} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

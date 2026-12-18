@@ -2,7 +2,7 @@ export const STORY_MEDIA = {
   // Plain & ultra-minimalist Oryx, Namib desert, spa and studio photography
   oryxPlains: "/images/oryx/oryx-plains.webp",
   oryxTwilight: "/images/oryx/oryx-twilight.webp",
-  oryxDuneFooter: "/images/oryx/oryx-dune-horizon.webp",
+  oryxDuneFooter: "/images/oryx/oryx-sossusvlei-cutout.webp",
   oryxMinimalArch: "/images/oryx/oryx-minimal-arch.webp",
   oryxMinimalBowl: "/images/oryx/oryx-minimal-bowl.webp",
   oryxMinimalLedge: "/images/oryx/oryx-minimal-ledge.webp",
@@ -37,7 +37,7 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
   "/images/oryx/oryx-brand-letterhead.webp": { width: 1200, height: 670 },
   "/images/oryx/oryx-brand-notecard.webp": { width: 1200, height: 670 },
   "/images/oryx/oryx-correspondence-tray.webp": { width: 1200, height: 896 },
-  "/images/oryx/oryx-dune-horizon.webp": { width: 1376, height: 768 },
+  "/images/oryx/oryx-sossusvlei-cutout.webp": { width: 1376, height: 587 },
   "/images/oryx/oryx-field-survey.webp": { width: 1200, height: 896 },
   "/images/oryx/oryx-minimal-arch.webp": { width: 896, height: 1200 },
   "/images/oryx/oryx-minimal-bowl.webp": { width: 896, height: 1200 },
