@@ -55,7 +55,7 @@ test("brand OG, PNG icon, footer backdrop, and partner logo assets exist on disk
     "/brand/icon-192.png",
     "/brand/icon-512.png",
     "/brand/apple-touch-icon.png",
-    "/images/oryx/oryx-sossusvlei-cutout.webp",
+    "/images/oryx/oryx-sossusvlei-crest.webp",
     "/images/partners/tangison-light.svg",
     "/images/partners/tangison-dark.svg",
   ]) {

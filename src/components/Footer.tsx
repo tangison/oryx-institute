@@ -151,21 +151,19 @@ export function Footer() {
 
   return (
     <footer className="site-footer" aria-label={af ? "Voetskrif" : "Site footer"}>
-      {/* Crisp transparent-sky Sossusvlei dunes + wild Oryx rising directly out of var(--paper) */}
-      <div className="foot-dune-stage" aria-hidden="true">
-        <SafeImage
-          src={STORY_MEDIA.oryxDuneFooter}
-          alt=""
-          className="foot-dune-img"
-          loading="eager"
-          sizes="100vw"
-        />
-      </div>
+      {/* Uncropped transparent-sky Sossusvlei dunes with wild Oryx standing on top crest */}
+      <SafeImage
+        src={STORY_MEDIA.oryxDuneFooter}
+        alt=""
+        aria-hidden="true"
+        className="foot-dune-img"
+        loading="eager"
+        sizes="100vw"
+      />
 
-      {/* Desert earth ground & Visit Namibia-style frosted square card */}
-      <div className="foot-ground">
-        <div className="foot-card-shell">
-          <div className="foot-card">
+      {/* Visit Namibia-style translucent frosted card floating directly over the dunes */}
+      <div className="foot-card-shell">
+        <div className="foot-card">
             <div className="foot-card-main">
               <div className="foot-company">
                 <AppLink
@@ -320,7 +318,6 @@ export function Footer() {
             </div>
           </div>
         </div>
-      </div>
     </footer>
   );
 }

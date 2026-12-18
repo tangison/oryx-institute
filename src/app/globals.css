@@ -1628,107 +1628,65 @@ html.dark .header-menu-btn {
 }
 
 /* ============================================================================
-   Crisp Cutout Namib Dunes + Wild Oryx Footer (Visit Namibia Proportion)
+   Uncropped Namib Sossusvlei Dunes + Crest Oryx Footer (Visit Namibia Layout)
    ============================================================================ */
 .site-footer {
   position: relative;
   width: 100%;
   margin: 0;
+  padding: 0;
   overflow: hidden;
   border: none;
   border-radius: 0;
   background: var(--paper);
-  color: #fff8ee;
+  color: #fffaf3;
   z-index: 2;
-  isolation: isolate;
-}
-
-.foot-dune-stage {
-  position: relative;
-  width: 100%;
-  background: var(--paper);
-  line-height: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
 }
 
 .foot-dune-img {
+  position: relative;
   display: block;
   width: 100%;
-  height: clamp(16.5rem, 62vw, 24rem);
-  object-fit: cover;
-  object-position: 63% 100%;
-}
-
-@media (min-width: 48rem) {
-  .foot-dune-img {
-    height: clamp(22rem, 37vw, 33.5rem);
-    object-position: 56% 100%;
-  }
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
 }
 
 html.dark .foot-dune-img {
-  filter: brightness(0.9) contrast(1.04);
-}
-
-/* Warm desert earth ground layered seamlessly behind the frosted footer card */
-.foot-ground {
-  position: relative;
-  z-index: 2;
-  background: linear-gradient(
-    to bottom,
-    rgba(64, 45, 27, 0) 0%,
-    rgba(46, 32, 20, 0.88) 4.5rem,
-    #261a11 8.5rem,
-    #18110b 100%
-  );
-  margin-top: -5rem;
-  padding-top: 2rem;
-}
-
-@media (min-width: 48rem) {
-  .foot-ground {
-    background: linear-gradient(
-      to bottom,
-      rgba(56, 39, 23, 0) 0%,
-      rgba(42, 29, 18, 0.86) 6rem,
-      #231810 10rem,
-      #16100b 100%
-    );
-    margin-top: clamp(-9.5rem, -10.5vw, -6.5rem);
-    padding-top: clamp(2.25rem, 3.2vw, 3.25rem);
-  }
-}
-
-html.dark .foot-ground {
-  background: linear-gradient(
-    to bottom,
-    rgba(30, 21, 14, 0) 0%,
-    rgba(24, 17, 11, 0.9) 4.5rem,
-    #150f0a 8.5rem,
-    #0e0a07 100%
-  );
-}
-
-@media (min-width: 48rem) {
-  html.dark .foot-ground {
-    background: linear-gradient(
-      to bottom,
-      rgba(30, 21, 14, 0) 0%,
-      rgba(22, 16, 11, 0.88) 6rem,
-      #140e09 10rem,
-      #0c0906 100%
-    );
-  }
+  filter: brightness(0.92) contrast(1.03);
 }
 
 .foot-card-shell {
   position: relative;
   z-index: 2;
-  width: min(calc(100% - 2 * clamp(0.75rem, 2.5vw, 1.75rem)), var(--shell-max));
-  margin-inline: auto;
-  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  width: 100%;
+  padding: clamp(1rem, 3vw, 1.5rem) clamp(0.75rem, 2.5vw, 1.75rem) clamp(1.25rem, 3vw, 2.25rem);
+  /* On mobile, continue the actual dune photo smoothly behind the stacked frosted card while keeping the crest oryx & dunes above 100% uncropped */
+  background-color: #4f2f1c;
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(96, 68, 44, 0.72) 0%,
+      rgba(79, 47, 28, 0.25) 4.5rem,
+      rgba(32, 20, 12, 0.52) 100%
+    ),
+    url("/images/oryx/oryx-sossusvlei-crest.webp");
+  background-size: cover;
+  background-position: 50% 100%;
+  background-repeat: no-repeat;
+  margin-top: -1px;
+}
+
+html.dark .foot-card-shell {
+  background-color: #24170f;
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(48, 34, 22, 0.82) 0%,
+      rgba(36, 23, 15, 0.45) 4.5rem,
+      rgba(18, 13, 9, 0.72) 100%
+    ),
+    url("/images/oryx/oryx-sossusvlei-crest.webp");
 }
 
 html[data-cookie-pending="true"] .foot-card-shell {
@@ -1737,19 +1695,73 @@ html[data-cookie-pending="true"] .foot-card-shell {
 
 .foot-card {
   position: relative;
+  width: min(100%, 80rem);
+  margin-inline: auto;
   border-radius: 0;
   display: flex;
   flex-direction: column;
-  gap: clamp(1.5rem, 2.4vw, 2rem);
-  padding: clamp(1.5rem, 3vw, 2.65rem) clamp(1.25rem, 3vw, 2.5rem) clamp(1.35rem, 2.4vw, 2rem);
-  background: rgba(24, 17, 12, 0.44);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid rgba(255, 248, 238, 0.22);
-  box-shadow:
-    0 24px 56px -16px rgba(10, 7, 4, 0.52),
-    inset 0 1px 0 rgba(255, 248, 238, 0.16);
-  text-shadow: 0 1px 2px rgba(16, 10, 6, 0.3);
+  gap: clamp(1.25rem, 2vw, 1.75rem);
+  padding: clamp(1.5rem, 2.6vw, 2.25rem) clamp(1.25rem, 2.8vw, 2.5rem) clamp(1.25rem, 2vw, 1.75rem);
+  background-color: rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(22px) saturate(118%);
+  backdrop-filter: blur(22px) saturate(118%);
+  border: 1px solid rgba(255, 248, 238, 0.24);
+  text-shadow: 0 1px 3px rgba(22, 12, 6, 0.38);
+}
+
+/* Desktop: Visit Namibia exact full-bleed layering — zero dark slab, uncropped dunes & crest oryx rise above the floating frosted glass card */
+@media (min-width: 64rem) {
+  .site-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    aspect-ratio: 1376 / 593;
+    min-height: 36rem;
+    padding-top: clamp(10.5rem, 17vw, 15.5rem);
+    padding-inline: clamp(1.5rem, 4vw, 4rem);
+    padding-bottom: clamp(1.75rem, 3.2vw, 3rem);
+    background: var(--paper);
+  }
+
+  .foot-dune-img {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+    min-height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+
+  .foot-card-shell {
+    width: min(100%, 80rem);
+    margin: 0 auto;
+    padding: 0;
+    background: none;
+  }
+
+  html.dark .foot-card-shell {
+    background: none;
+  }
+
+  html[data-cookie-pending="true"] .site-footer {
+    padding-bottom: clamp(6.5rem, 9vw, 8.25rem);
+  }
+
+  html[data-cookie-pending="true"] .foot-card-shell {
+    padding-bottom: 0;
+  }
+
+  .foot-card {
+    background-color: rgba(34, 19, 10, 0.18);
+    -webkit-backdrop-filter: blur(22px) saturate(118%);
+    backdrop-filter: blur(22px) saturate(118%);
+    border: 1px solid rgba(255, 248, 238, 0.24);
+    text-shadow: 0 1px 3px rgba(18, 10, 5, 0.42);
+  }
 }
 
 .foot-card-main {
