@@ -7,15 +7,14 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/assets/aistudio/", "/documents-preview.html"],
       },
       {
         userAgent: ["GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended"],
         allow: ["/", "/llms.txt"],
-        disallow: ["/api/"],
+        disallow: ["/api/", "/assets/aistudio/", "/documents-preview.html"],
       },
     ],
     sitemap: `${SITE_ORIGIN}/sitemap.xml`,
-    host: SITE_ORIGIN,
   };
 }

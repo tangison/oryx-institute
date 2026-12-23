@@ -61,7 +61,7 @@ export function HomePage() {
           cta: "Lees Navorsingsnotas 1 tot 4",
           href: `${prefix}/research`,
           image: STORY_MEDIA.studentMarketFieldwork,
-          alt: "Twee jong Namibiese studentenavorsers met knipborde wat 'n plaaslike winkeleienaar in Windhoek ondervra op geskeurde seruleum- en ruitjespapier",
+          alt: "Redaksionele collage van veldnavorsers met knipborde tydens marknavorsing langs geskeurde seruleum- en okerpapier",
         },
         {
           title: "Praktyk",
@@ -79,7 +79,7 @@ export function HomePage() {
           cta: "Sien ondernemingsrekord",
           href: `${prefix}/ventures`,
           image: STORY_MEDIA.studentVentureWorkshop,
-          alt: "Twee Namibiese politegniese studente wat handgemaakte balsemhouers by 'n houtwerkbank pak met terracotta- en saliepapier",
+          alt: "Illustratiewe collage van 'n handwerk-werkswinkel met terracotta- en saliepapiervorms",
         },
         {
           title: "Aankondigings",
@@ -99,7 +99,7 @@ export function HomePage() {
           cta: "Read Research Notes 1 to 4",
           href: `${prefix}/research`,
           image: STORY_MEDIA.studentMarketFieldwork,
-          alt: "Two Namibian student researchers holding clipboards interviewing a local shopkeeper in Windhoek beside torn cerulean paper and ochre sun disc",
+          alt: "Editorial collage illustrating field researchers reviewing clipboards with a local shopkeeper beside torn cerulean paper and an ochre disc",
         },
         {
           title: "Practice",
@@ -117,7 +117,7 @@ export function HomePage() {
           cta: "See venture record",
           href: `${prefix}/ventures`,
           image: STORY_MEDIA.studentVentureWorkshop,
-          alt: "Two young Namibian students packing handmade botanical jars at a sunlit workshop bench framed with torn terracotta paper and sage disc",
+          alt: "Editorial collage illustrating hands-on workshop production with botanical jars beside torn terracotta paper and a sage disc",
         },
         {
           title: "Announcements",
@@ -224,32 +224,32 @@ export function HomePage() {
         <div className="hero-scrim" aria-hidden="true" />
         <div className="hero-content">
           <div className="shell">
-            <h1 className="hero-title max-w-5xl">
-              {af ? "Oryx Instituut." : "Oryx Institute."}
+            <h1 className="hero-title max-w-4xl">
+              {af
+                ? "Hou op om geld agter 'n raaiskoot in Namibië te sit."
+                : "Stop putting cash behind a guess in Namibia."}
             </h1>
             <div className="mt-6 grid gap-7">
-              <p className="hero-sub max-w-[48ch]">
+              <p className="hero-sub max-w-[52ch]">
                 {af
-                  ? "Besigheidsadvies, Namibiese marknavorsing en bedrywige ondernemings wat reeds voor kampusopening werk."
-                  : "Business counsel, Namibian market research and operating ventures built before the campus opens."}
+                  ? "Kry 'n skriftelike besluitrekord of primêre Namibiese markstudie voordat jy aanstel, pryse verander of kapitaal spandeer."
+                  : "Get a written decision record or primary Namibian market study before you hire, reprice or spend capital."}
               </p>
               <div className="flex flex-wrap items-center justify-between gap-6">
-                <div className="flex flex-wrap items-center gap-6">
+                <div className="grid gap-2.5">
                   <AppLink
                     href={`${prefix}/apply`}
-                    className="btn btn--hero-primary"
+                    className="btn btn--hero-primary w-fit"
                   >
-                    {af ? "Vra omvang en fooie aan" : "Request scope and fees"}
+                    {af
+                      ? "Kry jou omvang en NAD-kwotasie"
+                      : "Get your scope and NAD quote"}
                   </AppLink>
-                  <a
-                    href="#what-runs"
-                    className="btn--quiet btn--quiet--ivory"
-                  >
-                    <span>{af ? "Sien aktiewe dienste" : "See active services"}</span>
-                    <span className="arr" aria-hidden="true">
-                      <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
-                    </span>
-                  </a>
+                  <p className="text-xs text-white/80 tracking-wide">
+                    {af
+                      ? "Ma–Vr 08:00–17:00 CAT · Antwoord binne 2 werksdae"
+                      : "Mon–Fri 08:00–17:00 CAT · Replies within 2 working days"}
+                  </p>
                 </div>
 
                 <div
@@ -432,14 +432,24 @@ export function HomePage() {
                   : "Book one-on-one business counsel or commission Namibian market research right now. Vocational courses open only after NTA registration."}
               </p>
             </div>
-            <AppLink href={`${prefix}/research#notes`} className="btn--quiet shrink-0">
-              <span>
-                {af ? "Lees Navorsingsnotas 1 tot 4" : "Read Research Notes 1 to 4"}
-              </span>
-              <span className="arr" aria-hidden="true">
-                <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
-              </span>
-            </AppLink>
+            <div className="flex flex-wrap items-center gap-6 shrink-0">
+              <AppLink href={`${prefix}/research#tools`} className="btn--quiet">
+                <span>
+                  {af ? "VET-heffingberamer" : "VET levy estimator"}
+                </span>
+                <span className="arr" aria-hidden="true">
+                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+                </span>
+              </AppLink>
+              <AppLink href={`${prefix}/research#notes`} className="btn--quiet">
+                <span>
+                  {af ? "Lees Navorsingsnotas 1 tot 4" : "Read Research Notes 1 to 4"}
+                </span>
+                <span className="arr" aria-hidden="true">
+                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+                </span>
+              </AppLink>
+            </div>
           </div>
 
           <div className="bento-dense items-stretch">
@@ -549,11 +559,11 @@ export function HomePage() {
             <div className="lg:col-span-5 grid gap-5 content-start">
               <figure className="plate aspect-[2/1]">
                 <SafeImage
-                  src={STORY_MEDIA.oryxVenturesSpace}
+                  src={STORY_MEDIA.oryxMonographFolio}
                   alt={
                     af
-                      ? "Skoon Corner Spa-interieur met klipwasbak en gevoude wit handdoeke in Windhoek"
-                      : "Clean minimalist Corner Spa interior featuring stone washbasin and folded cream towels in Windhoek"
+                      ? "Gedrukte voorbeeld-besluitrekord en navorsingsomslag op warm Namibiese katoenpapier"
+                      : "Printed advisory decision record folio and research sheets resting on warm stone desk"
                   }
                   className="w-full h-full object-cover"
                 />
@@ -561,26 +571,33 @@ export function HomePage() {
               </figure>
 
               <div className="panel tone-card--ochre p-6 md:p-7 grid gap-3">
+                <p className="meta">
+                  {af
+                    ? "Geanonimiseerde voorbeeldsjabloon · PDF, 2 bladsye"
+                    : "Anonymized sample template · PDF, 2 pages"}
+                </p>
                 <h3 className="h-sub">
                   {af
-                    ? "Corner Spa (Voltooide projek)"
-                    : "Corner Spa (Completed project)"}
+                    ? "Sien wat jy ontvang voordat jy navraag doen."
+                    : "See what you receive before you enquire."}
                 </h3>
                 <p className="text-sm md:text-base text-[var(--ink)] leading-relaxed">
                   {af
-                    ? "Die Corner Spa-projek in Windhoek is nou voltooi. Oryx Instituut verlaat die projek en staak sy werk daar; aangetekende pryse bly in die argief."
-                    : "The Corner Spa project in Windhoek is now complete. Oryx Institute is exiting the project and discontinuing its work there; documented pricing remains on archive."}
+                    ? "Bekyk die presiese struktuur van ons skriftelike Eienaarslessenaar-besluitrekord en Marknavorsing-opdrag. Duidelik gemerk as 'n sjabloon, sonder versinde kliëntsyfers."
+                    : "Preview the exact structure of an Owner's Desk Decision Record and Market R&D brief. Clearly labeled as an illustrative template with no invented client claims."}
                 </p>
                 <div className="flex flex-wrap items-center gap-5 pt-1">
-                  <AppLink href={`${prefix}/ventures`} className="btn btn--sm">
-                    {af ? "Sien ondernemingsrekord" : "See venture record"}
-                  </AppLink>
-                  <AppLink
-                    href={`${prefix}/blog/corner-spa`}
-                    className="link-type text-sm font-medium"
+                  <a
+                    href="/downloads/oryx-sample-decision-record.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn--sm"
                   >
-                    {af ? "Argiefnota en pryse" : "Archive note and prices"}
-                  </AppLink>
+                    {af ? "Laai voorbeeld-PDF af" : "Preview sample PDF"}
+                  </a>
+                  <span className="meta">
+                    {af ? "Antwoord binne 2 werksdae" : "Replies within 2 working days"}
+                  </span>
                 </div>
               </div>
             </div>
@@ -615,7 +632,7 @@ export function HomePage() {
             ))}
           </div>
 
-          <div className="mt-8">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-6">
             <AppLink href={`${prefix}/register`} className="btn--quiet">
               <span>
                 {af ? "Lees alle gedateerde inskrywings" : "Read all dated entries"}
@@ -624,6 +641,30 @@ export function HomePage() {
                 <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} />
               </span>
             </AppLink>
+          </div>
+
+          {/* Demoted Completed Venture Archive */}
+          <div className="mt-10 pt-8 border-t border-[var(--rule)] flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div className="grid gap-1 max-w-2xl">
+              <p className="meta">
+                {af
+                  ? "Voltooide ondernemingsargief · Afgesluit 17 Des. 2026"
+                  : "Completed venture archive · Closed 17 Dec 2026"}
+              </p>
+              <p className="text-sm text-[var(--ink)] leading-relaxed">
+                {af
+                  ? "Corner Spa in Windhoek was Oryx se eerste bedryfsprojek. Oryx het uit die projek getree; die aangetekende NAD-prysstudie bly in die argief."
+                  : "Corner Spa in Windhoek was Oryx's initial operating project. Oryx has exited the project; the documented NAD pricing study stays on archive."}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-5 shrink-0">
+              <AppLink href={`${prefix}/ventures`} className="link-type text-sm font-medium">
+                {af ? "Sien ondernemingsrekord" : "See venture record"}
+              </AppLink>
+              <AppLink href={`${prefix}/blog/corner-spa`} className="link-type text-sm font-medium">
+                {af ? "Argiefnota en pryse" : "Archive note and prices"}
+              </AppLink>
+            </div>
           </div>
         </div>
       </section>
@@ -642,17 +683,50 @@ export function HomePage() {
               </h2>
               <p className="body-lg measure text-[var(--ink)]">
                 {af
-                  ? "Skryf aan die Oryx-kantoor oor die besluit, markvraag of vennootskap op jou lessenaar. Ons antwoord direk met beskikbaarheid, omvang en fooie."
-                  : "Write to the Oryx office with the decision, market question or partnership on your desk. Our office replies directly with availability, scope and fees."}
+                  ? "Skryf aan die Oryx-kantoor oor die besluit of markvraag op jou lessenaar. Ons bevestig omvang, tydlyn en 'n vaste NAD-kwotasie binne 2 werksdae."
+                  : "Write to the Oryx office with the decision or market question on your desk. We confirm scope, timeline and a flat NAD quote within 2 working days."}
               </p>
+              <div className="flex items-center gap-4 pt-3 border-t border-[var(--rule)]">
+                <div className="w-14 h-14 rounded-[var(--radius-md)] bg-[var(--paper-2)] border border-[var(--rule)] overflow-hidden shrink-0 flex items-end justify-center">
+                  <SafeImage
+                    src="/images/founder/tangi-founder-editorial-crop.webp"
+                    alt={
+                      af
+                        ? "Tangi Iigonda, stigter van Oryx Instituut"
+                        : "Tangi Iigonda, founder of Oryx Institute"
+                    }
+                    className="w-full h-full object-contain object-bottom pt-0.5"
+                  />
+                </div>
+                <div className="grid gap-0.5 text-sm">
+                  <p className="font-semibold text-[var(--ink)]">Tangi Iigonda</p>
+                  <p className="text-xs text-[var(--muted)]">
+                    {af
+                      ? "Stigter, Oryx Instituut · Direkteur, Tangison Technologies"
+                      : "Founder, Oryx Institute · Director, Tangison Technologies"}
+                  </p>
+                  <AppLink href={`${prefix}/tangi`} className="link-type text-xs font-medium w-fit">
+                    {af ? "Lees stigterprofiel" : "Read founder profile"}
+                  </AppLink>
+                </div>
+              </div>
             </div>
-            <div className="flex flex-wrap gap-4">
-              <a href={`mailto:${OFFICE_CONTACT.email}`} className="btn">
-                {af ? "Skryf aan die kantoor" : "Write to the office"}
-              </a>
-              <AppLink href={`${prefix}/apply`} className="btn btn--outline">
-                {af ? "Stel nou 'n navraag op" : "Draft an enquiry now"}
-              </AppLink>
+            <div className="grid gap-3">
+              <div className="flex flex-wrap gap-4">
+                <AppLink href={`${prefix}/apply`} className="btn">
+                  {af
+                    ? "Kry jou omvang en NAD-kwotasie"
+                    : "Get your scope and NAD quote"}
+                </AppLink>
+                <a href={`mailto:${OFFICE_CONTACT.email}`} className="btn btn--outline">
+                  {af ? "Skryf aan die kantoor" : "Email the office"}
+                </a>
+              </div>
+              <p className="meta">
+                {af
+                  ? "Ma–Vr 08:00–17:00 CAT · +264 83 676 4338 · Geen verpligting na kwotasie nie."
+                  : "Mon–Fri 08:00–17:00 CAT · +264 83 676 4338 · Zero obligation after quote."}
+              </p>
             </div>
           </div>
 

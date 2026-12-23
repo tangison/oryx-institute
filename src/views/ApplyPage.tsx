@@ -53,6 +53,8 @@ export function ApplyPage() {
   const [contact, setContact] = useState("");
   const [interest, setInterest] = useState<FieldOfInterest>("owners-desk");
   const [message, setMessage] = useState("");
+  const [consentAccepted, setConsentAccepted] = useState(false);
+  const [website, setWebsite] = useState("");
   const [storageReady, setStorageReady] = useState(false);
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -172,6 +174,8 @@ export function ApplyPage() {
         : null;
     setInterest(parseInterestParam(currentParam) ?? "owners-desk");
     setMessage("");
+    setConsentAccepted(false);
+    setWebsite("");
     setErrors({});
     setSubmitError(null);
     setSubmittedRef(null);
@@ -187,7 +191,7 @@ export function ApplyPage() {
     e.preventDefault();
     if (isSubmitting) return;
 
-    const input = { name, replyChannel, contact, interest, message };
+    const input = { name, replyChannel, contact, interest, message, consentAccepted };
     const nextErrors = validateEnquiry(input, locale);
     setErrors(nextErrors);
     setSubmitError(null);
@@ -199,7 +203,9 @@ export function ApplyPage() {
         ? "apply-name"
         : nextErrors.contact
         ? "apply-contact"
-        : "apply-message";
+        : nextErrors.message
+        ? "apply-message"
+        : "apply-consent";
       requestAnimationFrame(() => {
         document.getElementById(firstId)?.focus();
       });
@@ -215,7 +221,7 @@ export function ApplyPage() {
       const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...input, locale }),
+        body: JSON.stringify({ ...input, website, locale }),
       });
       const json = (await res.json().catch(() => ({}))) as {
         ok?: boolean;
@@ -271,8 +277,8 @@ export function ApplyPage() {
         }
         standfirst={
           af
-            ? "Dien 'n navraag vir Eienaar se Lessenaar-besigheidsadvies, Marknavorsing en Ontwikkeling of vrae oor toekomstige opleidingsareas regstreeks aan ons Windhoek-kantoor in."
-            : "Submit an enquiry for Owner's Desk business counsel, Market R&D studies or future programme questions directly to our Windhoek office."
+            ? "Dien 'n navraag vir Eienaar se Lessenaar-besigheidsadvies, Marknavorsing en Ontwikkeling of vrae oor toekomstige opleidingsareas regstreeks aan die Oryx-kantoor in."
+            : "Submit an enquiry for Owner's Desk business counsel, Market R&D studies or future programme questions directly to the Oryx office."
         }
       />
 
@@ -297,7 +303,7 @@ export function ApplyPage() {
             <h2 className="h-sub">
               {af
                 ? "Stuur regstreeks of per e-posprogram"
-                : "Deliver directly to Windhoek"}
+                : "Deliver directly to the office"}
             </h2>
             <p className="text-[var(--ink)] text-sm leading-relaxed">
               {af
@@ -357,6 +363,22 @@ export function ApplyPage() {
                   : "Feasibility studies, market sizing, competitor analysis and route-to-market plans built on Namibian field data. The Oryx office confirms scope, timeline and fees before work starts."}
               </p>
             </div>
+          </div>
+
+          <div className="mt-8 panel p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-sm text-[var(--ink)] leading-relaxed max-w-2xl">
+              {af
+                ? "Elke opdrag word vooraf in Namibiese dollar (NAD) gekwoteer. Geen verpligting om voort te gaan nadat jy die skriftelike kwotasie lees nie. Ma–Vr 08:00–17:00 CAT; antwoorde binne 2 werksdae."
+                : "Every brief receives a flat written quote in Namibian dollars (NAD) with zero obligation to proceed after reading it. Mon–Fri 08:00–17:00 CAT; replies within 2 working days."}
+            </p>
+            <a
+              href="/downloads/oryx-sample-decision-record.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--outline btn--sm shrink-0 w-fit"
+            >
+              {af ? "Voorbeeld-PDF (2 bl.)" : "Preview sample PDF (2 pp.)"}
+            </a>
           </div>
         </div>
       </section>
@@ -557,6 +579,63 @@ export function ApplyPage() {
                 )}
               </div>
 
+              <div
+                aria-hidden="true"
+                className="sr-only"
+              >
+                <label htmlFor="apply-website">Website</label>
+                <input
+                  id="apply-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </div>
+
+              <div className="grid gap-1.5">
+                <label
+                  htmlFor="apply-consent"
+                  className="flex items-start gap-3 text-sm text-[var(--ink)] leading-relaxed cursor-pointer min-h-[2.75rem] py-1"
+                >
+                  <input
+                    id="apply-consent"
+                    type="checkbox"
+                    required
+                    aria-required="true"
+                    checked={consentAccepted}
+                    onChange={(e) => {
+                      setConsentAccepted(e.target.checked);
+                      if (errors.consent) {
+                        setErrors((prev) => ({ ...prev, consent: undefined }));
+                      }
+                    }}
+                    aria-invalid={Boolean(errors.consent)}
+                    aria-describedby={errors.consent ? "apply-consent-error" : undefined}
+                    className="mt-1 h-4 w-4 shrink-0 accent-[var(--maroon)]"
+                  />
+                  <span>
+                    {af
+                      ? "Ek stem in dat Oryx Instituut hierdie besonderhede verwerk om op my navraag te antwoord soos beskryf in die "
+                      : "I consent to Oryx Institute processing these details to respond to my enquiry as set out in the "}
+                    <AppLink
+                      href={`${prefix}/legal/privacy`}
+                      className="link-type font-medium"
+                    >
+                      {af ? "privaatheidsbeleid" : "Privacy Policy"}
+                    </AppLink>
+                    .
+                  </span>
+                </label>
+                {errors.consent && (
+                  <p id="apply-consent-error" className="field-error" role="alert">
+                    {errors.consent}
+                  </p>
+                )}
+              </div>
+
               {Object.keys(errors).length > 0 && (
                 <div
                   role="alert"
@@ -572,6 +651,7 @@ export function ApplyPage() {
                     {errors.name && <li>{errors.name}</li>}
                     {errors.contact && <li>{errors.contact}</li>}
                     {errors.message && <li>{errors.message}</li>}
+                    {errors.consent && <li>{errors.consent}</li>}
                   </ul>
                 </div>
               )}
@@ -769,8 +849,8 @@ export function ApplyPage() {
               </h3>
               <p className="text-[var(--ink)] text-sm leading-relaxed">
                 {af
-                  ? "Hierdie webwerf hou geen studenteportaal-rekeninge of profiele oop nie. Jou navraag word regstreeks per amptelike transaksie-e-pos na die Windhoek-kantoor gestuur."
-                  : "This site keeps no user accounts or public enquiry logs. Submitting sends your brief directly by official office email to Windhoek and confirms delivery to your inbox."}
+                  ? "Hierdie webwerf hou geen gebruikersrekeninge of openbare navraaglogboeke oop nie. Navrae word via transaksie-e-pos na die Oryx-kantoor gestuur; versoeke om data te sien of te skrap kan enige tyd aan info@oryxinstitute.org gestuur word."
+                  : "This site keeps no user accounts or public enquiry logs. Submitting sends your brief by transactional email to the Oryx office; email info@oryxinstitute.org anytime to access or erase your correspondence."}
               </p>
             </div>
             <p className="meta leading-relaxed">

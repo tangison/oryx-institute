@@ -88,7 +88,7 @@ export function PartnerStrip({
                     alt={partner.logoAlt}
                     width={partner.width}
                     height={partner.height}
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
                     className={`${partner.logoClass} dark:hidden`}
                   />
@@ -97,7 +97,7 @@ export function PartnerStrip({
                     alt={partner.logoAlt}
                     width={partner.width}
                     height={partner.height}
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
                     className={`hidden dark:block ${partner.logoClass}`}
                   />

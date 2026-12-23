@@ -234,13 +234,15 @@ test("every published research note links to at least one underlying data source
   }
 });
 
-test("web app manifest exposes PWA metadata and canonical start_url", () => {
+test("web app manifest exposes PWA metadata, maskable icons and canonical start_url", () => {
   const m = manifest();
   assert.equal(m.id, "/");
   assert.equal(m.start_url, "/");
   assert.equal(m.lang, "en");
   assert.equal(m.display, "standalone");
-  assert.ok(Array.isArray(m.icons) && m.icons.length >= 3);
+  assert.ok(Array.isArray(m.icons) && m.icons.length >= 5);
+  assert.ok(m.icons.some((icon) => icon.purpose === "maskable" && icon.sizes === "192x192"));
+  assert.ok(m.icons.some((icon) => icon.purpose === "maskable" && icon.sizes === "512x512"));
 });
 
 test("sitemap covers every indexed route in both English and Afrikaans with canonical origin", () => {
@@ -250,7 +252,114 @@ test("sitemap covers every indexed route in both English and Afrikaans with cano
   assert.ok(urls.has(`${SITE_ORIGIN}/af`));
   assert.ok(urls.has(`${SITE_ORIGIN}/links`));
   assert.ok(urls.has(`${SITE_ORIGIN}/af/links`));
-  assert.ok(urls.has(`${SITE_ORIGIN}/portal`));
-  assert.ok(urls.has(`${SITE_ORIGIN}/af/portal`));
+  assert.equal(urls.has(`${SITE_ORIGIN}/portal`), false);
+  assert.equal(urls.has(`${SITE_ORIGIN}/af/portal`), false);
   assert.equal(urls.has(`${SITE_ORIGIN}/corner-spa`), false);
 });
+
+test("retired wrong-emblem legacy assets are removed from STORY_MEDIA, BrandPage, and public/images/oryx", () => {
+  const retired = [
+    "oryx-brand-notecard.webp",
+    "oryx-brand-letterhead.webp",
+    "oryx-specimen-monograph.webp",
+  ];
+  const mediaValues = Object.values(STORY_MEDIA) as string[];
+  const brandPage = fs.readFileSync(path.join(process.cwd(), "src/views/BrandPage.tsx"), "utf8");
+  for (const filename of retired) {
+    assert.equal(
+      mediaValues.some((v) => v.includes(filename)),
+      false,
+      `Retired asset still in STORY_MEDIA: ${filename}`
+    );
+    assert.equal(
+      brandPage.includes(filename),
+      false,
+      `Retired asset still referenced in BrandPage.tsx: ${filename}`
+    );
+    assert.equal(
+      fs.existsSync(path.join(process.cwd(), "public/images/oryx", filename)),
+      false,
+      `Retired wrong-emblem file still exists on disk: ${filename}`
+    );
+  }
+});
+
+test("BrandPage letterhead HTML template and BRAND_DOWNLOADS follow the ultra-minimalist standard", () => {
+  const brandPage = fs.readFileSync(path.join(process.cwd(), "src/views/BrandPage.tsx"), "utf8");
+  const siteData = fs.readFileSync(path.join(process.cwd(), "src/data/site.ts"), "utf8");
+
+  assert.equal(
+    brandPage.includes("Windhoek, Namibia"),
+    false,
+    "BrandPage.tsx LETTERHEAD_HTML_TEMPLATE must not contain Windhoek, Namibia"
+  );
+  assert.ok(
+    brandPage.includes("oryx-emblem-outline.svg"),
+    "BrandPage.tsx letterhead template must reference oryx-emblem-outline.svg watermark"
+  );
+  assert.equal(
+    siteData.includes("Windhoek legal footer"),
+    false,
+    "BRAND_DOWNLOADS must not falsely claim a Windhoek legal footer"
+  );
+  assert.ok(
+    siteData.includes("/brand/oryx-emblem-outline.svg"),
+    "BRAND_DOWNLOADS must include the outline watermark SVG"
+  );
+  assert.ok(
+    siteData.includes("/brand/oryx-qr.svg"),
+    "BRAND_DOWNLOADS must include the QR code SVG"
+  );
+  assert.ok(
+    siteData.includes("/brand/oryx-letterhead-continuation.svg"),
+    "BRAND_DOWNLOADS must include the continuation letterhead SVG"
+  );
+  assert.ok(
+    siteData.includes("/downloads/oryx-letterhead-and-continuation.pdf"),
+    "BRAND_DOWNLOADS must include the 2-page letterhead PDF"
+  );
+
+  assert.equal(
+    brandPage.includes("IBM Plex Sans"),
+    false,
+    "BrandPage.tsx must use website fonts (Radley + Plus Jakarta Sans), not IBM Plex Sans"
+  );
+  assert.equal(
+    siteData.includes("IBM Plex Sans"),
+    false,
+    "BRAND_DOWNLOADS must use website fonts (Radley + Plus Jakarta Sans), not IBM Plex Sans"
+  );
+  assert.ok(
+    siteData.includes("/downloads/oryx-word-fonts.zip"),
+    "BRAND_DOWNLOADS must include the Word font pack ZIP"
+  );
+
+  for (const relPath of [
+    "public/brand/oryx-letterhead-template.svg",
+    "public/brand/oryx-letterhead-continuation.svg",
+    "public/brand/oryx-letterhead-and-continuation.html",
+    "public/downloads/oryx-letterhead-and-continuation.pdf",
+    "public/downloads/oryx-word-fonts.zip",
+    "public/fonts/plus-jakarta-sans-latin.woff2",
+    "public/fonts/word/Radley-Regular.ttf",
+    "public/fonts/word/PlusJakartaSans-Regular.ttf",
+  ]) {
+    const absPath = path.join(process.cwd(), relPath);
+    assert.ok(fs.existsSync(absPath), `Missing letterhead deliverable: ${relPath}`);
+    assert.ok(fs.statSync(absPath).size > 1000, `Deliverable is unexpectedly small: ${relPath}`);
+  }
+});
+
+test("email templates and ApplyPage office copy omit avoidable Windhoek office strings", () => {
+  const emailSrc = fs.readFileSync(path.join(process.cwd(), "src/lib/email.ts"), "utf8");
+  const applySrc = fs.readFileSync(path.join(process.cwd(), "src/views/ApplyPage.tsx"), "utf8");
+
+  assert.equal(emailSrc.includes("Windhoek Office Desk"), false);
+  assert.equal(emailSrc.includes("office in Windhoek"), false);
+  assert.equal(emailSrc.includes("kantoor in Windhoek"), false);
+  assert.equal(applySrc.includes("Windhoek office"), false);
+  assert.equal(applySrc.includes("Windhoek-kantoor"), false);
+  assert.equal(applySrc.includes("Deliver directly to Windhoek"), false);
+  assert.equal(applySrc.includes("to Windhoek"), false);
+});
+

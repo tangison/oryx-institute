@@ -195,10 +195,10 @@ export function SectionIndexNav() {
           strokeWidth={1.75}
           aria-hidden="true"
         />
-        <span className="text-sm font-medium text-[var(--ink-60)] tnum shrink-0">
+        <span className="text-xs font-semibold text-[var(--ink-60)] tnum shrink-0">
           {activeIdx + 1}/{chapters.length}
         </span>
-        <span className="font-serif text-sm text-[var(--ink)] max-w-[11rem] sm:max-w-[14rem] truncate">
+        <span className="hidden 2xl:inline font-serif text-sm text-[var(--ink)] max-w-[11rem] truncate">
           {activeChapter.label}
         </span>
         <ChevronUp

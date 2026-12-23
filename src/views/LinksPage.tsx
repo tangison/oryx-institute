@@ -262,7 +262,7 @@ export function LinksPage() {
               </AppLink>
 
               <a
-                href="https://visitnamibia.com.na/directory/untag_guest_house/"
+                href="https://namibiatourism.com.na/industry/operator-directory/untag-guest-house/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="panel-interactive p-5 flex items-center justify-between gap-4"

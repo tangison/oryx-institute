@@ -23,7 +23,7 @@ export function TangiPage() {
 
       <section className="on-paper section">
         <div className="shell grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-center">
-          <figure className="plate aspect-[4/5]">
+          <figure className="relative aspect-[4/5] max-w-md w-full mx-auto flex items-end justify-center border-b border-[var(--rule)]">
             <SafeImage
               src="/images/founder/tangi-founder-editorial-crop.webp"
               alt={
@@ -31,12 +31,11 @@ export function TangiPage() {
                   ? "Tangi Iigonda, stigter van Oryx Instituut"
                   : "Tangi Iigonda, founder of Oryx Institute"
               }
-              className="w-full h-full object-cover object-top"
+              className="w-full h-full object-contain object-bottom"
               loading="eager"
               priority
               sizes="(max-width: 1024px) 100vw, 40vw"
             />
-            <div className="img-aperture" aria-hidden="true" />
           </figure>
 
           <div className="grid gap-8" data-reveal>

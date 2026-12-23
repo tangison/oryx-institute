@@ -67,8 +67,8 @@ export function AboutPage() {
             </h2>
             <p className="measure text-[var(--ink)]">
               {af
-                ? "Die instituut begin waar dit nuttig kan wees en sal groei soos die werk ontwikkel. Die eerste onderneming bedien kliënte in Windhoek. Toekomstige leeromgewings word afsonderlik beplan en sal gepubliseer word wanneer dit bevestig is."
-                : "The institute begins where it can be useful and will grow as the work develops. The first venture serves customers in Windhoek. Future learning environments are planned separately and will be published when confirmed."}
+                ? "Die instituut werk vanuit 'n kantoor in Windhoek en is besig met NTA-registrasie vir 'n beplande sentrum in Ongwediva. Toekomstige leeromgewings word eers gepubliseer wanneer dit formeel bevestig is."
+                : "Oryx works from an office in Windhoek and is in the process of registering with the NTA for a planned centre in Ongwediva. Future learning environments are published once formally confirmed."}
             </p>
           </div>
 
@@ -175,17 +175,17 @@ export function AboutPage() {
             <div>
               <h2 className="h-section">Ongwediva</h2>
               <p className="meta mt-1">
-                {af ? "In ontwikkeling" : "In development"}
+                {af ? "In registrasieproses by die NTA" : "In NTA registration process"}
               </p>
               <p className="text-[var(--ink)] mt-3 leading-relaxed">
                 {af
-                  ? "Ongwediva is 'n toekomstige inisiatief. Dit word beplan, is nie oop nie en word nie as 'n openbare kampus aangebied nie."
-                  : "Ongwediva is a future initiative. It is planned, not open, and is not presented as a public campus."}
+                  ? "Ongwediva is 'n beplande toekomstige opleidingsentrum waarvoor Oryx tans besig is om by die Namibia Training Authority (NTA) te registreer. Dit is nog nie oop nie en word nie as 'n openbare kampus aangebied nie."
+                  : "Ongwediva is a planned future centre for which Oryx is currently in the process of registering with the Namibia Training Authority (NTA). It is not yet open and is not presented as a public campus."}
               </p>
             </div>
 
             <div className="panel p-7 grid gap-4">
-              <figure className="plate aspect-[16/10]">
+              <figure className="relative aspect-[4/3] w-full flex items-center justify-center">
                 <SafeImage
                   src={STORY_MEDIA.desertLodgeMonograph}
                   alt={
@@ -193,9 +193,9 @@ export function AboutPage() {
                       ? "Namibiese woestynlodge-monografie en topografiese argiefcollage op warm katoenpapier"
                       : "Namibian desert lodge monograph plate with topographical contours and warm ledger paper"
                   }
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
+                  loading="eager"
                 />
-                <div className="img-aperture" aria-hidden="true" />
               </figure>
               <h3 className="h-sub">
                 {af
@@ -214,7 +214,7 @@ export function AboutPage() {
               </p>
               <div className="flex flex-wrap gap-5 pt-2 text-sm">
                 <a
-                  href="https://visitnamibia.com.na/directory/untag_guest_house/"
+                  href="https://namibiatourism.com.na/industry/operator-directory/untag-guest-house/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn--quiet"
@@ -249,11 +249,80 @@ export function AboutPage() {
         </div>
       </section>
 
+      {/* Leadership & accountability */}
+      <section
+        id="about-leadership"
+        data-chapter={af ? "Leierskap" : "Leadership"}
+        className="on-paper-2 section-lg"
+      >
+        <div className="shell grid gap-10 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] items-center">
+          <figure className="relative aspect-[4/5] max-w-xs w-full mx-auto lg:mx-0 flex items-end justify-center border-b border-[var(--rule)]">
+            <SafeImage
+              src="/images/founder/tangi-founder-editorial-crop.webp"
+              alt={
+                af
+                  ? "Tangi Iigonda, stigter van Oryx Instituut"
+                  : "Tangi Iigonda, founder of Oryx Institute"
+              }
+              className="w-full h-full object-contain object-bottom"
+            />
+          </figure>
+
+          <div className="grid gap-4 max-w-2xl" data-reveal>
+            <p className="meta">
+              {af
+                ? "Openbare aanspreeklikheid"
+                : "Public accountability"}
+            </p>
+            <h2 className="h-section">Tangi Iigonda</h2>
+            <p className="text-[var(--ink)] leading-relaxed">
+              {af
+                ? "Stigter van Oryx Instituut; Stigter en Direkteur van Tangison Technologies. Die maatskappyrekord stel dat hy strategie, lewering en kliëntverhoudings vanuit Windhoek lei. Bykomende adviseur- of dosentprofiele word eers gepubliseer nadat rolle formeel bevestig is."
+                : "Founder of Oryx Institute; Founder and Director of Tangison Technologies. Its public company record states he leads strategy, delivery and client relationships from Windhoek. Additional advisor or faculty profiles will publish only once roles are formally confirmed."}
+            </p>
+            <p className="meta">
+              {af
+                ? "Ma–Vr 08:00–17:00 CAT, info@oryxinstitute.org, +264 83 676 4338"
+                : "Mon–Fri 08:00–17:00 CAT, info@oryxinstitute.org, +264 83 676 4338"}
+            </p>
+            <div className="flex flex-wrap gap-5 pt-2">
+              <AppLink href={`${prefix}/tangi`} className="btn btn--sm">
+                {af ? "Lees volledige profiel" : "Read full profile"}
+              </AppLink>
+              <a
+                href="https://linkedin.com/in/tangi47"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn--quiet self-center"
+              >
+                <span>LinkedIn</span>
+                <span className="arr" aria-hidden="true">
+                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+                </span>
+              </a>
+              <a
+                href="https://tangison.com/company"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn--quiet self-center"
+              >
+                <span>
+                  {af ? "Tangison-rekord" : "Tangison company record"}
+                </span>
+                <span className="arr" aria-hidden="true">
+                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Why the oryx & disclosures */}
       <section
         id="about-disclosures"
         data-chapter={af ? "Waarom die oriks" : "Why the oryx"}
-        className="on-paper-2 section-lg"
+        className="on-paper section-lg"
       >
         <div className="shell grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
           <div className="grid gap-5 content-start" data-reveal>

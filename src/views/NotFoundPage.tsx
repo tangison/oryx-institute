@@ -28,7 +28,7 @@ export function NotFoundPage() {
         }
       />
 
-      <section className="on-paper section">
+      <section className="on-paper section pb-32 sm:pb-28">
         <div className="shell grid gap-8 max-w-3xl">
           <div className="grid gap-4 sm:grid-cols-2" data-reveal>
             <AppLink href={homeHref} className="panel-interactive p-6 flex items-center justify-between gap-4 min-h-[2.75rem]">

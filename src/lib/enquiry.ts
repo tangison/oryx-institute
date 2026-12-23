@@ -1,4 +1,5 @@
 import type { Locale } from "./router";
+import { STRICT_EMAIL_RE } from "./requestGuard";
 
 export type ReplyChannel = "email" | "phone";
 export type FieldOfInterest = "owners-desk" | "market-rd" | "not-sure";
@@ -9,17 +10,19 @@ export interface EnquiryInput {
   contact: string;
   interest: FieldOfInterest;
   message: string;
+  consentAccepted?: boolean;
 }
 
 export interface EnquiryErrors {
   name?: string;
   contact?: string;
   message?: string;
+  consent?: string;
 }
 
 export const MAX_MESSAGE_LENGTH = 1200;
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_RE = STRICT_EMAIL_RE;
 const PHONE_RE = /^[+\d][\d\s().-]{7,20}$/;
 
 const INTEREST_LABELS: Record<Locale, Record<FieldOfInterest, string>> = {
@@ -76,6 +79,13 @@ export function validateEnquiry(input: EnquiryInput, locale: Locale): EnquiryErr
       locale === "af"
         ? `Hou die boodskap onder ${MAX_MESSAGE_LENGTH} karakters.`
         : `Please keep the message under ${MAX_MESSAGE_LENGTH} characters.`;
+  }
+
+  if (input.consentAccepted === false) {
+    errors.consent =
+      locale === "af"
+        ? "Bevestig asseblief dat jy die privaatheidsbeleid gelees het."
+        : "Please confirm you have read the Privacy Policy.";
   }
 
   return errors;

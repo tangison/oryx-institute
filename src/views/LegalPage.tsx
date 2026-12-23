@@ -91,7 +91,7 @@ export function LegalPage({ kind }: { kind: LegalDocumentKind }) {
         : "These terms explain usage rules, scoped NAD quotations, intellectual property rights and Namibian governing law.",
       glance: af
         ? "'n Navraag begin 'n gesprek. Alle fooie en omvang word vooraf skriftelik deur die kantoor bevestig."
-        : "Enquiries start a scope conversation. Written engagement terms, NAD fees and deliverables are agreed before work commences.",
+        : "Enquiries start a scope conversation. Written engagement terms, NAD fees and deliverables are agreed before work starts.",
       closing: af
         ? "Hierdie voorwaardes word beheers deur die wette van die Republiek van Namibië."
         : "These terms are governed by the laws of the Republic of Namibia.",
@@ -102,8 +102,8 @@ export function LegalPage({ kind }: { kind: LegalDocumentKind }) {
         ? "Hoe Oryx blaaierberging gebruik vir tema en toestemming sonder derdeparty-advertensiekoekies."
         : "How Oryx uses strictly essential browser storage for theme and preference without advertising trackers.",
       glance: af
-        ? "Slegs noodsaaklike voorkeursleutels ('oryx-theme' en 'oryx-cookie-consent') word plaaslik gestoor."
-        : "Only essential local preferences ('oryx-theme' and 'oryx-cookie-consent') are written in browser storage.",
+        ? "Noodsaaklike berging ('oryx-theme', 'oryx-cookie-consent' en tydelike navraagkonsep) plus opsionele analitika slegs nadat jy aanvaar."
+        : "Essential local storage ('oryx-theme', 'oryx-cookie-consent', and temporary enquiry drafts), plus optional analytics only after you accept.",
       closing: af
         ? "Jy kan jou keuse enige tyd hieronder of via die voetskrif herstel."
         : "You can update or reset your preference below or anytime from the site footer.",
@@ -129,8 +129,8 @@ export function LegalPage({ kind }: { kind: LegalDocumentKind }) {
         ? "Ons bou met semantiese HTML, sleutelbordnavigasie, kontras van minstens 4.5:1 en volledige ondersteuning vir verminderde beweging."
         : "Designed for keyboard navigation, screen-reader landmarks, AA colour contrast, 44px touch targets and prefers-reduced-motion.",
       closing: af
-        ? "Meld enige hindernis aan by info@oryxinstitute.org of 083 676 4338; ons antwoord binne 2 werksdae."
-        : "Report any barrier to info@oryxinstitute.org or 083 676 4338; the office responds within 2 working days.",
+        ? "Meld enige hindernis aan by info@oryxinstitute.org of +264 83 676 4338; ons antwoord binne 2 werksdae."
+        : "Report any barrier to info@oryxinstitute.org or +264 83 676 4338; the office responds within 2 working days.",
     },
   };
 
@@ -176,7 +176,9 @@ export function LegalPage({ kind }: { kind: LegalDocumentKind }) {
         standfirst={doc.standfirst}
       >
         <p className="meta mt-4">
-          {af ? "Laas opgedateer: Desember 2026" : "Last updated: December 2026"}
+          {af
+            ? "Verantwoordelike eenheid: Oryx-kantoor · Laas hersien: Desember 2026 · Volgende hersiening: Junie 2027"
+            : "Responsible owner: Oryx Office · Last reviewed: December 2026 · Next review: June 2027"}
         </p>
       </PageHead>
 

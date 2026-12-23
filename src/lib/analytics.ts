@@ -1,4 +1,5 @@
 import { track } from "@vercel/analytics";
+import { readConsent } from "./consent";
 
 export type AnalyticsEventName =
   | "generate_email_draft"
@@ -16,6 +17,7 @@ export function trackEvent(
   properties?: Record<string, string | number | boolean>
 ): void {
   if (typeof window === "undefined") return;
+  if (readConsent() !== "accepted") return;
   try {
     track(name, properties);
   } catch {

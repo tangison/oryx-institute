@@ -36,7 +36,7 @@ const ROUTE_MILESTONE_DATES: Record<string, string> = {
 export default function sitemap(): MetadataRoute.Sitemap {
   const defaultMilestone = "2026-10-25T00:00:00Z";
   const basePaths = [
-    ...Object.keys(ROUTE_META).filter((path) => path !== "/corner-spa"),
+    ...Object.keys(ROUTE_META).filter((path) => path !== "/corner-spa" && path !== "/portal"),
     ...INSTITUTIONS.en.map((item) => `/institutions/${item.slug}`),
   ];
 

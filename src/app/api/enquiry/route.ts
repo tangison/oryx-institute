@@ -5,14 +5,23 @@ import {
   buildEnquiryOfficeEmail,
   formatReferenceId,
   sendBrevoEmail,
-  upsertBrevoContact,
 } from "../../../lib/email";
 import {
   validateEnquiry,
   type FieldOfInterest,
   type ReplyChannel,
 } from "../../../lib/enquiry";
+import {
+  createRateLimiter,
+  getClientIp,
+  isAllowedOrigin,
+} from "../../../lib/requestGuard";
 import type { Locale } from "../../../lib/router";
+
+const enquiryLimiter = createRateLimiter({
+  windowMs: 10 * 60 * 1000,
+  maxRequests: 6,
+});
 
 function parseReplyChannel(value: unknown): ReplyChannel {
   return value === "phone" ? "phone" : "email";
@@ -26,6 +35,27 @@ function parseInterest(value: unknown): FieldOfInterest {
 }
 
 export async function POST(request: Request) {
+  if (!isAllowedOrigin(request)) {
+    return NextResponse.json(
+      { ok: false, error: "Forbidden origin." },
+      { status: 403 }
+    );
+  }
+
+  const limit = enquiryLimiter.check(getClientIp(request));
+  if (!limit.allowed) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: "Too many enquiries sent recently. Please try again shortly.",
+      },
+      {
+        status: 429,
+        headers: { "retry-after": String(limit.retryAfterSeconds) },
+      }
+    );
+  }
+
   let body: unknown;
   try {
     body = await request.json();
@@ -38,6 +68,16 @@ export async function POST(request: Request) {
 
   const data = (body ?? {}) as Record<string, unknown>;
   const locale: Locale = data.locale === "af" ? "af" : "en";
+
+  // Silent honeypot rejection for automated spam bots
+  const honeypot = typeof data.website === "string" ? data.website.trim() : "";
+  if (honeypot.length > 0) {
+    return NextResponse.json({
+      ok: true,
+      referenceId: formatReferenceId("ENQ"),
+    });
+  }
+
   const name = typeof data.name === "string" ? data.name.trim().slice(0, 120) : "";
   const replyChannel = parseReplyChannel(data.replyChannel);
   const contact =
@@ -45,9 +85,10 @@ export async function POST(request: Request) {
   const interest = parseInterest(data.interest);
   const message =
     typeof data.message === "string" ? data.message.trim().slice(0, 1500) : "";
+  const consentAccepted = data.consentAccepted === true;
 
   const errors = validateEnquiry(
-    { name, replyChannel, contact, interest, message },
+    { name, replyChannel, contact, interest, message, consentAccepted },
     locale
   );
 
@@ -84,14 +125,6 @@ export async function POST(request: Request) {
 
     if (replyChannel === "email") {
       tasks.push(
-        upsertBrevoContact({
-          email: contact,
-          name,
-          locale,
-          source: `apply_${interest}`,
-        })
-      );
-      tasks.push(
         sendBrevoEmail({
           toEmail: contact,
           toName: name,
@@ -108,8 +141,8 @@ export async function POST(request: Request) {
       ok: true,
       referenceId,
     });
-  } catch (err) {
-    console.error("[api/enquiry] Brevo delivery error:", err);
+  } catch {
+    console.error(`[api/enquiry] Email delivery failed (${referenceId}).`);
     return NextResponse.json(
       {
         ok: false,

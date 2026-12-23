@@ -48,7 +48,7 @@ test("enquiry emails include official Oryx branding, escaped input, square CTA, 
   assert.ok(receipt.htmlContent.includes("Ontvangserkenning"));
 });
 
-test("dispatch emails render bilingual confirmation with reference and CC number", () => {
+test("dispatch emails render bilingual confirmation without CC number and include unsubscribe link", () => {
   const ref = formatReferenceId("DSP");
   assert.ok(ref.startsWith("ORYX-DSP-"));
 
@@ -60,8 +60,13 @@ test("dispatch emails render bilingual confirmation with reference and CC number
   };
 
   const office = buildDispatchOfficeEmail(payload, ref);
-  const confirm = buildDispatchConfirmationEmail(payload, ref);
+  const confirm = buildDispatchConfirmationEmail(payload, ref, {
+    unsubscribeUrl: "https://www.oryxinstitute.org/api/unsubscribe?token=abc.def",
+  });
   assert.ok(office.htmlContent.includes("lukas@example.na"));
-  assert.ok(confirm.htmlContent.includes("ORYX INSTITUTE"));
-  assert.ok(confirm.htmlContent.includes("CC/2026/12517"));
+  assert.ok(confirm.htmlContent.includes("Oryx Polytechnic Institute"));
+  assert.equal(confirm.htmlContent.includes("CC/2026/12517"), false);
+  assert.equal(office.htmlContent.includes("CC/2026/12517"), false);
+  assert.ok(confirm.htmlContent.includes("/api/unsubscribe?token=abc.def"));
+  assert.equal(confirm.headers?.["List-Unsubscribe-Post"], "List-Unsubscribe=One-Click");
 });

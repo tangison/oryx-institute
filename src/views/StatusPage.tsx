@@ -96,7 +96,7 @@ export function StatusPage() {
                   : "Any later accreditation work will be stated with its approved scope only after formal confirmation by the relevant authority."}
               </p>
               <a
-                href="https://namqa.org/"
+                href="https://www.namqa.org/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="link-type inline-flex items-center gap-2 text-sm font-medium mt-2"

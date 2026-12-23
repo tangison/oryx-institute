@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { buildEnquiryMailto, MAX_MESSAGE_LENGTH, validateEnquiry } from "./enquiry";
 
-test("validateEnquiry flags missing name and invalid email", () => {
+test("validateEnquiry flags missing name, invalid email, and unchecked consent", () => {
   const errors = validateEnquiry(
     {
       name: " ",
@@ -10,11 +10,13 @@ test("validateEnquiry flags missing name and invalid email", () => {
       contact: "not-an-email",
       interest: "owners-desk",
       message: "",
+      consentAccepted: false,
     },
     "en"
   );
   assert.ok(errors.name);
   assert.ok(errors.contact);
+  assert.ok(errors.consent);
   assert.equal(errors.message, undefined);
 });
 

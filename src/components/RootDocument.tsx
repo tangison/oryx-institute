@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
+import { ConsentAnalytics } from "./ConsentAnalytics";
 import { JsonLd } from "./JsonLd";
 import { RouterProvider } from "../context/RouterContext";
 import { ThemeProvider } from "../context/ThemeContext";
@@ -33,7 +33,7 @@ export const rootMetadata: Metadata = {
   publisher: "Oryx Polytechnic Institute",
   title: "Oryx Institute | Research, Practice and Ventures in Namibia",
   description:
-    "Namibian business counselling, primary market research and live Windhoek ventures from Oryx Institute. Scope an engagement or read our public register today.",
+    "Business counselling, primary market research and independent ventures from Oryx Institute across Namibia. Scope an engagement at oryxinstitute.org.",
   robots: {
     index: true,
     follow: true,
@@ -59,7 +59,7 @@ export const rootMetadata: Metadata = {
   openGraph: {
     title: "Oryx Institute | Research, Practice and Ventures in Namibia",
     description:
-      "Namibian business counselling, primary market research and live Windhoek ventures from Oryx Institute.",
+      "Business counselling, primary market research and independent ventures from Oryx Institute. oryxinstitute.org",
     url: SITE_ORIGIN,
     siteName: "Oryx Institute",
     locale: "en_NA",
@@ -77,7 +77,7 @@ export const rootMetadata: Metadata = {
     card: "summary_large_image",
     title: "Oryx Institute | Research, Practice and Ventures in Namibia",
     description:
-      "Namibian business counselling, primary market research and live Windhoek ventures from Oryx Institute.",
+      "Business counselling, primary market research and independent ventures from Oryx Institute. oryxinstitute.org",
     images: ["/brand/og-default.png"],
   },
 };
@@ -106,7 +106,7 @@ export function RootDocument({
         <ThemeProvider>
           <RouterProvider>{children}</RouterProvider>
         </ThemeProvider>
-        <Analytics />
+        <ConsentAnalytics />
       </body>
     </html>
   );

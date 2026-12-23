@@ -49,8 +49,8 @@ export function CookieBanner() {
       <div className="liquid-glass p-2.5 sm:p-3.5 flex flex-col gap-2">
         <p className="text-xs sm:text-[0.8125rem] text-[var(--ink)] leading-snug">
           {af
-            ? "Slegs noodsaaklike blaaierberging vir tema, geen spoorsnyers nie. "
-            : "Essential browser storage only for theme preference, no ad trackers. "}
+            ? "Noodsaaklike berging vir tema; opsionele analitika loop slegs as jy aanvaar. "
+            : "Essential storage for theme; optional analytics load only if you accept. "}
           <AppLink
             href={`${prefix}/legal/cookies`}
             className="link-type font-medium"

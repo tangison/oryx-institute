@@ -14,6 +14,20 @@ interface SafeImageProps {
   sizes?: string;
 }
 
+const SVG_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  "/brand/oryx-lockup.svg": { width: 646, height: 223 },
+  "/brand/oryx-lockup-ivory.svg": { width: 646, height: 223 },
+  "/brand/oryx-wordmark.svg": { width: 465, height: 223 },
+  "/brand/oryx-wordmark-ivory.svg": { width: 465, height: 223 },
+  "/brand/oryx-emblem.svg": { width: 147, height: 192 },
+  "/brand/oryx-emblem-ivory.svg": { width: 147, height: 192 },
+  "/brand/oryx-letterhead-template.svg": { width: 794, height: 1123 },
+  "/brand/oryx-letterhead-continuation.svg": { width: 794, height: 1123 },
+  "/images/links/oryx-links-qr.svg": { width: 512, height: 512 },
+  "/images/partners/tangison-light.svg": { width: 2168, height: 642 },
+  "/images/partners/tangison-dark.svg": { width: 2168, height: 642 },
+};
+
 export function SafeImage({
   src,
   alt,
@@ -41,6 +55,7 @@ export function SafeImage({
   }
 
   const dims = IMAGE_DIMENSIONS[src];
+  const svgDims = SVG_DIMENSIONS[src];
   const isSvg = src.endsWith(".svg");
 
   if (dims && !isSvg) {
@@ -66,6 +81,8 @@ export function SafeImage({
     <img
       src={src}
       alt={alt}
+      width={svgDims?.width ?? dims?.width}
+      height={svgDims?.height ?? dims?.height}
       className={className}
       style={style}
       loading={priority ? "eager" : loading}

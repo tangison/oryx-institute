@@ -39,8 +39,8 @@ export function VenturesPage() {
               src={STORY_MEDIA.studentVentureWorkshop}
               alt={
                 af
-                  ? "Twee jong Namibiese studente wat handgemaakte balsemhouers by 'n houtwerkbank pak met terracotta- en saliepapier"
-                  : "Two young Namibian polytechnic students packing handmade botanical jars at a sunlit timber bench framed in torn terracotta paper and sage shapes"
+                  ? "Illustratiewe collage van handgemaakte balsemhouers by 'n houtwerkbank met terracotta- en saliepapiervorms"
+                  : "Editorial collage illustrating handmade botanical jars at a sunlit timber bench framed in torn terracotta paper and sage shapes"
               }
               className="w-full h-full object-cover"
               loading="eager"

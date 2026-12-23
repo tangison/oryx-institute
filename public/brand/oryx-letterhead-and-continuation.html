@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Oryx Polytechnic Institute — Letterhead &amp; Continuation</title>
+  <style>
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+      font-weight: 300 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      src: url("/fonts/plus-jakarta-sans-italic-latin.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Radley";
+      src: url("/fonts/radley_latin_400_normal-s.p.3o45i4q_b-y9m.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Radley";
+      src: url("/fonts/radley_latin_400_italic-s.p.2d7o3to28yegx.woff2") format("woff2");
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #E8E6E1;
+      color: #242424;
+      font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .page {
+      position: relative;
+      width: 794px;
+      height: 1123px;
+      background: #FFFFFF;
+      margin: 0 auto;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    @media screen {
+      body {
+        padding: 32px 0;
+      }
+      .page {
+        margin-bottom: 28px;
+        box-shadow: 0 10px 34px rgba(20, 20, 20, 0.10);
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+        padding: 0;
+      }
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    .logo {
+      position: absolute;
+      left: 83px;
+      top: 68px;
+      height: 38px;
+      width: auto;
+      display: block;
+    }
+
+    .header-rule {
+      position: absolute;
+      left: 83px;
+      top: 118px;
+      width: 628px;
+      height: 1px;
+      background: rgba(20, 20, 20, 0.16);
+    }
+
+    .watermark {
+      position: absolute;
+      right: 83px;
+      bottom: 92px;
+      width: 168px;
+      height: auto;
+      opacity: 0.065;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .page--cont .watermark {
+      bottom: 96px;
+    }
+
+    .col {
+      position: absolute;
+      left: 219px;
+      width: 492px;
+    }
+
+    .meta-block {
+      top: 229px;
+      font-size: 11.46px;
+      line-height: 15px;
+      color: #666666;
+    }
+
+    .recipient-block {
+      top: 298px;
+      font-size: 12.26px;
+      line-height: 19px;
+      color: #141414;
+    }
+
+    .recipient-block strong {
+      font-weight: 700;
+    }
+
+    .subject {
+      top: 387px;
+      font-family: "Radley", Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.3;
+      color: #141414;
+      margin: 0;
+    }
+
+    .letter-body {
+      top: 435px;
+      font-size: 12.53px;
+      line-height: 21.5px;
+      color: #242424;
+    }
+
+    .letter-body p {
+      margin: 0 0 20px;
+    }
+
+    .letter-body p.closing {
+      margin-top: 38px;
+      margin-bottom: 0;
+    }
+
+    .sig-rule {
+      position: absolute;
+      left: 219px;
+      top: 753px;
+      width: 189px;
+      height: 1px;
+      background: rgba(20, 20, 20, 0.22);
+    }
+
+    .signatory {
+      position: absolute;
+      left: 219px;
+      top: 767px;
+    }
+
+    .signatory .name {
+      margin: 0;
+      font-size: 12.53px;
+      font-weight: 600;
+      line-height: 18px;
+      color: #141414;
+    }
+
+    .signatory .role {
+      margin: 1px 0 0;
+      font-size: 10.66px;
+      font-weight: 400;
+      line-height: 16px;
+      color: #666666;
+    }
+
+    .footer-contact {
+      position: absolute;
+      left: 83px;
+      top: 1005px;
+      font-size: 10.13px;
+      line-height: 17px;
+      color: #4F4F4F;
+    }
+
+    .footer-contact a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .continued-label {
+      top: 183px;
+      font-size: 9.6px;
+      font-weight: 500;
+      letter-spacing: 0.145em;
+      color: #666666;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .continued-body {
+      top: 221px;
+      font-size: 12.53px;
+      line-height: 22px;
+      color: #242424;
+    }
+
+    .continued-body p {
+      margin: 0 0 18px;
+    }
+
+    .footer-cont {
+      position: absolute;
+      right: 83px;
+      top: 1061px;
+      font-size: 9.33px;
+      font-weight: 400;
+      letter-spacing: 0.095em;
+      color: #888888;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <!-- Page 1: Primary Letterhead -->
+  <section class="page" aria-label="Oryx Polytechnic Institute Letterhead Page 1">
+    <img class="logo" src="/brand/oryx-lockup.svg" alt="Oryx Polytechnic Institute" />
+    <svg class="watermark" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 155 200" fill="none" aria-hidden="true">
+      <path d="M 148.89 3.54 L 4.42 3.76 C 4.54 17.77 3.61 67.70 5.09 87.83 C 6.56 107.96 10.10 114.82 13.27 124.56 C 16.45 134.29 19.80 139.38 24.12 146.24 C 28.43 153.10 30.46 157.52 39.16 165.71 C 47.86 173.89 70.13 190.41 76.33 195.35 C 79.83 192.88 90.78 185.95 97.35 180.53 C 103.91 175.11 112.65 165.78 115.71 162.83 C 112.06 158.89 99.96 148.08 93.81 139.16 C 87.65 130.24 81.27 114.27 78.76 109.29 L 66.37 107.96 L 50.66 118.36 L 39.82 106.86 L 125.66 18.36 L 134.07 27.88 L 78.10 86.50 L 141.81 121.24 C 143.03 114.38 147.94 99.71 149.12 80.09 C 150.29 60.47 148.93 16.30 148.89 3.54 Z" transform="translate(-3.61,-3.54)" fill="none" stroke="#181713" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round" />
+    </svg>
+
+    <div class="col meta-block">
+      <div>[DD Month YYYY]</div>
+      <div>Ref: OP-CORR-2026-001</div>
+    </div>
+
+    <div class="col recipient-block">
+      <div><strong>[Recipient Name]</strong></div>
+      <div>[Title or Department]</div>
+      <div>[Organisation Name]</div>
+    </div>
+
+    <h1 class="col subject">Subject: [Concise Letter Subject]</h1>
+
+    <div class="col letter-body">
+      <p>Dear [Recipient Name],</p>
+      <p>Write the opening sentence clearly stating the purpose of this correspondence. Keep paragraphs direct, factual, and easy to act on right away.</p>
+      <p>Use this middle section for scope summaries, confirmed dates, technical notes, or commercial references. When attaching supporting records, name each document code plainly.</p>
+      <p>Reply directly if any clarification or supporting documentation is needed.</p>
+      <p class="closing">Kind regards,</p>
+    </div>
+
+    <div class="sig-rule" aria-hidden="true"></div>
+    <div class="signatory">
+      <p class="name">Tangi Iigonda</p>
+      <p class="role">Founder</p>
+    </div>
+
+    <div class="footer-contact">
+      <div><a href="mailto:info@oryxinstitute.org">info@oryxinstitute.org</a></div>
+      <div><a href="tel:+264836764338">+264 83 676 4338</a></div>
+      <div><a href="https://oryxinstitute.org">oryxinstitute.org</a></div>
+    </div>
+  </section>
+
+  <!-- Page 2: Continuation Sheet -->
+  <section class="page page--cont" aria-label="Oryx Polytechnic Institute Letterhead Continuation Page 2">
+    <img class="logo" src="/brand/oryx-lockup.svg" alt="Oryx Polytechnic Institute" />
+    <div class="header-rule" aria-hidden="true"></div>
+    <svg class="watermark" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 155 200" fill="none" aria-hidden="true">
+      <path d="M 148.89 3.54 L 4.42 3.76 C 4.54 17.77 3.61 67.70 5.09 87.83 C 6.56 107.96 10.10 114.82 13.27 124.56 C 16.45 134.29 19.80 139.38 24.12 146.24 C 28.43 153.10 30.46 157.52 39.16 165.71 C 47.86 173.89 70.13 190.41 76.33 195.35 C 79.83 192.88 90.78 185.95 97.35 180.53 C 103.91 175.11 112.65 165.78 115.71 162.83 C 112.06 158.89 99.96 148.08 93.81 139.16 C 87.65 130.24 81.27 114.27 78.76 109.29 L 66.37 107.96 L 50.66 118.36 L 39.82 106.86 L 125.66 18.36 L 134.07 27.88 L 78.10 86.50 L 141.81 121.24 C 143.03 114.38 147.94 99.71 149.12 80.09 C 150.29 60.47 148.93 16.30 148.89 3.54 Z" transform="translate(-3.61,-3.54)" fill="none" stroke="#181713" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round" />
+    </svg>
+
+    <p class="col continued-label">Continued</p>
+    <div class="col continued-body">
+      <p>Use continuation pages for extended correspondence, annexed schedules, or signed confirmations. Keep the left margin open to preserve clean reading rhythm from page one.</p>
+    </div>
+
+    <div class="footer-cont">Continuation &middot; Page 2</div>
+  </section>
+</body>
+</html>

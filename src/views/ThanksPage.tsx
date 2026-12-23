@@ -68,7 +68,7 @@ export function ThanksPage() {
         standfirst={
           af
             ? "'n Klein, onafhanklike erkenning van instellings wie se openbare werk Namibië se onderwys-, navorsings-, besigheids- en beroepsroetes meer toeganklik maak."
-            : "A small, independent recognition of institutions whose public work makes Namibia's education, research, business and vocational routes easier to navigate."
+            : "A small, independent recognition of institutions whose public work makes Namibia's education, research, business and vocational routes easier to use."
         }
       />
 

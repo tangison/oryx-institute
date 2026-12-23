@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, Copy, Download, Printer } from "lucide-react";
+import { Check, Copy, Download } from "lucide-react";
 import { PageHead } from "../components/PageHead";
 import { SafeImage } from "../components/SafeImage";
 import { useRouter } from "../context/RouterContext";
@@ -33,36 +33,57 @@ const LETTERHEAD_HTML_TEMPLATE = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Oryx Polytechnic Institute Letterhead</title>
+  <title>Oryx Polytechnic Institute — Letterhead &amp; Continuation</title>
   <style>
-    @page { size: A4; margin: 24mm 22mm; }
-    body { font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif; color: #181713; margin: 0; padding: 24mm 22mm; max-width: 210mm; }
-    header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid #d8c6a8; padding-bottom: 12mm; margin-bottom: 14mm; }
-    .wordmark { font-family: "Radley", Georgia, serif; font-size: 16pt; letter-spacing: 0.04em; color: #181713; }
-    .wordmark span { color: #71111f; }
-    .shield { width: 14mm; height: auto; }
-    main { min-height: 170mm; font-size: 10.5pt; line-height: 1.65; }
-    .date { color: #52525b; margin-bottom: 10mm; }
-    footer { border-top: 1px solid #d8c6a8; padding-top: 6mm; font-size: 8.5pt; color: #52525b; display: flex; justify-content: space-between; gap: 8mm; }
+    @page { size: A4 portrait; margin: 0; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html, body { margin: 0; padding: 0; background: #ffffff; color: #242424; font-family: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif; }
+    .page { position: relative; width: 794px; height: 1123px; background: #ffffff; margin: 0 auto; overflow: hidden; page-break-after: always; break-after: page; }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .logo { position: absolute; left: 83px; top: 68px; height: 38px; width: auto; display: block; }
+    .header-rule { position: absolute; left: 83px; top: 118px; width: 628px; height: 1px; background: rgba(20, 20, 20, 0.16); }
+    .watermark { position: absolute; right: 83px; bottom: 92px; width: 168px; height: auto; opacity: 0.065; pointer-events: none; }
+    .col { position: absolute; left: 219px; width: 492px; }
+    .meta { top: 229px; font-size: 11.46px; line-height: 15px; color: #666666; }
+    .recipient { top: 298px; font-size: 12.26px; line-height: 19px; color: #141414; }
+    .subject { top: 387px; font-family: "Radley", Georgia, serif; font-size: 18px; font-weight: 400; color: #141414; margin: 0; }
+    .body { top: 435px; font-size: 12.53px; line-height: 21.5px; color: #242424; }
+    .body p { margin: 0 0 20px; }
+    .sig-rule { position: absolute; left: 219px; top: 753px; width: 189px; height: 1px; background: rgba(20, 20, 20, 0.22); }
+    .signatory { position: absolute; left: 219px; top: 767px; font-size: 12.53px; }
+    .signatory .role { font-size: 10.66px; color: #666666; margin-top: 2px; }
+    .footer-contact { position: absolute; left: 83px; top: 1005px; font-size: 10.13px; line-height: 17px; color: #4f4f4f; }
+    .continued-label { top: 183px; font-size: 9.6px; font-weight: 500; letter-spacing: 0.145em; color: #666666; text-transform: uppercase; margin: 0; }
+    .continued-body { top: 221px; font-size: 12.53px; line-height: 22px; color: #242424; }
+    .footer-cont { position: absolute; right: 83px; top: 1061px; font-size: 9.33px; letter-spacing: 0.095em; color: #888888; text-transform: uppercase; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wordmark">ORYX <span>理工</span> INSTITUTE</div>
-    <img class="shield" src="https://www.oryxinstitute.org/brand/oryx-emblem.svg" alt="Oryx shield" />
-  </header>
-  <main>
-    <p class="date">[Date]</p>
-    <p>[Recipient name]<br />[Organisation]<br />[Address or city]</p>
-    <p><strong>Subject: [Subject line]</strong></p>
-    <p>Dear [Recipient],</p>
-    <p>[Body text stays direct, factual and concise. Cite sources where figures appear.]</p>
-    <p>Yours faithfully,<br /><br /><strong>[Sender name]</strong><br />Oryx Polytechnic Institute</p>
-  </main>
-  <footer>
-    <span>Oryx Polytechnic Institute, trading as Oryx Institute</span>
-    <span>info@oryxinstitute.org | +264 83 676 4338 | Windhoek, Namibia</span>
-  </footer>
+  <section class="page">
+    <img class="logo" src="https://www.oryxinstitute.org/brand/oryx-lockup.svg" alt="Oryx Polytechnic Institute" />
+    <img class="watermark" src="https://www.oryxinstitute.org/brand/oryx-emblem-outline.svg" alt="" aria-hidden="true" />
+    <div class="col meta">[DD Month YYYY]<br />Ref: OP-CORR-2026-001</div>
+    <div class="col recipient"><strong>[Recipient Name]</strong><br />[Title or Department]<br />[Organisation Name]</div>
+    <h1 class="col subject">Subject: [Concise Letter Subject]</h1>
+    <div class="col body">
+      <p>Dear [Recipient Name],</p>
+      <p>Write the opening sentence clearly stating the purpose of this correspondence. Keep paragraphs direct, factual, and easy to act on right away.</p>
+      <p>Use this middle section for scope summaries, confirmed dates, technical notes, or commercial references. When attaching supporting records, name each document code plainly.</p>
+      <p>Reply directly if any clarification or supporting documentation is needed.</p>
+      <p style="margin-top:38px;">Kind regards,</p>
+    </div>
+    <div class="sig-rule"></div>
+    <div class="signatory"><strong>Tangi Iigonda</strong><div class="role">Founder</div></div>
+    <div class="footer-contact">info@oryxinstitute.org<br />+264 83 676 4338<br />oryxinstitute.org</div>
+  </section>
+  <section class="page">
+    <img class="logo" src="https://www.oryxinstitute.org/brand/oryx-lockup.svg" alt="Oryx Polytechnic Institute" />
+    <div class="header-rule"></div>
+    <img class="watermark" src="https://www.oryxinstitute.org/brand/oryx-emblem-outline.svg" alt="" aria-hidden="true" />
+    <p class="col continued-label">Continued</p>
+    <div class="col continued-body"><p>Use continuation pages for extended correspondence, annexed schedules, or signed confirmations. Keep the left margin open to preserve clean reading rhythm from page one.</p></div>
+    <div class="footer-cont">Continuation &middot; Page 2</div>
+  </section>
 </body>
 </html>`;
 
@@ -101,44 +122,48 @@ export function BrandPage() {
 
   const printPlates = [
     {
-      title: af ? "Notakaart" : "Notecard",
-      src: STORY_MEDIA.oryxBrandNotecard,
+      title: af ? "Korrespondensie" : "Correspondence",
+      src: STORY_MEDIA.oryxCorrespondenceTray,
       alt: af
-        ? "Gevoude ivoor- en maroen-notakaarte vir die Oryx Instituut op katoenpapier"
-        : "Folded ivory and maroon Oryx Institute stationery notecards photographed on warm cotton paper",
+        ? "Minimalistiese ivoor-koevert in 'n donker leiklipskinkbord vir Oryx Instituut-korrespondensie"
+        : "Minimal ivory correspondence envelope resting in a dark slate desk tray in natural light",
       label: af
-        ? "Gevoude notakaart vir direkte korrespondensie"
-        : "Folded notecard for correspondence and office introductions",
+        ? "Amptelike koevert en lessenaarskryfbehoeftes op warm katoenpapier"
+        : "Official envelope and correspondence tray on warm cotton stock",
+      isVector: false,
     },
     {
       title: af ? "Briefhoof" : "Letterhead",
-      src: STORY_MEDIA.oryxBrandLetterhead,
+      src: "/brand/oryx-letterhead-template.svg",
       alt: af
-        ? "Amptelike A4-briefhoof vir Oryx Politegniese Instituut met die maroen skildmerk"
-        : "Official A4 letterhead sheet for Oryx Polytechnic Institute bearing the maroon shield and crisp serif margins",
+        ? "Amptelike wit A4-briefhoof vir Oryx Politegniese Instituut met asimmetriese kolom, slotmerk en ligte buitelynwatermerk"
+        : "Official white A4 letterhead sheet for Oryx Polytechnic Institute with asymmetric editorial column, lockup header, and hairline outline watermark",
       label: af
-        ? "Standaard A4-briefhoof op warm ongebleikte papier"
-        : "Standard A4 letterhead set on uncoated cream stock",
+        ? "Tweebladsy wit A4-briefhoof en vervolgvel met Plus Jakarta Sans, Radley en subtiele buitelynwatermerk"
+        : "Two-page white A4 letterhead and continuation sheet set in Radley and Plus Jakarta Sans with hairline outline watermark",
+      isVector: true,
     },
     {
       title: af ? "Monografie" : "Monograph",
-      src: STORY_MEDIA.oryxSpecimenMonograph,
+      src: STORY_MEDIA.oryxMonographFolio,
       alt: af
-        ? "Gedrukte navorsingsmonografieband van die Oryx-register op warm linnepapier"
-        : "Bound research monograph specimen volume from the Oryx print kit on textured cream stock",
+        ? "Handgestikte ivoor-monografiefolio met maroen lint op kalksteen"
+        : "Hand-stitched cream monograph folio with deep maroon ribbon resting on travertine stone",
       label: af
-        ? "Gebonde monografieband vir veldnavorsingsnotas"
-        : "Bound research monograph volume for published sector briefs",
+        ? "Gebonde monografiefolio vir veldnavorsingsnotas en sektorverslae"
+        : "Bound monograph folio for published field research notes and sector briefs",
+      isVector: false,
     },
     {
-      title: af ? "Skildseël" : "Shield seal",
+      title: af ? "Seël" : "Seal",
       src: STORY_MEDIA.oryxSpecimenSeal,
       alt: af
-        ? "Geperste maroen Oryx-skildseël op argiefkaart"
-        : "Debossed maroon Oryx shield emblem seal finished on archival cotton board",
+        ? "Maroen wasseël met oriks-horings op handgeskeurde ivoor-katoenpapier"
+        : "Maroon wax seal impression on hand-torn ivory cotton board",
       label: af
-        ? "Skildembleem-afdruk vir sertifikate en formele rekords"
-        : "Shield emblem impression reserved for formal institutional records",
+        ? "Maroen seëlafdruk vir spesiale korrespondensie en uitnodigings"
+        : "Maroon wax seal impression reserved for ceremonial correspondence and invitations",
+      isVector: false,
     },
   ];
 
@@ -738,7 +763,7 @@ export function BrandPage() {
             </div>
 
             <div
-              className="flex flex-wrap gap-2"
+              className="flex flex-wrap gap-2 md:shrink-0"
               role="tablist"
               aria-label={af ? "Kies drukstuk" : "Select stationery specimen"}
               onKeyDown={(e) => {
@@ -784,15 +809,26 @@ export function BrandPage() {
             aria-labelledby={`print-kit-tab-${activePlateIndex}`}
             className="glass-panel p-6 md:p-8 grid gap-5"
           >
-            <div className="plate aspect-[16/9]">
-              <SafeImage
-                src={activePlate.src}
-                alt={activePlate.alt}
-                className="w-full h-full object-cover"
-                loading="eager"
-              />
-              <div className="img-aperture" aria-hidden="true" />
-            </div>
+            {activePlate.isVector ? (
+              <div className="aspect-[16/9] w-full rounded-[var(--radius-md)] bg-[var(--specimen-paper)] p-6 sm:p-10 shadow-[var(--glass-shadow)] flex items-center justify-center overflow-hidden">
+                <SafeImage
+                  src={activePlate.src}
+                  alt={activePlate.alt}
+                  className="h-full w-auto max-w-full object-contain rounded-[var(--radius-sm)] shadow-[0_12px_32px_rgba(24,23,19,0.12)]"
+                  loading="eager"
+                />
+              </div>
+            ) : (
+              <div className="plate aspect-[16/9]">
+                <SafeImage
+                  src={activePlate.src}
+                  alt={activePlate.alt}
+                  className="w-full h-full object-cover"
+                  loading="eager"
+                />
+                <div className="img-aperture" aria-hidden="true" />
+              </div>
+            )}
             <p className="meta">{activePlate.label}</p>
           </div>
 
@@ -817,22 +853,46 @@ export function BrandPage() {
               </p>
               <h3 className="h-section">
                 {af
-                  ? "Amptelike A4-briefhoof"
-                  : "Official A4 letterhead template"}
+                  ? "Amptelike A4-briefhoof en vervolgvel"
+                  : "Official A4 letterhead & continuation"}
               </h3>
               <p className="text-[var(--ink)] measure leading-relaxed">
                 {af
-                  ? "Gebruik die aangehegte A4-vektorsjabloon vir formele briewe, voorstelle en amptelike notas, of kopieer die HTML-sjabloon hieronder om te wysig of te druk."
-                  : "Download the attached A4 vector template for correspondence and proposals, or copy the HTML template below to edit in any word processor or print."}
+                  ? "Laai die drukgereed tweebladsy A4 PDF af, of gebruik die individuele SVG- en HTML-sjablone vir formele briewe, voorstelle en vervolgblaaie."
+                  : "Download the print-ready two-page A4 PDF, grab the individual Page 1 and Page 2 vector SVGs, or open the editable HTML file for correspondence and proposals."}
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
                 <a
-                  href="/brand/oryx-letterhead-template.svg"
-                  download="oryx-letterhead-template.svg"
+                  href="/downloads/oryx-letterhead-and-continuation.pdf"
+                  download="oryx-letterhead-and-continuation.pdf"
                   className="btn btn--sm inline-flex items-center gap-1.5"
                 >
                   <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{af ? "Laai A4 SVG af" : "Download A4 SVG"}</span>
+                  <span>{af ? "Laai 2-bladsy PDF af" : "Download 2-page PDF"}</span>
+                </a>
+                <a
+                  href="/brand/oryx-letterhead-template.svg"
+                  download="oryx-letterhead-template.svg"
+                  className="btn btn--outline btn--sm inline-flex items-center gap-1.5"
+                >
+                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{af ? "Bladsy 1 SVG" : "Page 1 SVG"}</span>
+                </a>
+                <a
+                  href="/brand/oryx-letterhead-continuation.svg"
+                  download="oryx-letterhead-continuation.svg"
+                  className="btn btn--outline btn--sm inline-flex items-center gap-1.5"
+                >
+                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{af ? "Bladsy 2 SVG" : "Page 2 SVG"}</span>
+                </a>
+                <a
+                  href="/brand/oryx-letterhead-and-continuation.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn--outline btn--sm inline-flex items-center gap-1.5"
+                >
+                  <span>{af ? "Open HTML-stel" : "Open HTML"}</span>
                 </a>
                 <button
                   type="button"
@@ -849,21 +909,43 @@ export function BrandPage() {
                   <span>
                     {copiedId === "letterhead-html"
                       ? af
-                        ? "HTML-sjabloon gekopieer"
-                        : "Copied letterhead HTML"
+                        ? "HTML gekopieer"
+                        : "Copied HTML"
                       : af
-                      ? "Kopieer briefhoof-HTML"
-                      : "Copy letterhead HTML"}
+                      ? "Kopieer HTML"
+                      : "Copy HTML"}
                   </span>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => window.print()}
+                <a
+                  href="/documents-preview.html"
                   className="btn btn--outline btn--sm inline-flex items-center gap-1.5"
                 >
-                  <Printer className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{af ? "Druk bladsy" : "Print"}</span>
-                </button>
+                  <span>{af ? "Bekyk dokumentstel" : "Preview document suite"}</span>
+                </a>
+                <a
+                  href="/downloads/oryx-word-fonts.zip"
+                  download="oryx-word-fonts.zip"
+                  className="btn btn--outline btn--sm inline-flex items-center gap-1.5"
+                >
+                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{af ? "Word-lettertipes (ZIP)" : "Word font pack (ZIP)"}</span>
+                </a>
+                <a
+                  href="/downloads/oryx-letterhead-and-continuation.pdf"
+                  download="oryx-letterhead-and-continuation.pdf"
+                  className="btn btn--outline btn--sm inline-flex items-center gap-1.5"
+                >
+                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{af ? "Amptelike briefhoof (PDF)" : "Letterhead & continuation (PDF)"}</span>
+                </a>
+                <a
+                  href="/downloads/oryx-sample-decision-record.pdf"
+                  download
+                  className="btn btn--outline btn--sm inline-flex items-center gap-1.5"
+                >
+                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{af ? "Voorbeeld-PDF" : "Sample PDF"}</span>
+                </a>
               </div>
             </div>
           </div>

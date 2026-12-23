@@ -1,19 +1,20 @@
 # Oryx Polytechnic Institute (Oryx Institute)
 
-> Oryx Polytechnic Institute (legal registration CC/2026/12517, also trading as Oryx Institute) is a Namibian polytechnic in preparation based in Windhoek. Until formal registration with the Namibia Training Authority (NTA) and accreditation with the Namibia Qualifications Authority (NQA) are confirmed, Oryx publishes open market research notes and delivers fee-for-service business counselling (Owner's Desk) and Market R&D engagements. Its initial operating-venture project, Corner Spa in Windhoek, is now complete, and Oryx Institute is exiting the project and discontinuing its work there. Accredited training programmes, NQF credits, and public campus enrolment remain paused until formal regulatory confirmation.
+> Oryx Polytechnic Institute (also trading as Oryx Institute) is a Namibian polytechnic in preparation. It operates an office in Windhoek and is in the process of registering with the Namibia Training Authority (NTA) for a planned centre in Ongwediva. Until formal NTA registration and Namibia Qualifications Authority (NQA) accreditation are confirmed, Oryx publishes open market research notes and practical planning tools and delivers fee-for-service business counselling (Owner's Desk) and Market R&D engagements. Its initial operating-venture project, Corner Spa, is complete, and Oryx Institute is exiting the project and discontinuing its work there. Accredited training programmes, NQF credits, and public campus enrolment remain paused until formal regulatory confirmation.
 
 ## Key Institutional Facts
-- Legal identity: Oryx Polytechnic Institute CC/2026/12517 (trading as Oryx Institute)
-- Location: Windhoek, Namibia (no public visiting address or campus published pre-registration)
+- Identity: Oryx Polytechnic Institute (trading as Oryx Institute)
+- Locations: Office in Windhoek; planned training centre in Ongwediva currently in the process of registering with the NTA (no open public campus prior to registration)
 - Founder: Tangi Iigonda (Founder of Oryx Institute; Founder & Director of Tangison Technologies)
-- Regulatory disclosure: Working toward NTA training-provider registration; not registered or accredited by NTA or NQA; accepts zero tuition deposits
+- Regulatory disclosure: In the process of registering with NTA for an Ongwediva centre; not yet registered or accredited by NTA or NQA; accepts zero tuition deposits
 - Office SLA: Mon–Fri 08:00–17:00 CAT; replies within 2 working days
 - Contact: info@oryxinstitute.org | +264 83 676 4338 | https://wa.me/264836764338
 
 ## Primary English Pages
 - Home & overview: https://www.oryxinstitute.org/
 - Practice (Owner's Desk & Market R&D): https://www.oryxinstitute.org/practice
-- Namibian Research Notes (1–4): https://www.oryxinstitute.org/research
+- Namibian Research Notes (1–4) & Free Tools: https://www.oryxinstitute.org/research
+- VET Training Levy Estimator & Readiness Checklist: https://www.oryxinstitute.org/research#tools
 - Operating Ventures & Corner Spa (Completed Project Archive): https://www.oryxinstitute.org/ventures/corner-spa
 - The Public Register (dated milestones): https://www.oryxinstitute.org/register
 - Institutional & NTA Status: https://www.oryxinstitute.org/status
@@ -22,4 +23,11 @@
 
 ## Afrikaans Mirrors
 - Afrikaans Home: https://www.oryxinstitute.org/af
-- Accessibility Statement: https://www.oryxinstitute.org/legal/accessibility
+- Practice (AF): https://www.oryxinstitute.org/af/practice
+- Research & Tools (AF): https://www.oryxinstitute.org/af/research
+- Ventures (AF): https://www.oryxinstitute.org/af/ventures
+- Public Register (AF): https://www.oryxinstitute.org/af/register
+- Institutional Status (AF): https://www.oryxinstitute.org/af/status
+- Scope Enquiry (AF): https://www.oryxinstitute.org/af/apply
+- FAQ (AF): https://www.oryxinstitute.org/af/faq
+- Accessibility Statement (AF): https://www.oryxinstitute.org/af/legal/accessibility

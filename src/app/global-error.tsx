@@ -11,7 +11,7 @@ export default function GlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error("Oryx global error boundary triggered:", error);
+    console.error("Oryx global error boundary triggered:", error.digest ?? error.name);
   }, [error]);
 
   return (
@@ -43,7 +43,7 @@ export default function GlobalError({
             </a>{" "}
             ·{" "}
             <a href="tel:+264836764338" className="link-type">
-              083 676 4338
+              +264 83 676 4338
             </a>
           </p>
         </main>

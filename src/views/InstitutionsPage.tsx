@@ -49,8 +49,8 @@ export function InstitutionsPage() {
               src={STORY_MEDIA.oryxMinimalLedge}
               alt={
                 af
-                  ? "Minimalistiese kalksteen-institusionele gebou se binnehoek in helder Windhoekse sonlig"
-                  : "Clean architectural limestone ledge and quiet courtyard shade in Windhoek"
+                  ? "Minimalistiese kalksteen-institusionele gebou se binnehoek in helder sonlig"
+                  : "Clean architectural limestone ledge and quiet courtyard shade"
               }
               className="w-full h-full object-cover"
               loading="eager"

@@ -1,7 +1,9 @@
+import crypto from "node:crypto";
 import { OFFICE_CONTACT } from "../data/site";
 import type { FieldOfInterest, ReplyChannel } from "./enquiry";
 import type { Locale } from "./router";
 import { SITE_ORIGIN } from "./titles";
+import { buildUnsubscribeUrl } from "./unsubscribe";
 
 export interface EmailAttachment {
   name: string;
@@ -29,6 +31,7 @@ export interface EmailMessageSpec {
   subject: string;
   htmlContent: string;
   textContent: string;
+  headers?: Record<string, string>;
 }
 
 const INTEREST_COPY: Record<Locale, Record<FieldOfInterest, string>> = {
@@ -59,7 +62,7 @@ export function sanitizeHeaderValue(value: string): string {
 
 export function formatReferenceId(prefix: "ENQ" | "DSP"): string {
   const stamp = new Date().toISOString().slice(0, 10).replaceAll("-", "");
-  const suffix = Math.random().toString(36).slice(2, 6).toUpperCase();
+  const suffix = crypto.randomBytes(3).toString("hex").toUpperCase();
   return `ORYX-${prefix}-${stamp}-${suffix}`;
 }
 
@@ -74,6 +77,7 @@ function renderEmailShell(options: {
   ctaLabel: string;
   ctaUrl: string;
   closingNote: string;
+  unsubscribeUrl?: string | null;
 }): string {
   const af = options.locale === "af";
   const safeKicker = escapeHtml(options.kicker);
@@ -88,7 +92,7 @@ function renderEmailShell(options: {
     .map(
       (row) => `
       <tr>
-        <td style="padding:10px 14px;border-bottom:1px solid #DFD7C8;width:36%;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;color:#64232C;letter-spacing:0.02em;text-transform:uppercase;vertical-align:top;">
+        <td style="padding:10px 14px;border-bottom:1px solid #DFD7C8;width:36%;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;font-size:13px;font-weight:600;color:#64232C;vertical-align:top;">
           ${escapeHtml(row.label)}
         </td>
         <td style="padding:10px 14px;border-bottom:1px solid #DFD7C8;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;font-size:14px;color:#181713;line-height:1.5;vertical-align:top;">
@@ -100,10 +104,10 @@ function renderEmailShell(options: {
 
   const messageBlockHtml = options.bodyText
     ? `
-      <div style="margin:22px 0 0;padding:18px 20px;background-color:#F7F3EB;border-left:3px solid #6E2932;">
+      <div style="margin:22px 0 0;padding:18px 20px;background-color:#F7F3EB;border-radius:8px;">
         ${
           options.bodyHeading
-            ? `<p style="margin:0 0 8px;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#64232C;">${escapeHtml(options.bodyHeading)}</p>`
+            ? `<p style="margin:0 0 8px;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;font-size:13px;font-weight:600;color:#64232C;">${escapeHtml(options.bodyHeading)}</p>`
             : ""
         }
         <p style="margin:0;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.65;color:#181713;white-space:pre-line;">${escapeHtml(options.bodyText)}</p>
@@ -111,8 +115,8 @@ function renderEmailShell(options: {
     : "";
 
   const statusNote = af
-    ? "Oryx Polytechnic Institute · CC/2026/12517 · Windhoek, Namibië · Werk aan NTA-opleidingsverskafferregistrasie; nog nie geregistreer of geakkrediteer nie."
-    : "Oryx Polytechnic Institute · CC/2026/12517 · Windhoek, Namibia · Working toward NTA training-provider registration; not yet registered or accredited.";
+    ? "Oryx Polytechnic Institute. Werk aan NTA-opleidingsverskafferregistrasie; nog nie geregistreer of geakkrediteer nie."
+    : "Oryx Polytechnic Institute. Working toward NTA training-provider registration; not yet registered or accredited.";
 
   return `<!doctype html>
 <html lang="${af ? "af" : "en"}">
@@ -127,30 +131,14 @@ function renderEmailShell(options: {
         <td align="center">
           <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;background-color:#FCF9F2;border:1px solid #DDD4C2;border-radius:12px;overflow:hidden;">
             <tr>
-              <td style="padding:24px 28px 20px;background-color:#FCF9F2;border-bottom:2px solid #6E2932;">
-                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
-                  <tr>
-                    <td style="vertical-align:middle;">
-                      <table role="presentation" cellspacing="0" cellpadding="0" border="0">
-                        <tr>
-                          <td style="padding-right:12px;vertical-align:middle;">
-                            <img src="${logoUrl}" width="40" height="40" alt="Oryx Polytechnic Institute" style="display:block;width:40px;height:40px;border:0;" />
-                          </td>
-                          <td style="vertical-align:middle;">
-                            <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:18px;font-weight:400;letter-spacing:0.06em;color:#181713;">ORYX INSTITUTE</p>
-                            <p style="margin:2px 0 0;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:0.04em;color:#64232C;text-transform:uppercase;">Oryx Polytechnic Institute · Windhoek</p>
-                          </td>
-                        </tr>
-                      </table>
-                    </td>
-                  </tr>
-                </table>
+              <td style="padding:22px 28px 18px;background-color:#FCF9F2;border-bottom:2px solid #6E2932;">
+                <img src="${logoUrl}" width="34" height="34" alt="Oryx Polytechnic Institute" style="display:block;width:34px;height:34px;border:0;border-radius:6px;" />
               </td>
             </tr>
 
             <tr>
-              <td style="padding:30px 28px 24px;">
-                <p style="margin:0 0 8px;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#B5533A;">
+              <td style="padding:28px 28px 24px;">
+                <p style="margin:0 0 8px;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;font-size:13px;font-weight:600;color:#B5533A;">
                   ${safeKicker}
                 </p>
                 <h1 style="margin:0 0 14px;font-family:Georgia,'Times New Roman',serif;font-size:26px;font-weight:400;line-height:1.22;color:#181713;">
@@ -181,11 +169,20 @@ function renderEmailShell(options: {
             <tr>
               <td style="padding:18px 28px;background-color:#161411;color:#FFF8EE;">
                 <p style="margin:0 0 6px;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;font-size:12px;line-height:1.5;color:#FFF8EE;">
-                  ${escapeHtml(OFFICE_CONTACT.email)} · +264 ${escapeHtml(OFFICE_CONTACT.phoneDisplay.replace(/^0/, ""))} · <a href="${SITE_ORIGIN}" style="color:#D6B46C;text-decoration:underline;">oryxinstitute.org</a>
+                  ${escapeHtml(OFFICE_CONTACT.email)} · ${escapeHtml(OFFICE_CONTACT.phoneDisplay)} · <a href="${SITE_ORIGIN}" style="color:#D6B46C;text-decoration:underline;">oryxinstitute.org</a>
                 </p>
                 <p style="margin:0;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;font-size:11px;line-height:1.5;color:rgba(255,248,238,0.72);">
                   ${escapeHtml(statusNote)}
                 </p>
+                ${
+                  options.unsubscribeUrl
+                    ? `<p style="margin:8px 0 0;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;font-size:11px;line-height:1.5;color:rgba(255,248,238,0.78);">
+                  <a href="${escapeHtml(options.unsubscribeUrl)}" style="color:#D6B46C;text-decoration:underline;">${
+                        af ? "Skryf uit van Instituut-briewe" : "Unsubscribe from Institute Dispatch"
+                      }</a>
+                </p>`
+                    : ""
+                }
               </td>
             </tr>
           </table>
@@ -206,7 +203,7 @@ export function buildEnquiryOfficeEmail(
 
   const htmlContent = renderEmailShell({
     locale: payload.locale,
-    kicker: "Windhoek Office Desk",
+    kicker: "Office Desk",
     title: `New ${interestLabel} enquiry`,
     intro:
       "A new structured enquiry has been submitted through the Oryx Institute online enquiry desk.",
@@ -262,8 +259,8 @@ export function buildEnquiryConfirmationEmail(
       ? "Ons het jou navraag ontvang."
       : "We have received your enquiry.",
     intro: af
-      ? `Dankie, ${payload.name}. Jou opdrag vir ${interestLabel} is aan die Oryx-kantoor in Windhoek afgelewer.`
-      : `Thank you, ${payload.name}. Your brief regarding ${interestLabel} has been delivered to the Oryx office in Windhoek.`,
+      ? `Dankie, ${payload.name}. Jou opdrag vir ${interestLabel} is aan die Oryx-kantoor afgelewer.`
+      : `Thank you, ${payload.name}. Your brief regarding ${interestLabel} has been delivered to the Oryx office.`,
     rows: [
       { label: af ? "Verwysing" : "Reference", value: payload.referenceId },
       { label: af ? "Onderwerp" : "Area", value: interestLabel },
@@ -343,10 +340,16 @@ export function buildDispatchOfficeEmail(
 
 export function buildDispatchConfirmationEmail(
   payload: DispatchPayload,
-  referenceId: string
+  referenceId: string,
+  options?: { unsubscribeUrl?: string | null }
 ): EmailMessageSpec {
   const af = payload.locale === "af";
   const greetingName = payload.name || (af ? "leser" : "reader");
+  const unsubscribeUrl =
+    options?.unsubscribeUrl !== undefined
+      ? options.unsubscribeUrl
+      : buildUnsubscribeUrl(payload.email);
+
   const subject = sanitizeHeaderValue(
     af
       ? "Oryx Instituut — Jy is op die Instituut-briewe lys"
@@ -375,15 +378,31 @@ export function buildDispatchConfirmationEmail(
     ctaLabel: af ? "Lees gepubliseerde navorsing" : "Read Published Research",
     ctaUrl: `${SITE_ORIGIN}${af ? "/af/research" : "/research"}`,
     closingNote: af
-      ? "Skryf enige tyd aan info@oryxinstitute.org om opdaterings te wysig of te staak."
-      : "Write to info@oryxinstitute.org at any time to update or withdraw your subscription.",
+      ? "Gebruik die uitskryfskakel hieronder of skryf enige tyd aan info@oryxinstitute.org om opdaterings te staak."
+      : "Use the unsubscribe link below or write to info@oryxinstitute.org at any time to withdraw your subscription.",
+    unsubscribeUrl,
   });
 
-  const textContent = af
-    ? `Dankie, ${greetingName}. Jy sal gepubliseerde navorsingsnotas en aankondigings van Oryx Polytechnic Institute ontvang (${referenceId}).`
-    : `Thank you, ${greetingName}. You are subscribed to published research notes and official updates from Oryx Polytechnic Institute (${referenceId}).`;
+  const unsubLine = unsubscribeUrl
+    ? af
+      ? `\n\nSkryf uit: ${unsubscribeUrl}`
+      : `\n\nUnsubscribe: ${unsubscribeUrl}`
+    : `\n\n${af ? "Om uit te skryf, antwoord aan" : "To unsubscribe, email"} ${OFFICE_CONTACT.email}.`;
 
-  return { subject, htmlContent, textContent };
+  const textContent = (
+    af
+      ? `Dankie, ${greetingName}. Jy sal gepubliseerde navorsingsnotas en aankondigings van Oryx Polytechnic Institute ontvang (${referenceId}).`
+      : `Thank you, ${greetingName}. You are subscribed to published research notes and official updates from Oryx Polytechnic Institute (${referenceId}).`
+  ) + unsubLine;
+
+  const headers: Record<string, string> | undefined = unsubscribeUrl
+    ? {
+        "List-Unsubscribe": `<${unsubscribeUrl}>, <mailto:${OFFICE_CONTACT.email}?subject=Unsubscribe>`,
+        "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+      }
+    : undefined;
+
+  return { subject, htmlContent, textContent, headers };
 }
 
 export async function sendBrevoEmail(params: {
@@ -424,6 +443,10 @@ export async function sendBrevoEmail(params: {
     };
   }
 
+  if (params.message.headers && Object.keys(params.message.headers).length > 0) {
+    body.headers = params.message.headers;
+  }
+
   const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: {
@@ -435,8 +458,7 @@ export async function sendBrevoEmail(params: {
   });
 
   if (!res.ok) {
-    const errText = await res.text().catch(() => "");
-    throw new Error(`Brevo email API returned ${res.status}: ${errText.slice(0, 200)}`);
+    throw new Error(`Brevo email API returned status ${res.status}`);
   }
 
   return (await res.json().catch(() => ({}))) as { messageId?: string };
@@ -474,4 +496,27 @@ export async function upsertBrevoContact(payload: {
       },
     }),
   }).catch(() => undefined);
+}
+
+export async function blacklistBrevoContact(email: string): Promise<void> {
+  const apiKey = process.env.BREVO_API_KEY?.trim();
+  if (!apiKey) return;
+
+  const res = await fetch(
+    `https://api.brevo.com/v3/contacts/${encodeURIComponent(email.trim().toLowerCase())}`,
+    {
+      method: "PUT",
+      headers: {
+        accept: "application/json",
+        "content-type": "application/json",
+        "api-key": apiKey,
+      },
+      body: JSON.stringify({ emailBlacklisted: true }),
+    }
+  );
+
+  // Treat 404 (not in directory) as already unsubscribed
+  if (!res.ok && res.status !== 404) {
+    throw new Error(`Brevo contact update returned status ${res.status}`);
+  }
 }

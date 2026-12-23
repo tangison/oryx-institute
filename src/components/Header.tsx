@@ -272,7 +272,7 @@ export function Header() {
           title: "Navorsingsnotas 1 tot 4",
           path: "/af/research",
           image: STORY_MEDIA.studentMarketFieldwork,
-          alt: "Studente-navorsers voer veldwerk onderhoude in Windhoek",
+          alt: "Studente-navorsers voer veldwerk-onderhoude",
         },
         {
           kicker: "Praktyk",
@@ -286,7 +286,7 @@ export function Header() {
           title: "Corner Spa-projek voltooi",
           path: "/af/ventures",
           image: STORY_MEDIA.oryxVenturesSpace,
-          alt: "Skoon klipwasbak en gevoude wit linne in Windhoek",
+          alt: "Skoon klipwasbak en gevoude wit linne in argiefstudie",
         },
       ]
     : [
@@ -295,7 +295,7 @@ export function Header() {
           title: "Research Notes 1 to 4",
           path: "/research",
           image: STORY_MEDIA.studentMarketFieldwork,
-          alt: "Namibian researchers conducting field interviews in Windhoek",
+          alt: "Namibian researchers conducting field interviews",
         },
         {
           kicker: "Practice",
@@ -365,6 +365,31 @@ export function Header() {
               </>
             )}
           </AppLink>
+
+          <nav
+            aria-label={af ? "Hoofnavigasie" : "Primary navigation"}
+            className="hidden lg:flex items-center gap-1 min-w-0"
+          >
+            {[
+              { label: af ? "Navorsing" : "Research", href: `${prefix}/research` },
+              { label: af ? "Praktyk" : "Practice", href: `${prefix}/practice` },
+              { label: af ? "Ondernemings" : "Ventures", href: `${prefix}/ventures` },
+              { label: af ? "Oor ons" : "About", href: `${prefix}/about` },
+              { label: af ? "Kontak" : "Contact", href: `${prefix}/contact` },
+            ].map((item) => {
+              const active = isSameRoute(fullPath, item.href);
+              return (
+                <AppLink
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className="header-nav-link"
+                >
+                  {item.label}
+                </AppLink>
+              );
+            })}
+          </nav>
 
           <div className="header-tools">
             <button

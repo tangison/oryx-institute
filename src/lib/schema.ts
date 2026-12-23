@@ -18,11 +18,11 @@ export function buildOrganizationSchema() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["Organization", "EducationalOrganization"],
+        "@type": "Organization",
         "@id": `${SITE_ORIGIN}/#organization`,
         name: "Oryx Polytechnic Institute",
         alternateName: "Oryx Institute",
-        legalName: "Oryx Polytechnic Institute CC/2026/12517",
+        legalName: "Oryx Polytechnic Institute",
         url: SITE_ORIGIN,
         logo: {
           "@type": "ImageObject",
@@ -39,7 +39,7 @@ export function buildOrganizationSchema() {
         email: OFFICE_CONTACT.email,
         telephone: OFFICE_CONTACT.phoneHref.replace(/^tel:/, ""),
         description:
-          "Namibian polytechnic in preparation running Owner's Desk business counselling, primary market research and operating ventures in Windhoek while working toward NTA registration.",
+          "Namibian polytechnic in preparation with an office in Windhoek, offering Owner's Desk business counselling and primary market research while in the process of registering with the NTA for a planned centre in Ongwediva.",
         founder: {
           "@id": `${SITE_ORIGIN}/#founder`,
         },

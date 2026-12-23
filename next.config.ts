@@ -38,7 +38,7 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1920],
     imageSizes: [64, 128, 256, 384, 512],
     qualities: [75, 82],
-    minimumCacheTTL: 31536000,
+    minimumCacheTTL: 86400,
   },
   headers: async () => [
     {
@@ -56,6 +56,10 @@ const nextConfig: NextConfig = {
         {
           key: "Strict-Transport-Security",
           value: "max-age=63072000; includeSubDomains",
+        },
+        {
+          key: "X-Permitted-Cross-Domain-Policies",
+          value: "none",
         },
       ],
     },
@@ -78,7 +82,7 @@ const nextConfig: NextConfig = {
       headers: [
         {
           key: "Cache-Control",
-          value: "public, max-age=31536000, immutable",
+          value: "public, max-age=86400, stale-while-revalidate=604800",
         },
       ],
     },
@@ -96,7 +100,7 @@ const nextConfig: NextConfig = {
       headers: [
         {
           key: "Cache-Control",
-          value: "public, max-age=31536000, immutable",
+          value: "public, max-age=86400, stale-while-revalidate=604800",
         },
       ],
     },

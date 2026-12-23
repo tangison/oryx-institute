@@ -44,6 +44,24 @@ export function CareersPage() {
             </p>
           </div>
         </div>
+        <div className="shell mt-8">
+          <div className="panel p-6">
+            <p className="text-sm text-[var(--ink)] leading-relaxed">
+              {af
+                ? "Kandidaat-privaatheid: Persoonlike besonderhede uit enige toekomstige of vorige aansoeke word slegs vir werwingsevaluasie gebruik en nie verkoop of gedeel nie. Lees ons "
+                : "Candidate privacy: Any personal details shared for future or past recruitment are used solely for hiring assessment, never sold or shared for marketing. Read our "}
+              <AppLink
+                href={`${prefix}/legal/privacy`}
+                className="link-type font-medium"
+              >
+                {af ? "privaatheidsbeleid" : "Privacy Policy"}
+              </AppLink>{" "}
+              {af
+                ? "vir bewarings- en skrappingsregte."
+                : "for retention and erasure details."}
+            </p>
+          </div>
+        </div>
       </section>
 
       <section className="on-paper-2 section">

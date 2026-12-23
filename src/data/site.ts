@@ -51,12 +51,12 @@ export interface SocialChannel {
 }
 
 export const SOCIAL_CHANNELS: SocialChannel[] = [
-  { label: "Instagram", href: "https://instagram.com/oryx_institute" },
+  { label: "Instagram", href: "https://www.instagram.com/oryx_institute" },
   {
     label: "TikTok",
     href: "https://www.tiktok.com/@oryx.institute",
   },
-  { label: "Facebook", href: "https://facebook.com/oryxinstitute" },
+  { label: "Facebook", href: "https://www.facebook.com/oryxinstitute" },
   { label: "YouTube", href: "https://youtube.com/@oryx_institute" },
   {
     label: "LinkedIn",
@@ -67,12 +67,12 @@ export const SOCIAL_CHANNELS: SocialChannel[] = [
     label: "Threads",
     href: "https://www.threads.com/@oryx_institute",
   },
-  { label: "Pinterest", href: "https://pin.it/34CkR2oOi" },
+  { label: "Pinterest", href: "https://www.pinterest.com/oryx_institute/" },
 ];
 
 export const OFFICE_CONTACT = {
   email: "info@oryxinstitute.org",
-  phoneDisplay: "083 676 4338",
+  phoneDisplay: "+264 83 676 4338",
   phoneHref: "tel:+264836764338",
   whatsappHref: "https://wa.me/264836764338",
   googleReviewHref: "https://g.page/r/CXRCcuVgxihnECE/review",
@@ -476,7 +476,7 @@ export const RESEARCH_NOTES: ResearchNote[] = [
       },
       {
         label: "World Bank Documents & Reports",
-        url: "https://documents.worldbank.org/",
+        url: "https://documents.worldbank.org/en/publication/documents-reports",
       },
       {
         label: "Namibia Training Authority (NTA)",
@@ -498,7 +498,7 @@ export const RESEARCH_NOTES: ResearchNote[] = [
     sources: [
       {
         label: "UNESCO-UNEVOC Namibia TVET Profile",
-        url: "https://unevoc.unesco.org/home/Dynamic+TVET+Country+Profiles/country=NAM",
+        url: "https://connect.unevoc.unesco.org/home/Dynamic+TVET+Country+Profiles/country=NAM",
       },
       {
         label: "Namibia Training Authority (NTA)",
@@ -652,7 +652,7 @@ export const FAQ_ITEMS: Record<Locale, FaqItem[]> = {
     {
       question: "Where is the institute?",
       answer:
-        "Oryx operates across Namibia. No physical address, public visiting instructions or opening hours are published.",
+        "Oryx operates an office in Windhoek and is in the process of registering with the Namibia Training Authority (NTA) for a planned centre in Ongwediva. No public street address or open campus visiting hours are published before registration is confirmed.",
     },
     {
       question: "Is Oryx accredited?",
@@ -687,7 +687,7 @@ export const FAQ_ITEMS: Record<Locale, FaqItem[]> = {
     {
       question: "Where are future learning sites planned?",
       answer:
-        "Oryx identifies the Untag Guest House location recorded by the Visit Namibia directory in Omatando Village on the Okatana-Onamutyi Road in Oshana. Oryx treats it as a planned future hospitality site. The site is not open. Oryx does not offer courses, enrolment, qualifications or accredited programmes there. Ongwediva is also a planned initiative and is not an open campus.",
+        "Oryx is in the process of registering with the Namibia Training Authority (NTA) for a planned centre in Ongwediva, and notes the Untag Guest House directory record in Omatando Village (Oshana) as a possible future hospitality site. Neither site is open yet; Oryx does not offer courses, enrolment, qualifications or accredited programmes there.",
     },
   ],
   af: [
@@ -714,7 +714,7 @@ export const FAQ_ITEMS: Record<Locale, FaqItem[]> = {
     {
       question: "Waar is die instituut?",
       answer:
-        "Oryx werk regoor Namibië. Geen fisiese adres, openbare besoekinligting of openingstye word gepubliseer nie.",
+        "Oryx het 'n kantoor in Windhoek en is besig met NTA-registrasie vir 'n beplande sentrum in Ongwediva. Geen openbare straatadres of kampus-besoekure word gepubliseer voordat registrasie bevestig is nie.",
     },
     {
       question: "Is Oryx geakkrediteer?",
@@ -749,7 +749,7 @@ export const FAQ_ITEMS: Record<Locale, FaqItem[]> = {
     {
       question: "Waar word toekomstige leerterreine beplan?",
       answer:
-        "Oryx identifiseer die Untag Guest House-ligging wat in die Visit Namibia-gids aangeteken is. Die gids plaas dit in Omatando Village aan die Okatana-Onamutyi-pad in Oshana. Oryx behandel dit as 'n beplande toekomstige terrein met 'n gasvryheidsfokus. Die terrein is nie oop nie. Gasvryheid, toerbegeleiding, veiligheid en administrasie is slegs moontlike toekomstige areas. Oryx bied geen kursusse, inskrywings, kwalifikasies of geakkrediteerde programme daar aan nie. Ongwediva is 'n toekomstige inisiatief. Dit word beplan, is nie oop nie en word nie as 'n openbare kampus aangebied nie.",
+        "Oryx is besig met registrasie by die Namibia Training Authority (NTA) vir 'n beplande sentrum in Ongwediva, en noem die Untag Guest House-gidsrekord in Omatando Village (Oshana) as 'n moontlike toekomstige gasvryheidsterrein. Geeneen van die terreine is nog oop nie; Oryx bied geen kursusse, inskrywings, kwalifikasies of geakkrediteerde programme daar aan nie.",
     },
   ],
 };
@@ -897,13 +897,58 @@ export const BRAND_DOWNLOADS = [
     tall: true,
   },
   {
+    name: "Emblem outline watermark, SVG",
+    note: "Monochrome outline shield for ultra-low opacity (4–6%) document watermarks.",
+    meta: "SVG watermark download",
+    href: "/brand/oryx-emblem-outline.svg",
+    previewSrc: "/brand/oryx-emblem-outline.svg",
+    dark: false,
+    tall: true,
+  },
+  {
+    name: "Letterhead & continuation, PDF",
+    note: "Print-ready two-page white A4 letterhead and continuation sheet set in Radley and Plus Jakarta Sans.",
+    meta: "2-page A4 PDF download",
+    href: "/downloads/oryx-letterhead-and-continuation.pdf",
+    previewSrc: "/brand/oryx-letterhead-template.svg",
+    dark: false,
+    tall: true,
+  },
+  {
     name: "Letterhead template, A4 SVG",
-    note: "Ready-to-use A4 official letterhead with wordmark clearspace, right shield emblem, and Windhoek legal footer.",
-    meta: "SVG letterhead template",
+    note: "Page 1 white A4 letterhead with lockup header, asymmetric column, hairline watermark, and bottom-left contact block.",
+    meta: "SVG letterhead Page 1",
     href: "/brand/oryx-letterhead-template.svg",
     previewSrc: "/brand/oryx-letterhead-template.svg",
     dark: false,
     tall: true,
+  },
+  {
+    name: "Letterhead continuation, A4 SVG",
+    note: "Page 2 continuation sheet matching page one margins with top hairline rule, hairline watermark, and page indicator.",
+    meta: "SVG letterhead Page 2",
+    href: "/brand/oryx-letterhead-continuation.svg",
+    previewSrc: "/brand/oryx-letterhead-continuation.svg",
+    dark: false,
+    tall: true,
+  },
+  {
+    name: "Website QR code, SVG",
+    note: "Scannable vector QR code linking directly to https://oryxinstitute.org.",
+    meta: "SVG QR download",
+    href: "/brand/oryx-qr.svg",
+    previewSrc: "/brand/oryx-qr.svg",
+    dark: false,
+    tall: true,
+  },
+  {
+    name: "Word font pack, ZIP",
+    note: "Installable static TTF fonts (Radley and Plus Jakarta Sans, all weights) for Microsoft Word.",
+    meta: "ZIP font pack download",
+    href: "/downloads/oryx-word-fonts.zip",
+    previewSrc: "/brand/oryx-lockup.svg",
+    dark: false,
+    tall: false,
   },
   {
     name: "PNG pack, ZIP",
@@ -962,45 +1007,49 @@ export const PRIVACY_SECTIONS: Record<Locale, LegalSection[]> = {
     {
       title: "1. Data controller and contact details",
       paragraphs: [
-        "This website is operated by Oryx Polytechnic Institute (also trading as Oryx Institute) in Windhoek, Namibia. For privacy requests, data access or corrections, write to info@oryxinstitute.org or call 083 676 4338.",
+        "This website is operated by Oryx Polytechnic Institute (also trading as Oryx Institute) in Namibia. For privacy requests, data access, corrections or erasure, write to info@oryxinstitute.org or call +264 83 676 4338.",
       ],
     },
     {
       title: "2. Personal information collected via forms and correspondence",
       paragraphs: [
-        "The enquiry composer does not write form fields to an external database on submission. Instead, it prepares a structured brief you choose to send via your own email client (to info@oryxinstitute.org) or WhatsApp. Once sent, we process only what you provide: your name, preferred reply channel, email or phone number, engagement category and message body.",
-        "If recruitment opens in future, application drafts sent to vacancies@oryxinstitute.org contain your contact details, CV and supplementary work notes submitted voluntarily.",
+        "When you submit the online enquiry form on /apply, we collect only what you provide: your name, preferred reply channel, email address or phone number, area of interest, optional message body, and confirmation that you read this policy. The form is sent directly to our office inbox via Brevo transactional email (api.brevo.com), and an acknowledgement email is sent back to you if you choose email reply. You may also prepare a draft and send it using your own email client or WhatsApp.",
+        "If you subscribe to Institute Dispatch updates, your email address, optional name, language preference, and consent timestamp are recorded in Brevo so we can send published research notes and register announcements. Every dispatch includes a signed one-click unsubscribe link.",
+        "While you type in the enquiry form, your browser temporarily stores an unsent draft in sessionStorage ('oryx-apply-draft-v1') so accidental refreshes do not erase your text. This draft stays in your tab until cleared or submitted.",
+        "Recruitment is currently closed. When recruitment opens in future, applications sent voluntarily contain contact details, CVs and work samples used solely for hiring evaluation.",
       ],
     },
     {
-      title: "3. Third-party service providers and infrastructure",
+      title: "3. Third-party service providers and international transfers",
       paragraphs: [
-        "This website is hosted on Vercel infrastructure, which processes standard technical request logs (such as IP address, user agent and HTTP timestamps) strictly to deliver pages reliably and mitigate abuse.",
-        "When you initiate messages using your own email software or WhatsApp, transmission is subject to the terms of those communications providers.",
+        "This website is hosted on Vercel infrastructure, which processes standard technical request logs (such as IP address, user agent and timestamps) to deliver pages reliably and mitigate abuse.",
+        "Transactional enquiry emails and optional Institute Dispatch subscriptions are processed by Brevo (Sendinblue SAS, headquartered in France/EU). If you accept optional analytics via our cookie banner, Vercel Analytics collects aggregated, cookieless page-view and interaction metrics.",
+        "Because we communicate with readers and international supporters worldwide, data processed by Vercel or Brevo may be transferred outside Namibia under those providers' contractual security safeguards. When you open WhatsApp or your own email app, those platforms' own privacy policies apply.",
       ],
     },
     {
-      title: "4. How and why we use information",
+      title: "4. Legal bases and how we use information",
       paragraphs: [
-        "We use enquiry and client records solely to evaluate practice scope, prepare fee proposals, deliver Owner's Desk advisory sessions or Market R&D studies, respond to press or regulatory questions and comply with Namibian commercial record-keeping duties. We do not sell, rent or trade personal information, nor run behavioural advertising trackers.",
+        "We process enquiries to respond to your request and take steps toward a written engagement scope (legitimate interest / pre-contractual request). Optional dispatch emails and optional website analytics rely strictly on your explicit consent, which you can withdraw at any time.",
+        "We do not sell, rent or trade personal information, nor run behavioural advertising trackers or profiling.",
       ],
     },
     {
       title: "5. Data retention",
       paragraphs: [
-        "Correspondence leading to active Owner's Desk or Market R&D work is retained for the duration of the engagement and any statutory accounting retention period under Namibian law. General enquiries that do not lead to an engagement are reviewed periodically and deleted once follow-up concludes.",
+        "Enquiry correspondence that does not lead to an engagement is reviewed and deleted within 12 months of the last reply. Active advisory or research engagement records and invoices are kept for 5 years to meet Namibian commercial and accounting duties. Institute Dispatch contacts are kept until you unsubscribe or request removal. Unsent form drafts in sessionStorage clear when you submit, reset or close the browser tab.",
       ],
     },
     {
-      title: "6. Your rights (access, correction and deletion)",
+      title: "6. Your privacy rights",
       paragraphs: [
-        "You may ask what personal information Oryx holds about you, request correction of inaccurate records, object to specific processing or request deletion where no legal obligation requires retention. Send requests to info@oryxinstitute.org; verified requests are answered promptly.",
+        "Under Namibian privacy principles and, where applicable for international visitors, GDPR/UK GDPR standards, you may request access to your personal data, correction of inaccurate records, erasure, restriction of processing, portability, or withdrawal of consent. Send requests to info@oryxinstitute.org; we acknowledge within 2 working days and aim to complete verified requests within 30 calendar days.",
       ],
     },
     {
-      title: "7. Security and updates",
+      title: "7. Security, breach handling and updates",
       paragraphs: [
-        "Access to correspondence is restricted to personnel handling the relevant enquiry, protected by role limits and transport encryption (HTTPS/TLS). Updates to this notice apply from the publication date stated on this page.",
+        "All site traffic is encrypted via HTTPS/TLS. API routes enforce origin checks, input validation, spam filtering and rate limits, and server logs omit message bodies and personal email addresses. Access to office correspondence is restricted to authorised personnel. Updates to this policy apply from the review date stated on this page.",
       ],
     },
   ],
@@ -1008,44 +1057,48 @@ export const PRIVACY_SECTIONS: Record<Locale, LegalSection[]> = {
     {
       title: "1. Verantwoordelike party en kontakbesonderhede",
       paragraphs: [
-        "Hierdie webwerf word bedryf deur Oryx Polytechnic Institute (ook handelend as Oryx Instituut) in Windhoek, Namibië. Vir privaatheidsvrae, toegang tot data of regstellings, skryf aan info@oryxinstitute.org of skakel 083 676 4338.",
+        "Hierdie webwerf word bedryf deur Oryx Polytechnic Institute (ook handelend as Oryx Instituut) in Namibië. Vir privaatheidsvrae, toegang, regstellings of skrapping, skryf aan info@oryxinstitute.org of skakel +264 83 676 4338.",
       ],
     },
     {
-      title: "2. Persoonlike inligting wat deur vorms en korrespondensie ontvang word",
+      title: "2. Persoonlike inligting deur vorms en korrespondensie",
       paragraphs: [
-        "Die navraagsamesteller skryf geen vormvelde na 'n eksterne databasis nie. Dit stel 'n opdrag op wat jy self deur jou e-posprogram aan info@oryxinstitute.org of via WhatsApp kan stuur. Sodra jy stuur, verwerk ons slegs wat jy verskaf: jou naam, voorkeurkanaal, e-posadres of telefoonnommer, belangstellingsveld en boodskap.",
-        "Wanneer toekomstige werwing open, sal aansoekkonsepte aan vacancies@oryxinstitute.org jou kontakbesonderhede, CV en aangehegte dokumente bevat.",
+        "Wanneer jy die aanlyn navraagvorm op /af/apply indien, versamel ons slegs wat jy gee: jou naam, voorkeur-antwoorkanaal, e-posadres of telefoonnommer, belangstellingsveld, opsionele boodskap en toestemming. Die vorm word deur Brevo transaksie-e-pos (api.brevo.com) aan ons kantoor afgelewer, met 'n bevestigings-e-pos as jy e-pos antwoord gekies het.",
+        "As jy op Instituut-briewe inteken, word jou e-posadres, opsionele naam en taalkeuse in Brevo gestoor. Elke uitgawe bevat 'n getekende een-klik-uitskryfskakel.",
+        "Terwyl jy in die navraagvorm tik, stoor jou blaaier tydelik 'n konsep in sessionStorage ('oryx-apply-draft-v1') totdat jy dit indien, herstel of die oortjie toemaak.",
+        "Werwing is tans gesluit. Wanneer dit in die toekoms oopmaak, word vrywillige aansoeke uitsluitlik vir aanstellingsevaluasie gebruik.",
       ],
     },
     {
-      title: "3. Derdeparty-diensverskaffers en infrastruktuur",
+      title: "3. Derdeparty-diensverskaffers en internasionale oordrag",
       paragraphs: [
-        "Hierdie webwerf loop op Vercel-infrastruktuur, wat standaard tegniese versoekrekords (soos IP-adres en tydstempel) streng vir betroubare bladsy-aflewering en misbruikvoorkoming verwerk.",
+        "Hierdie webwerf loop op Vercel-infrastruktuur vir betroubare aflewering en misbruikvoorkoming.",
+        "Transaksie-e-posse en opsionele intekeninge word deur Brevo (EU/Frankryk) verwerk. Opsionele Vercel Analytics laai slegs nadat jy toestemming in die koekiebanier aanvaar.",
+        "Vir internasionale lesers en ondersteuners geld toepaslike kontraktuele sekuriteitsmaatreëls van ons verskaffers. Eksterne platforms soos WhatsApp val onder hul eie privaatheidsbeleide.",
       ],
     },
     {
-      title: "4. Waarom ons inligting gebruik",
+      title: "4. Regsgronde en gebruik van inligting",
       paragraphs: [
-        "Ons gebruik navrae uitsluitlik om praktykomvang te bepaal, fooivoorstelle op te stel, Die Eienaar se Lessenaars- of Marknavorsingswerk te lewer, op navrae te antwoord en aan Namibiese rekordhoudingspligte te voldoen. Ons verkoop, verhuur of verhandel nie persoonlike data nie.",
+        "Ons verwerk navrae om op jou versoek te reageer en 'n skriftelike omvang voor te berei. Opsionele nuusbriewe en opsionele analitika berus uitsluitlik op jou uitdruklike toestemming. Ons verkoop, verhuur of verhandel nie persoonlike data nie.",
       ],
     },
     {
       title: "5. Databewaringstydperk",
       paragraphs: [
-        "Korrespondensie wat tot aktiewe opdragte lei, word gehou vir die duur van die opdrag en enige wetlike rekordhoudingstydperk. Algemene navrae wat nêrens heen lei nie, word geskrap nadat opvolg afgehandel is.",
+        "Algemene navrae wat nie tot 'n opdrag lei nie word binne 12 maande na die laaste antwoord geskrap. Aktiewe advies- en navorsingsrekords word vir 5 jaar vir Namibiese rekeningkundige verpligtinge gehou. Instituut-briewe kontakte bly gestoor totdat jy uitskryf.",
       ],
     },
     {
-      title: "6. Jou regte (toegang, regstelling en skrapping)",
+      title: "6. Jou privaatheidsregte",
       paragraphs: [
-        "Jy kan vra watter persoonlike inligting Oryx hou, regstelling van onakkurate rekords versoek, of skrapping vra waar geen wetlike verpligting bewaring vereis nie. Rig versoeke aan info@oryxinstitute.org.",
+        "Jy mag toegang tot jou data, regstelling, skrapping, beperking of intrekking van toestemming versoek (inklusief GDPR/UK GDPR-standaarde waar van toepassing). Skryf aan info@oryxinstitute.org; ons erken binne 2 werksdae en handel geverifieerde versoeke binne 30 kalenderdae af.",
       ],
     },
     {
       title: "7. Sekuriteit en wysigings",
       paragraphs: [
-        "Toegang is beperk tot personeel wat die navraag hanteer en word deur vervoer-enkripsie (HTTPS/TLS) beskerm. Wysigings tree in werking vanaf publikasie op hierdie bladsy.",
+        "Alle verkeer word via HTTPS/TLS geënkripteer. API-roetes pas oorsprongkontroles, validering en versoekbeperkings toe. Wysigings tree in werking vanaf die hersieningsdatum op hierdie bladsy.",
       ],
     },
   ],
@@ -1062,7 +1115,7 @@ export const TERMS_SECTIONS: Record<Locale, LegalSection[]> = {
     {
       title: "2. Quotes, pricing and scoped engagements",
       paragraphs: [
-        "Sending an enquiry opens a scope conversation; it does not bind either party into a paid mandate. Fees, deliverables, payment schedules and timelines for Owner's Desk counsel or Market R&D studies are confirmed in Namibian dollars (NAD) in a written agreement or invoice before work commences.",
+        "Sending an enquiry opens a scope conversation; it does not bind either party into a paid mandate. Fees, deliverables, payment schedules and timelines for Owner's Desk counsel or Market R&D studies are confirmed in Namibian dollars (NAD) in a written agreement or invoice before work starts.",
         "The Corner Spa operating project is now complete and Oryx Institute is exiting the project and discontinuing its work there; archived treatment pricing remains on the record solely as historical documentation.",
       ],
     },
@@ -1073,9 +1126,10 @@ export const TERMS_SECTIONS: Record<Locale, LegalSection[]> = {
       ],
     },
     {
-      title: "4. Regulatory position and academic disclosures",
+      title: "4. Regulatory position, payment verification and disclosures",
       paragraphs: [
-        "Oryx Polytechnic Institute is working toward Namibia Training Authority (NTA) training-provider registration. Until formal written registration and NQA accreditation are confirmed, Oryx does not offer accredited programmes, NQF credits, enrolled qualifications or a public campus, and accepts no tuition deposits.",
+        "Oryx Polytechnic Institute is working toward Namibia Training Authority (NTA) training-provider registration. Until formal written registration and NQA accreditation are confirmed, Oryx does not offer accredited programmes, NQF credits, enrolled qualifications or a public campus, and accepts no tuition deposits, bursary administration fees, or online card payments.",
+        "Payment verification notice: Pay only against a written invoice sent from info@oryxinstitute.org and confirm banking details independently if you are unsure. Report suspicious requests immediately to info@oryxinstitute.org.",
       ],
     },
     {
@@ -1118,9 +1172,10 @@ export const TERMS_SECTIONS: Record<Locale, LegalSection[]> = {
       ],
     },
     {
-      title: "4. Regulatoriese status en akademiese duidelikheid",
+      title: "4. Regulatoriese status en betalingsverifikasie",
       paragraphs: [
-        "Oryx werk aan registrasie as opleidingsverskaffer by die Namibia Training Authority (NTA). Tot formele skriftelike registrasie en NQA-akkreditasie bevestig is, bied Oryx geen geakkrediteerde programme, NQF-krediete of openbare kampus aan nie en neem geen klasgelde of deposito's nie.",
+        "Oryx werk aan registrasie as opleidingsverskaffer by die Namibia Training Authority (NTA). Tot formele skriftelike registrasie en NQA-akkreditasie bevestig is, bied Oryx geen geakkrediteerde programme, NQF-krediete of openbare kampus aan nie en neem geen klasgelde, deposito's of aanlyn kaartbetalings nie.",
+        "Betalingswaarskuwing: Betaal slegs op grond van 'n skriftelike faktuur vanaf info@oryxinstitute.org en bevestig bankbesonderhede onafhanklik as jy twyfel. Meld verdagte versoeke onmiddellik aan info@oryxinstitute.org.",
       ],
     },
     {
@@ -1147,61 +1202,63 @@ export const TERMS_SECTIONS: Record<Locale, LegalSection[]> = {
 export const COOKIE_SECTIONS: Record<Locale, LegalSection[]> = {
   en: [
     {
-      title: "1. What cookies and browser storage this site uses",
+      title: "1. What browser storage and cookies this site uses",
       paragraphs: [
-        "Oryx Polytechnic Institute aims to run without invasive surveillance. Rather than loading advertising trackers, this site uses strictly limited browser localStorage keys so your interface choices work smoothly across pages.",
+        "Oryx Polytechnic Institute runs without advertising cookies or cross-site tracking pixels. We use strictly limited browser storage keys for site functionality, and optional analytics scripts load only after you choose Accept in the consent banner.",
       ],
     },
     {
-      title: "2. Essential vs preference storage",
+      title: "2. Essential and functional storage keys",
       paragraphs: [
-        "Essential consent state ('oryx-cookie-consent'): records whether you selected Accept or Decline on the notice banner so we do not re-prompt you on every page transition.",
-        "Interface preference state ('oryx-theme'): stores your explicit choice between light archival paper and obsidian dark reading mode across visits.",
+        "Consent state ('oryx-cookie-consent' in localStorage): records whether you chose Accept or Decline so the banner does not repeat on every page.",
+        "Theme preference ('oryx-theme' in localStorage): stores your choice between light archival paper and dark reading mode.",
+        "Enquiry form draft ('oryx-apply-draft-v1' in sessionStorage): temporarily holds your unsent /apply brief in the current browser tab so a refresh does not discard your typing.",
       ],
     },
     {
-      title: "3. Analytics and third-party tracking",
+      title: "3. Optional analytics (loaded only after consent)",
       paragraphs: [
-        "The Oryx website sets no advertising cookies, cross-site tracking pixels, or behavioural profiles on its pages. Standard privacy-respecting Vercel hosting delivery operates at the network edge without client-side tracking scripts.",
+        "If you select Accept, Vercel Analytics loads to record aggregated, cookieless page views and basic interaction events (such as clicking WhatsApp or submitting an enquiry). If you select Decline or have not yet responded, Vercel Analytics scripts and custom tracking events remain blocked.",
       ],
     },
     {
-      title: "4. External links and completed venture pages",
+      title: "4. External links and third-party embeds",
       paragraphs: [
-        "No third-party booking portals or external frames are loaded anywhere on Oryx Institute pages.",
+        "No third-party booking portals, advertising iframes or social tracking widgets are embedded in Oryx Institute pages.",
       ],
     },
     {
-      title: "5. Managing or changing your choice",
+      title: "5. Managing or withdrawing your choice",
       paragraphs: [
-        "You can review or reset your consent choice anytime using the Cookie settings button in the website footer, the Reset preference button on this page, or your browser's site-data settings.",
+        "You can change or reset your decision anytime using the Cookie settings button in the footer, the Reset cookie preference button on this page, or your browser's site-data settings.",
       ],
     },
   ],
   af: [
     {
-      title: "1. Watter koekies en blaaierberging hierdie webwerf gebruik",
+      title: "1. Watter blaaierberging en koekies hierdie webwerf gebruik",
       paragraphs: [
-        "Oryx Instituut gebruik nie indringende opsporingskoekies nie. Die webwerf gebruik slegs minimale localStorage-waardes in jou blaaier sodat jou keuses tussen bladsye bewaar bly.",
+        "Oryx Instituut gebruik geen advertensiekoekies of kruiswerf-spoorsnyers nie. Ons gebruik slegs minimale blaaierberging vir funksionaliteit, en opsionele analitika laai slegs nadat jy Aanvaar in die toestemmingsbanier kies.",
       ],
     },
     {
-      title: "2. Noodsaaklike en voorkeurberging",
+      title: "2. Noodsaaklike en funksionele sleutels",
       paragraphs: [
-        "Toestemmingstatus ('oryx-cookie-consent'): stoor of jy Aanvaar of Weier gekies het sodat die banier nie op elke bladsy herverskyn nie.",
-        "Tema-voorkeur ('oryx-theme'): stoor jou keuse tussen ligte argiefpapier en donker leesmodus.",
+        "Toestemmingstatus ('oryx-cookie-consent' in localStorage): stoor of jy Aanvaar of Weier gekies het.",
+        "Tema-voorkeur ('oryx-theme' in localStorage): stoor jou keuse tussen ligte en donker leesmodus.",
+        "Navraagkonsep ('oryx-apply-draft-v1' in sessionStorage): bewaar jou ongestuurde /af/apply-konsep tydelik in die huidige oortjie.",
       ],
     },
     {
-      title: "3. Analitika en derdeparty-opsporing",
+      title: "3. Opsionele analitika (slegs na toestemming)",
       paragraphs: [
-        "Hierdie webwerf plaas geen advertensiekoekies, kruiswerf-spoorsnyers of gedragsprofiele op sy bladsye nie.",
+        "Slegs as jy Aanvaar kies, laai Vercel Analytics om koekievrye, saamgevatte bladsybesoeke en basiese klikgebeurtenisse te meet. As jy Weier of nog nie gekies het nie, word geen analitikaskrifte gelaai nie.",
       ],
     },
     {
       title: "4. Eksterne platforms",
       paragraphs: [
-        "Geen derdeparty-besprekingsportale of eksterne rame word op Oryx Instituut se bladsye gelaai nie.",
+        "Geen derdeparty-besprekingsportale, advertensierame of sosiale spoorsnyers word op Oryx Instituut se bladsye gelaai nie.",
       ],
     },
     {
@@ -1224,7 +1281,7 @@ export const REFUND_SECTIONS: Record<Locale, LegalSection[]> = {
     {
       title: "2. Owner's Desk advisory sessions",
       paragraphs: [
-        "Once a date, scope and fee in Namibian dollars are confirmed in writing, you may reschedule or cancel free of charge with at least 24 hours' notice by emailing info@oryxinstitute.org or messaging 083 676 4338.",
+        "Once a date, scope and fee in Namibian dollars are confirmed in writing, you may reschedule or cancel free of charge with at least 24 hours' notice by emailing info@oryxinstitute.org or messaging +264 83 676 4338.",
         "If an advance fee has been paid and cancellation occurs at least 24 hours ahead of the session, you may choose either a rescheduled slot within 30 days or a 100% refund. Cancellations inside 24 hours or missed sessions without prior notice may forfeit up to 50% of the session fee to cover reserved advisor time, unless exceptional verified circumstances apply.",
       ],
     },
@@ -1232,7 +1289,7 @@ export const REFUND_SECTIONS: Record<Locale, LegalSection[]> = {
       title: "3. Market R&D feasibility and research mandates",
       paragraphs: [
         "Commissioned Market R&D work is scoped in written stages before work starts. You may pause or cancel a study by written notice at any stage.",
-        "Where fieldwork or analysis has not yet commenced, unearned deposits are refunded in full. Where a milestone is already in progress or delivered, billing is settled strictly pro-rata for completed verified research hours and delivered outputs outlined in your mandate letter, and any remaining unearned balance is refunded.",
+        "Where fieldwork or analysis has not yet started, unearned deposits are refunded in full. Where a milestone is already in progress or delivered, billing is settled strictly pro-rata for completed verified research hours and delivered outputs outlined in your mandate letter, and any remaining unearned balance is refunded.",
       ],
     },
     {
@@ -1265,7 +1322,7 @@ export const REFUND_SECTIONS: Record<Locale, LegalSection[]> = {
     {
       title: "2. Die Eienaar se Lessenaars-sessies",
       paragraphs: [
-        "Nadat 'n datum en N$-fooi skriftelik bevestig is, kan jy gratis kanselleer of verskuif met minstens 24 uur kennisgewing via info@oryxinstitute.org of 083 676 4338.",
+        "Nadat 'n datum en N$-fooi skriftelik bevestig is, kan jy gratis kanselleer of verskuif met minstens 24 uur kennisgewing via info@oryxinstitute.org of +264 83 676 4338.",
         "Waar vooruitbetaling gemaak is en kansellasie minstens 24 uur vooraf geskied, kan jy kies tussen 'n nuwe datum binne 30 dae of 'n volle terugbetaling. Kansellasies binne 24 uur sonder buitengewone rede kan tot 50% van die sessiefooi behou.",
       ],
     },
@@ -1320,7 +1377,7 @@ export const ACCESSIBILITY_SECTIONS: Record<Locale, LegalSection[]> = {
     {
       title: "4. Feedback and barrier reporting",
       paragraphs: [
-        "If you encounter any accessibility barrier, screen-reader conflict or contrast issue, please contact info@oryxinstitute.org or call 083 676 4338 (Mon–Fri 08:00–17:00 CAT). The office acknowledges requests within 2 working days and aims to resolve verified issues promptly.",
+        "If you encounter any accessibility barrier, screen-reader conflict or contrast issue, please contact info@oryxinstitute.org or call +264 83 676 4338 (Mon–Fri 08:00–17:00 CAT). The office acknowledges requests within 2 working days and aims to resolve verified issues promptly.",
       ],
     },
   ],
@@ -1347,7 +1404,7 @@ export const ACCESSIBILITY_SECTIONS: Record<Locale, LegalSection[]> = {
     {
       title: "4. Meld 'n toeganklikheidsprobleem aan",
       paragraphs: [
-        "Kontak info@oryxinstitute.org of 083 676 4338 (Ma–Vr 08:00–17:00 CAT) as jy enige probleem ondervind. Die kantoor reageer binne 2 werksdae.",
+        "Kontak info@oryxinstitute.org of +264 83 676 4338 (Ma–Vr 08:00–17:00 CAT) as jy enige probleem ondervind. Die kantoor reageer binne 2 werksdae.",
       ],
     },
   ],
@@ -1532,7 +1589,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     locale: "en",
     group: "Office",
     title: "Contact and Links",
-    excerpt: "Call or WhatsApp 083 676 4338, email info@oryxinstitute.org, and official social channels.",
+    excerpt: "Call or WhatsApp +264 83 676 4338, email info@oryxinstitute.org, and official social channels.",
     keywords: "contact phone whatsapp email social",
   },
   {

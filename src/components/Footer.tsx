@@ -180,8 +180,8 @@ export function Footer() {
 
                 <p className="foot-tagline">
                   {af
-                    ? "Toegepaste navorsing, sakeadvies en onafhanklike ondernemings in Windhoek, Namibië."
-                    : "Applied research, business counsel and independent ventures in Windhoek, Namibia."}
+                    ? "Toegepaste navorsing, sakeadvies en onafhanklike ondernemings. oryxinstitute.org"
+                    : "Applied research, business counsel and independent ventures. oryxinstitute.org"}
                 </p>
 
                 <div className="foot-direct-contact">

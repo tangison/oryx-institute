@@ -52,7 +52,6 @@ export function ScrollTopButton() {
       className="scroll-top-btn"
     >
       <ArrowUp className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
-      <span className="hidden sm:inline">{locale === "af" ? "Bo" : "Top"}</span>
     </button>
   );
 }

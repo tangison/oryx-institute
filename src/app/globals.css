@@ -39,7 +39,7 @@
   --ivory: #fff8ee;
   --white: #fcf9f2;
   --specimen-paper: #fffcf6;
-  --maroon: #6e2932;
+  --maroon: #71111f;
   --maroon-deep: #521d24;
   --maroon-ink: #64232c;
   --terracotta: #b5533a;
@@ -246,9 +246,16 @@ html.dark {
     font-weight: 400;
     line-height: 1.62;
     word-spacing: 0.04em;
-    min-height: 100dvh;
+    min-height: 100svh;
     overflow-x: clip;
     transition: background-color 0.22s var(--ease-out), color 0.22s var(--ease-out);
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-variant-numeric: slashed-zero;
   }
 
   body.menu-locked {
@@ -313,7 +320,7 @@ html.dark {
    Full-Website Push & Buried Curtain Footer Reveal Choreography
    ============================================================================ */
 .page-push-shell {
-  min-height: 100dvh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   background: var(--paper);
@@ -421,6 +428,8 @@ html[data-menu-open="true"] .cookie-banner-wrap {
   font-size: clamp(1.4rem, 2.4vw, 1.9rem);
   font-style: italic;
   line-height: 1.4;
+  text-indent: -0.42em;
+  padding-left: 0.42em;
 }
 
 .body-lg {
@@ -584,7 +593,7 @@ html[data-menu-open="true"] .cookie-banner-wrap {
   background: #141418;
   color: var(--on-dark);
   border-color: var(--rule-ink);
-  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: 0 14px 36px -14px rgba(24, 23, 19, 0.55), inset 0 1px 0 rgba(255, 248, 238, 0.08);
 }
 
 .tone-card--sage {
@@ -954,9 +963,9 @@ html.dark .btn--outline {
   margin-inline: auto;
   width: min(calc(100% - 2 * clamp(0.75rem, 2.5vw, 1.75rem)), var(--shell-max));
   border-radius: 0;
-  background: rgba(252, 249, 242, 0.975);
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  background: rgba(252, 249, 242, 0.99);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
   border: 1px solid rgba(24, 23, 19, 0.16);
   box-shadow: var(--glass-header-shadow);
   transition:
@@ -968,19 +977,19 @@ html.dark .btn--outline {
 }
 
 html.dark .site-header {
-  background: rgba(22, 20, 17, 0.96);
+  background: rgba(22, 20, 17, 0.98);
   border-color: var(--glass-rim);
 }
 
 .site-header[data-hero-top="true"],
 html.dark .site-header[data-hero-top="true"] {
-  background: rgba(18, 17, 15, 0.44);
-  backdrop-filter: blur(26px) saturate(185%);
-  -webkit-backdrop-filter: blur(26px) saturate(185%);
-  border-color: rgba(255, 248, 238, 0.22);
+  background: rgba(16, 15, 13, 0.72);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border-color: rgba(255, 248, 238, 0.28);
   box-shadow:
-    0 16px 38px -14px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 248, 238, 0.28),
+    0 14px 32px -12px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 248, 238, 0.24),
     inset 0 -1px 0 rgba(255, 248, 238, 0.08);
 }
 
@@ -1010,6 +1019,57 @@ html.dark .site-header[data-hero-top="true"] {
   align-items: center;
   gap: 0.35rem;
   display: flex;
+}
+
+.header-nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.8rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  position: relative;
+  transition: color var(--dur-short) var(--ease-out);
+}
+
+.header-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.8rem;
+  right: 0.8rem;
+  bottom: 0.65rem;
+  height: 1.5px;
+  background: var(--terracotta);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+.header-nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.site-header[data-hero-top="true"] .header-nav-link {
+  color: rgba(255, 248, 238, 0.94);
+}
+
+.site-header[data-hero-top="true"] .header-nav-link::after {
+  background: var(--brass);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .header-nav-link:hover {
+    color: var(--terracotta-ink);
+  }
+  .header-nav-link:hover::after {
+    transform: scaleX(1);
+  }
+  .site-header[data-hero-top="true"] .header-nav-link:hover {
+    color: #ffffff;
+  }
 }
 
 .header-icon-btn,
@@ -1702,11 +1762,11 @@ html[data-cookie-pending="true"] .foot-card-shell {
   flex-direction: column;
   gap: clamp(1.25rem, 2vw, 1.75rem);
   padding: clamp(1.5rem, 2.6vw, 2.25rem) clamp(1.25rem, 2.8vw, 2.5rem) clamp(1.25rem, 2vw, 1.75rem);
-  background-color: rgba(255, 255, 255, 0.14);
+  background-color: rgba(28, 17, 10, 0.58);
   -webkit-backdrop-filter: blur(22px) saturate(118%);
   backdrop-filter: blur(22px) saturate(118%);
   border: 1px solid rgba(255, 248, 238, 0.24);
-  text-shadow: 0 1px 3px rgba(22, 12, 6, 0.38);
+  text-shadow: 0 1px 3px rgba(22, 12, 6, 0.42);
 }
 
 /* Desktop: Visit Namibia exact full-bleed layering — zero dark slab, uncropped dunes & crest oryx rise above the floating frosted glass card */
@@ -1756,11 +1816,11 @@ html[data-cookie-pending="true"] .foot-card-shell {
   }
 
   .foot-card {
-    background-color: rgba(34, 19, 10, 0.18);
+    background-color: rgba(24, 15, 9, 0.54);
     -webkit-backdrop-filter: blur(22px) saturate(118%);
     backdrop-filter: blur(22px) saturate(118%);
     border: 1px solid rgba(255, 248, 238, 0.24);
-    text-shadow: 0 1px 3px rgba(18, 10, 5, 0.42);
+    text-shadow: 0 1px 3px rgba(18, 10, 5, 0.46);
   }
 }
 
@@ -2081,12 +2141,18 @@ html[data-cookie-pending="true"] .foot-card-shell {
    ============================================================================ */
 .hero {
   align-items: flex-end;
-  min-height: 100dvh;
+  min-height: clamp(34rem, 84svh, 46rem);
   padding-top: calc(var(--header-h) + 2.25rem);
   display: flex;
   position: relative;
   overflow: hidden;
   background: #141418;
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    min-height: clamp(38rem, 86svh, 52rem);
+  }
 }
 
 .hero-media {
@@ -2116,7 +2182,15 @@ html[data-cookie-pending="true"] .foot-card-shell {
 }
 
 .hero-slide.is-active img {
-  animation: heroKenBurns 7.5s var(--ease-out) both;
+  animation: heroKenBurns 8.5s var(--ease-out) both;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide.is-active img {
+    animation: none;
+    will-change: auto;
+  }
 }
 
 .hero-scrim {
@@ -2146,7 +2220,7 @@ html[data-cookie-pending="true"] .hero-content {
 /* Minimalist Full-Bleed Image Stage for Student Portal Coming Soon */
 .portal-stage {
   position: relative;
-  min-height: 100dvh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   padding-top: calc(var(--header-h) + 2rem);
@@ -2235,9 +2309,7 @@ html[data-cookie-pending="true"] .portal-stage-content {
 .hero-carousel-controls {
   display: inline-flex;
   align-items: center;
-  gap: 0;
-  margin-block: -1.125rem;
-  margin-inline: -0.75rem;
+  gap: 0.2rem;
   padding: 0;
   background: transparent;
   box-shadow: none;
@@ -2292,18 +2364,21 @@ html[data-cookie-pending="true"] .portal-stage-content {
 
 .hero-slide-tab::before {
   content: "";
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 0;
-  background: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(255, 248, 238, 0.35);
   transition:
     transform 0.24s var(--ease-push),
-    background-color 0.24s var(--ease-out);
+    background-color 0.24s var(--ease-out),
+    border-color 0.24s var(--ease-out);
 }
 
 .hero-slide-tab.is-active::before {
-  transform: scale(1.35);
+  transform: scale(1.25);
   background: #ffffff;
+  border-color: #ffffff;
 }
 
 /* Signature Warm Archival Aperture Overlays on Photography & Collage Plates */
@@ -2326,7 +2401,7 @@ html[data-cookie-pending="true"] .portal-stage-content {
   background: rgba(14, 14, 18, 0.68);
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
-  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 28px -8px rgba(24, 23, 19, 0.45), inset 0 1px 0 rgba(255, 248, 238, 0.16);
 }
 
 .breadcrumbs {
@@ -2486,14 +2561,20 @@ html[data-cookie-pending="true"] .portal-stage-content {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.62;
+  opacity: 0.58;
   transition:
     opacity 0.35s var(--ease-out),
     transform 0.65s var(--ease-push);
 }
 
+.h-accordion-slice .img-aperture {
+  background:
+    linear-gradient(180deg, rgba(16, 14, 12, 0.22) 0%, rgba(16, 14, 12, 0.6) 44%, rgba(16, 14, 12, 0.92) 100%),
+    radial-gradient(circle at 50% 30%, transparent 45%, rgba(16, 14, 12, 0.28) 100%);
+}
+
 .h-accordion-slice.is-active img {
-  opacity: 0.88;
+  opacity: 0.84;
   transform: scale(1.03);
 }
 
@@ -2615,7 +2696,7 @@ html[data-cookie-pending="true"] .portal-stage-content {
 }
 
 .divider--full {
-  height: min(92dvh, 52rem);
+  height: min(92svh, 52rem);
 }
 
 .divider img {
@@ -2642,7 +2723,7 @@ html[data-cookie-pending="true"] .portal-stage-content {
   backdrop-filter: blur(26px) saturate(160%);
   -webkit-backdrop-filter: blur(26px) saturate(160%);
   border: none;
-  box-shadow: 0 24px 56px -14px rgba(0, 0, 0, 0.34), var(--glass-highlight);
+  box-shadow: 0 24px 56px -14px rgba(24, 23, 19, 0.34), var(--glass-highlight);
   border-radius: var(--radius-md);
   width: min(29rem, 100% - 2.5rem);
   color: var(--ink);
@@ -3164,23 +3245,21 @@ html[data-cookie-pending="true"] .portal-stage-content {
    ============================================================================ */
 .scroll-top-btn {
   position: fixed;
-  right: clamp(0.85rem, 2.5vw, 1.75rem);
-  bottom: max(1rem, env(safe-area-inset-bottom));
+  right: clamp(0.75rem, 1.8vw, 1.25rem);
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
   z-index: 75;
-  height: 2.75rem;
-  min-width: 2.75rem;
-  padding-inline: 1rem;
+  height: 2.5rem;
+  min-width: 2.5rem;
+  padding-inline: 0.65rem;
   border-radius: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
   background: var(--btn-ink-bg);
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
   color: var(--btn-ink-text);
-  border: 1px solid rgba(255, 248, 238, 0.22);
-  box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 248, 238, 0.24);
+  box-shadow: 0 10px 22px -8px rgba(24, 23, 19, 0.4);
   cursor: pointer;
   font-family: var(--font-body);
   font-size: 0.8125rem;
@@ -3234,11 +3313,11 @@ html[data-cookie-pending="true"] .portal-stage-content {
   }
 }
 
-/* Section Index Trigger (visible on Tablet 768px+ & Desktop 1024px+) */
+/* Compact Section Index Trigger (non-overlapping corner control) */
 .section-index-wrap {
   position: fixed;
-  right: calc(clamp(0.85rem, 2.5vw, 1.75rem) + 5.75rem);
-  bottom: max(1rem, env(safe-area-inset-bottom));
+  right: calc(clamp(0.75rem, 1.8vw, 1.25rem) + 3rem);
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
   z-index: 75;
   opacity: 0;
   visibility: hidden;
@@ -3268,17 +3347,15 @@ html[data-cookie-pending="true"] .portal-stage-content {
 .section-index-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  min-height: 2.75rem;
-  height: 2.75rem;
-  padding-inline: 1.05rem;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  height: 2.5rem;
+  padding-inline: 0.7rem;
   border-radius: 0;
-  background: var(--glass-header);
-  backdrop-filter: blur(26px) saturate(185%);
-  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  background: var(--paper);
   color: var(--ink);
   border: 1px solid var(--glass-border-strong);
-  box-shadow: var(--glass-header-shadow);
+  box-shadow: 0 10px 22px -10px rgba(24, 23, 19, 0.28);
   cursor: pointer;
   transition:
     background-color var(--dur-short) var(--ease-out),
@@ -3381,7 +3458,7 @@ html[data-cookie-pending="true"] .portal-stage-content {
 
 @media (min-width: 64rem) {
   .hscroll-section {
-    min-height: 100dvh;
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -3528,7 +3605,7 @@ html[data-cookie-pending="true"] .portal-stage-content {
   overflow: hidden;
   border-radius: var(--radius-md);
   background: #201d18;
-  box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 22px 48px -18px rgba(24, 23, 19, 0.55);
 }
 
 .hscroll-media img {

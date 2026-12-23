@@ -84,7 +84,7 @@ export function PracticePage() {
                 <p className="text-[var(--ink)] text-sm leading-relaxed mt-1">
                   {af
                     ? "Primêre uitvoerbaarheidstudies, markgroottebepaling en mededingerontleding vir Namibiese besigheidsplanne. Die Oryx-kantoor bevestig metode, tydlyn en fooie vir elke opdrag voordat navorsing begin."
-                    : "Commission primary feasibility studies, market sizing and competitor analysis tailored to Namibian buyers. The Oryx office agrees the exact method, timeline and fee for each study before fieldwork begins."}
+                    : "Commission primary feasibility studies, market sizing and competitor analysis built for Namibian buyers. The Oryx office agrees the exact method, timeline and fee for each study before fieldwork begins."}
                 </p>
                 <p className="meta">
                   {af ? "Navorsingsafdeling" : "Research division"}
@@ -138,6 +138,28 @@ export function PracticePage() {
                 ? "Elke adviessessie eindig met 'n skriftelike rekord van jou besluit en die volgende stap. Marknavorsingsopdragte lewer aangehaalde bevindinge, duidelike opsies en die besluitmaatstawwe wat jy nodig het. Alle kwotasies word vooraf in Namibiese dollar (N$) met vaste lewerbares skriftelik bevestig voordat werk begin."
                 : "Every counselling session ends with a written record of your decision and immediate next step. Market research commissions end with sourced findings, ranked options and clear criteria for your move. Written quotations in Namibian dollars (NAD), scope limits and delivery dates are confirmed upfront before any mandate begins."}
             </p>
+            <div className="panel p-6 grid gap-2.5 text-sm">
+              <p className="font-semibold text-[var(--ink)]">
+                {af ? "Fooibasis en reaksietyd" : "Fee basis & reply timing"}
+              </p>
+              <p className="text-[var(--ink)] leading-relaxed">
+                {af
+                  ? "Fooie word per opdrag in NAD vasgestel op grond van die aantal besluite, streke en veldwerkonderhoude wat nodig is. Geen vaste tarieflys word gepubliseer voordat ons finale skedule bevestig is nie. Kantoorure: Ma–Vr 08:00–17:00 CAT; skriftelike antwoorde binne 2 werksdae, met geen verpligting nadat jy die kwotasie ontvang het nie."
+                  : "Fees are quoted flat per commission in NAD based on decision complexity, Namibia regions covered, and primary interview count. Fixed starting bands will publish once our final fee schedule is confirmed. Office hours: Mon–Fri 08:00–17:00 CAT; written replies within 2 working days, with zero obligation after reading your quote."}
+              </p>
+              <div className="pt-1">
+                <a
+                  href="/downloads/oryx-sample-decision-record.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn--outline btn--sm"
+                >
+                  {af
+                    ? "Bekyk geanonimiseerde voorbeeld-PDF (2 bl.)"
+                    : "Preview anonymized sample PDF (2 pages)"}
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -161,8 +183,8 @@ export function PracticePage() {
             <div className="flex flex-wrap gap-4 pt-3">
               <AppLink href={`${prefix}/apply`} className="btn">
                 {af
-                  ? "Vra omvang en fooie aan"
-                  : "Request scope and fees"}
+                  ? "Kry jou omvang en NAD-kwotasie"
+                  : "Get your scope and NAD quote"}
               </AppLink>
               <a
                 href={`mailto:${OFFICE_CONTACT.email}`}

@@ -10,8 +10,8 @@ export interface RouteMeta {
 }
 
 export const DEFAULT_DESCRIPTION: Record<Locale, string> = {
-  en: "Oryx Polytechnic Institute offers Owner's Desk business counsel, Namibian market research and operating ventures in Windhoek while working toward NTA registration.",
-  af: "Oryx Polytechnic Institute bied een-tot-een besigheidsadvies, Namibiese marknavorsing en bedrywige ondernemings in Windhoek terwyl dit aan NTA-registrasie werk.",
+  en: "Oryx Polytechnic Institute offers Owner's Desk business counsel, primary market research and independent ventures across Namibia at oryxinstitute.org.",
+  af: "Oryx Polytechnic Institute bied een-tot-een besigheidsadvies, primêre marknavorsing en onafhanklike ondernemings in Namibië by oryxinstitute.org.",
 };
 
 export const ROUTE_META: Record<string, RouteMeta> = {
@@ -21,8 +21,8 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       af: "Oryx Instituut | Navorsing, Praktyk en Ondernemings",
     },
     description: {
-      en: "Namibian business counselling, primary market research and live Windhoek ventures from Oryx Institute. Scope an engagement or read our public register today.",
-      af: "Namibiese besigheidsadvies, primêre marknavorsing en bedrywige Windhoek-ondernemings deur Oryx Instituut. Doen vandag navraag oor omvang en fooie.",
+      en: "Business counselling, primary market research and independent ventures from Oryx Institute. Scope an engagement or read our register at oryxinstitute.org.",
+      af: "Besigheidsadvies, primêre marknavorsing en onafhanklike ondernemings deur Oryx Instituut. Doen vandag navraag by oryxinstitute.org.",
     },
   },
   "/research": {
@@ -111,8 +111,8 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       af: "Openbare Dankbetuigings | Oryx Instituut",
     },
     description: {
-      en: "Public acknowledgements to partners, technical collaborators and early supporters helping build Oryx Polytechnic Institute in Windhoek, Namibia.",
-      af: "Openbare erkenning aan vennote, tegniese medewerkers en vroeë ondersteuners wat help om Oryx Polytechnic Institute in Windhoek op te bou.",
+      en: "Public acknowledgements to partners, technical collaborators and early supporters helping build Oryx Polytechnic Institute across Namibia.",
+      af: "Openbare erkenning aan vennote, tegniese medewerkers en vroeë ondersteuners wat help om Oryx Polytechnic Institute in Namibië op te bou.",
     },
   },
   "/tangi": {
@@ -121,8 +121,8 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       af: "Tangi Iigonda, Stigter | Oryx Instituut",
     },
     description: {
-      en: "Profile of Tangi Iigonda, founder of Oryx Polytechnic Institute and founder and director of Tangison Technologies in Windhoek, Namibia.",
-      af: "Profiel van Tangi Iigonda, stigter van Oryx Polytechnic Institute en stigter en direkteur van Tangison Technologies in Windhoek, Namibië.",
+      en: "Profile of Tangi Iigonda, founder of Oryx Polytechnic Institute and founder and director of Tangison Technologies. Published at oryxinstitute.org.",
+      af: "Profiel van Tangi Iigonda, stigter van Oryx Polytechnic Institute en stigter en direkteur van Tangison Technologies by oryxinstitute.org.",
     },
     type: "profile",
   },
@@ -132,8 +132,8 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       af: "Institusionele en NTA-registrasiestatus | Oryx Instituut",
     },
     description: {
-      en: "Current legal, regulatory and NTA training-provider registration status of Oryx Polytechnic Institute CC/2026/12517 in Namibia.",
-      af: "Huidige wetlike, regulatoriese en NTA-opleidingsverskaffer-status van Oryx Polytechnic Institute CC/2026/12517 in Namibië.",
+      en: "Current legal, regulatory and NTA training-provider registration status of Oryx Polytechnic Institute in Namibia.",
+      af: "Huidige wetlike, regulatoriese en NTA-opleidingsverskaffer-status van Oryx Polytechnic Institute in Namibië.",
     },
   },
   "/brand": {
@@ -152,8 +152,8 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       af: "Doen Navraag oor Praktyk en Navorsing | Oryx Instituut",
     },
     description: {
-      en: "Send a brief to Oryx Institute in Windhoek for Owner's Desk business counselling, Market R&D feasibility studies, venture work or institutional press.",
-      af: "Stuur 'n opdrag aan Oryx Instituut in Windhoek vir een-tot-een besigheidsadvies, marknavorsing, ondernemingswerk of persnavrae.",
+      en: "Send a brief to Oryx Institute for Owner's Desk business counselling, Market R&D feasibility studies, venture work or press enquiries via oryxinstitute.org.",
+      af: "Stuur 'n opdrag aan Oryx Instituut vir een-tot-een besigheidsadvies, marknavorsing, ondernemingswerk of persnavrae via oryxinstitute.org.",
     },
   },
   "/portal": {
@@ -172,8 +172,8 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       af: "Loopbane en Navorsingsposte | Oryx Instituut",
     },
     description: {
-      en: "How Oryx Institute hires researchers, advisors and operators in Windhoek. Review current role status or send a direct work sample to the office.",
-      af: "Hoe Oryx Instituut navorsers, adviseurs en operateurs in Windhoek aanstel. Sien huidige status of stuur 'n werksvoorbeeld na die kantoor.",
+      en: "How Oryx Institute hires researchers, advisors and operators. Review current role status or send a direct work sample to the office at oryxinstitute.org.",
+      af: "Hoe Oryx Instituut navorsers, adviseurs en operateurs aanstel. Sien huidige status of stuur 'n werksvoorbeeld na die kantoor by oryxinstitute.org.",
     },
   },
   "/links": {
@@ -182,18 +182,18 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       af: "Amptelike Skakels en QR-gids | Oryx Instituut",
     },
     description: {
-      en: "Verified direct links to Oryx Institute practice enquiries, research notes, Corner Spa Windhoek, WhatsApp office line and social channels.",
-      af: "Geverifieerde skakels na Oryx Instituut se adviesnavrae, navorsingsnotas, Corner Spa Windhoek, WhatsApp-lyn en sosiale kanale.",
+      en: "Verified direct links to Oryx Institute practice enquiries, research notes, archived ventures, WhatsApp office line and social channels.",
+      af: "Geverifieerde skakels na Oryx Instituut se adviesnavrae, navorsingsnotas, geargiveerde projekte, WhatsApp-lyn en sosiale kanale.",
     },
   },
   "/contact": {
     title: {
-      en: "Contact the Windhoek Office | Oryx Polytechnic Institute",
-      af: "Kontak die Windhoek-kantoor | Oryx Instituut",
+      en: "Contact Oryx Polytechnic Institute | oryxinstitute.org",
+      af: "Kontak Oryx Polytechnic Institute | oryxinstitute.org",
     },
     description: {
-      en: "Write to info@oryxinstitute.org or call +264 83 676 4338 to reach the Oryx Polytechnic Institute office in Windhoek for advisory and press briefs.",
-      af: "Skryf aan info@oryxinstitute.org of skakel +264 83 676 4338 om Oryx Polytechnic Institute se kantoor in Windhoek direk te bereik.",
+      en: "Write to info@oryxinstitute.org or call +264 83 676 4338 to reach Oryx Polytechnic Institute directly for advisory, research and press briefs.",
+      af: "Skryf aan info@oryxinstitute.org of skakel +264 83 676 4338 om Oryx Polytechnic Institute direk vir advies-, navorsings- en persnavrae te bereik.",
     },
   },
   "/faq": {
@@ -202,8 +202,8 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       af: "Gereelde Vrae en Antwoorde | Oryx Instituut",
     },
     description: {
-      en: "Clear answers on Oryx Institute's NTA registration timeline, Owner's Desk fees, Namibian market research, Corner Spa and legal identity CC/2026/12517.",
-      af: "Duidelike antwoorde oor Oryx Instituut se NTA-registrasietydlyn, adviesfooie, Namibiese marknavorsing, Corner Spa en CC/2026/12517.",
+      en: "Direct answers on Oryx Institute's NTA registration timeline, Owner's Desk fees, Namibian market research, Corner Spa and official contact routes.",
+      af: "Duidelike antwoorde oor Oryx Instituut se NTA-registrasietydlyn, adviesfooie, Namibiese marknavorsing, Corner Spa en amptelike kontakkanale.",
     },
   },
   "/announcements": {
@@ -212,8 +212,8 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       af: "Aankondigings, Inligtingsessies en Sprekers | Oryx Instituut",
     },
     description: {
-      en: "Official Oryx Institute announcements, speaker briefings and Windhoek schedule updates covering practice launches and NTA preparation.",
-      af: "Amptelike aankondigings, sprekersinligting en Windhoek-skeduleopdaterings oor Oryx Instituut se praktyk en NTA-voorbereiding.",
+      en: "Official Oryx Institute announcements, speaker briefings and schedule updates covering practice launches and NTA preparation at oryxinstitute.org.",
+      af: "Amptelike aankondigings, sprekersinligting en skeduleopdaterings oor Oryx Instituut se praktyk en NTA-voorbereiding by oryxinstitute.org.",
     },
   },
   "/blog": {
@@ -222,8 +222,8 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       af: "Praktyknotas en Onderneming-opdaterings | Oryx Instituut",
     },
     description: {
-      en: "Editorial notes from Oryx Institute on operating businesses in Windhoek, service pricing tests and live Namibian venture updates.",
-      af: "Redaksionele notas van Oryx Instituut oor bedrywige ondernemings in Windhoek, prystoetse en Namibiese diensopdaterings.",
+      en: "Editorial notes from Oryx Institute on operating businesses in Namibia, service pricing tests and venture project updates at oryxinstitute.org.",
+      af: "Redaksionele notas van Oryx Instituut oor bedrywige ondernemings in Namibië, prystoetse en diensopdaterings by oryxinstitute.org.",
     },
   },
   "/blog/corner-spa": {
@@ -253,8 +253,8 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       af: "Diensvoorwaardes | Oryx Instituut Namibië",
     },
     description: {
-      en: "Public terms of use, intellectual property notice and regulatory status disclosures for Oryx Polytechnic Institute CC/2026/12517.",
-      af: "Openbare gebruiksvoorwaardes, intellektuele eiendomskennisgewing en regulatoriese statusbekendmakings vir Oryx Polytechnic Institute CC/2026/12517.",
+      en: "Public terms of use, intellectual property notice and regulatory status disclosures for Oryx Polytechnic Institute.",
+      af: "Openbare gebruiksvoorwaardes, intellektuele eiendomskennisgewing en regulatoriese statusbekendmakings vir Oryx Polytechnic Institute.",
     },
   },
   "/legal/cookies": {
@@ -361,18 +361,18 @@ export function buildRouteMetadata(
             "Oryx Instituut",
             "Oryx Polytechnic Institute",
             "besigheidsadvies Namibië",
-            "marknavorsing Windhoek",
+            "marknavorsing Namibië",
             "NTA registrasie",
-            "Corner Spa Windhoek",
+            "oryxinstitute.org",
           ]
         : [
             "Oryx Institute",
             "Oryx Polytechnic Institute",
             "business counselling Namibia",
             "Namibian market research",
-            "Windhoek business advisor",
+            "oryxinstitute.org",
             "NTA training provider Namibia",
-            "Corner Spa Windhoek",
+            "Namibia business advisor",
           ],
     alternates: {
       canonical: canonicalUrl,

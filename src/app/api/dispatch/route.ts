@@ -7,11 +7,41 @@ import {
   sendBrevoEmail,
   upsertBrevoContact,
 } from "../../../lib/email";
+import {
+  createRateLimiter,
+  getClientIp,
+  isAllowedOrigin,
+  STRICT_EMAIL_RE,
+} from "../../../lib/requestGuard";
 import type { Locale } from "../../../lib/router";
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const dispatchLimiter = createRateLimiter({
+  windowMs: 10 * 60 * 1000,
+  maxRequests: 5,
+});
 
 export async function POST(request: Request) {
+  if (!isAllowedOrigin(request)) {
+    return NextResponse.json(
+      { ok: false, error: "Forbidden origin." },
+      { status: 403 }
+    );
+  }
+
+  const limit = dispatchLimiter.check(getClientIp(request));
+  if (!limit.allowed) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: "Too many subscription requests. Please try again later.",
+      },
+      {
+        status: 429,
+        headers: { "retry-after": String(limit.retryAfterSeconds) },
+      }
+    );
+  }
+
   let body: unknown;
   try {
     body = await request.json();
@@ -24,11 +54,21 @@ export async function POST(request: Request) {
 
   const data = (body ?? {}) as Record<string, unknown>;
   const locale: Locale = data.locale === "af" ? "af" : "en";
+
+  // Silent honeypot rejection for automated spam bots
+  const honeypot = typeof data.website === "string" ? data.website.trim() : "";
+  if (honeypot.length > 0) {
+    return NextResponse.json({
+      ok: true,
+      referenceId: formatReferenceId("DSP"),
+    });
+  }
+
   const name = typeof data.name === "string" ? data.name.trim().slice(0, 120) : "";
   const email = typeof data.email === "string" ? data.email.trim().slice(0, 160) : "";
-  const agreed = Boolean(data.agreed);
+  const agreed = data.agreed === true;
 
-  if (!EMAIL_RE.test(email)) {
+  if (!STRICT_EMAIL_RE.test(email)) {
     return NextResponse.json(
       {
         ok: false,
@@ -88,8 +128,8 @@ export async function POST(request: Request) {
       ok: true,
       referenceId,
     });
-  } catch (err) {
-    console.error("[api/dispatch] Brevo delivery error:", err);
+  } catch {
+    console.error(`[api/dispatch] Email delivery failed (${referenceId}).`);
     return NextResponse.json(
       {
         ok: false,

@@ -14,9 +14,6 @@ export const STORY_MEDIA = {
   oryxCorrespondenceTray: "/images/oryx/oryx-correspondence-tray.webp",
   oryxVenturesSpace: "/images/oryx/oryx-ventures-space.webp",
   spaMinimalLinenStone: "/images/stories/spa-minimal-linen-stone.webp",
-  oryxBrandNotecard: "/images/oryx/oryx-brand-notecard.webp",
-  oryxBrandLetterhead: "/images/oryx/oryx-brand-letterhead.webp",
-  oryxSpecimenMonograph: "/images/oryx/oryx-specimen-monograph.webp",
   oryxSpecimenSeal: "/images/oryx/oryx-specimen-seal.webp",
 
   // Tangison archival craft collages & human/student storytelling plates
@@ -32,10 +29,8 @@ export const STORY_MEDIA = {
 } as const;
 
 export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
-  "/images/founder/tangi-founder-editorial-crop.webp": { width: 607, height: 720 },
+  "/images/founder/tangi-founder-editorial-crop.webp": { width: 720, height: 917 },
   "/images/oryx/oryx-archive-folio.webp": { width: 1200, height: 896 },
-  "/images/oryx/oryx-brand-letterhead.webp": { width: 1200, height: 670 },
-  "/images/oryx/oryx-brand-notecard.webp": { width: 1200, height: 670 },
   "/images/oryx/oryx-correspondence-tray.webp": { width: 1200, height: 896 },
   "/images/oryx/oryx-sossusvlei-crest.webp": { width: 1376, height: 593 },
   "/images/oryx/oryx-field-survey.webp": { width: 1200, height: 896 },
@@ -46,7 +41,6 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
   "/images/oryx/oryx-pavilion.webp": { width: 1376, height: 768 },
   "/images/oryx/oryx-plains.webp": { width: 1376, height: 768 },
   "/images/oryx/oryx-practice-desk.webp": { width: 1376, height: 768 },
-  "/images/oryx/oryx-specimen-monograph.webp": { width: 1024, height: 1024 },
   "/images/oryx/oryx-specimen-seal.webp": { width: 1024, height: 1024 },
   "/images/oryx/oryx-twilight.webp": { width: 1376, height: 768 },
   "/images/oryx/oryx-ventures-space.webp": { width: 1200, height: 896 },

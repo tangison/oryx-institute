@@ -4,6 +4,7 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { OFFICE_CONTACT, RESEARCH_NOTES } from "../data/site";
 import { SafeImage } from "../components/SafeImage";
+import { ResearchTools } from "../components/ResearchTools";
 import { STORY_MEDIA } from "../lib/media";
 
 export function ResearchPage() {
@@ -48,8 +49,8 @@ export function ResearchPage() {
                 src={STORY_MEDIA.studentMarketFieldwork}
                 alt={
                   af
-                    ? "Twee jong Namibiese studentenavorsers wat onderhoude met 'n winkeleienaar in Windhoek voer op geskeurde seruleum- en ruitjespapier"
-                    : "Two Namibian student researchers interviewing a shopkeeper on a sunlit Windhoek street beside torn cerulean paper and ochre sun disc"
+                    ? "Twee jong Namibiese studentenavorsers wat onderhoude met 'n winkeleienaar voer op geskeurde seruleum- en ruitjespapier"
+                    : "Two Namibian student researchers interviewing a shopkeeper beside torn cerulean paper and ochre sun disc"
                 }
                 sizes="(max-width: 1024px) 50vw, 25vw"
                 className="w-full h-full object-cover"
@@ -91,7 +92,7 @@ export function ResearchPage() {
             <p className="measure text-[var(--ink)]">
               {af
                 ? "Uitvoerbaarheidstudies, markgrootte, mededingernavorsing en roete-na-mark-werk vir Namibiese kontekste. Die Oryx-kantoor stem die omvang en tydlyn ooreen vir elke opdrag."
-                : "Commission feasibility studies, demand sizing, competitor benchmarks and route-to-market reads tailored to Namibian ground. The Oryx office agrees scope and fee for each study before starting."}
+                : "Commission feasibility studies, demand sizing, competitor benchmarks and route-to-market reads scoped for Namibian markets. The Oryx office agrees scope and fee for each study before starting."}
             </p>
             <div className="pt-2">
               <AppLink
@@ -228,6 +229,9 @@ export function ResearchPage() {
           </figure>
         </div>
       </section>
+
+      {/* Free interactive Shift-3 tools */}
+      <ResearchTools />
 
       {/* Research Notes 1 - 4 */}
       <section
