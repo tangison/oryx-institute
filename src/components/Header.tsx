@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { ArrowRight, LogIn, Moon, Search, Sun, X } from "lucide-react";
+import { ArrowRight, Moon, Search, Sun, X } from "lucide-react";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { useTheme } from "../context/ThemeContext";
 import {
@@ -240,6 +240,7 @@ export function Header() {
   const prefix = af ? "/af" : "";
   const homeHref = af ? "/af" : "/";
   const portalHref = `${prefix}/portal`;
+  const applyHref = `${prefix}/apply`;
 
   const isDarkHeroRoute = basePath === "/" || basePath === "/portal";
   const overHero = isDarkHeroRoute && !scrolled;
@@ -323,7 +324,7 @@ export function Header() {
         <div ref={progressBarRef} className="scroll-progress-bar" />
       </div>
 
-      {/* Floating Square Liquid Glass Header */}
+      {/* Palantir-style Zero-Text Floating Glass Header (desktop: logo + CTA + paired tools; mobile: huge centered logo only) */}
       <header
         className="site-header"
         data-hero-top={overHero ? "true" : "false"}
@@ -339,13 +340,13 @@ export function Header() {
           <AppLink
             href={homeHref}
             aria-label={af ? "Oryx Instituut, tuis" : "Oryx Institute, home"}
-            className="shrink-0 flex items-center min-h-[2.75rem]"
+            className="header-logo-link shrink-0 flex items-center justify-center lg:justify-start"
           >
             {overHero ? (
               <SafeImage
                 src="/brand/oryx-lockup-ivory.svg"
                 alt="Oryx Polytechnic Institute logo"
-                className="h-9 sm:h-10 w-auto object-contain"
+                className="header-logo-img object-contain"
                 loading="eager"
               />
             ) : (
@@ -353,107 +354,128 @@ export function Header() {
                 <SafeImage
                   src="/brand/oryx-lockup.svg"
                   alt="Oryx Polytechnic Institute logo"
-                  className="h-9 sm:h-10 w-auto object-contain dark:hidden"
+                  className="header-logo-img object-contain dark:hidden"
                   loading="eager"
                 />
                 <SafeImage
                   src="/brand/oryx-lockup-ivory.svg"
                   alt="Oryx Polytechnic Institute logo"
-                  className="hidden dark:block h-9 sm:h-10 w-auto object-contain"
+                  className="hidden dark:block header-logo-img object-contain"
                   loading="eager"
                 />
               </>
             )}
           </AppLink>
 
-          <nav
-            aria-label={af ? "Hoofnavigasie" : "Primary navigation"}
-            className="hidden lg:flex items-center gap-1 min-w-0"
-          >
-            {[
-              { label: af ? "Navorsing" : "Research", href: `${prefix}/research` },
-              { label: af ? "Praktyk" : "Practice", href: `${prefix}/practice` },
-              { label: af ? "Ondernemings" : "Ventures", href: `${prefix}/ventures` },
-              { label: af ? "Oor ons" : "About", href: `${prefix}/about` },
-              { label: af ? "Kontak" : "Contact", href: `${prefix}/contact` },
-            ].map((item) => {
-              const active = isSameRoute(fullPath, item.href);
-              return (
-                <AppLink
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className="header-nav-link"
-                >
-                  {item.label}
-                </AppLink>
-              );
-            })}
-          </nav>
-
-          <div className="header-tools">
-            <button
-              ref={searchTriggerRef}
-              type="button"
-              className="header-icon-btn"
-              aria-expanded={searchOpen}
-              aria-controls="site-search-dialog"
-              aria-label={af ? "Soek op webwerf" : "Search site"}
-              onClick={() => {
-                setMenuOpen(false);
-                setSearchOpen(true);
-              }}
-            >
-              <Search className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-            </button>
-
-            <AppLink
-              href={portalHref}
-              className="header-icon-btn"
-              aria-current={isSameRoute(fullPath, portalHref) ? "page" : undefined}
-              aria-label={
-                af
-                  ? "Studenteportaal-aanmelding (binnekort beskikbaar)"
-                  : "Student portal login (coming soon)"
-              }
-              title={
-                af
-                  ? "Studenteportaal (binnekort beskikbaar)"
-                  : "Student portal (coming soon)"
-              }
-            >
-              <LogIn className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+          <div className="header-tools hidden lg:flex items-center gap-2.5">
+            <AppLink href={applyHref} className="header-cta-btn">
+              {af ? "Kry ’n kwotasie" : "Get a quote"}
             </AppLink>
 
-            <button
-              ref={menuTriggerRef}
-              type="button"
-              className="header-menu-btn"
-              aria-expanded={menuOpen}
-              aria-controls="site-menu-dialog"
-              aria-label={
-                menuOpen
-                  ? af
-                    ? "Sluit kieslys"
-                    : "Close menu"
-                  : af
-                  ? "Open kieslys"
-                  : "Open menu"
-              }
-              data-open={menuOpen ? "true" : "false"}
-              onClick={() => {
-                setSearchOpen(false);
-                setMenuOpen((prev) => !prev);
-              }}
-            >
-              <span className="menu-lines" aria-hidden="true">
-                <span />
-                <span />
-              </span>
-            </button>
+            <div className="header-icon-group">
+              <button
+                ref={searchTriggerRef}
+                type="button"
+                className="header-icon-btn"
+                aria-expanded={searchOpen}
+                aria-controls="site-search-dialog"
+                aria-label={af ? "Soek op webwerf" : "Search site"}
+                onClick={() => {
+                  setMenuOpen(false);
+                  setSearchOpen(true);
+                }}
+              >
+                <Search className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+              </button>
+
+              <span className="header-icon-divider" aria-hidden="true" />
+
+              <button
+                ref={menuTriggerRef}
+                type="button"
+                className="header-menu-btn"
+                aria-expanded={menuOpen}
+                aria-controls="site-menu-dialog"
+                aria-label={
+                  menuOpen
+                    ? af
+                      ? "Sluit kieslys"
+                      : "Close menu"
+                    : af
+                    ? "Open kieslys"
+                    : "Open menu"
+                }
+                data-open={menuOpen ? "true" : "false"}
+                onClick={() => {
+                  setSearchOpen(false);
+                  setMenuOpen((prev) => !prev);
+                }}
+              >
+                <span className="menu-lines" aria-hidden="true">
+                  <span />
+                  <span />
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       </header>
+
+      {/* Mobile Floating Bottom Thumb-Zone Navigation Dock (matches Palantir mobile ergonomics) */}
+      <nav
+        aria-label={af ? "Mobiele navigasie" : "Mobile navigation"}
+        className="mobile-bottom-dock lg:hidden"
+        inert={menuOpen || searchOpen}
+        aria-hidden={menuOpen || searchOpen ? true : undefined}
+      >
+        <div className="mobile-dock-group">
+          <button
+            type="button"
+            className="mobile-dock-icon-btn"
+            aria-expanded={menuOpen}
+            aria-controls="site-menu-dialog"
+            aria-label={
+              menuOpen
+                ? af
+                  ? "Sluit kieslys"
+                  : "Close menu"
+                : af
+                ? "Open kieslys"
+                : "Open menu"
+            }
+            data-open={menuOpen ? "true" : "false"}
+            onClick={() => {
+              setSearchOpen(false);
+              setMenuOpen((prev) => !prev);
+            }}
+          >
+            <span className="menu-lines" aria-hidden="true">
+              <span />
+              <span />
+            </span>
+          </button>
+
+          <span className="mobile-dock-divider" aria-hidden="true" />
+
+          <button
+            type="button"
+            className="mobile-dock-icon-btn"
+            aria-expanded={searchOpen}
+            aria-controls="site-search-dialog"
+            aria-label={af ? "Soek op webwerf" : "Search site"}
+            onClick={() => {
+              setMenuOpen(false);
+              setSearchOpen(true);
+            }}
+          >
+            <Search className="w-4 h-4" strokeWidth={1.85} aria-hidden="true" />
+          </button>
+        </div>
+
+        <AppLink href={applyHref} className="mobile-dock-cta">
+          {af ? "Kry ’n kwotasie" : "Get a quote"}
+        </AppLink>
+      </nav>
 
       {/* Full-Page Push-In Ultra-Minimalist Menu */}
       <div

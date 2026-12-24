@@ -90,7 +90,7 @@ export function PartnerStrip({
                   height={partner.height}
                   loading="lazy"
                   decoding="async"
-                  className="h-6 sm:h-7 w-auto object-contain grayscale dark:hidden"
+                  className="h-6 sm:h-7 w-auto object-contain dark:hidden"
                 />
                 <img
                   src={partner.darkLogo}
@@ -99,7 +99,7 @@ export function PartnerStrip({
                   height={partner.height}
                   loading="lazy"
                   decoding="async"
-                  className="hidden dark:block h-6 sm:h-7 w-auto object-contain grayscale"
+                  className="hidden dark:block h-6 sm:h-7 w-auto object-contain"
                 />
               </a>
               <span className="meta">

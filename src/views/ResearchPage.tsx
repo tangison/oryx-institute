@@ -26,7 +26,10 @@ export function ResearchPage() {
                 ? "Bestel markstudies of lees ons notas met elke bron vermeld."
                 : "Commission market studies or read our notes with every source named."}
             </p>
-            <div className="mt-7">
+            <p className="meta mt-3">
+              {af ? "Laas hersien: Desember 2026." : "Last reviewed: December 2026."}
+            </p>
+            <div className="mt-6">
               <AppLink
                 href={`${prefix}/apply?interest=market-rd`}
                 className="btn--quiet"

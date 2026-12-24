@@ -44,12 +44,12 @@ export function CookieBanner() {
   return (
     <aside
       aria-label={af ? "Koekievoorkeur" : "Cookie preference"}
-      className="cookie-banner-wrap fixed bottom-0 left-0 right-0 sm:left-[clamp(0.85rem,2.5vw,1.75rem)] sm:right-auto sm:bottom-[max(1rem,env(safe-area-inset-bottom))] sm:w-[min(23rem,calc(100vw-19rem))] z-[76]"
+      className="cookie-banner-wrap fixed bottom-[4.75rem] left-3 right-3 sm:left-[clamp(0.85rem,2.5vw,1.75rem)] sm:right-auto sm:bottom-[max(1rem,env(safe-area-inset-bottom))] sm:w-[min(23rem,calc(100vw-19rem))] z-[76]"
     >
-      <div className="bg-[var(--white)] border-t sm:border border-[var(--glass-border-strong)] px-3 py-2 sm:p-4 flex flex-row sm:flex-col items-center sm:items-stretch justify-between gap-2.5 sm:gap-3">
+      <div className="cookie-glass px-3.5 py-2.5 sm:p-4 flex flex-row sm:flex-col items-center sm:items-stretch justify-between gap-2.5 sm:gap-3">
         <p className="text-[11px] sm:text-[0.8125rem] text-[var(--ink)] leading-tight sm:leading-snug min-w-0">
           <span className="sm:hidden">
-            {af ? "Koekies vir tema. " : "Storage for theme. "}
+            {af ? "Koekies vir tema. " : "Theme storage. "}
           </span>
           <span className="hidden sm:inline">
             {af

@@ -21,7 +21,9 @@ export function StatusPage() {
         }
       >
         <p className="meta mt-4">
-          {af ? "Status op 13 November 2026" : "Status as at 13 November 2026"}
+          {af
+            ? "Laas hersien: Desember 2026. Vorige opdatering: 13 November 2026."
+            : "Last reviewed: December 2026. Previous update: 13 November 2026."}
         </p>
       </PageHead>
 

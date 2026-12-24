@@ -21,7 +21,11 @@ export function PracticePage() {
             ? "Besigheidsadvies en Namibiese marknavorsing met vaste omvang en skriftelike uitkomste."
             : "Business counsel and Namibian market research with agreed scope and written output."
         }
-      />
+      >
+        <p className="meta mt-4">
+          {af ? "Laas hersien: Desember 2026" : "Last reviewed: December 2026"}
+        </p>
+      </PageHead>
 
       {/* What the practice runs */}
       <section

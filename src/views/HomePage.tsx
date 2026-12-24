@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowDown, ArrowRight, Pause, Play } from "lucide-react";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { SafeImage } from "../components/SafeImage";
 import { PartnerStrip } from "../components/PartnerStrip";
@@ -227,25 +227,46 @@ export function HomePage() {
                   ? "Kry ’n skriftelike plan of markstudie voordat jy spandeer."
                   : "Get a written plan or market study before you spend."}
               </p>
-              <div className="flex flex-wrap items-center justify-between gap-6">
-                <div className="grid gap-2.5">
-                  <AppLink
-                    href={`${prefix}/apply`}
-                    className="btn btn--hero-primary w-fit"
-                  >
-                    {af
-                      ? "Kry ’n kwotasie"
-                      : "Get a quote"}
-                  </AppLink>
-                  <p className="text-xs text-white/80 tracking-wide">
-                    {af
-                      ? "Maandag tot Vrydag, 08:00 tot 17:00 CAT. Antwoord binne 2 werksdae."
-                      : "Monday to Friday, 08:00 to 17:00 CAT. Replies within 2 working days."}
-                  </p>
+              <div className="flex flex-wrap items-end justify-between gap-6">
+                <div className="grid gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <AppLink
+                      href={`${prefix}/apply`}
+                      className="btn btn--hero-primary w-fit"
+                    >
+                      {af ? "Kry ’n kwotasie" : "Get a quote"}
+                    </AppLink>
+                    <AppLink
+                      href={`${prefix}/research#tools`}
+                      className="btn btn--cream w-fit"
+                    >
+                      {af ? "VET-heffingberamer" : "VET levy estimator"}
+                    </AppLink>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-white/85">
+                    <AppLink
+                      href={`${prefix}/practice`}
+                      className="underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors"
+                    >
+                      {af ? "Die Eienaar se Lessenaars" : "Owner’s Desk"}
+                    </AppLink>
+                    <AppLink
+                      href={`${prefix}/research`}
+                      className="underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors"
+                    >
+                      {af ? "Marknavorsing" : "Market R&D"}
+                    </AppLink>
+                    <span className="text-white/70">
+                      {af
+                        ? "Antwoord binne 2 werksdae"
+                        : "Replies within 2 working days"}
+                    </span>
+                  </div>
                 </div>
 
                 <div
-                  className="flex items-center gap-3"
+                  className="flex items-center gap-2.5"
                   onMouseEnter={() => setHeroControlsInteracting(true)}
                   onMouseLeave={() => setHeroControlsInteracting(false)}
                   onFocusCapture={() => setHeroControlsInteracting(true)}
@@ -255,27 +276,6 @@ export function HomePage() {
                     }
                   }}
                 >
-                  <button
-                    type="button"
-                    onClick={() => setHeroPaused((p) => !p)}
-                    aria-pressed={heroPaused}
-                    aria-label={
-                      heroPaused
-                        ? af
-                          ? "Speel agtergrondskyfies"
-                          : "Play background slides"
-                        : af
-                        ? "Onderbreek agtergrondskyfies"
-                        : "Pause background slides"
-                    }
-                    className="hero-play-btn"
-                  >
-                    {heroPaused ? (
-                      <Play className="w-3.5 h-3.5" aria-hidden="true" />
-                    ) : (
-                      <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-                    )}
-                  </button>
                   <div
                     className="hero-carousel-controls"
                     role="tablist"
@@ -316,11 +316,46 @@ export function HomePage() {
                       />
                     ))}
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => setHeroPaused((p) => !p)}
+                    aria-pressed={heroPaused}
+                    aria-label={
+                      heroPaused
+                        ? af
+                          ? "Speel agtergrondskyfies"
+                          : "Play background slides"
+                        : af
+                        ? "Onderbreek agtergrondskyfies"
+                        : "Pause background slides"
+                    }
+                    className="hero-play-btn"
+                  >
+                    {heroPaused ? (
+                      <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                    ) : (
+                      <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+                    )}
+                  </button>
                 </div>
               </div>
             </div>
           </div>
         </div>
+
+        <button
+          type="button"
+          className="hero-scroll-cue hidden lg:inline-flex"
+          aria-label={af ? "Rol af na inhoud" : "Scroll down to explore"}
+          onClick={() => {
+            const target = document.getElementById("how-it-works");
+            if (!target) return;
+            const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+          }}
+        >
+          <ArrowDown className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+        </button>
       </section>
 
       {/* 2. Institutional Mandate & Four Strands */}

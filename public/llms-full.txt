@@ -53,4 +53,9 @@ All primary pages mirror at /af (for example https://www.oryxinstitute.org/af, /
 ## Redirects
 - /programs and /programmes permanently redirect to /status.
 - /af/programs and /af/programmes permanently redirect to /af/status.
+- /directory and /af/directory permanently redirect to /research#tools and /af/research#tools.
 - /privacy, /terms, /cookies, /refund-policy, and /accessibility permanently redirect to their /legal/* pages.
+
+## Analytics and Review Date
+- Optional privacy-first Vercel Analytics loads only after explicit cookie consent.
+- Last reviewed: December 2026.

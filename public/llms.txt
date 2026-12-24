@@ -4,10 +4,12 @@
 
 ## Key Institutional Facts
 - Identity: Oryx Polytechnic Institute (trading as Oryx Institute)
-- Locations: Office in Windhoek; planned training centre in Ongwediva currently in the process of registering with the NTA (no open public campus prior to registration)
+- Locations: Office in Windhoek; planned training centre in Ongwediva currently in the process of registering with the Namibia Training Authority (no open public campus or tuition deposits before registration)
 - Founder: Tangi Iigonda (Founder of Oryx Institute; Founder & Director of Tangison Technologies)
-- Regulatory disclosure: In the process of registering with NTA for an Ongwediva centre; not yet registered or accredited by NTA or NQA; accepts zero tuition deposits
-- Office SLA: Mon–Fri 08:00–17:00 CAT; replies within 2 working days
+- Regulatory disclosure: Pursuing NTA training-provider registration for a planned Ongwediva centre; not yet registered or accredited by NTA or NQA; accepts zero tuition deposits
+- Analytics: Privacy-first optional Vercel Analytics, loaded only after cookie consent
+- Office hours: Mon–Fri 08:00–17:00 CAT; replies within 2 working days
+- Last reviewed: December 2026
 - Contact: info@oryxinstitute.org | +264 83 676 4338 | https://wa.me/264836764338
 
 ## Primary English Pages

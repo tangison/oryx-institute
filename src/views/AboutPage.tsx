@@ -34,7 +34,10 @@ export function AboutPage() {
             : "Oryx connects questions, tools and practical work for people who need to use them."
         }
       >
-        <div className="mt-7 flex flex-wrap gap-4">
+        <p className="meta mt-4">
+          {af ? "Laas hersien: Desember 2026." : "Last reviewed: December 2026."}
+        </p>
+        <div className="mt-6 flex flex-wrap gap-4">
           <AppLink href={`${prefix}/apply`} className="btn">
             {af ? "Versoek omvang of vra 'n vraag" : "Request scope or ask a question"}
           </AppLink>
