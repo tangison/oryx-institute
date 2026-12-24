@@ -33,7 +33,7 @@ const LETTERHEAD_HTML_TEMPLATE = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>Oryx Polytechnic Institute — Letterhead &amp; Continuation</title>
+  <title>Oryx Polytechnic Institute, Letterhead &amp; Continuation</title>
   <style>
     @page { size: A4 portrait; margin: 0; }
     * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -53,9 +53,9 @@ const LETTERHEAD_HTML_TEMPLATE = `<!DOCTYPE html>
     .signatory { position: absolute; left: 219px; top: 767px; font-size: 12.53px; }
     .signatory .role { font-size: 10.66px; color: #666666; margin-top: 2px; }
     .footer-contact { position: absolute; left: 83px; top: 1005px; font-size: 10.13px; line-height: 17px; color: #4f4f4f; }
-    .continued-label { top: 183px; font-size: 9.6px; font-weight: 500; letter-spacing: 0.145em; color: #666666; text-transform: uppercase; margin: 0; }
+    .continued-label { top: 183px; font-size: 9.6px; font-weight: 500; letter-spacing: 0.08em; color: #666666; margin: 0; }
     .continued-body { top: 221px; font-size: 12.53px; line-height: 22px; color: #242424; }
-    .footer-cont { position: absolute; right: 83px; top: 1061px; font-size: 9.33px; letter-spacing: 0.095em; color: #888888; text-transform: uppercase; }
+    .footer-cont { position: absolute; right: 83px; top: 1061px; font-size: 9.33px; letter-spacing: 0.04em; color: #888888; }
   </style>
 </head>
 <body>
@@ -82,7 +82,7 @@ const LETTERHEAD_HTML_TEMPLATE = `<!DOCTYPE html>
     <img class="watermark" src="https://www.oryxinstitute.org/brand/oryx-emblem-outline.svg" alt="" aria-hidden="true" />
     <p class="col continued-label">Continued</p>
     <div class="col continued-body"><p>Use continuation pages for extended correspondence, annexed schedules, or signed confirmations. Keep the left margin open to preserve clean reading rhythm from page one.</p></div>
-    <div class="footer-cont">Continuation &middot; Page 2</div>
+    <div class="footer-cont">Continuation, Page 2</div>
   </section>
 </body>
 </html>`;

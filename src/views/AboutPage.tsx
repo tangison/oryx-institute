@@ -185,7 +185,7 @@ export function AboutPage() {
             </div>
 
             <div className="panel p-7 grid gap-4">
-              <figure className="relative aspect-[4/3] w-full flex items-center justify-center">
+              <figure className="plate aspect-[4/3] w-full">
                 <SafeImage
                   src={STORY_MEDIA.desertLodgeMonograph}
                   alt={
@@ -193,9 +193,10 @@ export function AboutPage() {
                       ? "Namibiese woestynlodge-monografie en topografiese argiefcollage op warm katoenpapier"
                       : "Namibian desert lodge monograph plate with topographical contours and warm ledger paper"
                   }
-                  className="w-full h-full object-contain"
+                  className="w-full h-full object-cover"
                   loading="eager"
                 />
+                <div className="img-aperture" aria-hidden="true" />
               </figure>
               <h3 className="h-sub">
                 {af

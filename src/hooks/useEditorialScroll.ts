@@ -31,7 +31,6 @@ export function useEditorialScroll(
       }
 
       const mm = gsap.matchMedia();
-      let cleanupObserver: (() => void) | undefined;
 
       mm.add(
         {
@@ -241,100 +240,10 @@ export function useEditorialScroll(
             return true;
           });
 
-          const revealedSet = new WeakSet<HTMLElement>();
-          const revealElement = (el: HTMLElement, delayIndex = 0) => {
-            if (revealedSet.has(el)) return;
-            revealedSet.add(el);
-            gsap.to(el, {
-              y: 0,
-              opacity: 1,
-              scale: 1,
-              duration: 0.34,
-              delay: Math.min(delayIndex * 0.03, 0.12),
-              ease: "power2.out",
-              overwrite: "auto",
-              clearProps: "transform,opacity",
-            });
-          };
-
-          const belowFoldTargets: HTMLElement[] = [];
-          const viewThreshold = window.innerHeight * 0.96;
-
+          // Keep editorial sections, panels, and plates immediately visible on load
           revealTargets.forEach((el) => {
-            const rect = el.getBoundingClientRect();
-            const isPlate =
-              el.classList.contains("plate") ||
-              el.classList.contains("plate-fig");
-
-            if (rect.top <= viewThreshold) {
-              // Already in initial viewport: keep immediately visible at full opacity
-              revealedSet.add(el);
-              gsap.set(el, { clearProps: "transform,opacity,scale" });
-            } else {
-              gsap.set(el, { y: 12, opacity: 0, scale: isPlate ? 0.99 : 1 });
-              belowFoldTargets.push(el);
-            }
+            gsap.set(el, { clearProps: "transform,opacity,scale" });
           });
-
-          if (belowFoldTargets.length > 0) {
-            ScrollTrigger.batch(belowFoldTargets, {
-              interval: 0.05,
-              batchMax: 6,
-              start: "top 98%",
-              once: true,
-              onEnter: (batch) => {
-                (batch as HTMLElement[]).forEach((el, idx) =>
-                  revealElement(el, idx)
-                );
-              },
-              onEnterBack: (batch) => {
-                (batch as HTMLElement[]).forEach((el, idx) =>
-                  revealElement(el, idx)
-                );
-              },
-            });
-
-            // Failsafe IntersectionObserver + scroll sweep guarantees zero white blanks on fast scroll or anchor jumps
-            let io: IntersectionObserver | null = null;
-            if (typeof IntersectionObserver !== "undefined") {
-              io = new IntersectionObserver(
-                (entries) => {
-                  let delayIdx = 0;
-                  entries.forEach((entry) => {
-                    if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
-                      const target = entry.target as HTMLElement;
-                      revealElement(target, delayIdx);
-                      delayIdx += 1;
-                      io?.unobserve(target);
-                    }
-                  });
-                },
-                { rootMargin: "180px 0px 180px 0px", threshold: 0.01 }
-              );
-              belowFoldTargets.forEach((el) => io?.observe(el));
-            }
-
-            const sweepVisible = () => {
-              const cutoff = window.innerHeight * 1.12;
-              for (const el of belowFoldTargets) {
-                if (revealedSet.has(el)) continue;
-                const rect = el.getBoundingClientRect();
-                if (rect.top <= cutoff) {
-                  revealElement(el, 0);
-                  io?.unobserve(el);
-                }
-              }
-            };
-
-            window.addEventListener("scroll", sweepVisible, { passive: true });
-            const safetyTimer = window.setTimeout(sweepVisible, 280);
-
-            cleanupObserver = () => {
-              io?.disconnect();
-              window.removeEventListener("scroll", sweepVisible);
-              window.clearTimeout(safetyTimer);
-            };
-          }
 
           // 5. Subtle photographic parallax settle on editorial plates
           const plates = Array.from(root.querySelectorAll<HTMLElement>(".plate"));
@@ -374,15 +283,11 @@ export function useEditorialScroll(
               {
                 scale: 1,
                 y: 0,
-                borderBottomLeftRadius: "0px",
-                borderBottomRightRadius: "0px",
                 transformOrigin: "center bottom",
               },
               {
-                scale: 0.976,
+                scale: 0.982,
                 y: -14,
-                borderBottomLeftRadius: "18px",
-                borderBottomRightRadius: "18px",
                 ease: "none",
                 immediateRender: false,
                 scrollTrigger: {
@@ -392,7 +297,7 @@ export function useEditorialScroll(
                   scrub: 0.35,
                   invalidateOnRefresh: true,
                   onLeaveBack: () => {
-                    gsap.set(root, { clearProps: "transform,borderRadius" });
+                    gsap.set(root, { clearProps: "transform" });
                   },
                 },
               }
@@ -459,8 +364,7 @@ export function useEditorialScroll(
       );
 
       return () => {
-        cleanupObserver?.();
-        gsap.set(root, { clearProps: "transform,borderRadius" });
+        gsap.set(root, { clearProps: "transform" });
         mm.revert();
       };
     },

@@ -50,15 +50,15 @@ export function BlogCornerSpaPage() {
         }
       >
         <p className="meta">
-          {af ? "5 November 2026 · Projek voltooi 17 Des. 2026" : "5 November 2026 · Project completed 17 Dec 2026"}
+          {af ? "5 November 2026. Projek voltooi 17 Des. 2026" : "5 November 2026. Project completed 17 Dec 2026"}
         </p>
       </PageHead>
 
       <article className="on-paper section">
         <div className="shell grid gap-14 max-w-4xl">
-          <div className="panel p-6 md:p-8 grid gap-2 border-l-4 border-l-[var(--maroon)]">
+          <div className="panel p-6 md:p-8 grid gap-2 border border-[var(--rule)]">
             <p className="meta text-[var(--maroon-ink)]">
-              {af ? "Projekstatus · 17 Desember 2026" : "Project notice · 17 December 2026"}
+              {af ? "Projekstatus, 17 Desember 2026" : "Project notice, 17 December 2026"}
             </p>
             <p className="text-[var(--ink)] leading-relaxed">
               {af
@@ -128,8 +128,8 @@ export function BlogCornerSpaPage() {
                 </h2>
                 <p className="meta mt-1">
                   {af
-                    ? "Historiese Namibiese dollar-verwysing · Besprekings gesluit."
-                    : "Historical Namibian dollar schedule · Oryx project complete."}
+                    ? "Historiese Namibiese dollar-verwysing. Besprekings gesluit."
+                    : "Historical Namibian dollar schedule. Oryx project complete."}
                 </p>
               </div>
 

@@ -177,8 +177,8 @@ export function LegalPage({ kind }: { kind: LegalDocumentKind }) {
       >
         <p className="meta mt-4">
           {af
-            ? "Verantwoordelike eenheid: Oryx-kantoor · Laas hersien: Desember 2026 · Volgende hersiening: Junie 2027"
-            : "Responsible owner: Oryx Office · Last reviewed: December 2026 · Next review: June 2027"}
+            ? "Verantwoordelike eenheid: Oryx-kantoor. Laas hersien: Desember 2026. Volgende hersiening: Junie 2027."
+            : "Responsible owner: Oryx Office. Last reviewed: December 2026. Next review: June 2027."}
         </p>
       </PageHead>
 

@@ -192,7 +192,7 @@ export function Footer() {
                     {OFFICE_CONTACT.email}
                   </a>
                   <span className="foot-contact-sep" aria-hidden="true">
-                    ·
+                    ,
                   </span>
                   <a
                     href={OFFICE_CONTACT.phoneHref}

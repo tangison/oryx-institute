@@ -26,7 +26,7 @@ export function BlogPage() {
           <article className="news-row">
             <div>
               <p className="meta">
-                {af ? "5 Nov. 2026 · Opgedateer 17 Des. 2026" : "5 Nov 2026 · Updated 17 Dec 2026"}
+                {af ? "5 Nov. 2026. Opgedateer 17 Des. 2026" : "5 Nov 2026. Updated 17 Dec 2026"}
               </p>
             </div>
             <div className="grid gap-3">

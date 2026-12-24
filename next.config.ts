@@ -110,6 +110,8 @@ const nextConfig: NextConfig = {
     { source: "/en/:path*", destination: "/:path*", permanent: true },
     { source: "/programmes", destination: "/status", permanent: true },
     { source: "/af/programmes", destination: "/af/status", permanent: true },
+    { source: "/programs", destination: "/status", permanent: true },
+    { source: "/af/programs", destination: "/af/status", permanent: true },
     { source: "/bulletin", destination: "/announcements", permanent: true },
     { source: "/af/bulletin", destination: "/af/announcements", permanent: true },
     { source: "/resources", destination: "/research", permanent: true },

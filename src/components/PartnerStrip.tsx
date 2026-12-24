@@ -58,12 +58,91 @@ const PARTNERS: PartnerItem[] = [
 export function PartnerStrip({
   compact = false,
   cardOnly = false,
+  minimal = false,
 }: {
   compact?: boolean;
   cardOnly?: boolean;
+  minimal?: boolean;
 }) {
   const { locale } = useRouter();
   const af = locale === "af";
+
+  if (minimal) {
+    return (
+      <div className="grid gap-4" data-reveal>
+        {PARTNERS.map((partner) => (
+          <article
+            key={partner.id}
+            className="panel px-6 py-5 sm:px-8 sm:py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+          >
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <a
+                href={partner.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={partner.name}
+                className="inline-flex items-center min-h-[2.75rem]"
+              >
+                <img
+                  src={partner.lightLogo}
+                  alt={partner.logoAlt}
+                  width={partner.width}
+                  height={partner.height}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-6 sm:h-7 w-auto object-contain grayscale dark:hidden"
+                />
+                <img
+                  src={partner.darkLogo}
+                  alt={partner.logoAlt}
+                  width={partner.width}
+                  height={partner.height}
+                  loading="lazy"
+                  decoding="async"
+                  className="hidden dark:block h-6 sm:h-7 w-auto object-contain grayscale"
+                />
+              </a>
+              <span className="meta">
+                {af ? "Tegnologievennoot" : "Technology partner"}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <a
+                href={partner.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn--quiet"
+              >
+                <span>tangison.com</span>
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              </a>
+              <a
+                href="https://labs.tangison.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-type inline-flex items-center gap-1.5 text-sm font-medium min-h-[2.75rem]"
+              >
+                <span>Labs</span>
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              </a>
+              {partner.extraLink && (
+                <a
+                  href={partner.extraLink.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-type inline-flex items-center gap-1.5 text-sm font-medium min-h-[2.75rem]"
+                >
+                  <span>{af ? "Ateljee" : "Studio"}</span>
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    );
+  }
 
   const cards = (
     <div className={cardOnly ? "h-full" : "grid gap-6 max-w-3xl"} data-reveal>

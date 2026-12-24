@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Pause, Play } from "lucide-react";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { SafeImage } from "../components/SafeImage";
+import { PartnerStrip } from "../components/PartnerStrip";
 import { REGISTER_ENTRIES } from "../data/site";
 import { HERO_SLIDES, STORY_MEDIA } from "../lib/media";
 
@@ -203,7 +204,7 @@ export function HomePage() {
                     src={slide.src}
                     alt={isActive ? (af ? slide.alt.af : slide.alt.en) : ""}
                     className="w-full h-full object-cover object-center"
-                    loading={idx === 0 ? "eager" : "lazy"}
+                    loading={idx < 2 ? "eager" : "lazy"}
                     priority={idx === 0}
                     sizes="100vw"
                   />
@@ -331,17 +332,9 @@ export function HomePage() {
         <div className="shell grid gap-10">
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:items-end border-b border-[var(--rule)] pb-9">
             <h2 className="h-section max-w-4xl">
-              {af ? "Vier dele " : "Four parts "}
-              <span className="inline-type-badge" aria-hidden="true">
-                <SafeImage
-                  src={STORY_MEDIA.desertLodgeMonograph}
-                  alt=""
-                  className="w-full h-full object-cover"
-                />
-              </span>
               {af
-                ? " in een Namibiese instituut."
-                : " inside one institution."}
+                ? "Vier dele in een Namibiese instituut."
+                : "Four parts inside one institution."}
             </h2>
             <div className="grid gap-3">
               <p className="measure-sm text-[var(--ink)]">{ledeStatement}</p>
@@ -586,9 +579,6 @@ export function HomePage() {
                   >
                     {af ? "Laai voorbeeld-PDF af" : "Preview sample PDF"}
                   </a>
-                  <span className="meta">
-                    {af ? "Antwoord binne 2 werksdae" : "Replies within 2 working days"}
-                  </span>
                 </div>
               </div>
             </div>
@@ -656,6 +646,17 @@ export function HomePage() {
               </AppLink>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section
+        id="partners"
+        data-chapter={af ? "Vennoot" : "Partner"}
+        className="on-paper py-12 sm:py-16"
+        aria-label={af ? "Tegnologievennoot" : "Technology partner"}
+      >
+        <div className="shell">
+          <PartnerStrip minimal />
         </div>
       </section>
     </div>

@@ -1,0 +1,56 @@
+# Oryx Polytechnic Institute (Oryx Institute)
+
+> Full plain-text institutional summary for search systems and language models. Canonical site: https://www.oryxinstitute.org/
+
+## Summary
+Oryx Polytechnic Institute (also trading as Oryx Institute) is a Namibian polytechnic in preparation. It operates an office in Windhoek and is in the process of registering with the Namibia Training Authority (NTA) for a planned centre in Ongwediva.
+
+Until formal NTA registration and Namibia Qualifications Authority (NQA) accreditation are confirmed, Oryx publishes open market research notes and practical planning tools and delivers fee-for-service business counselling (Owner's Desk) and Market R&D engagements. Accredited training programmes, NQF credits, and public campus enrolment stay paused until formal regulatory confirmation. Oryx accepts zero tuition deposits prior to approval.
+
+## Legal Status and Disclosures
+- Legal identity: Oryx Polytechnic Institute (trading as Oryx Institute), separate legal entity from Tangison Technologies CC.
+- Office: Windhoek, Namibia.
+- Planned training centre: Ongwediva (Untag Guest House listed in Omatando Village, Oshana, as a planned site in the Visit Namibia directory; not an open public campus and offers no courses yet; directory phone +264 81 351 8982 is not an Oryx contact line).
+- Regulatory status: Pursuing NTA training-provider registration. Not yet NTA-registered or NQA-accredited.
+- Office hours: Monday to Friday, 08:00 to 17:00 CAT. Replies within 2 working days.
+- Contact: info@oryxinstitute.org | +264 83 676 4338 | https://wa.me/264836764338
+
+## Ecosystem Relationship
+Oryx Institute partners with Tangison Technologies CC for digital platforms, identity, and learning-platform systems under agreement. This partnership covers technology delivery and is not an NTA endorsement.
+- Tangison Technologies (https://tangison.com): Hardware, cloud, and software delivery company.
+- Tangison Labs (https://labs.tangison.com): Research-first technology lab listing Oryx Institute as its training and development partner.
+- Tangison Studio (https://studio.tangison.com): Web build studio transitioning to Times Studio.
+
+## Current Work Available Today
+- Owner's Desk (https://www.oryxinstitute.org/practice): One-on-one business counsel on pricing, hiring, registration, or setup. Deliverable is a written decision record.
+- Market R&D (https://www.oryxinstitute.org/research): Feasibility, demand sizing, competitor benchmarks, and route-to-market studies with named Namibian sources.
+- Sample Decision Record PDF (https://www.oryxinstitute.org/downloads/oryx-sample-decision-record.pdf): Two-page preview template containing no fabricated client figures.
+- VET Training Levy Estimator and Readiness Checklist (https://www.oryxinstitute.org/research#tools): Free client-side planning utilities.
+
+## Research Notes (1 to 4)
+Published open market notes with named Namibian primary sources at https://www.oryxinstitute.org/research#notes covering training levy rules, employer readiness, sector benchmarks, and practical qualification pathways.
+
+## Ventures Archive
+- Corner Spa (https://www.oryxinstitute.org/ventures/corner-spa and https://www.oryxinstitute.org/blog/corner-spa): Completed operating venture in Windhoek used to test service pricing and floor demand under real conditions. The project closed on 17 December 2026 and Oryx Institute exited the project. Its historical treatment price schedule stays published solely as a field archive.
+
+## Primary English Routes
+- Home: https://www.oryxinstitute.org/
+- About: https://www.oryxinstitute.org/about
+- Practice: https://www.oryxinstitute.org/practice
+- Research and tools: https://www.oryxinstitute.org/research
+- Ventures: https://www.oryxinstitute.org/ventures
+- Corner Spa archive: https://www.oryxinstitute.org/ventures/corner-spa
+- Public Register: https://www.oryxinstitute.org/register
+- Status and NTA progress: https://www.oryxinstitute.org/status
+- Announcements: https://www.oryxinstitute.org/announcements
+- Scope enquiry: https://www.oryxinstitute.org/apply
+- FAQ: https://www.oryxinstitute.org/faq
+- Legal and policies: https://www.oryxinstitute.org/legal/privacy, /legal/terms, /legal/cookies, /legal/refund-policy, /legal/accessibility
+
+## Afrikaans Mirrors
+All primary pages mirror at /af (for example https://www.oryxinstitute.org/af, /af/practice, /af/research, /af/ventures, /af/register, /af/status, /af/apply, /af/faq, /af/legal/accessibility).
+
+## Redirects
+- /programs and /programmes permanently redirect to /status.
+- /af/programs and /af/programmes permanently redirect to /af/status.
+- /privacy, /terms, /cookies, /refund-policy, and /accessibility permanently redirect to their /legal/* pages.

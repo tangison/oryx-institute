@@ -26,7 +26,7 @@ export function CornerSpaVenturePage() {
         }
       >
         <p className="meta mt-4">
-          {af ? "Projek voltooi · Uittrede aangeteken" : "Project complete · Exit recorded"}
+          {af ? "Projek voltooi, uittrede aangeteken" : "Project complete, exit recorded"}
         </p>
       </PageHead>
 
