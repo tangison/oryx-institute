@@ -69,24 +69,24 @@ export function ResearchTools() {
       }
     : {
         "written-decision": {
-          title: "The decision is written in one sentence",
-          detail: "You can clearly state the hire, price change or launch commitment you are evaluating.",
+          title: "The decision is in writing",
+          detail: "You can state the hire, price change, or launch in one sentence.",
         },
         "unit-margin": {
-          title: "Unit margin covers direct delivery cost",
-          detail: "Your gross contribution per sale holds up after direct labour and variable costs.",
+          title: "Unit margin covers direct cost",
+          detail: "Each sale leaves a positive margin after direct labour and goods.",
         },
         "cash-buffer": {
-          title: "Cash timing and buffer are stress-tested",
-          detail: "You have accounted for payment delays and at least three months of fixed overheads.",
+          title: "Cash timing is tested",
+          detail: "You hold at least three months of fixed costs in cash.",
         },
         "buyer-evidence": {
-          title: "Paying buyer demand is verified",
-          detail: "Real prospects have validated pricing and frequency—not only survey opinions.",
+          title: "Paying demand is confirmed",
+          detail: "Real buyers have accepted the price, not only answered a survey.",
         },
         "compliance-check": {
-          title: "Statutory thresholds are checked directly",
-          detail: "Employer registration, tax and VET levy obligations are confirmed with the authorities.",
+          title: "Statutory thresholds are checked",
+          detail: "Tax, employer, and levy rules are confirmed with each authority.",
         },
       };
 
@@ -100,18 +100,18 @@ export function ResearchTools() {
         <div className="max-w-3xl grid gap-3" data-reveal>
           <p className="meta">
             {af
-              ? "Gratis beplanningshulpmiddels · Bereken plaaslik in jou blaaier"
-              : "Free planning tools · Calculated locally in your browser"}
+              ? "Gratis beplanningshulpmiddels. Alles bly in jou blaaier."
+              : "Free planning tools. Inputs stay in your browser."}
           </p>
           <h2 className="h-section">
             {af
-              ? "Gereedskap om syfers vooraf te toets."
-              : "Practical estimators before you commit cash."}
+              ? "Toets syfers voordat jy spandeer."
+              : "Check numbers before you spend."}
           </h2>
           <p className="measure text-[var(--ink)]">
             {af
-              ? "Geen aanmelding nie en geen data verlaat jou toestel nie. Bereken die Namibiese VET-opleidingsheffing volgens die NTA se gepubliseerde reël, of toets jou gereedheid voordat jy aanstel of uitbrei."
-              : "No account required and zero inputs leave your browser. Estimate Namibia's statutory VET Training Levy using NTA's published rule, or check decision readiness before hiring or expanding."}
+              ? "Bereken die Namibiese VET-opleidingsheffing volgens die NTA-reël, of toets jou besluitgereedheid."
+              : "Estimate Namibia’s Vocational Education and Training levy using the NTA rule, or check decision readiness."}
           </p>
         </div>
 
@@ -125,13 +125,13 @@ export function ResearchTools() {
                 </p>
                 <h3 className="h-sub">
                   {af
-                    ? "Namibiese VET-opleidingsheffing-beramer"
-                    : "Namibia VET Training Levy Estimator"}
+                    ? "Namibiese VET-opleidingsheffing"
+                    : "Namibia VET levy estimator"}
                 </h3>
                 <p className="text-sm text-[var(--ink)] leading-relaxed">
                   {af
-                    ? "Werkgewers met 'n beraamde of werklike jaarlikse betaalstaat van N$1,000,000 of meer betaal 1% as opleidingsheffing aan die Nasionale Opleidingsfonds."
-                    : "Employers with an actual or estimated annual payroll of N$1,000,000 or more pay 1% toward the National Training Fund."}
+                    ? "Werkgewers met ’n jaarlikse betaalstaat van N$1,000,000 of meer betaal 1% aan die Nasionale Opleidingsfonds."
+                    : "Employers with an annual payroll of N$1,000,000 or more pay 1% to the National Training Fund."}
                 </p>
               </div>
 
@@ -192,11 +192,11 @@ export function ResearchTools() {
                 <p className="sm:col-span-2 text-xs text-[var(--ink)] leading-relaxed border-t border-[var(--rule)] pt-3">
                   {estimate.isAboveThreshold
                     ? af
-                      ? `Bo die drempel van ${formatNad(VET_LEVY_THRESHOLD_NAD)} (${estimate.ratePercent}% koers). Bevestig presiese definisies van betaalstaat en indieningsdatums direk by die NTA.`
-                      : `Above the ${formatNad(VET_LEVY_THRESHOLD_NAD)} threshold (${estimate.ratePercent}% rate). Confirm exact payroll definitions and filing dates directly with the NTA.`
+                      ? `Bo die drempel van ${formatNad(VET_LEVY_THRESHOLD_NAD)} teen ${estimate.ratePercent}%. Bevestig reëls direk by die NTA.`
+                      : `Above the ${formatNad(VET_LEVY_THRESHOLD_NAD)} threshold at ${estimate.ratePercent}%. Confirm exact rules with the NTA.`
                     : af
-                    ? `${formatNad(estimate.distanceToThresholdNad)} onder die verpligte drempel van ${formatNad(VET_LEVY_THRESHOLD_NAD)}. Beraamde verpligte heffing is N$ 0.`
-                    : `${formatNad(estimate.distanceToThresholdNad)} below the mandatory ${formatNad(VET_LEVY_THRESHOLD_NAD)} threshold. Estimated mandatory levy is N$ 0.`}
+                    ? `${formatNad(estimate.distanceToThresholdNad)} onder die drempel van ${formatNad(VET_LEVY_THRESHOLD_NAD)}. Beraamde heffing is N$ 0.`
+                    : `${formatNad(estimate.distanceToThresholdNad)} below the ${formatNad(VET_LEVY_THRESHOLD_NAD)} threshold. Estimated levy is N$ 0.`}
                 </p>
               </div>
             </div>
@@ -209,12 +209,12 @@ export function ResearchTools() {
                 className="link-type text-xs font-medium inline-flex items-center gap-1.5"
               >
                 <span>
-                  {af ? "Bevestig reëls by NTA (nta.com.na)" : "Verify rules at NTA (nta.com.na)"}
+                  {af ? "Bevestig by nta.com.na" : "Verify at nta.com.na"}
                 </span>
                 <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               </a>
               <span className="text-xs text-[var(--muted)]">
-                {af ? "Slegs ter inligting; nie belastingadvies nie." : "Informational only; not tax advice."}
+                {af ? "Slegs ter inligting, nie belastingadvies nie." : "Informational only. Not tax advice."}
               </span>
             </div>
           </article>
@@ -228,18 +228,18 @@ export function ResearchTools() {
                     {af ? "Besluitgereedheid" : "Decision readiness"}
                   </p>
                   <span className="text-xs font-semibold text-[var(--maroon-ink)] tnum">
-                    {readiness.completed}/{readiness.total} ({readiness.percent}%)
+                    {readiness.completed} of {readiness.total}
                   </span>
                 </div>
                 <h3 className="h-sub">
                   {af
-                    ? "Kontrolelys voor aanstelling of bekendstelling"
-                    : "Pre-hire & launch readiness checklist"}
+                    ? "Kontrolelys voor jy aanstel"
+                    : "Readiness checklist"}
                 </h3>
                 <p className="text-sm text-[var(--ink)] leading-relaxed">
                   {af
-                    ? "Merk af wat reeds skriftelik bevestig is voordat jy personeel aanstel of kapitaal spandeer."
-                    : "Check what is already documented in writing before committing payroll or capital."}
+                    ? "Merk af wat reeds op skrif bevestig is."
+                    : "Check what is already in writing."}
                 </p>
               </div>
 
@@ -289,15 +289,15 @@ export function ResearchTools() {
               <p className="text-xs text-[var(--ink)] max-w-[30ch]">
                 {readiness.completed === readiness.total
                   ? af
-                    ? "Sterk basis gereed vir 'n finale hersiening."
-                    : "Strong baseline documented and ready for final review."
+                    ? "Gereed vir finale hersiening."
+                    : "Ready for final review."
                   : readiness.recommendedInterest === "market-rd"
                   ? af
-                    ? "Volgende stap: bevestig koopvraag deur Marknavorsing."
-                    : "Suggested next step: verify buyer demand via Market R&D."
+                    ? "Volgende stap is Marknavorsing."
+                    : "Next step is Market R&D."
                   : af
-                  ? "Volgende stap: hersien syfers een-tot-een by Die Eienaar se Lessenaars."
-                  : "Suggested next step: review gaps at the Owner's Desk."}
+                  ? "Volgende stap is Die Eienaar se Lessenaars."
+                  : "Next step is the Owner’s Desk."}
               </p>
               <AppLink
                 href={`${prefix}/apply?interest=${readiness.recommendedInterest}`}
@@ -310,7 +310,7 @@ export function ResearchTools() {
                       : "Scope Market R&D"
                     : af
                     ? "Versoek Eienaarslessenaar"
-                    : "Request Owner's Desk"}
+                    : "Request Owner’s Desk"}
                 </span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </AppLink>

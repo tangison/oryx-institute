@@ -23,8 +23,8 @@ export function VenturesPage() {
         }
         standfirst={
           af
-            ? "Oryx bedryf klein maatskappye om Namibiese sektore van die vloer af te leer ken. Elke onderneming bedien betalende kliënte en word met datums in die openbare register aangeteken."
-            : "Oryx runs small operating companies to study Namibian sectors from the floor up. Each venture serves paying customers and enters the public register with dates."
+            ? "Klein ondernemings wat Namibiese sektore in die praktyk toets."
+            : "Small operating companies that test Namibian sectors with real buyers."
         }
       />
 
@@ -72,19 +72,19 @@ export function VenturesPage() {
             </h2>
             <p className="measure text-[var(--ink)]">
               {af
-                ? "Corner Spa was Oryx se eerste bedrywige onderneming in Windhoek om praktiese besigheids- en dienswerk onder betalende vraag te toets. Die Corner Spa-projek is nou voltooi. Oryx Instituut verlaat die projek en staak sy werk daar."
-                : "Corner Spa was Oryx's first operating venture in Windhoek to test practical business and service work under paying demand. The Corner Spa project is now complete. Oryx Institute is exiting the project and discontinuing its work there."}
+                ? "Corner Spa was Oryx se eerste bedryfsprojek. Die projek is voltooi, en Oryx het onttrek."
+                : "Corner Spa was Oryx’s first operating project. The project is closed, and Oryx exited."}
             </p>
           </div>
 
           <div className="panel p-8 grid gap-4">
             <h3 className="h-sub">
-              {af ? "Corner Spa (Voltooi · Uittrede)" : "Corner Spa (Complete · Exiting)"}
+              {af ? "Corner Spa, voltooi" : "Corner Spa, closed"}
             </h3>
             <p className="text-[var(--ink)] text-sm leading-relaxed">
               {af
-                ? "Die Corner Spa-projek is nou voltooi. Oryx Instituut verlaat die projek en staak sy werk daar. Die gedokumenteerde Namibiese dollar-dienslys en publieke rekord bly ter verwysing in Oryx se argief."
-                : "The Corner Spa project is now complete. Oryx Institute is exiting the project and discontinuing its work there. The documented Namibian dollar treatment menu and public milestone record remain in Oryx's archive."}
+                ? "Die pryslys en mylpale bly ter verwysing in die argief."
+                : "The Namibian dollar price list and milestones remain in the archive."}
             </p>
             <div className="flex flex-wrap gap-6 pt-2">
               <AppLink href={`${prefix}/ventures/corner-spa`} className="btn--quiet">
@@ -128,8 +128,8 @@ export function VenturesPage() {
             <h2 className="h-section">{af ? "Volgende" : "Next"}</h2>
             <p className="measure text-[var(--ink)]">
               {af
-                ? "Die volgende onderneming is nog nie genoem nie. Wanneer een oopmaak, kom die opening met sy datum in die register. Toekomstige ondernemings sal by die register gevoeg word wanneer dit oopmaak."
-                : "The next venture is not named yet. When one opens, the opening enters the register with its date. Future ventures will be added to the register when they open."}
+                ? "Die volgende onderneming is nog nie genoem nie. Sodra een oopmaak, verskyn dit met datum in die register."
+                : "The next venture is not named yet. It will appear in the register when it opens."}
             </p>
             <div className="pt-2">
               <AppLink href={`${prefix}/register`} className="btn--quiet">

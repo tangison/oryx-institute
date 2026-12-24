@@ -86,31 +86,31 @@ export function ContactPage() {
                 <p className="font-serif text-lg text-[var(--ink)]">oryxinstitute.org</p>
               </div>
               <div className="panel p-6 grid gap-2">
-                <p className="meta">{af ? "Kantoorure en antwoordtyd" : "Office hours & response SLA"}</p>
+                <p className="meta">{af ? "Kantoorure" : "Office hours"}</p>
                 <p className="text-[var(--ink)] leading-relaxed">
                   {af
-                    ? "Maandag tot Vrydag, 08:00–17:00 CAT; die kantoor antwoord binne 2 werksdae."
-                    : "Mon–Fri 08:00–17:00 CAT; replies within 2 working days."}
+                    ? "Maandag tot Vrydag, 08:00 tot 17:00 CAT. Antwoord binne 2 werksdae."
+                    : "Monday to Friday, 08:00 to 17:00 CAT. Replies within 2 working days."}
                 </p>
               </div>
               <div className="panel p-6 grid gap-2">
                 <p className="meta">Status</p>
                 <p className="text-[var(--ink)] leading-relaxed">
                   {af
-                    ? "Voorbekendstelling. Oryx werk aan NTA-opleidingsverskafferregistrasie en is nie geregistreer of geakkrediteer nie. Geen fisiese adres of openbare besoekinligting word gepubliseer nie."
-                    : "Prelaunch. Oryx is working toward NTA training-provider registration and is not registered or accredited. No physical address or public visiting instructions are published."}
+                    ? "Oryx registreer by die NTA. Geen fisiese besoekadres is gepubliseer nie."
+                    : "Oryx is registering with the Namibia Training Authority. No public visiting address is published."}
                 </p>
               </div>
             </div>
 
             <div className="panel p-7 grid gap-3">
               <h3 className="h-sub">
-                {af ? "Amptelike Oryx-skakels." : "Official Oryx links."}
+                {af ? "Amptelike skakels." : "Official links."}
               </h3>
               <p className="text-[var(--ink)] text-sm leading-relaxed">
                 {af
-                  ? "Die Skakelhub versamel Oryx-navrae en skakels na huidige werk. Dit lys ook navorsing en ondernemings, sowel as amptelike sosiale kanale."
-                  : "The Link Hub collects Oryx enquiries and links to current work. It also lists research and ventures. Official social channels appear there too."}
+                  ? "Alle navrae, navorsing en sosiale kanale op een blad."
+                  : "Enquiries, research, and social channels on one page."}
               </p>
               <div className="pt-2">
                 <AppLink href={`${prefix}/links`} className="btn">
@@ -134,8 +134,8 @@ export function ContactPage() {
             </h2>
             <p className="text-[var(--ink)] leading-relaxed">
               {af
-                ? "Gebruik die openbare kantoorkanale hierbo vir huidige werk, vennootskappe of mediavrae. Gebruik dit ook vir ander algemene navrae. Afsonderlike openbare posbusse en openingstye is nie gepubliseer nie."
-                : "Use the public office channels above for current work, partnerships or press questions. Use them for other general enquiries too. Separate public inboxes and opening hours have not been published."}
+                ? "Gebruik die kantoorkanale hierbo vir navrae of vennootskappe."
+                : "Use the office channels above for enquiries or partnerships."}
             </p>
           </div>
 

@@ -4,8 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Pause, Play } from "lucide-react";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { SafeImage } from "../components/SafeImage";
-import { PartnerStrip } from "../components/PartnerStrip";
-import { OFFICE_CONTACT, REGISTER_ENTRIES } from "../data/site";
+import { REGISTER_ENTRIES } from "../data/site";
 import { HERO_SLIDES, STORY_MEDIA } from "../lib/media";
 
 type DeskKey = "owners-desk" | "market-rd";
@@ -49,43 +48,39 @@ export function HomePage() {
   }, [heroPaused, heroControlsInteracting]);
 
   const ledeStatement = af
-    ? "Oryx bou aan 'n politegniese instituut vir Namibië en werk aan NTA-registrasie. Geakkrediteerde kursusse bly stil tot formele goedkeuring; elke mylpaal verskyn in die openbare register."
-    : "Oryx is building a polytechnic for Namibia and working toward NTA registration. Accredited courses stay paused until formal approval; every milestone enters the public register with its date.";
+    ? "Oryx bou ’n politegniese instituut vir Namibië en werk aan registrasie by die Namibia Training Authority. Kursusse bly stil tot goedkeuring."
+    : "Oryx is building a polytechnic for Namibia and pursuing registration with the Namibia Training Authority. Courses stay paused until approval.";
 
   const strandSlices = af
     ? [
         {
           title: "Navorsing",
-          summary:
-            "Veldwerknotas met direkte Namibiese bronne oor arbeid, heffings en markvraag.",
-          cta: "Lees Navorsingsnotas 1 tot 4",
+          summary: "Marknotas met Namibiese bronne.",
+          cta: "Lees notas 1 tot 4",
           href: `${prefix}/research`,
           image: STORY_MEDIA.studentMarketFieldwork,
           alt: "Redaksionele collage van veldnavorsers met knipborde tydens marknavorsing langs geskeurde seruleum- en okerpapier",
         },
         {
           title: "Praktyk",
-          summary:
-            "Een-tot-een besigheidsadvies en markstudies wat met skriftelike besluite eindig.",
-          cta: "Sien praktykopsies",
+          summary: "Besigheidsadvies en markstudies op skrif.",
+          cta: "Sien praktyk",
           href: `${prefix}/practice`,
           image: STORY_MEDIA.oryxPracticeDesk,
-          alt: "Skoon argitektoniese studiolessenaar met 'n oop notaboek voor die sonverligte Namibiese berge",
+          alt: "Skoon argitektoniese studiolessenaar met ’n oop notaboek voor die sonverligte Namibiese berge",
         },
         {
           title: "Ondernemings",
-          summary:
-            "Corner Spa in Windhoek se voltooide ondernemingstudie; Oryx verlaat die projek nou en staak werk daar.",
-          cta: "Sien ondernemingsrekord",
+          summary: "Corner Spa is voltooi. Oryx het onttrek.",
+          cta: "Sien rekord",
           href: `${prefix}/ventures`,
           image: STORY_MEDIA.studentVentureWorkshop,
-          alt: "Illustratiewe collage van 'n handwerk-werkswinkel met terracotta- en saliepapiervorms",
+          alt: "Illustratiewe collage van ’n handwerk-werkswinkel met terracotta- en saliepapiervorms",
         },
         {
           title: "Aankondigings",
-          summary:
-            "Bevestigde kennisgewings, sprekersgleuwe en gedateerde opdaterings in een lys.",
-          cta: "Bekyk aankondigings",
+          summary: "Gedateerde kennisgewings in een lys.",
+          cta: "Bekyk lys",
           href: `${prefix}/announcements`,
           image: STORY_MEDIA.oryxInstitutePlate,
           alt: "Gegraveerde Namibiese orikskop op handgeskepte katoenpapier met gebrande oranje en diepblougroen geometriese skywe",
@@ -94,36 +89,32 @@ export function HomePage() {
     : [
         {
           title: "Research",
-          summary:
-            "Fieldwork notes backed by primary Namibian sources on labour, levies and buyer demand.",
-          cta: "Read Research Notes 1 to 4",
+          summary: "Market notes with named Namibian sources.",
+          cta: "Read notes 1 to 4",
           href: `${prefix}/research`,
           image: STORY_MEDIA.studentMarketFieldwork,
           alt: "Editorial collage illustrating field researchers reviewing clipboards with a local shopkeeper beside torn cerulean paper and an ochre disc",
         },
         {
           title: "Practice",
-          summary:
-            "Paid Owner's Desk counsel and Market R&D studies that deliver written decision plans.",
-          cta: "See active practice options",
+          summary: "Business counsel and market studies in writing.",
+          cta: "See practice",
           href: `${prefix}/practice`,
           image: STORY_MEDIA.oryxPracticeDesk,
           alt: "Clean sunlit architectural desk with open notebook overlooking quiet Namibian desert hills",
         },
         {
           title: "Ventures",
-          summary:
-            "The Corner Spa venture project in Windhoek is now complete; Oryx is exiting and discontinuing its work there.",
-          cta: "See venture record",
+          summary: "Corner Spa is closed. Oryx exited the project.",
+          cta: "See record",
           href: `${prefix}/ventures`,
           image: STORY_MEDIA.studentVentureWorkshop,
           alt: "Editorial collage illustrating hands-on workshop production with botanical jars beside torn terracotta paper and a sage disc",
         },
         {
           title: "Announcements",
-          summary:
-            "Verified regulatory notices, practice updates and upcoming public speaker schedules.",
-          cta: "View all public notices",
+          summary: "Dated public notices in one list.",
+          cta: "View notices",
           href: `${prefix}/announcements`,
           image: STORY_MEDIA.oryxInstitutePlate,
           alt: "Engraved Namibian oryx bust printed on deckle cotton paper beneath burnt orange and deep teal interlocking geometric discs",
@@ -146,47 +137,47 @@ export function HomePage() {
         "owners-desk": {
           name: "Die Eienaar se Lessenaars",
           division: "Praktykafdeling",
-          deliverable: "Skriftelike besluitrekord en duidelike volgende stap",
+          deliverable: "Skriftelike besluitrekord",
           scope:
-            "Werk een-tot-een deur 'n besluit oor begin, registrasie, aanstelling, prysbepaling of hersiening saam met 'n Oryx-adviseur. Jy stap uit met 'n skriftelike rekord van jou besluit.",
+            "Werk een-tot-een deur aanstelling, pryse of registrasie. Jy kry ’n skriftelike rekord.",
           questionPrompt:
-            "Voorbeeldnavraag: Wat moet eerste in eenheidspryse en kontantvloei reg wees voordat ons personeel aanstel?",
-          ctaLabel: "Stel 'n Eienaarslessenaar-navraag op",
+            "Voorbeeldvraag is watter eenheidsprys nodig is voor jy personeel aanstel.",
+          ctaLabel: "Vra omvang aan",
           href: `${prefix}/apply?interest=owners-desk`,
         },
         "market-rd": {
           name: "Marknavorsing en ontwikkeling",
           division: "Navorsingsafdeling",
-          deliverable: "Brongebaseerde uitvoerbaarheids- en roete-na-mark-verslag",
+          deliverable: "Brongebaseerde markverslag",
           scope:
-            "Kry primêre markgrootte, mededingervergelykings en 'n roete-na-mark-plan wat in Namibië getoets is voordat jy kapitaal verbind.",
+            "Bestel markgrootte en mededingernavorsing in Namibië voordat jy geld verbind.",
           questionPrompt:
-            "Voorbeeldnavraag: Regverdig bevestigde koopvraag in Windhoek of Oshana om hierdie diens nou te begin?",
-          ctaLabel: "Bespreek 'n marknavorsing-opdrag",
+            "Voorbeeldvraag is of koopvraag in Windhoek of Oshana dié diens dra.",
+          ctaLabel: "Bespreek markstudie",
           href: `${prefix}/apply?interest=market-rd`,
         },
       }
     : {
         "owners-desk": {
-          name: "Owner's Desk",
+          name: "Owner’s Desk",
           division: "Practice division",
-          deliverable: "Written decision record and agreed next step",
+          deliverable: "Written decision record",
           scope:
-            "Work through a founding, registration, hiring, pricing or restructuring decision one-on-one with an Oryx advisor. You leave with a written record of the decision and next steps.",
+            "Work through hiring, pricing, or registration one-on-one. You leave with a written record.",
           questionPrompt:
-            "Example question: What must hold in unit pricing and cash timing before hiring our first employee?",
-          ctaLabel: "Request Owner's Desk scope",
+            "A typical question asks what price holds before you hire staff.",
+          ctaLabel: "Request scope",
           href: `${prefix}/apply?interest=owners-desk`,
         },
         "market-rd": {
           name: "Market R&D",
           division: "Research division",
-          deliverable: "Source-cited feasibility and route-to-market report",
+          deliverable: "Source-cited market report",
           scope:
-            "Commission primary market sizing, competitor benchmarks and route-to-market reads gathered across Namibia before you commit capital.",
+            "Commission demand sizing and competitor benchmarks across Namibia before you spend capital.",
           questionPrompt:
-            "Example question: Does confirmed buyer demand in Windhoek or Oshana support launching this service line now?",
-          ctaLabel: "Scope a Market R&D study",
+            "A typical question asks if buyer demand supports a new service.",
+          ctaLabel: "Scope a study",
           href: `${prefix}/apply?interest=market-rd`,
         },
       };
@@ -226,14 +217,14 @@ export function HomePage() {
           <div className="shell">
             <h1 className="hero-title max-w-4xl">
               {af
-                ? "Hou op om geld agter 'n raaiskoot in Namibië te sit."
-                : "Stop putting cash behind a guess in Namibia."}
+                ? "Hou op raai in Namibië."
+                : "Stop guessing in Namibia."}
             </h1>
             <div className="mt-6 grid gap-7">
               <p className="hero-sub max-w-[52ch]">
                 {af
-                  ? "Kry 'n skriftelike besluitrekord of primêre Namibiese markstudie voordat jy aanstel, pryse verander of kapitaal spandeer."
-                  : "Get a written decision record or primary Namibian market study before you hire, reprice or spend capital."}
+                  ? "Kry ’n skriftelike plan of markstudie voordat jy spandeer."
+                  : "Get a written plan or market study before you spend."}
               </p>
               <div className="flex flex-wrap items-center justify-between gap-6">
                 <div className="grid gap-2.5">
@@ -242,13 +233,13 @@ export function HomePage() {
                     className="btn btn--hero-primary w-fit"
                   >
                     {af
-                      ? "Kry jou omvang en NAD-kwotasie"
-                      : "Get your scope and NAD quote"}
+                      ? "Kry ’n kwotasie"
+                      : "Get a quote"}
                   </AppLink>
                   <p className="text-xs text-white/80 tracking-wide">
                     {af
-                      ? "Ma–Vr 08:00–17:00 CAT · Antwoord binne 2 werksdae"
-                      : "Mon–Fri 08:00–17:00 CAT · Replies within 2 working days"}
+                      ? "Maandag tot Vrydag, 08:00 tot 17:00 CAT. Antwoord binne 2 werksdae."
+                      : "Monday to Friday, 08:00 to 17:00 CAT. Replies within 2 working days."}
                   </p>
                 </div>
 
@@ -424,12 +415,12 @@ export function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
             <div className="max-w-3xl">
               <h2 className="h-section">
-                {af ? "Beskikbare werk vandag." : "Available work today."}
+                {af ? "Beskikbaar vandag." : "Available today."}
               </h2>
               <p className="mt-3 measure text-[var(--ink)]">
                 {af
-                  ? "Bespreek een-tot-een besigheidsadvies of versoek Namibiese marknavorsing vandag nog. Formele beroepskursusse open eers na NTA-registrasie."
-                  : "Book one-on-one business counsel or commission Namibian market research right now. Vocational courses open only after NTA registration."}
+                  ? "Bespreek besigheidsadvies of Namibiese marknavorsing. Kursusse open na NTA-registrasie."
+                  : "Book business counsel or Namibian market research. Courses open after NTA registration."}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-6 shrink-0">
@@ -443,7 +434,7 @@ export function HomePage() {
               </AppLink>
               <AppLink href={`${prefix}/research#notes`} className="btn--quiet">
                 <span>
-                  {af ? "Lees Navorsingsnotas 1 tot 4" : "Read Research Notes 1 to 4"}
+                  {af ? "Navorsingsnotas 1 tot 4" : "Research Notes 1 to 4"}
                 </span>
                 <span className="arr" aria-hidden="true">
                   <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
@@ -499,7 +490,7 @@ export function HomePage() {
                         : "btn btn--outline btn--sm"
                     }
                   >
-                    {af ? "Die Eienaar se Lessenaars" : "Owner's Desk"}
+                    {af ? "Die Eienaar se Lessenaars" : "Owner’s Desk"}
                   </button>
                   <button
                     ref={(el) => {
@@ -573,18 +564,18 @@ export function HomePage() {
               <div className="panel tone-card--ochre p-6 md:p-7 grid gap-3">
                 <p className="meta">
                   {af
-                    ? "Geanonimiseerde voorbeeldsjabloon · PDF, 2 bladsye"
-                    : "Anonymized sample template · PDF, 2 pages"}
+                    ? "Voorbeeldsjabloon, PDF, 2 bladsye"
+                    : "Sample template, PDF, 2 pages"}
                 </p>
                 <h3 className="h-sub">
                   {af
-                    ? "Sien wat jy ontvang voordat jy navraag doen."
-                    : "See what you receive before you enquire."}
+                    ? "Sien die dokument vooraf."
+                    : "See the document first."}
                 </h3>
                 <p className="text-sm md:text-base text-[var(--ink)] leading-relaxed">
                   {af
-                    ? "Bekyk die presiese struktuur van ons skriftelike Eienaarslessenaar-besluitrekord en Marknavorsing-opdrag. Duidelik gemerk as 'n sjabloon, sonder versinde kliëntsyfers."
-                    : "Preview the exact structure of an Owner's Desk Decision Record and Market R&D brief. Clearly labeled as an illustrative template with no invented client claims."}
+                    ? "Bekyk die sjabloon van ’n besluitrekord. Geen versinde kliëntsyfers nie."
+                    : "Preview the template for a written decision record. It holds no client claims."}
                 </p>
                 <div className="flex flex-wrap items-center gap-5 pt-1">
                   <a
@@ -618,8 +609,8 @@ export function HomePage() {
             </h2>
             <p className="meta">
               {af
-                ? "Elke institusionele mylpaal, aangeteken op sy bevestigingsdatum."
-                : "Every institutional milestone, logged on its confirmation date."}
+                ? "Gedateerde mylpale."
+                : "Dated milestones."}
             </p>
           </div>
 
@@ -635,7 +626,7 @@ export function HomePage() {
           <div className="mt-8 flex flex-wrap items-center justify-between gap-6">
             <AppLink href={`${prefix}/register`} className="btn--quiet">
               <span>
-                {af ? "Lees alle gedateerde inskrywings" : "Read all dated entries"}
+                {af ? "Lees alle inskrywings" : "Read all entries"}
               </span>
               <span className="arr" aria-hidden="true">
                 <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} />
@@ -643,94 +634,28 @@ export function HomePage() {
             </AppLink>
           </div>
 
-          {/* Demoted Completed Venture Archive */}
           <div className="mt-10 pt-8 border-t border-[var(--rule)] flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div className="grid gap-1 max-w-2xl">
               <p className="meta">
                 {af
-                  ? "Voltooide ondernemingsargief · Afgesluit 17 Des. 2026"
-                  : "Completed venture archive · Closed 17 Dec 2026"}
+                  ? "Voltooide argief, 17 Des. 2026"
+                  : "Completed archive, 17 December 2026"}
               </p>
               <p className="text-sm text-[var(--ink)] leading-relaxed">
                 {af
-                  ? "Corner Spa in Windhoek was Oryx se eerste bedryfsprojek. Oryx het uit die projek getree; die aangetekende NAD-prysstudie bly in die argief."
-                  : "Corner Spa in Windhoek was Oryx's initial operating project. Oryx has exited the project; the documented NAD pricing study stays on archive."}
+                  ? "Corner Spa is voltooi. Oryx het onttrek, en die prysstudie bly in die argief."
+                  : "Corner Spa is closed. Oryx exited the project, and the price study stays on archive."}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-5 shrink-0">
               <AppLink href={`${prefix}/ventures`} className="link-type text-sm font-medium">
-                {af ? "Sien ondernemingsrekord" : "See venture record"}
+                {af ? "Ondernemingsrekord" : "Venture record"}
               </AppLink>
               <AppLink href={`${prefix}/blog/corner-spa`} className="link-type text-sm font-medium">
-                {af ? "Argiefnota en pryse" : "Archive note and prices"}
+                {af ? "Argiefnota" : "Archive note"}
               </AppLink>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* 5. Office Brief & Technology Partner */}
-      <section
-        id="office-contact"
-        data-chapter={af ? "Kontak & vennote" : "Contact & partners"}
-        className="on-paper section-lg"
-      >
-        <div className="shell grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-stretch">
-          <div className="glass-panel p-7 sm:p-10 flex flex-col justify-between gap-7">
-            <div className="grid gap-4">
-              <h2 className="h-section">
-                {af ? "Begin met jou navraag." : "Start with your brief."}
-              </h2>
-              <p className="body-lg measure text-[var(--ink)]">
-                {af
-                  ? "Skryf aan die Oryx-kantoor oor die besluit of markvraag op jou lessenaar. Ons bevestig omvang, tydlyn en 'n vaste NAD-kwotasie binne 2 werksdae."
-                  : "Write to the Oryx office with the decision or market question on your desk. We confirm scope, timeline and a flat NAD quote within 2 working days."}
-              </p>
-              <div className="flex items-center gap-4 pt-3 border-t border-[var(--rule)]">
-                <div className="w-14 h-14 rounded-[var(--radius-md)] bg-[var(--paper-2)] border border-[var(--rule)] overflow-hidden shrink-0 flex items-end justify-center">
-                  <SafeImage
-                    src="/images/founder/tangi-founder-editorial-crop.webp"
-                    alt={
-                      af
-                        ? "Tangi Iigonda, stigter van Oryx Instituut"
-                        : "Tangi Iigonda, founder of Oryx Institute"
-                    }
-                    className="w-full h-full object-contain object-bottom pt-0.5"
-                  />
-                </div>
-                <div className="grid gap-0.5 text-sm">
-                  <p className="font-semibold text-[var(--ink)]">Tangi Iigonda</p>
-                  <p className="text-xs text-[var(--muted)]">
-                    {af
-                      ? "Stigter, Oryx Instituut · Direkteur, Tangison Technologies"
-                      : "Founder, Oryx Institute · Director, Tangison Technologies"}
-                  </p>
-                  <AppLink href={`${prefix}/tangi`} className="link-type text-xs font-medium w-fit">
-                    {af ? "Lees stigterprofiel" : "Read founder profile"}
-                  </AppLink>
-                </div>
-              </div>
-            </div>
-            <div className="grid gap-3">
-              <div className="flex flex-wrap gap-4">
-                <AppLink href={`${prefix}/apply`} className="btn">
-                  {af
-                    ? "Kry jou omvang en NAD-kwotasie"
-                    : "Get your scope and NAD quote"}
-                </AppLink>
-                <a href={`mailto:${OFFICE_CONTACT.email}`} className="btn btn--outline">
-                  {af ? "Skryf aan die kantoor" : "Email the office"}
-                </a>
-              </div>
-              <p className="meta">
-                {af
-                  ? "Ma–Vr 08:00–17:00 CAT · +264 83 676 4338 · Geen verpligting na kwotasie nie."
-                  : "Mon–Fri 08:00–17:00 CAT · +264 83 676 4338 · Zero obligation after quote."}
-              </p>
-            </div>
-          </div>
-
-          <PartnerStrip cardOnly />
         </div>
       </section>
     </div>

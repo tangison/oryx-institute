@@ -18,8 +18,8 @@ export function PracticePage() {
         title={af ? "Praktyk." : "Practice."}
         standfirst={
           af
-            ? "Een-tot-een besigheidsadvies en Namibiese marknavorsing met ooreengekome omvang, bevestigde fooie en skriftelike uitkomste."
-            : "One-on-one business counsel and Namibian market research with an agreed scope, confirmed fees and written deliverables."
+            ? "Besigheidsadvies en Namibiese marknavorsing met vaste omvang en skriftelike uitkomste."
+            : "Business counsel and Namibian market research with agreed scope and written output."
         }
       />
 
@@ -38,7 +38,7 @@ export function PracticePage() {
             <div className="offer border-t-2 border-[var(--terracotta)]">
               <div className="offer-main">
                 <h3 className="offer-name">
-                  {af ? "Die Eienaar se Lessenaars" : "Owner's Desk"}
+                  {af ? "Die Eienaar se Lessenaars" : "Owner’s Desk"}
                 </h3>
                 <p className="offer-line">
                   {af
@@ -47,8 +47,8 @@ export function PracticePage() {
                 </p>
                 <p className="text-[var(--ink)] text-sm leading-relaxed mt-1">
                   {af
-                    ? "Vir Namibiese eienaars wat 'n duidelike besluit oor stigting, registrasie, aanstelling, prysbepaling, aanpassing of afsluiting benodig. Die Oryx-kantoor stem vooraf die omvang ooreen en lewer 'n getekende rekord van jou besluit."
-                    : "For Namibian business owners making decisions on launching, registering, hiring, pricing, pivoting or closing. We confirm your scope upfront through the Oryx office and deliver a written record of every agreed step."}
+                    ? "Vir Namibiese eienaars wat oor aanstelling, pryse of registrasie besluit."
+                    : "For Namibian owners deciding on hiring, pricing, or registration."}
                 </p>
                 <p className="meta">
                   {af ? "Praktykafdeling" : "Practice division"}
@@ -62,7 +62,7 @@ export function PracticePage() {
                   <span>
                     {af
                       ? "Vra Eienaarslessenaar-omvang aan"
-                      : "Request Owner's Desk scope"}
+                      : "Request Owner’s Desk scope"}
                   </span>
                   <span className="arr" aria-hidden="true">
                     <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
@@ -78,13 +78,13 @@ export function PracticePage() {
                 </h3>
                 <p className="offer-line">
                   {af
-                    ? "Uitvoerbaarheid, markgrootte, mededingervergelykings en roete-na-mark op Namibiese grond."
-                    : "Feasibility, demand sizing, competitor reads and route-to-market analysis gathered in Namibia."}
+                    ? "Uitvoerbaarheid, markgrootte en mededingernavorsing in Namibië."
+                    : "Feasibility, demand sizing, and competitor research in Namibia."}
                 </p>
                 <p className="text-[var(--ink)] text-sm leading-relaxed mt-1">
                   {af
-                    ? "Primêre uitvoerbaarheidstudies, markgroottebepaling en mededingerontleding vir Namibiese besigheidsplanne. Die Oryx-kantoor bevestig metode, tydlyn en fooie vir elke opdrag voordat navorsing begin."
-                    : "Commission primary feasibility studies, market sizing and competitor analysis built for Namibian buyers. The Oryx office agrees the exact method, timeline and fee for each study before fieldwork begins."}
+                    ? "Ons bevestig metode, tydlyn en fooi voor veldwerk begin."
+                    : "We confirm method, timeline, and fee before fieldwork starts."}
                 </p>
                 <p className="meta">
                   {af ? "Navorsingsafdeling" : "Research division"}
@@ -135,17 +135,17 @@ export function PracticePage() {
             </h2>
             <p className="measure text-[var(--ink)]">
               {af
-                ? "Elke adviessessie eindig met 'n skriftelike rekord van jou besluit en die volgende stap. Marknavorsingsopdragte lewer aangehaalde bevindinge, duidelike opsies en die besluitmaatstawwe wat jy nodig het. Alle kwotasies word vooraf in Namibiese dollar (N$) met vaste lewerbares skriftelik bevestig voordat werk begin."
-                : "Every counselling session ends with a written record of your decision and immediate next step. Market research commissions end with sourced findings, ranked options and clear criteria for your move. Written quotations in Namibian dollars (NAD), scope limits and delivery dates are confirmed upfront before any mandate begins."}
+                ? "Elke opdrag eindig met ’n skriftelike rekord of brongebaseerde verslag. Ons kwoteer vooraf in Namibiese dollar voordat werk begin."
+                : "Every brief ends with a written record or sourced report. We quote a flat fee in Namibian dollars before work starts."}
             </p>
             <div className="panel p-6 grid gap-2.5 text-sm">
               <p className="font-semibold text-[var(--ink)]">
-                {af ? "Fooibasis en reaksietyd" : "Fee basis & reply timing"}
+                {af ? "Fooibasis en reaksietyd" : "Fee basis and reply time"}
               </p>
               <p className="text-[var(--ink)] leading-relaxed">
                 {af
-                  ? "Fooie word per opdrag in NAD vasgestel op grond van die aantal besluite, streke en veldwerkonderhoude wat nodig is. Geen vaste tarieflys word gepubliseer voordat ons finale skedule bevestig is nie. Kantoorure: Ma–Vr 08:00–17:00 CAT; skriftelike antwoorde binne 2 werksdae, met geen verpligting nadat jy die kwotasie ontvang het nie."
-                  : "Fees are quoted flat per commission in NAD based on decision complexity, Namibia regions covered, and primary interview count. Fixed starting bands will publish once our final fee schedule is confirmed. Office hours: Mon–Fri 08:00–17:00 CAT; written replies within 2 working days, with zero obligation after reading your quote."}
+                  ? "Fooie hang af van die besluit, streke en onderhoude. Kantoorure is Maandag tot Vrydag, 08:00 tot 17:00 CAT, met antwoord binne 2 werksdae."
+                  : "Fees depend on scope, regions, and interviews. Hours are Monday to Friday, 08:00 to 17:00 CAT, with replies within 2 working days."}
               </p>
               <div className="pt-1">
                 <a
@@ -155,8 +155,8 @@ export function PracticePage() {
                   className="btn btn--outline btn--sm"
                 >
                   {af
-                    ? "Bekyk geanonimiseerde voorbeeld-PDF (2 bl.)"
-                    : "Preview anonymized sample PDF (2 pages)"}
+                    ? "Voorbeeld-PDF, 2 bladsye"
+                    : "Sample PDF, 2 pages"}
                 </a>
               </div>
             </div>
@@ -177,8 +177,8 @@ export function PracticePage() {
             </h2>
             <p className="measure text-[var(--ink)]">
               {af
-                ? "Vandag werk die praktyk slegs op fooi-vir-diens besigheidsadvies en marknavorsing. Oryx werk gelyklopend aan NTA-opleidingsverskafferregistrasie. Formele beroepskursusse open eers nadat goedkeurings formeel bevestig is."
-                : "Today the practice operates strictly on fee-for-service business counsel and market research. In parallel, Oryx is working toward NTA training-provider registration. Formal vocational courses publish only after regulatory approvals are confirmed."}
+                ? "Vandag bied Oryx slegs advies en marknavorsing aan. Kursusse open eers na NTA-registrasie."
+                : "Today Oryx offers counsel and market research only. Courses open after NTA registration."}
             </p>
             <div className="flex flex-wrap gap-4 pt-3">
               <AppLink href={`${prefix}/apply`} className="btn">

@@ -317,8 +317,8 @@ export function ApplyPage() {
             </h2>
             <p className="text-[var(--ink)] text-sm leading-relaxed">
               {af
-                ? "Die Oryx-kantoor bevestig ontvangs met 'n verwysing. Kantoorure: Ma–Vr 08:00–17:00 CAT; antwoorde binne 2 werksdae."
-                : "You receive a confirmation receipt with reference number. Office hours: Mon–Fri 08:00–17:00 CAT; replies within 2 working days."}
+                ? "Jy ontvang ’n verwysingsnommer. Ons antwoord Maandag tot Vrydag, 08:00 tot 17:00 CAT, binne 2 werksdae."
+                : "You receive a reference number. We reply Monday to Friday, 08:00 to 17:00 CAT, within 2 working days."}
             </p>
           </div>
         </div>
@@ -368,8 +368,8 @@ export function ApplyPage() {
           <div className="mt-8 panel p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <p className="text-sm text-[var(--ink)] leading-relaxed max-w-2xl">
               {af
-                ? "Elke opdrag word vooraf in Namibiese dollar (NAD) gekwoteer. Geen verpligting om voort te gaan nadat jy die skriftelike kwotasie lees nie. Ma–Vr 08:00–17:00 CAT; antwoorde binne 2 werksdae."
-                : "Every brief receives a flat written quote in Namibian dollars (NAD) with zero obligation to proceed after reading it. Mon–Fri 08:00–17:00 CAT; replies within 2 working days."}
+                ? "Elke opdrag kry ’n vaste skriftelike kwotasie in Namibiese dollar. Antwoord binne 2 werksdae."
+                : "Every brief gets a flat written quote in Namibian dollars. Replies within 2 working days."}
             </p>
             <a
               href="/downloads/oryx-sample-decision-record.pdf"
@@ -377,7 +377,7 @@ export function ApplyPage() {
               rel="noopener noreferrer"
               className="btn btn--outline btn--sm shrink-0 w-fit"
             >
-              {af ? "Voorbeeld-PDF (2 bl.)" : "Preview sample PDF (2 pp.)"}
+              {af ? "Voorbeeld-PDF, 2 bladsye" : "Sample PDF, 2 pages"}
             </a>
           </div>
         </div>

@@ -34,12 +34,12 @@ const PARTNERS: PartnerItem[] = [
     height: 642,
     logoClass: "h-7 sm:h-8 w-auto object-contain",
     role: {
-      en: "Technology, identity & learning-platform partner",
-      af: "Tegnologie-, identiteit- en leerplatformvennoot",
+      en: "Technology and platform partner",
+      af: "Tegnologie- en platformvennoot",
     },
     detail: {
-      en: "Engineers Oryx Institute's digital platforms, applied technology infrastructure and joint-venture studio systems with Tangison Studio (transitioning to Times Studio).",
-      af: "Bou Oryx Instituut se digitale platforms, tegnologie-infrastruktuur en ateljeestelsels saam met Tangison Studio (wat na Times Studio oorgaan).",
+      en: "Tangison Technologies builds Oryx Institute digital platforms with Tangison Studio, now moving to Times Studio.",
+      af: "Tangison Technologies bou Oryx Instituut se digitale platforms saam met Tangison Studio, wat na Times Studio skuif.",
     },
     linkLabel: {
       en: "Visit tangison.com",
@@ -48,8 +48,8 @@ const PARTNERS: PartnerItem[] = [
     extraLink: {
       href: "https://studio.tangison.com",
       label: {
-        en: "Studio partnership (studio.tangison.com)",
-        af: "Ateljee-vennootskap (studio.tangison.com)",
+        en: "Studio partnership",
+        af: "Ateljee-vennootskap",
       },
     },
   },
@@ -148,12 +148,12 @@ export function PartnerStrip({
     <div className={compact ? "grid gap-6" : "grid gap-10"}>
       <div className="max-w-3xl grid gap-3" data-reveal>
         <h2 className="h-section">
-          {af ? "Tegnologie- en stelselvennoot." : "Technology and systems partner."}
+          {af ? "Tegnologievennoot." : "Technology partner."}
         </h2>
         <p className="text-[var(--ink)] measure leading-relaxed">
           {af
-            ? "Oryx noem slegs aktiewe werksverhoudings wat in die openbaar funksioneer. Hierdie vennootskap ondersteun digitale stelsels en is nie 'n regulatoriese of NTA-akkreditasie-onderskrywing nie."
-            : "Oryx discloses active working partnerships where work operates publicly. This relationship supports digital engineering and platform systems and is not a regulatory or NTA endorsement."}
+            ? "Hierdie vennootskap dek digitale stelsels. Dit is nie 'n NTA-onderskrywing nie."
+            : "This partnership covers digital systems. It is not an NTA endorsement."}
         </p>
       </div>
       {cards}

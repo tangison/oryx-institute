@@ -67,8 +67,8 @@ export function AboutPage() {
             </h2>
             <p className="measure text-[var(--ink)]">
               {af
-                ? "Die instituut werk vanuit 'n kantoor in Windhoek en is besig met NTA-registrasie vir 'n beplande sentrum in Ongwediva. Toekomstige leeromgewings word eers gepubliseer wanneer dit formeel bevestig is."
-                : "Oryx works from an office in Windhoek and is in the process of registering with the NTA for a planned centre in Ongwediva. Future learning environments are published once formally confirmed."}
+                ? "Oryx werk vanuit ’n kantoor in Windhoek en registreer by die NTA vir ’n beplande sentrum in Ongwediva."
+                : "Oryx has an office in Windhoek and is registering with the Namibia Training Authority for a planned centre in Ongwediva."}
             </p>
           </div>
 
@@ -204,13 +204,13 @@ export function AboutPage() {
               </h3>
               <p className="text-[var(--ink)] text-sm leading-relaxed">
                 {af
-                  ? "Oryx identifiseer die Untag Guest House-ligging wat in die Visit Namibia-gids aangeteken is. Die gids plaas dit in Omatando Village aan die Okatana-Onamutyi-pad in Oshana. Oryx behandel dit as 'n beplande toekomstige terrein met 'n gasvryheidsfokus. Die terrein is nie oop nie. Gasvryheid, toerbegeleiding, veiligheid en administrasie is slegs moontlike toekomstige areas. Oryx bied geen kursusse, inskrywings, kwalifikasies of geakkrediteerde programme daar aan nie."
-                  : "Oryx identifies the Untag Guest House location recorded by the Visit Namibia directory in Omatando Village on the Okatana-Onamutyi Road in Oshana. Oryx treats it as a planned future hospitality site. The site is not open. Hospitality, tour guiding, safety and administration are possible future areas only. Oryx does not offer courses, enrolment, qualifications or accredited programmes there."}
+                  ? "Die Visit Namibia-gids lys Untag Guest House in Omatando Village, Oshana. Dit is ’n beplande terrein en bied nog geen kursusse aan nie."
+                  : "The Visit Namibia directory lists Untag Guest House in Omatando Village, Oshana. It is a planned site with no courses open yet."}
               </p>
               <p className="meta mt-1">
                 {af
-                  ? "Die gidsligging is Omatando Village, Okatana-Onamutyi-pad, Oshana-streek, en die gidslys-telefoon is +264 81 351 8982. Dit is nie 'n Oryx-kontak- of besprekingsroete nie."
-                  : "The directory lists Omatando Village, Okatana-Onamutyi Road, Oshana Region, with telephone +264 81 351 8982. It is not an Oryx contact or booking route."}
+                  ? "Gidstelefoon +264 81 351 8982. Nie ’n Oryx-kontaknommer nie."
+                  : "Directory phone +264 81 351 8982. Not an Oryx contact line."}
               </p>
               <div className="flex flex-wrap gap-5 pt-2 text-sm">
                 <a
@@ -244,75 +244,6 @@ export function AboutPage() {
                   </span>
                 </a>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Leadership & accountability */}
-      <section
-        id="about-leadership"
-        data-chapter={af ? "Leierskap" : "Leadership"}
-        className="on-paper-2 section-lg"
-      >
-        <div className="shell grid gap-10 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] items-center">
-          <figure className="relative aspect-[4/5] max-w-xs w-full mx-auto lg:mx-0 flex items-end justify-center border-b border-[var(--rule)]">
-            <SafeImage
-              src="/images/founder/tangi-founder-editorial-crop.webp"
-              alt={
-                af
-                  ? "Tangi Iigonda, stigter van Oryx Instituut"
-                  : "Tangi Iigonda, founder of Oryx Institute"
-              }
-              className="w-full h-full object-contain object-bottom"
-            />
-          </figure>
-
-          <div className="grid gap-4 max-w-2xl" data-reveal>
-            <p className="meta">
-              {af
-                ? "Openbare aanspreeklikheid"
-                : "Public accountability"}
-            </p>
-            <h2 className="h-section">Tangi Iigonda</h2>
-            <p className="text-[var(--ink)] leading-relaxed">
-              {af
-                ? "Stigter van Oryx Instituut; Stigter en Direkteur van Tangison Technologies. Die maatskappyrekord stel dat hy strategie, lewering en kliëntverhoudings vanuit Windhoek lei. Bykomende adviseur- of dosentprofiele word eers gepubliseer nadat rolle formeel bevestig is."
-                : "Founder of Oryx Institute; Founder and Director of Tangison Technologies. Its public company record states he leads strategy, delivery and client relationships from Windhoek. Additional advisor or faculty profiles will publish only once roles are formally confirmed."}
-            </p>
-            <p className="meta">
-              {af
-                ? "Ma–Vr 08:00–17:00 CAT, info@oryxinstitute.org, +264 83 676 4338"
-                : "Mon–Fri 08:00–17:00 CAT, info@oryxinstitute.org, +264 83 676 4338"}
-            </p>
-            <div className="flex flex-wrap gap-5 pt-2">
-              <AppLink href={`${prefix}/tangi`} className="btn btn--sm">
-                {af ? "Lees volledige profiel" : "Read full profile"}
-              </AppLink>
-              <a
-                href="https://linkedin.com/in/tangi47"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn--quiet self-center"
-              >
-                <span>LinkedIn</span>
-                <span className="arr" aria-hidden="true">
-                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
-                </span>
-              </a>
-              <a
-                href="https://tangison.com/company"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn--quiet self-center"
-              >
-                <span>
-                  {af ? "Tangison-rekord" : "Tangison company record"}
-                </span>
-                <span className="arr" aria-hidden="true">
-                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
-                </span>
-              </a>
             </div>
           </div>
         </div>

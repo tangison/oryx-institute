@@ -37,16 +37,16 @@ export function StatusPage() {
             </h2>
             <p className="text-[var(--ink)] leading-relaxed">
               {af
-                ? "Oryx werk aan registrasie by die Namibia Training Authority. Dit is nie by die NTA geregistreer nie en is nie deur die Namibia Qualifications Authority geakkrediteer nie."
-                : "Oryx is working toward registration with the Namibia Training Authority. It is not registered with the NTA and it is not accredited by the Namibia Qualifications Authority."}
+                ? "Oryx is nog nie by die Namibia Training Authority geregistreer of deur die Namibia Qualifications Authority geakkrediteer nie."
+                : "Oryx is not yet registered with the Namibia Training Authority or accredited by the Namibia Qualifications Authority."}
             </p>
           </div>
           <div className="panel p-8 grid gap-3">
             <h2 className="h-sub">{af ? "Huidige omvang" : "Current scope"}</h2>
             <p className="text-[var(--ink)] leading-relaxed">
               {af
-                ? "Oryx bied nie geakkrediteerde kwalifikasies, NQF-krediete, geakkrediteerde programme of 'n openbare kampus aan nie. 'n Toekomstige kwalifikasie, inname, fooi of begindatum sal na formele bevestiging gepubliseer word."
-                : "Oryx does not offer accredited qualifications, NQF credits, accredited programmes or a public campus. Any future qualification, intake, fee or start date will be published after formal confirmation."}
+                ? "Oryx bied nog geen geakkrediteerde kursusse, krediete of openbare kampus aan nie."
+                : "Oryx offers no accredited courses, credits, or public campus yet."}
             </p>
           </div>
         </div>

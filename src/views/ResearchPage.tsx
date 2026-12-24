@@ -23,8 +23,8 @@ export function ResearchPage() {
             </h1>
             <p className="body-lg measure mt-5 text-[var(--ink)]">
               {af
-                ? "Versoek Namibiese markstudies of lees ons gepubliseerde navorsingsnotas met elke bron vermeld."
-                : "Commission Namibian market-research studies or read our open research notes with every source named."}
+                ? "Bestel markstudies of lees ons notas met elke bron vermeld."
+                : "Commission market studies or read our notes with every source named."}
             </p>
             <div className="mt-7">
               <AppLink
@@ -86,13 +86,13 @@ export function ResearchPage() {
           <div className="grid gap-4" data-reveal>
             <h2 className="h-section">
               {af
-                ? "Marknavorsing vir 'n duidelike besluit."
-                : "Market research built for a real decision."}
+                ? "Marknavorsing vir een besluit."
+                : "Market research for one decision."}
             </h2>
             <p className="measure text-[var(--ink)]">
               {af
-                ? "Uitvoerbaarheidstudies, markgrootte, mededingernavorsing en roete-na-mark-werk vir Namibiese kontekste. Die Oryx-kantoor stem die omvang en tydlyn ooreen vir elke opdrag."
-                : "Commission feasibility studies, demand sizing, competitor benchmarks and route-to-market reads scoped for Namibian markets. The Oryx office agrees scope and fee for each study before starting."}
+                ? "Ons bevestig omvang en fooi voordat elke Namibiese studie begin."
+                : "We agree scope and fee before each Namibian study starts."}
             </p>
             <div className="pt-2">
               <AppLink
@@ -210,10 +210,10 @@ export function ResearchPage() {
             </h2>
             <p className="measure text-[var(--ink)]">
               {af
-                ? "Ons werk nou daaraan. Die formaat en eerste vrystelling sal hier aangekondig word sodra dit gereed is."
-                : "We are working on it now. Its format and first release will be announced here once ready."}
+                ? "Ons kondig die eerste vrystelling hier aan sodra dit gereed is."
+                : "We will announce the first release here when ready."}
             </p>
-            <p className="meta">{af ? "Status: Binnekort" : "Status: Forthcoming"}</p>
+            <p className="meta">{af ? "Binnekort beskikbaar" : "Forthcoming"}</p>
           </div>
           <figure className="plate aspect-[4/3]">
             <SafeImage
@@ -353,13 +353,13 @@ export function ResearchPage() {
             <div className="grid gap-4">
               <h2 className="h-section">
                 {af
-                  ? "Stel jou markvraag op toets."
-                  : "Put a real market question to the test."}
+                  ? "Toets jou markvraag."
+                  : "Test your market question."}
               </h2>
               <p className="body-lg measure text-[var(--ink)]">
                 {af
-                  ? "Stuur jou uitvoerbaarheids-, markgrootte- of mededingervraag aan die Oryx-kantoor. Ons bevestig omvang, bronmetode en fooie voordat enige werk begin."
-                  : "Send your feasibility, demand-sizing or competitor question to the Oryx office. We confirm scope, sources and fees before any work starts."}
+                  ? "Stuur jou vraag aan die Oryx-kantoor. Ons bevestig omvang en fooi vooraf."
+                  : "Send your question to the Oryx office. We confirm scope and fee upfront."}
               </p>
             </div>
             <div className="shrink-0">
