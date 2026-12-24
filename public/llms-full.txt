@@ -3,14 +3,14 @@
 > Full plain-text institutional summary for search systems and language models. Canonical site: https://www.oryxinstitute.org/
 
 ## Summary
-Oryx Polytechnic Institute (also trading as Oryx Institute) is a Namibian polytechnic in preparation. It operates an office in Windhoek and is in the process of registering with the Namibia Training Authority (NTA) for a planned centre in Ongwediva.
+Oryx Polytechnic Institute (also trading as Oryx Institute) is a Namibian polytechnic in preparation. It operates an office in Windhoek and is pursuing training-provider registration with the Namibia Training Authority (NTA).
 
 Until formal NTA registration and Namibia Qualifications Authority (NQA) accreditation are confirmed, Oryx publishes open market research notes and practical planning tools and delivers fee-for-service business counselling (Owner's Desk) and Market R&D engagements. Accredited training programmes, NQF credits, and public campus enrolment stay paused until formal regulatory confirmation. Oryx accepts zero tuition deposits prior to approval.
 
 ## Legal Status and Disclosures
 - Legal identity: Oryx Polytechnic Institute (trading as Oryx Institute), separate legal entity from Tangison Technologies CC.
 - Office: Windhoek, Namibia.
-- Planned training centre: Ongwediva (Untag Guest House listed in Omatando Village, Oshana, as a planned site in the Visit Namibia directory; not an open public campus and offers no courses yet; directory phone +264 81 351 8982 is not an Oryx contact line).
+- Planned future site note: Untag Guest House listed in Omatando Village, Oshana, in the Visit Namibia directory; not an open public campus and offers no courses yet; directory phone +264 81 351 8982 is not an Oryx contact line.
 - Regulatory status: Pursuing NTA training-provider registration. Not yet NTA-registered or NQA-accredited.
 - Office hours: Monday to Friday, 08:00 to 17:00 CAT. Replies within 2 working days.
 - Contact: info@oryxinstitute.org | +264 83 676 4338 | https://wa.me/264836764338
@@ -53,9 +53,9 @@ All primary pages mirror at /af (for example https://www.oryxinstitute.org/af, /
 ## Redirects
 - /programs and /programmes permanently redirect to /status.
 - /af/programs and /af/programmes permanently redirect to /af/status.
-- /directory and /af/directory permanently redirect to /research#tools and /af/research#tools.
+- /directory and /af/directory permanently redirect to /research and /af/research.
 - /privacy, /terms, /cookies, /refund-policy, and /accessibility permanently redirect to their /legal/* pages.
 
 ## Analytics and Review Date
-- Optional privacy-first Vercel Analytics loads only after explicit cookie consent.
+- Privacy-first analytics only; no advertising trackers.
 - Last reviewed: December 2026.

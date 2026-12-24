@@ -26,6 +26,12 @@ export const STORY_MEDIA = {
   studentVentureWorkshop: "/images/stories/student-venture-workshop.webp",
   studentMarketFieldwork: "/images/stories/student-market-fieldwork.webp",
   counselRoundtableStudy: "/images/stories/counsel-roundtable-study.webp",
+
+  // Priority full-natural-colour documentary plates
+  heroWindhoek: "/images/stories/hero-windhoek-entrepreneur.webp",
+  ownersDeskReview: "/images/stories/owners-desk-review.webp",
+  katuturaFieldwork: "/images/stories/katutura-fieldwork.webp",
+  traineeWorkshopSolder: "/images/stories/trainee-workshop-solder.webp",
 } as const;
 
 export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
@@ -45,9 +51,13 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
   "/images/oryx/oryx-twilight.webp": { width: 1376, height: 768 },
   "/images/oryx/oryx-ventures-space.webp": { width: 1200, height: 896 },
   "/images/stories/counsel-roundtable-study.webp": { width: 1200, height: 896 },
+  "/images/stories/hero-windhoek-entrepreneur.webp": { width: 1376, height: 768 },
+  "/images/stories/katutura-fieldwork.webp": { width: 1200, height: 896 },
+  "/images/stories/owners-desk-review.webp": { width: 1200, height: 896 },
   "/images/stories/spa-minimal-linen-stone.webp": { width: 1376, height: 768 },
   "/images/stories/student-market-fieldwork.webp": { width: 1200, height: 896 },
   "/images/stories/student-venture-workshop.webp": { width: 1200, height: 896 },
+  "/images/stories/trainee-workshop-solder.webp": { width: 1200, height: 896 },
   "/images/studio/desert-lodge-monograph.webp": { width: 1200, height: 896 },
   "/images/studio/namibia-horizon-collage.webp": { width: 1200, height: 896 },
   "/images/studio/namibian-architecture-staff.webp": { width: 1200, height: 896 },

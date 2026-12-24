@@ -97,13 +97,13 @@ export function ContactPage() {
                 <p className="meta">Status</p>
                 <p className="text-[var(--ink)] leading-relaxed">
                   {af
-                    ? "Oryx het ’n kantoor in Windhoek en registreer by die NTA vir ’n beplande sentrum in Ongwediva. Geen openbare kampus is oop nie."
-                    : "Oryx operates an office in Windhoek and is registering with the Namibia Training Authority for a planned centre in Ongwediva. No public campus is open yet."}
+                    ? "Oryx bedryf ’n kantoor in Windhoek en is besig met registrasie as opleidingsverskaffer by die Namibia Training Authority (NTA). Geen openbare kampus is oop nie."
+                    : "Oryx operates an office in Windhoek and is pursuing training-provider registration with the Namibia Training Authority (NTA). No public campus is open yet."}
                 </p>
                 <p className="meta mt-1">
                   {af
-                    ? "Laas hersien: Desember 2026. Slegs privaatheidsvriendelike analitika met toestemming."
-                    : "Last reviewed: December 2026. Privacy-first analytics load only with consent."}
+                    ? "Laas hersien: Desember 2026. Slegs privaatheidsvriendelike analitika; geen advertensie-opspoorders nie."
+                    : "Last reviewed: December 2026. Privacy-first analytics only; no advertising trackers."}
                 </p>
               </div>
             </div>

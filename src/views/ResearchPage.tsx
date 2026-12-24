@@ -216,7 +216,9 @@ export function ResearchPage() {
                 ? "Ons kondig die eerste vrystelling hier aan sodra dit gereed is."
                 : "We will announce the first release here when ready."}
             </p>
-            <p className="meta">{af ? "Binnekort beskikbaar" : "Forthcoming"}</p>
+            <p className="meta">
+              {af ? "Beplan — hersiening K1 2027" : "Planned — Q1 2027 review"}
+            </p>
           </div>
           <figure className="plate aspect-[4/3]">
             <SafeImage

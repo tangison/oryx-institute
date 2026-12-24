@@ -1,14 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowRight, Pause, Play } from "lucide-react";
-import { AppLink, useRouter } from "../context/RouterContext";
-import { SafeImage } from "../components/SafeImage";
+import { ArrowRight } from "lucide-react";
 import { PartnerStrip } from "../components/PartnerStrip";
-import { REGISTER_ENTRIES } from "../data/site";
-import { HERO_SLIDES, STORY_MEDIA } from "../lib/media";
-
-type DeskKey = "owners-desk" | "market-rd";
+import { ResearchTools } from "../components/ResearchTools";
+import { SafeImage } from "../components/SafeImage";
+import { AppLink, useRouter } from "../context/RouterContext";
+import { REGISTER_ENTRIES, RESEARCH_NOTES } from "../data/site";
+import { STORY_MEDIA } from "../lib/media";
 
 export function HomePage() {
   const { locale } = useRouter();
@@ -16,630 +14,490 @@ export function HomePage() {
   const prefix = af ? "/af" : "";
   const register = REGISTER_ENTRIES[locale];
 
-  const [heroIndex, setHeroIndex] = useState(0);
-  const [heroPaused, setHeroPaused] = useState(false);
-  const [heroControlsInteracting, setHeroControlsInteracting] = useState(false);
-  const [visitedSlides, setVisitedSlides] = useState<number[]>([0, 1]);
-  const [selectedDesk, setSelectedDesk] = useState<DeskKey>("owners-desk");
-  const [activeSliceIndex, setActiveSliceIndex] = useState(0);
-
-  const heroTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const deskTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-
-  useEffect(() => {
-    const nextIdx = (heroIndex + 1) % HERO_SLIDES.length;
-    setVisitedSlides((prev) => {
-      if (prev.includes(heroIndex) && prev.includes(nextIdx)) return prev;
-      const merged = new Set(prev);
-      merged.add(heroIndex);
-      merged.add(nextIdx);
-      return Array.from(merged);
-    });
-  }, [heroIndex]);
-
-  useEffect(() => {
-    if (heroPaused || heroControlsInteracting) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const timer = window.setInterval(() => {
-      setHeroIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 5200);
-
-    return () => window.clearInterval(timer);
-  }, [heroPaused, heroControlsInteracting]);
-
-  const ledeStatement = af
-    ? "Oryx bou ’n politegniese instituut vir Namibië en werk aan registrasie by die Namibia Training Authority. Kursusse bly stil tot goedkeuring."
-    : "Oryx is building a polytechnic for Namibia and pursuing registration with the Namibia Training Authority. Courses stay paused until approval.";
-
-  const strandSlices = af
+  const findPathCards = af
     ? [
         {
-          title: "Navorsing",
-          summary: "Marknotas met Namibiese bronne.",
-          cta: "Lees notas 1 tot 4",
-          href: `${prefix}/research`,
-          image: STORY_MEDIA.studentMarketFieldwork,
-          alt: "Redaksionele collage van veldnavorsers met knipborde tydens marknavorsing langs geskeurde seruleum- en okerpapier",
-        },
-        {
-          title: "Praktyk",
-          summary: "Besigheidsadvies en markstudies op skrif.",
-          cta: "Sien praktyk",
+          kicker: "01 · Praktyk",
+          title: "Die Eienaar se Lessenaar",
+          body: "Skriftelike besluitrekord oor pryse, aanstelling of opstelling.",
           href: `${prefix}/practice`,
-          image: STORY_MEDIA.oryxPracticeDesk,
-          alt: "Skoon argitektoniese studiolessenaar met ’n oop notaboek voor die sonverligte Namibiese berge",
+          cta: "Bekyk praktyk",
         },
         {
-          title: "Ondernemings",
-          summary: "Corner Spa is voltooi. Oryx het onttrek.",
-          cta: "Sien rekord",
-          href: `${prefix}/ventures`,
-          image: STORY_MEDIA.studentVentureWorkshop,
-          alt: "Illustratiewe collage van ’n handwerk-werkswinkel met terracotta- en saliepapiervorms",
+          kicker: "02 · Navorsing",
+          title: "Marknavorsing",
+          body: "Brongebaseerde markgrootte en mededingers voor jy spandeer.",
+          href: `${prefix}/research`,
+          cta: "Bekyk studies",
         },
         {
-          title: "Aankondigings",
-          summary: "Gedateerde kennisgewings in een lys.",
-          cta: "Bekyk lys",
-          href: `${prefix}/announcements`,
-          image: STORY_MEDIA.oryxInstitutePlate,
-          alt: "Gegraveerde Namibiese orikskop op handgeskepte katoenpapier met gebrande oranje en diepblougroen geometriese skywe",
+          kicker: "03 · Gereedskap",
+          title: "VET-heffingberamer",
+          body: "Bereken Namibië se 1%-heffing en gereedheidslys gratis.",
+          href: "#tools",
+          cta: "Open beramer",
         },
       ]
     : [
         {
-          title: "Research",
-          summary: "Market notes with named Namibian sources.",
-          cta: "Read notes 1 to 4",
-          href: `${prefix}/research`,
-          image: STORY_MEDIA.studentMarketFieldwork,
-          alt: "Editorial collage illustrating field researchers reviewing clipboards with a local shopkeeper beside torn cerulean paper and an ochre disc",
-        },
-        {
-          title: "Practice",
-          summary: "Business counsel and market studies in writing.",
-          cta: "See practice",
+          kicker: "01 · Practice",
+          title: "Owner’s Desk",
+          body: "Written decision record for pricing, hiring, or setup.",
           href: `${prefix}/practice`,
-          image: STORY_MEDIA.oryxPracticeDesk,
-          alt: "Clean sunlit architectural desk with open notebook overlooking quiet Namibian desert hills",
+          cta: "Explore practice",
         },
         {
-          title: "Ventures",
-          summary: "Corner Spa is closed. Oryx exited the project.",
-          cta: "See record",
-          href: `${prefix}/ventures`,
-          image: STORY_MEDIA.studentVentureWorkshop,
-          alt: "Editorial collage illustrating hands-on workshop production with botanical jars beside torn terracotta paper and a sage disc",
+          kicker: "02 · Research",
+          title: "Market R&D",
+          body: "Source-cited demand sizing and benchmarks before you spend.",
+          href: `${prefix}/research`,
+          cta: "Explore studies",
         },
         {
-          title: "Announcements",
-          summary: "Dated public notices in one list.",
-          cta: "View notices",
-          href: `${prefix}/announcements`,
-          image: STORY_MEDIA.oryxInstitutePlate,
-          alt: "Engraved Namibian oryx bust printed on deckle cotton paper beneath burnt orange and deep teal interlocking geometric discs",
+          kicker: "03 · Tool",
+          title: "VET levy estimator",
+          body: "Estimate Namibia’s 1% payroll levy and readiness checklist.",
+          href: "#tools",
+          cta: "Open estimator",
         },
       ];
 
-  const deskDetails: Record<
-    DeskKey,
-    {
-      name: string;
-      division: string;
-      deliverable: string;
-      scope: string;
-      questionPrompt: string;
-      ctaLabel: string;
-      href: string;
-    }
-  > = af
-    ? {
-        "owners-desk": {
-          name: "Die Eienaar se Lessenaars",
-          division: "Praktykafdeling",
-          deliverable: "Skriftelike besluitrekord",
-          scope:
-            "Werk een-tot-een deur aanstelling, pryse of registrasie. Jy kry ’n skriftelike rekord.",
-          questionPrompt:
-            "Voorbeeldvraag is watter eenheidsprys nodig is voor jy personeel aanstel.",
-          ctaLabel: "Vra omvang aan",
-          href: `${prefix}/apply?interest=owners-desk`,
+  const processSteps = af
+    ? [
+        {
+          num: "01",
+          title: "Stuur die vraag",
+          body: "Beskryf die besluit of markvraag in een kort nota aan die kantoor.",
         },
-        "market-rd": {
-          name: "Marknavorsing en ontwikkeling",
-          division: "Navorsingsafdeling",
-          deliverable: "Brongebaseerde markverslag",
-          scope:
-            "Bestel markgrootte en mededingernavorsing in Namibië voordat jy geld verbind.",
-          questionPrompt:
-            "Voorbeeldvraag is of koopvraag in Windhoek of Oshana dié diens dra.",
-          ctaLabel: "Bespreek markstudie",
-          href: `${prefix}/apply?interest=market-rd`,
+        {
+          num: "02",
+          title: "Bevestig omvang & fooi",
+          body: "Ons stuur ’n vaste NAD-kwotasie op skrif binne twee werksdae.",
         },
-      }
-    : {
-        "owners-desk": {
-          name: "Owner’s Desk",
-          division: "Practice division",
-          deliverable: "Written decision record",
-          scope:
-            "Work through hiring, pricing, or registration one-on-one. You leave with a written record.",
-          questionPrompt:
-            "A typical question asks what price holds before you hire staff.",
-          ctaLabel: "Request scope",
-          href: `${prefix}/apply?interest=owners-desk`,
+        {
+          num: "03",
+          title: "Ontvang die rekord",
+          body: "Jy kry ’n gedateerde besluitrekord of brongebaseerde verslag.",
         },
-        "market-rd": {
-          name: "Market R&D",
-          division: "Research division",
-          deliverable: "Source-cited market report",
-          scope:
-            "Commission demand sizing and competitor benchmarks across Namibia before you spend capital.",
-          questionPrompt:
-            "A typical question asks if buyer demand supports a new service.",
-          ctaLabel: "Scope a study",
-          href: `${prefix}/apply?interest=market-rd`,
+      ]
+    : [
+        {
+          num: "01",
+          title: "Send question",
+          body: "Write the business decision or market question in one short brief.",
         },
-      };
-
-  const activeDesk = deskDetails[selectedDesk];
+        {
+          num: "02",
+          title: "Agree scope & fee",
+          body: "We send a fixed NAD quote in writing within two working days.",
+        },
+        {
+          num: "03",
+          title: "Receive the record",
+          body: "You leave with a dated decision record or source-cited brief.",
+        },
+      ];
 
   return (
     <div>
-      {/* 1. Full-Bleed Fade Hero */}
+      {/* 1. Static Full-Colour Windhoek Hero (NO autoplay carousel, NO Ken Burns) */}
       <section className="hero">
         <div className="hero-media">
-          {HERO_SLIDES.map((slide, idx) => {
-            const isActive = idx === heroIndex;
-            const shouldMount = visitedSlides.includes(idx);
-            return (
-              <div
-                key={slide.id}
-                aria-hidden={!isActive}
-                className={`hero-slide ${isActive ? "is-active" : ""}`}
-              >
-                {shouldMount && (
-                  <SafeImage
-                    src={slide.src}
-                    alt={isActive ? (af ? slide.alt.af : slide.alt.en) : ""}
-                    className="w-full h-full object-cover object-center"
-                    loading={idx < 2 ? "eager" : "lazy"}
-                    priority={idx === 0}
-                    sizes="100vw"
-                  />
-                )}
-              </div>
-            );
-          })}
+          <SafeImage
+            src={STORY_MEDIA.heroWindhoek}
+            alt={
+              af
+                ? "Namibiese entrepreneur in ’n sonverligte Windhoek-werkspasie met notaboeke en argiteklêers"
+                : "Namibian entrepreneur working in a sunlit Windhoek studio with plain kraft folders and notebook"
+            }
+            className="w-full h-full object-cover"
+            loading="eager"
+            priority
+            sizes="100vw"
+          />
         </div>
         <div className="hero-scrim" aria-hidden="true" />
+
         <div className="hero-content">
           <div className="shell">
-            <h1 className="hero-title max-w-4xl">
-              {af
-                ? "Hou op raai in Namibië."
-                : "Stop guessing in Namibia."}
-            </h1>
-            <div className="mt-6 grid gap-7">
-              <p className="hero-sub max-w-[52ch]">
+            <div className="max-w-3xl grid gap-6">
+              <div className="w-fit">
+                <span className="hero-status-pill">
+                  <span className="status-dot-ochre" aria-hidden="true" />
+                  <span>
+                    {af
+                      ? "Nog nie NTA-geregistreer nie · kursusse gepouseer"
+                      : "Not yet NTA-registered · courses paused"}
+                  </span>
+                </span>
+              </div>
+
+              <h1 className="hero-title">
                 {af
-                  ? "Kry ’n skriftelike plan of markstudie voordat jy spandeer."
-                  : "Get a written plan or market study before you spend."}
+                  ? "Hou op raai in Namibië."
+                  : "Stop guessing in Namibia."}
+              </h1>
+
+              <p className="hero-sub max-w-[50ch]">
+                {af
+                  ? "Skriftelike besigheidsadvies en primêre marknavorsing vanuit Windhoek — voor jy kapitaal verbind."
+                  : "Written business counsel and primary market research from Windhoek — before you commit capital."}
               </p>
-              <div className="flex flex-wrap items-end justify-between gap-6">
-                <div className="grid gap-3">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <AppLink
-                      href={`${prefix}/apply`}
-                      className="btn btn--hero-primary w-fit"
-                    >
-                      {af ? "Kry ’n kwotasie" : "Get a quote"}
-                    </AppLink>
-                    <AppLink
-                      href={`${prefix}/research#tools`}
-                      className="btn btn--cream w-fit"
-                    >
-                      {af ? "VET-heffingberamer" : "VET levy estimator"}
-                    </AppLink>
-                  </div>
 
-                  <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-white/85">
-                    <AppLink
-                      href={`${prefix}/practice`}
-                      className="underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors"
-                    >
-                      {af ? "Die Eienaar se Lessenaars" : "Owner’s Desk"}
-                    </AppLink>
-                    <AppLink
-                      href={`${prefix}/research`}
-                      className="underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors"
-                    >
-                      {af ? "Marknavorsing" : "Market R&D"}
-                    </AppLink>
-                    <span className="text-white/70">
-                      {af
-                        ? "Antwoord binne 2 werksdae"
-                        : "Replies within 2 working days"}
-                    </span>
-                  </div>
-                </div>
-
-                <div
-                  className="flex items-center gap-2.5"
-                  onMouseEnter={() => setHeroControlsInteracting(true)}
-                  onMouseLeave={() => setHeroControlsInteracting(false)}
-                  onFocusCapture={() => setHeroControlsInteracting(true)}
-                  onBlurCapture={(e) => {
-                    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-                      setHeroControlsInteracting(false);
-                    }
-                  }}
-                >
-                  <div
-                    className="hero-carousel-controls"
-                    role="tablist"
-                    aria-label={af ? "Agtergrondbeelde" : "Background slides"}
-                    onKeyDown={(e) => {
-                      const count = HERO_SLIDES.length;
-                      let nextIdx: number | null = null;
-                      if (e.key === "ArrowRight") nextIdx = (heroIndex + 1) % count;
-                      else if (e.key === "ArrowLeft") nextIdx = (heroIndex - 1 + count) % count;
-                      else if (e.key === "Home") nextIdx = 0;
-                      else if (e.key === "End") nextIdx = count - 1;
-                      if (nextIdx !== null) {
-                        e.preventDefault();
-                        setHeroIndex(nextIdx);
-                        setHeroPaused(true);
-                        heroTabRefs.current[nextIdx]?.focus();
-                      }
-                    }}
-                  >
-                    {HERO_SLIDES.map((slide, idx) => (
-                      <button
-                        key={slide.id}
-                        ref={(el) => {
-                          heroTabRefs.current[idx] = el;
-                        }}
-                        type="button"
-                        role="tab"
-                        tabIndex={idx === heroIndex ? 0 : -1}
-                        aria-selected={idx === heroIndex}
-                        aria-label={af ? slide.caption.af : slide.caption.en}
-                        onClick={() => {
-                          setHeroIndex(idx);
-                          setHeroPaused(true);
-                        }}
-                        className={`hero-slide-tab ${
-                          idx === heroIndex ? "is-active" : ""
-                        }`}
-                      />
-                    ))}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setHeroPaused((p) => !p)}
-                    aria-pressed={heroPaused}
-                    aria-label={
-                      heroPaused
-                        ? af
-                          ? "Speel agtergrondskyfies"
-                          : "Play background slides"
-                        : af
-                        ? "Onderbreek agtergrondskyfies"
-                        : "Pause background slides"
-                    }
-                    className="hero-play-btn"
-                  >
-                    {heroPaused ? (
-                      <Play className="w-3.5 h-3.5" aria-hidden="true" />
-                    ) : (
-                      <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-                    )}
-                  </button>
-                </div>
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <AppLink href={`${prefix}/apply`} className="btn btn--hero-primary">
+                  <span>{af ? "Kry ’n kwotasie" : "Get a quote"}</span>
+                  <ArrowRight className="btn-arr w-4 h-4" strokeWidth={2} aria-hidden="true" />
+                </AppLink>
+                <a href="#tools" className="btn btn--cream">
+                  <span>{af ? "VET-heffingberamer" : "VET levy estimator"}</span>
+                </a>
               </div>
             </div>
           </div>
         </div>
-
-        <button
-          type="button"
-          className="hero-scroll-cue hidden lg:inline-flex"
-          aria-label={af ? "Rol af na inhoud" : "Scroll down to explore"}
-          onClick={() => {
-            const target = document.getElementById("how-it-works");
-            if (!target) return;
-            const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
-          }}
-        >
-          <ArrowDown className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-        </button>
       </section>
 
-      {/* 2. Institutional Mandate & Four Strands */}
+      {/* 2. Above-Fold Glass "Find Your Path" Cards */}
       <section
-        id="how-it-works"
-        data-chapter={af ? "Hoe dit werk" : "How it works"}
-        className="on-paper-2 section-lg"
+        aria-label={af ? "Kies jou roete" : "Find your path"}
+        className="on-paper pb-16 sm:pb-24"
       >
-        <div className="shell grid gap-10">
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:items-end border-b border-[var(--rule)] pb-9">
-            <h2 className="h-section max-w-4xl">
-              {af
-                ? "Vier dele in een Namibiese instituut."
-                : "Four parts inside one institution."}
-            </h2>
-            <div className="grid gap-3">
-              <p className="measure-sm text-[var(--ink)]">{ledeStatement}</p>
-              <AppLink href={`${prefix}/about`} className="btn--quiet w-fit">
-                <span>{af ? "Lees hoe Oryx werk" : "Read how Oryx works"}</span>
-                <span className="arr" aria-hidden="true">
-                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} />
-                </span>
-              </AppLink>
-            </div>
-          </div>
-
-          <div
-            className="h-accordion"
-            role="region"
-            aria-label={af ? "Instituutafdelings" : "Institute working strands"}
-          >
-            {strandSlices.map((slice, idx) => {
-              const isActive = idx === activeSliceIndex;
-              return (
-                <div
-                  key={slice.title}
-                  onMouseEnter={() => setActiveSliceIndex(idx)}
-                  className={`h-accordion-slice ${isActive ? "is-active" : ""}`}
-                >
-                  <SafeImage
-                    src={slice.image}
-                    alt={slice.alt}
-                    loading={idx === 0 ? "eager" : "lazy"}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="img-aperture" aria-hidden="true" />
-                  <div className="relative z-10 grid gap-2.5 min-w-0">
-                    <button
-                      type="button"
-                      onClick={() => setActiveSliceIndex(idx)}
-                      aria-expanded={isActive}
-                      className="h-accordion-title"
-                    >
-                      {slice.title}
-                    </button>
-                    <p className="h-accordion-summary text-sm text-white/85 leading-relaxed max-w-[38ch]">
-                      {slice.summary}
-                    </p>
-                    <div className="h-accordion-cta pt-1">
-                      <AppLink
-                        href={slice.href}
-                        className="btn--quiet btn--quiet--ivory"
-                      >
-                        <span>{slice.cta}</span>
-                        <span className="arr" aria-hidden="true">
-                          <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
-                        </span>
-                      </AppLink>
-                    </div>
+        <div className="shell find-path-wrap">
+          <div className="grid gap-6 md:grid-cols-3">
+            {findPathCards.map((card, idx) => {
+              const isAnchor = card.href.startsWith("#");
+              const delay = String(idx + 1);
+              const content = (
+                <>
+                  <div className="grid gap-3">
+                    <span className="micro-label text-[var(--maroon)]">{card.kicker}</span>
+                    <h2 className="h-sub">{card.title}</h2>
+                    <p className="text-sm text-[var(--ink)] leading-relaxed">{card.body}</p>
                   </div>
-                </div>
+                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[var(--ink)] mt-6">
+                    <span>{card.cta}</span>
+                    <ArrowRight className="btn-arr w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
+                  </span>
+                </>
+              );
+
+              return isAnchor ? (
+                <a
+                  key={card.title}
+                  href={card.href}
+                  data-reveal
+                  data-reveal-delay={delay}
+                  className="glass-card p-8 flex flex-col justify-between group"
+                >
+                  {content}
+                </a>
+              ) : (
+                <AppLink
+                  key={card.title}
+                  href={card.href}
+                  data-reveal
+                  data-reveal-delay={delay}
+                  className="glass-card p-8 flex flex-col justify-between group"
+                >
+                  {content}
+                </AppLink>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* 3. Available Work Today + Completed Venture Record */}
+      {/* 3. Practice Service Cards + 3 Numbered Steps + Rare Maroon Price-Signal Band */}
       <section
-        id="what-runs"
-        data-chapter={af ? "Wat nou werk" : "Available today"}
-        className="on-paper section-lg"
+        id="practice"
+        data-chapter={af ? "Praktyk" : "Practice"}
+        className="on-paper section"
       >
-        <div className="shell grid gap-10">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-            <div className="max-w-3xl">
-              <h2 className="h-section">
-                {af ? "Beskikbaar vandag." : "Available today."}
-              </h2>
-              <p className="mt-3 measure text-[var(--ink)]">
-                {af
-                  ? "Bespreek besigheidsadvies of Namibiese marknavorsing. Kursusse open na NTA-registrasie."
-                  : "Book business counsel or Namibian market research. Courses open after NTA registration."}
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-6 shrink-0">
-              <AppLink href={`${prefix}/research#tools`} className="btn--quiet">
-                <span>
-                  {af ? "VET-heffingberamer" : "VET levy estimator"}
-                </span>
-                <span className="arr" aria-hidden="true">
-                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
-                </span>
-              </AppLink>
-              <AppLink href={`${prefix}/research#notes`} className="btn--quiet">
-                <span>
-                  {af ? "Navorsingsnotas 1 tot 4" : "Research Notes 1 to 4"}
-                </span>
-                <span className="arr" aria-hidden="true">
-                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
-                </span>
-              </AppLink>
-            </div>
+        <div className="shell grid gap-16">
+          <div className="grid gap-5 max-w-3xl" data-reveal>
+            <span className="kicker">
+              <span className="kicker-rule" aria-hidden="true" />
+              <span>{af ? "Beskikbaar vandag" : "Available today"}</span>
+            </span>
+            <h2 className="h-section">
+              {af
+                ? "Twee lessenaars. Vaste skriftelike omvang."
+                : "Two desks. Fixed written scope."}
+            </h2>
+            <p className="measure text-[var(--ink)] leading-relaxed">
+              {af
+                ? "Werk een-tot-een op ’n besluit of bestel ’n Namibiese markstudie. Geakkrediteerde kursusse bly gepouseer tot NTA-registrasie."
+                : "Work through a live decision one-on-one or commission a Namibian market study. Accredited courses stay paused until NTA registration."}
+            </p>
           </div>
 
-          <div className="bento-dense items-stretch">
-            <div
-              className="liquid-glass tone-card--sky lg:col-span-7 p-7 md:p-9 flex flex-col justify-between gap-6"
-              role="region"
-              aria-label={
-                af
-                  ? "Kies huidige praktyklessenaar"
-                  : "Active practice scope selector"
-              }
+          <div className="grid gap-8 lg:grid-cols-2">
+            {/* Owner's Desk */}
+            <article
+              data-reveal
+              data-reveal-delay="1"
+              className="glass-card overflow-hidden flex flex-col"
             >
-              <div className="grid gap-5">
-                <div
-                  className="flex flex-wrap gap-2"
-                  role="tablist"
-                  aria-label={af ? "Beskikbare werk" : "Available engagements"}
-                  onKeyDown={(e) => {
-                    const keys: DeskKey[] = ["owners-desk", "market-rd"];
-                    const cur = keys.indexOf(selectedDesk);
-                    let nextIdx: number | null = null;
-                    if (e.key === "ArrowRight") nextIdx = (cur + 1) % keys.length;
-                    else if (e.key === "ArrowLeft") nextIdx = (cur - 1 + keys.length) % keys.length;
-                    else if (e.key === "Home") nextIdx = 0;
-                    else if (e.key === "End") nextIdx = keys.length - 1;
-                    if (nextIdx !== null) {
-                      e.preventDefault();
-                      setSelectedDesk(keys[nextIdx]);
-                      deskTabRefs.current[nextIdx]?.focus();
-                    }
-                  }}
-                >
-                  <button
-                    ref={(el) => {
-                      deskTabRefs.current[0] = el;
-                    }}
-                    id="tab-owners-desk"
-                    type="button"
-                    role="tab"
-                    tabIndex={selectedDesk === "owners-desk" ? 0 : -1}
-                    aria-controls="desk-tabpanel"
-                    aria-selected={selectedDesk === "owners-desk"}
-                    onClick={() => setSelectedDesk("owners-desk")}
-                    className={
-                      selectedDesk === "owners-desk"
-                        ? "btn btn--sm"
-                        : "btn btn--outline btn--sm"
-                    }
-                  >
-                    {af ? "Die Eienaar se Lessenaars" : "Owner’s Desk"}
-                  </button>
-                  <button
-                    ref={(el) => {
-                      deskTabRefs.current[1] = el;
-                    }}
-                    id="tab-market-rd"
-                    type="button"
-                    role="tab"
-                    tabIndex={selectedDesk === "market-rd" ? 0 : -1}
-                    aria-controls="desk-tabpanel"
-                    aria-selected={selectedDesk === "market-rd"}
-                    onClick={() => setSelectedDesk("market-rd")}
-                    className={
-                      selectedDesk === "market-rd"
-                        ? "btn btn--sm"
-                        : "btn btn--outline btn--sm"
-                    }
-                  >
-                    {af ? "Marknavorsing en ontwikkeling" : "Market R&D"}
-                  </button>
-                </div>
-
-                <div
-                  id="desk-tabpanel"
-                  role="tabpanel"
-                  aria-labelledby={`tab-${selectedDesk}`}
-                  className="grid gap-2.5"
-                >
-                  <h3 className="h-sub">{activeDesk.name}</h3>
-                  <p className="text-[var(--ink)] text-sm md:text-base">
-                    {activeDesk.scope}
-                  </p>
-                  <p className="meta">
-                    {activeDesk.division}. {activeDesk.deliverable}
-                  </p>
-                  <p className="text-sm text-[var(--terracotta-ink)] pt-1">
-                    {activeDesk.questionPrompt}
-                  </p>
-                </div>
-              </div>
-
-              <div className="pt-5 border-t border-[var(--rule)] flex flex-wrap items-center gap-5">
-                <AppLink href={activeDesk.href} className="btn">
-                  {activeDesk.ctaLabel}
-                </AppLink>
-                <AppLink href={`${prefix}/practice`} className="btn--quiet">
-                  <span>
-                    {af ? "Sien volle praktykomvang" : "See full practice scope"}
-                  </span>
-                  <span className="arr" aria-hidden="true">
-                    <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
-                  </span>
-                </AppLink>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 grid gap-5 content-start">
-              <figure className="plate aspect-[2/1]">
+              <figure className="plate aspect-[4/3] w-full rounded-none shadow-none">
                 <SafeImage
-                  src={STORY_MEDIA.oryxMonographFolio}
+                  src={STORY_MEDIA.ownersDeskReview}
                   alt={
                     af
-                      ? "Gedrukte voorbeeld-besluitrekord en navorsingsomslag op warm Namibiese katoenpapier"
-                      : "Printed advisory decision record folio and research sheets resting on warm stone desk"
+                      ? "Twee Namibiese sake-eienaars bespreek ’n skriftelike besluitrekord by ’n houtlessenaar"
+                      : "Two Namibian business operators reviewing a written decision record at a timber desk"
                   }
                   className="w-full h-full object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                 />
-                <div className="img-aperture" aria-hidden="true" />
               </figure>
-
-              <div className="panel tone-card--ochre p-6 md:p-7 grid gap-3">
-                <p className="meta">
-                  {af
-                    ? "Voorbeeldsjabloon, PDF, 2 bladsye"
-                    : "Sample template, PDF, 2 pages"}
-                </p>
-                <h3 className="h-sub">
-                  {af
-                    ? "Sien die dokument vooraf."
-                    : "See the document first."}
-                </h3>
-                <p className="text-sm md:text-base text-[var(--ink)] leading-relaxed">
-                  {af
-                    ? "Bekyk die sjabloon van ’n besluitrekord. Geen versinde kliëntsyfers nie."
-                    : "Preview the template for a written decision record. It holds no client claims."}
-                </p>
-                <div className="flex flex-wrap items-center gap-5 pt-1">
+              <div className="p-8 sm:p-10 flex flex-col justify-between gap-6 flex-1">
+                <div className="grid gap-3">
+                  <span className="micro-label text-[var(--maroon)]">
+                    {af ? "Praktykafdeling" : "Practice division"}
+                  </span>
+                  <h3 className="h-sub">
+                    {af ? "Die Eienaar se Lessenaar" : "Owner’s Desk"}
+                  </h3>
+                  <p className="text-[var(--ink)] leading-relaxed">
+                    {af
+                      ? "Een-tot-een advies oor pryse, aanstelling, koste of opstelling. Jy verlaat die sessie met ’n skriftelike besluitrekord."
+                      : "One-on-one counsel on pricing, hiring, unit costs, or setup. You leave with a written decision record."}
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-4">
+                  <AppLink
+                    href={`${prefix}/apply?interest=owners-desk`}
+                    className="btn"
+                  >
+                    <span>{af ? "Vra omvang aan" : "Request scope"}</span>
+                    <ArrowRight className="btn-arr w-4 h-4" strokeWidth={2} aria-hidden="true" />
+                  </AppLink>
                   <a
                     href="/downloads/oryx-sample-decision-record.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn--sm"
+                    className="nav-sweep-link text-sm font-semibold py-2"
                   >
-                    {af ? "Laai voorbeeld-PDF af" : "Preview sample PDF"}
+                    {af ? "Voorbeeld-PDF" : "Sample record PDF"}
                   </a>
                 </div>
               </div>
+            </article>
+
+            {/* Market R&D */}
+            <article
+              data-reveal
+              data-reveal-delay="2"
+              className="glass-card overflow-hidden flex flex-col"
+            >
+              <figure className="plate aspect-[4/3] w-full rounded-none shadow-none">
+                <SafeImage
+                  src={STORY_MEDIA.katuturaFieldwork}
+                  alt={
+                    af
+                      ? "Veldnavorser in gesprek met ’n kleinhandelaar in Namibië"
+                      : "Field researcher conducting primary market interviews with a local shopkeeper in Namibia"
+                  }
+                  className="w-full h-full object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+              </figure>
+              <div className="p-8 sm:p-10 flex flex-col justify-between gap-6 flex-1">
+                <div className="grid gap-3">
+                  <span className="micro-label text-[var(--maroon)]">
+                    {af ? "Navorsingsafdeling" : "Research division"}
+                  </span>
+                  <h3 className="h-sub">
+                    {af ? "Marknavorsing" : "Market R&D"}
+                  </h3>
+                  <p className="text-[var(--ink)] leading-relaxed">
+                    {af
+                      ? "Uitvoerbaarheid, markgrootte en mededinger-ondersoeke gegrond op primêre Namibiese bewyse."
+                      : "Feasibility, demand sizing, and competitor benchmarks grounded in primary Namibian evidence."}
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-4">
+                  <AppLink
+                    href={`${prefix}/apply?interest=market-rd`}
+                    className="btn"
+                  >
+                    <span>{af ? "Bespreek markstudie" : "Scope a study"}</span>
+                    <ArrowRight className="btn-arr w-4 h-4" strokeWidth={2} aria-hidden="true" />
+                  </AppLink>
+                  <AppLink
+                    href={`${prefix}/research`}
+                    className="nav-sweep-link text-sm font-semibold py-2"
+                  >
+                    {af ? "Sien notas 1–4" : "Read notes 1–4"}
+                  </AppLink>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          {/* 3 Numbered Steps */}
+          <div className="grid gap-8 md:grid-cols-3 pt-4" data-reveal>
+            {processSteps.map((step) => (
+              <div key={step.num} className="grid gap-3 content-start">
+                <span className="font-serif text-3xl text-[var(--maroon)] tnum">
+                  {step.num}
+                </span>
+                <h3 className="h-sub">{step.title}</h3>
+                <p className="text-sm text-[var(--ink)] leading-relaxed">
+                  {step.body}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Rare Maroon Price-Signal Band */}
+          <div
+            data-reveal
+            className="price-band-maroon flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6"
+          >
+            <div className="grid gap-2 max-w-2xl">
+              <span className="micro-label text-white/75">
+                {af ? "Deursigtige pryse" : "Clear engagement terms"}
+              </span>
+              <p className="font-serif text-2xl sm:text-3xl leading-snug text-[#fbf8f1]">
+                {af
+                  ? "Vaste kwotasie op skrif. Voordat werk begin. Omvangbepaling is gratis."
+                  : "Fixed quote in writing. Before work begins. Scoping is free."}
+              </p>
+            </div>
+            <AppLink href={`${prefix}/apply`} className="btn btn--hero-primary shrink-0">
+              <span>{af ? "Begin jou opdrag" : "Start your brief"}</span>
+              <ArrowRight className="btn-arr w-4 h-4" strokeWidth={2} aria-hidden="true" />
+            </AppLink>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Embedded Live VET Levy Estimator & Readiness Checklist */}
+      <section
+        id="tools"
+        data-chapter={af ? "Beplanningsgereedskap" : "Planning tools"}
+        className="on-paper-2 section"
+      >
+        <div className="shell">
+          <ResearchTools embedded />
+        </div>
+      </section>
+
+      {/* 5. Research Notes 1–4 + Workshop Documentary Plate */}
+      <section
+        id="research-notes"
+        data-chapter={af ? "Navorsingsnotas" : "Research Notes"}
+        className="on-paper section"
+      >
+        <div className="shell grid gap-14">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6" data-reveal>
+            <div className="grid gap-4 max-w-2xl">
+              <span className="kicker">
+                <span className="kicker-rule" aria-hidden="true" />
+                <span>{af ? "Oop navorsing" : "Open research"}</span>
+              </span>
+              <h2 className="h-section">
+                {af ? "Navorsingsnotas 1 tot 4." : "Research Notes 1 to 4."}
+              </h2>
+            </div>
+            <AppLink href={`${prefix}/research#notes`} className="nav-sweep-link text-sm font-semibold py-2 shrink-0">
+              <span>{af ? "Lees alle notas" : "Read full notes"}</span>
+              <ArrowRight className="btn-arr w-4 h-4 ml-1.5" strokeWidth={2} aria-hidden="true" />
+            </AppLink>
+          </div>
+
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] items-start">
+            <div className="grid gap-6 sm:grid-cols-2">
+              {RESEARCH_NOTES.map((note, idx) => {
+                const isLevyNote = note.id === "note-3";
+                return (
+                  <article
+                    key={note.id}
+                    data-reveal
+                    data-reveal-delay={String((idx % 3) + 1)}
+                    className="glass-card p-8 flex flex-col justify-between gap-5"
+                  >
+                    <div className="grid gap-2.5">
+                      <span className="micro-label text-[var(--maroon)] tnum">
+                        {note.number} · {note.year}
+                      </span>
+                      <h3 className="h-sub">{note.title}</h3>
+                      <p className="text-sm text-[var(--ink)] leading-relaxed">
+                        {note.lede}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                      {isLevyNote ? (
+                        <a href="#tools" className="nav-sweep-link text-xs font-bold uppercase tracking-[0.14em]">
+                          {af ? "Open heffingberamer" : "Open levy estimator"}
+                        </a>
+                      ) : (
+                        <AppLink
+                          href={`${prefix}/research#notes`}
+                          className="nav-sweep-link text-xs font-bold uppercase tracking-[0.14em]"
+                        >
+                          {af ? "Lees nota" : "Read note"}
+                        </AppLink>
+                      )}
+                      <span className="text-xs text-[var(--muted)]">
+                        {note.sources.length}{" "}
+                        {af ? "bronne" : note.sources.length === 1 ? "source" : "sources"}
+                      </span>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            <div className="grid gap-5" data-reveal data-reveal-delay="2">
+              <figure className="plate aspect-[4/3] w-full">
+                <SafeImage
+                  src={STORY_MEDIA.traineeWorkshopSolder}
+                  alt={
+                    af
+                      ? "Tegniese vakleerling werk met elektronika en toetstoerusting in ’n sonverligte werkswinkel"
+                      : "Technical trainee working carefully with electronics instrumentation in a bright Namibian workshop"
+                  }
+                  className="w-full h-full object-cover"
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                />
+              </figure>
+              <p className="text-sm text-[var(--muted)] leading-relaxed">
+                {af
+                  ? "Alle vier notas noem hul primêre bronne — insluitend NSA, NTA, NQA en ILOSTAT — en is oop sonder ’n rekening."
+                  : "All four notes cite their primary sources — including NSA, NTA, NQA, and ILOSTAT — and stay open without an account."}
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. The Public Register */}
+      {/* 6. Public Register Timeline */}
       <section
         id="the-register"
         data-chapter={af ? "Die register" : "The register"}
-        className="on-paper-2 section-lg"
+        className="on-paper-2 section"
       >
-        <div className="shell">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-9">
-            <h2 className="h-section">
-              {af ? "Die register." : "The register."}
-            </h2>
-            <p className="meta">
-              {af
-                ? "Gedateerde mylpale."
-                : "Dated milestones."}
-            </p>
+        <div className="shell grid gap-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4" data-reveal>
+            <div className="grid gap-4">
+              <span className="kicker">
+                <span className="kicker-rule" aria-hidden="true" />
+                <span>{af ? "Gedateerde rekord" : "Dated record"}</span>
+              </span>
+              <h2 className="h-section">
+                {af ? "Die openbare register." : "The public register."}
+              </h2>
+            </div>
+            <AppLink href={`${prefix}/register`} className="nav-sweep-link text-sm font-semibold py-2">
+              <span>{af ? "Alle inskrywings" : "All entries"}</span>
+              <ArrowRight className="btn-arr w-4 h-4 ml-1.5" strokeWidth={2} aria-hidden="true" />
+            </AppLink>
           </div>
 
-          <div className="ledger">
+          <div className="ledger" data-reveal>
             {register.map((entry) => (
               <div key={entry.date + entry.text} className="ledger-row">
                 <p className="ledger-date">{entry.date}</p>
@@ -647,50 +505,118 @@ export function HomePage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
 
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-6">
-            <AppLink href={`${prefix}/register`} className="btn--quiet">
-              <span>
-                {af ? "Lees alle inskrywings" : "Read all entries"}
-              </span>
-              <span className="arr" aria-hidden="true">
-                <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} />
-              </span>
-            </AppLink>
+      {/* 7. Dark Institutional Status Band */}
+      <section
+        id="status"
+        data-chapter={af ? "Status" : "Status"}
+        className="on-ink section"
+      >
+        <div className="shell grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] items-start">
+          <div className="grid gap-5" data-reveal>
+            <span className="micro-label text-white/70">
+              {af ? "Regulatoriese bekendmaking" : "Regulatory disclosure"}
+            </span>
+            <h2 className="h-section text-[#fbf8f1]">
+              {af ? "Status en grense." : "Status & disclosures."}
+            </h2>
+            <p className="text-white/80 measure leading-relaxed">
+              {af
+                ? "Oryx werk vanuit ’n kantoor in Windhoek terwyl dit opleidingsverskafferregistrasie by die Namibia Training Authority nastreef. Geen openbare kampus of klasgelddeposito’s voor goedkeuring nie."
+                : "Oryx operates an office in Windhoek while pursuing training-provider registration with the Namibia Training Authority. No public campus or tuition deposits before approval."}
+            </p>
+            <div className="pt-2">
+              <AppLink href={`${prefix}/status`} className="btn btn--hero-primary">
+                <span>{af ? "Lees volle status" : "Read full status"}</span>
+                <ArrowRight className="btn-arr w-4 h-4" strokeWidth={2} aria-hidden="true" />
+              </AppLink>
+            </div>
           </div>
 
-          <div className="mt-10 pt-8 border-t border-[var(--rule)] flex flex-col md:flex-row md:items-center justify-between gap-5">
-            <div className="grid gap-1 max-w-2xl">
-              <p className="meta">
-                {af
-                  ? "Voltooide argief, 17 Des. 2026"
-                  : "Completed archive, 17 December 2026"}
-              </p>
-              <p className="text-sm text-[var(--ink)] leading-relaxed">
-                {af
-                  ? "Corner Spa is voltooi. Oryx het onttrek, en die prysstudie bly in die argief."
-                  : "Corner Spa is closed. Oryx exited the project, and the price study stays on archive."}
-              </p>
+          <div className="grid gap-6">
+            <div className="grid gap-6 sm:grid-cols-2">
+              <div
+                data-reveal
+                data-reveal-delay="1"
+                className="p-8 rounded-[3px] bg-white/[0.06] backdrop-blur-md grid gap-3"
+              >
+                <span className="micro-label text-[#e5a3ac]">NTA &amp; NQA</span>
+                <h3 className="h-sub text-[#fbf8f1]">
+                  {af ? "Voor-registrasie" : "Pre-registration"}
+                </h3>
+                <p className="text-sm text-white/75 leading-relaxed">
+                  {af
+                    ? "Nie geregistreer of geakkrediteer nie. Kursusse en NQF-krediete bly gepouseer tot formele bevestiging."
+                    : "Not yet registered or accredited. Courses and NQF credits remain paused until formal confirmation."}
+                </p>
+              </div>
+              <div
+                data-reveal
+                data-reveal-delay="2"
+                className="p-8 rounded-[3px] bg-white/[0.06] backdrop-blur-md grid gap-3"
+              >
+                <span className="micro-label text-white/65">
+                  {af ? "17 Des. 2026" : "17 Dec 2026"}
+                </span>
+                <h3 className="h-sub text-[#fbf8f1]">
+                  {af ? "Corner Spa voltooi" : "Corner Spa closed"}
+                </h3>
+                <p className="text-sm text-white/75 leading-relaxed">
+                  {af
+                    ? "Oryx het die projek voltooi en onttrek. Die prysstudie bly slegs as veldargief beskikbaar."
+                    : "Oryx completed and exited the project. The pricing schedule stays published strictly as a field archive."}
+                </p>
+              </div>
             </div>
-            <div className="flex flex-wrap items-center gap-5 shrink-0">
-              <AppLink href={`${prefix}/ventures`} className="link-type text-sm font-medium">
-                {af ? "Ondernemingsrekord" : "Venture record"}
-              </AppLink>
-              <AppLink href={`${prefix}/blog/corner-spa`} className="link-type text-sm font-medium">
-                {af ? "Argiefnota" : "Archive note"}
-              </AppLink>
-            </div>
+
+            <figure className="plate aspect-[16/9] w-full" data-reveal data-reveal-delay="3">
+              <SafeImage
+                src={STORY_MEDIA.oryxInstitutePlate}
+                alt={
+                  af
+                    ? "Gegraveerde Namibiese oriksemblem op warm katoenpapier"
+                    : "Engraved Namibian oryx emblem plate printed on warm cotton paper"
+                }
+                className="w-full h-full object-cover"
+                sizes="(max-width: 1024px) 100vw, 48vw"
+              />
+            </figure>
           </div>
         </div>
       </section>
 
+      {/* 8. Closing Brief CTA + Minimal Tangison Partner Strip */}
       <section
         id="partners"
-        data-chapter={af ? "Vennoot" : "Partner"}
-        className="on-paper py-12 sm:py-16"
-        aria-label={af ? "Tegnologievennoot" : "Technology partner"}
+        data-chapter={af ? "Kontak & Vennoot" : "Brief & Partner"}
+        className="on-paper section"
       >
-        <div className="shell">
+        <div className="shell grid gap-12">
+          <div
+            data-reveal
+            className="glass-card p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8"
+          >
+            <div className="grid gap-3 max-w-2xl">
+              <span className="micro-label text-[var(--maroon)]">
+                {af ? "Ma–Vr 08:00–17:00 CAT · Windhoek" : "Mon–Fri 08:00–17:00 CAT · Windhoek"}
+              </span>
+              <h2 className="h-section">
+                {af ? "Begin met jou brief." : "Start with your brief."}
+              </h2>
+              <p className="text-[var(--ink)] leading-relaxed">
+                {af
+                  ? "Stuur die besluit of markvraag op jou lessenaar. Antwoord binne twee werksdae."
+                  : "Send the decision or market question on your desk. Reply within two working days."}
+              </p>
+            </div>
+            <AppLink href={`${prefix}/apply`} className="btn btn--maroon shrink-0">
+              <span>{af ? "Kry ’n kwotasie" : "Get a quote"}</span>
+              <ArrowRight className="btn-arr w-4 h-4" strokeWidth={2} aria-hidden="true" />
+            </AppLink>
+          </div>
+
           <PartnerStrip minimal />
         </div>
       </section>

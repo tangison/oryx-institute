@@ -77,15 +77,27 @@ export function VenturesPage() {
             </p>
           </div>
 
-          <div className="panel p-8 grid gap-4">
-            <h3 className="h-sub">
-              {af ? "Corner Spa, voltooi" : "Corner Spa, closed"}
-            </h3>
-            <p className="text-[var(--ink)] text-sm leading-relaxed">
-              {af
-                ? "Die pryslys en mylpale bly ter verwysing in die argief."
-                : "The Namibian dollar price list and milestones remain in the archive."}
-            </p>
+          <div className="panel overflow-hidden grid gap-0">
+            <figure className="plate aspect-[16/10] w-full rounded-none shadow-none">
+              <SafeImage
+                src={STORY_MEDIA.oryxVenturesSpace}
+                alt={
+                  af
+                    ? "Skoon klipwasbak en gevoude wit linne in Corner Spa argiefstudie"
+                    : "Minimalist stone washbasin and folded cream towels inside Corner Spa archive study"
+                }
+                className="w-full h-full object-cover"
+              />
+            </figure>
+            <div className="p-8 grid gap-4">
+              <h3 className="h-sub">
+                {af ? "Corner Spa, voltooi" : "Corner Spa, closed"}
+              </h3>
+              <p className="text-[var(--ink)] text-sm leading-relaxed">
+                {af
+                  ? "Die pryslys en mylpale bly ter verwysing in die argief."
+                  : "The Namibian dollar price list and milestones remain in the archive."}
+              </p>
             <div className="flex flex-wrap gap-6 pt-2">
               <AppLink href={`${prefix}/ventures/corner-spa`} className="btn--quiet">
                 <span>
@@ -103,6 +115,7 @@ export function VenturesPage() {
                   <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
                 </span>
               </AppLink>
+            </div>
             </div>
           </div>
         </div>

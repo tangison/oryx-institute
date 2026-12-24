@@ -1,403 +1,85 @@
 "use client";
 
 import { type RefObject, useEffect } from "react";
-import { gsap, ScrollTrigger, useGSAP } from "../lib/gsap";
 
 /**
- * Coordinates compositor-only GSAP & ScrollTrigger choreography across all pages:
- * - Instant non-blocking entrance animations on Hero & PageHead
- * - Scroll-scrubbed word reveals, full-bleed dividers, and subtle image parallax
- * - Glitch-free staggered reveals with IntersectionObserver + scroll-position failsafe
- *   so fast scrolling, anchor jumps, or route changes never leave elements stuck at opacity: 0
- * - Footer Curtain Reveal where the page sheet lifts softly over the sticky dark footer
+ * Single IntersectionObserver scroll-reveal system using the unified
+ * cubic-bezier(.22, 1, .36, 1) ease curve.
+ * - Fires once per element (translateY(28px) -> 0 + opacity, 0.9s)
+ * - No parallax > 10px, no bounce, no continuous scroll scrubbing
+ * - Immediately reveals above-the-fold items and respects prefers-reduced-motion
  */
 export function useEditorialScroll(
   containerRef: RefObject<HTMLElement | null>,
   routeKey: string
 ) {
-  useGSAP(
-    () => {
-      const root = containerRef.current;
-      if (!root) return;
-
-      // Always reset root curtain transforms cleanly on every route render
-      gsap.set(root, { clearProps: "transform,borderRadius" });
-
-      const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-      if (reducedMotion) {
-        return;
-      }
-
-      const mm = gsap.matchMedia();
-
-      mm.add(
-        {
-          desktop: "(min-width: 64rem)",
-          mobile: "(max-width: 63.99rem)",
-        },
-        (context) => {
-          const isDesktop = Boolean(context.conditions?.desktop);
-
-          // 0. Keep Hero & PageHead immediately visible at full opacity on paint
-          const hero = root.querySelector<HTMLElement>(".hero");
-          const heroMedia = root.querySelector<HTMLElement>(".hero-media");
-          const heroContent = root.querySelector<HTMLElement>(".hero-content");
-
-          // 1. Multi-plane hero differential parallax
-          if (hero && heroMedia) {
-            gsap.fromTo(
-              heroMedia,
-              { yPercent: 0, scale: 1.07 },
-              {
-                yPercent: 9,
-                scale: 1.02,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: hero,
-                  start: "top top",
-                  end: "bottom top",
-                  scrub: true,
-                },
-              }
-            );
-          }
-          if (hero && heroContent) {
-            gsap.fromTo(
-              heroContent,
-              { y: 0 },
-              {
-                y: -22,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: hero,
-                  start: "top top",
-                  end: "bottom top",
-                  scrub: true,
-                },
-              }
-            );
-          }
-
-          // 1b. Scrubbing Word Reveal for editorial ledes tagged with [data-scrub-text]
-          const scrubTargets = Array.from(
-            root.querySelectorAll<HTMLElement>("[data-scrub-text]")
-          );
-          scrubTargets.forEach((el) => {
-            const words = Array.from(el.querySelectorAll<HTMLElement>(".scrub-word"));
-            if (words.length === 0) return;
-
-            gsap.fromTo(
-              words,
-              { opacity: 0.28 },
-              {
-                opacity: 1,
-                stagger: 0.04,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: el,
-                  start: "top 88%",
-                  end: "bottom 56%",
-                  scrub: 0.4,
-                },
-              }
-            );
-          });
-
-          // 2. Photographic dividers (varied subtle drift per divider)
-          const dividers = Array.from(
-            root.querySelectorAll<HTMLElement>(".divider:not(.peak)")
-          );
-          dividers.forEach((divider) => {
-            const img = divider.querySelector<HTMLElement>("img");
-            if (!img) return;
-            const isOryxHorizon = divider.classList.contains("divider--oryx");
-
-            gsap.fromTo(
-              img,
-              isOryxHorizon
-                ? { yPercent: 5, scale: 1.12 }
-                : { yPercent: -5, xPercent: -1.2, scale: 1.12 },
-              {
-                yPercent: isOryxHorizon ? -5 : 5,
-                xPercent: isOryxHorizon ? 0 : 1.2,
-                scale: 1.12,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: divider,
-                  start: "top bottom",
-                  end: "bottom top",
-                  scrub: true,
-                },
-              }
-            );
-          });
-
-          // 3. Peak full-bleed plate choreography: scrubbed aperture clip-path opening
-          const peaks = Array.from(root.querySelectorAll<HTMLElement>(".peak"));
-          peaks.forEach((peak) => {
-            const peakMedia = peak.querySelector<HTMLElement>(".peak-media");
-            const mediaImg = peak.querySelector<HTMLElement>(".peak-media img");
-            const scrim = peak.querySelector<HTMLElement>(".peak-scrim");
-
-            if (isDesktop && peakMedia) {
-              gsap.fromTo(
-                peakMedia,
-                { clipPath: "inset(6% 3.5% 6% 3.5% round 18px)" },
-                {
-                  clipPath: "inset(0% 0% 0% 0% round 0px)",
-                  ease: "none",
-                  scrollTrigger: {
-                    trigger: peak,
-                    start: "top 86%",
-                    end: "top 16%",
-                    scrub: 0.5,
-                  },
-                }
-              );
-            }
-
-            if (mediaImg) {
-              gsap.fromTo(
-                mediaImg,
-                { scale: 1.12, yPercent: -5 },
-                {
-                  scale: 1.02,
-                  yPercent: 5,
-                  ease: "none",
-                  scrollTrigger: {
-                    trigger: peak,
-                    start: "top bottom",
-                    end: "bottom top",
-                    scrub: 0.5,
-                  },
-                }
-              );
-            }
-
-            if (scrim) {
-              gsap.fromTo(
-                scrim,
-                { y: 26, opacity: 0.86 },
-                {
-                  y: 0,
-                  opacity: 1,
-                  ease: "power2.out",
-                  scrollTrigger: {
-                    trigger: peak,
-                    start: "top 75%",
-                    end: "top 25%",
-                    scrub: 0.45,
-                  },
-                }
-              );
-            }
-          });
-
-          // 4. Unified Failsafe Editorial Reveals across ALL pages & sub-pages
-          const revealSelectors = [
-            "[data-reveal]",
-            ".engine-row",
-            ".offer",
-            ".ledger-row",
-            ".news-row",
-            ".dl-card",
-            ".dd-card",
-            ".swatch",
-            ".specimen",
-            ".panel",
-            ".panel-interactive",
-            ".glass-panel",
-            ".faq-item",
-            ".section .h-section",
-            ".plate",
-            ".plate-fig",
-            ".kit-plate-frame",
-          ];
-
-          const rawTargets = Array.from(
-            new Set(
-              revealSelectors.flatMap((selector) =>
-                Array.from(root.querySelectorAll<HTMLElement>(selector))
-              )
-            )
-          );
-
-          // Prevent double-hiding ancestors and nested descendants simultaneously
-          const targetSet = new Set(rawTargets);
-          const revealTargets = rawTargets.filter((el) => {
-            if (el.closest(".hero")) return false;
-            if (el.closest(".page-head__inner")) return false;
-            if (el.closest(".hscroll-section")) return false;
-            let parent = el.parentElement;
-            while (parent && parent !== root) {
-              if (targetSet.has(parent)) {
-                return false;
-              }
-              parent = parent.parentElement;
-            }
-            return true;
-          });
-
-          // Keep editorial sections, panels, and plates immediately visible on load
-          revealTargets.forEach((el) => {
-            gsap.set(el, { clearProps: "transform,opacity,scale" });
-          });
-
-          // 5. Subtle photographic parallax settle on editorial plates
-          const plates = Array.from(root.querySelectorAll<HTMLElement>(".plate"));
-          plates.forEach((plate) => {
-            const img = plate.querySelector<HTMLElement>("img");
-            if (!img) return;
-            gsap.fromTo(
-              img,
-              { scale: 1.07, yPercent: -2 },
-              {
-                scale: 1.02,
-                yPercent: 2,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: plate,
-                  start: "top bottom",
-                  end: "bottom top",
-                  scrub: 0.45,
-                },
-              }
-            );
-          });
-
-          // 6. Footer Curtain Reveal: page lifts gracefully over revealed footer
-          const footer = document.querySelector<HTMLElement>(".site-footer");
-          const footMain = footer?.querySelector<HTMLElement>(".foot-main");
-          const footLegal = footer?.querySelector<HTMLElement>(".foot-legal");
-          const isTallEnough =
-            document.documentElement.scrollHeight > window.innerHeight * 1.15;
-
-          if (footer && isDesktop && isTallEnough) {
-            const revealDistance = () =>
-              Math.max(footer.offsetHeight || 420, 300);
-
-            gsap.fromTo(
-              root,
-              {
-                scale: 1,
-                y: 0,
-                transformOrigin: "center bottom",
-              },
-              {
-                scale: 0.982,
-                y: -14,
-                ease: "none",
-                immediateRender: false,
-                scrollTrigger: {
-                  trigger: root,
-                  start: "bottom bottom",
-                  end: () => `+=${revealDistance()}`,
-                  scrub: 0.35,
-                  invalidateOnRefresh: true,
-                  onLeaveBack: () => {
-                    gsap.set(root, { clearProps: "transform" });
-                  },
-                },
-              }
-            );
-
-            if (footMain) {
-              gsap.fromTo(
-                footMain,
-                { y: 36, opacity: 0.65, scale: 0.985 },
-                {
-                  y: 0,
-                  opacity: 1,
-                  scale: 1,
-                  ease: "none",
-                  scrollTrigger: {
-                    trigger: root,
-                    start: "bottom bottom",
-                    end: () => `+=${revealDistance()}`,
-                    scrub: 0.35,
-                    invalidateOnRefresh: true,
-                  },
-                }
-              );
-            }
-
-            if (footLegal) {
-              gsap.fromTo(
-                footLegal,
-                { y: 18, opacity: 0.72 },
-                {
-                  y: 0,
-                  opacity: 1,
-                  ease: "none",
-                  scrollTrigger: {
-                    trigger: root,
-                    start: "bottom bottom",
-                    end: () => `+=${revealDistance()}`,
-                    scrub: 0.35,
-                    invalidateOnRefresh: true,
-                  },
-                }
-              );
-            }
-          } else if (footer && footMain) {
-            gsap.fromTo(
-              footMain,
-              { y: 20, opacity: 0.8 },
-              {
-                y: 0,
-                opacity: 1,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: footer,
-                  start: "top 96%",
-                  end: "top 45%",
-                  scrub: 0.35,
-                },
-              }
-            );
-          }
-
-          ScrollTrigger.sort();
-        }
-      );
-
-      return () => {
-        gsap.set(root, { clearProps: "transform" });
-        mm.revert();
-      };
-    },
-    { scope: containerRef, dependencies: [routeKey], revertOnUpdate: true }
-  );
-
-  // Refresh ScrollTrigger positions once fonts & images settle after route change
   useEffect(() => {
-    let active = true;
-    const refresh = () => {
-      if (active) ScrollTrigger.refresh();
-    };
+    const root = containerRef.current;
+    if (!root) return;
 
-    const rafId = window.requestAnimationFrame(() => {
-      refresh();
-    });
+    const targets = Array.from(root.querySelectorAll<HTMLElement>("[data-reveal]"));
+    if (targets.length === 0) return;
 
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(refresh);
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reducedMotion || typeof IntersectionObserver === "undefined") {
+      targets.forEach((el) => el.classList.add("is-visible"));
+      return;
     }
 
-    const root = containerRef.current;
-    const imgs = root ? Array.from(root.querySelectorAll("img")) : [];
-    imgs.forEach((img) => {
-      if (!img.complete) {
-        img.addEventListener("load", refresh, { once: true });
+    // Immediately show elements already inside or above the viewport on route paint
+    const vh = window.innerHeight || 900;
+    const pending: HTMLElement[] = [];
+
+    targets.forEach((el) => {
+      el.classList.remove("is-visible");
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 0.98) {
+        el.classList.add("is-visible");
+      } else {
+        pending.push(el);
       }
     });
 
+    if (pending.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target as HTMLElement;
+          el.classList.add("is-visible");
+          obs.unobserve(el);
+        });
+      },
+      {
+        rootMargin: "0px 0px -6% 0px",
+        threshold: 0.05,
+      }
+    );
+
+    pending.forEach((el) => observer.observe(el));
+
+    // Failsafe timer so rapid scrolling or anchor jumps never leave content hidden
+    const onScrollFailsafe = () => {
+      const limit = (window.innerHeight || 900) * 1.05;
+      pending.forEach((el) => {
+        if (el.classList.contains("is-visible")) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < limit) {
+          el.classList.add("is-visible");
+          observer.unobserve(el);
+        }
+      });
+    };
+
+    window.addEventListener("scroll", onScrollFailsafe, { passive: true });
+
     return () => {
-      active = false;
-      window.cancelAnimationFrame(rafId);
-      imgs.forEach((img) => img.removeEventListener("load", refresh));
+      observer.disconnect();
+      window.removeEventListener("scroll", onScrollFailsafe);
     };
   }, [containerRef, routeKey]);
 }

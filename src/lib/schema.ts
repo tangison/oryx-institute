@@ -39,7 +39,7 @@ export function buildOrganizationSchema() {
         email: OFFICE_CONTACT.email,
         telephone: OFFICE_CONTACT.phoneHref.replace(/^tel:/, ""),
         description:
-          "Namibian polytechnic in preparation with an office in Windhoek, offering Owner's Desk business counselling and primary market research while in the process of registering with the NTA for a planned centre in Ongwediva.",
+          "Namibian polytechnic in preparation with an office in Windhoek, offering Owner's Desk business counselling and primary market research while pursuing training-provider registration with the Namibia Training Authority.",
         founder: {
           "@id": `${SITE_ORIGIN}/#founder`,
         },

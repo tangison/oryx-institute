@@ -70,8 +70,8 @@ export function AboutPage() {
             </h2>
             <p className="measure text-[var(--ink)]">
               {af
-                ? "Oryx werk vanuit ’n kantoor in Windhoek en registreer by die NTA vir ’n beplande sentrum in Ongwediva."
-                : "Oryx has an office in Windhoek and is registering with the Namibia Training Authority for a planned centre in Ongwediva."}
+                ? "Oryx werk vanuit ’n kantoor in Windhoek en is besig om by die Namibia Training Authority (NTA) as opleidingsverskaffer te registreer."
+                : "Oryx operates an office in Windhoek and is pursuing training-provider registration with the Namibia Training Authority (NTA)."}
             </p>
           </div>
 
@@ -140,7 +140,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* What is true now vs In development */}
+      {/* What is true now vs Future registration */}
       <section
         id="about-development"
         data-chapter={af ? "Status en ontwikkeling" : "Working now"}
@@ -176,14 +176,16 @@ export function AboutPage() {
 
           <div className="grid gap-6 content-start" data-reveal>
             <div>
-              <h2 className="h-section">Ongwediva</h2>
+              <h2 className="h-section">
+                {af ? "Toekomstige opleidingsentrum" : "Future training centre"}
+              </h2>
               <p className="meta mt-1">
                 {af ? "In registrasieproses by die NTA" : "In NTA registration process"}
               </p>
               <p className="text-[var(--ink)] mt-3 leading-relaxed">
                 {af
-                  ? "Ongwediva is 'n beplande toekomstige opleidingsentrum waarvoor Oryx tans besig is om by die Namibia Training Authority (NTA) te registreer. Dit is nog nie oop nie en word nie as 'n openbare kampus aangebied nie."
-                  : "Ongwediva is a planned future centre for which Oryx is currently in the process of registering with the Namibia Training Authority (NTA). It is not yet open and is not presented as a public campus."}
+                  ? "Oryx is tans besig om by die Namibia Training Authority (NTA) as opleidingsverskaffer te registreer. Geen openbare kampus is nog oop nie en geen klasgelddeposito’s word aanvaar voor registrasie bevestig is nie."
+                  : "Oryx is currently pursuing training-provider registration with the Namibia Training Authority (NTA). No public campus is open yet and no tuition deposits are accepted before registration is confirmed."}
               </p>
             </div>
 

@@ -38,8 +38,21 @@ export function PracticePage() {
             {af ? "Wat die praktyk vandag bedryf." : "What the practice runs today."}
           </h2>
 
+          <figure className="plate aspect-[16/7] w-full mb-10" data-reveal>
+            <SafeImage
+              src={STORY_MEDIA.oryxPracticeDesk}
+              alt={
+                af
+                  ? "Skoon argitektoniese studiolessenaar met ’n oop notaboek voor die sonverligte Namibiese berge"
+                  : "Clean sunlit architectural desk with open notebook overlooking quiet Namibian desert hills"
+              }
+              className="w-full h-full object-cover"
+              loading="eager"
+            />
+          </figure>
+
           <div className="offers">
-            <div className="offer border-t-2 border-[var(--terracotta)]">
+            <div className="offer">
               <div className="offer-main">
                 <h3 className="offer-name">
                   {af ? "Die Eienaar se Lessenaars" : "Owner’s Desk"}
@@ -75,7 +88,7 @@ export function PracticePage() {
               </div>
             </div>
 
-            <div className="offer border-t-2 border-[var(--sage)]">
+            <div className="offer">
               <div className="offer-main">
                 <h3 className="offer-name">
                   {af ? "Marknavorsing en ontwikkeling" : "Market R&D"}

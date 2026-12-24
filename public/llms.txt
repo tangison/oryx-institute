@@ -1,13 +1,13 @@
 # Oryx Polytechnic Institute (Oryx Institute)
 
-> Oryx Polytechnic Institute (also trading as Oryx Institute) is a Namibian polytechnic in preparation. It operates an office in Windhoek and is in the process of registering with the Namibia Training Authority (NTA) for a planned centre in Ongwediva. Until formal NTA registration and Namibia Qualifications Authority (NQA) accreditation are confirmed, Oryx publishes open market research notes and practical planning tools and delivers fee-for-service business counselling (Owner's Desk) and Market R&D engagements. Its initial operating-venture project, Corner Spa, is complete, and Oryx Institute is exiting the project and discontinuing its work there. Accredited training programmes, NQF credits, and public campus enrolment remain paused until formal regulatory confirmation.
+> Oryx Polytechnic Institute (also trading as Oryx Institute) is a Namibian polytechnic in preparation. It operates an office in Windhoek and is pursuing training-provider registration with the Namibia Training Authority (NTA). Until formal NTA registration and Namibia Qualifications Authority (NQA) accreditation are confirmed, Oryx publishes open market research notes and practical planning tools and delivers fee-for-service business counselling (Owner's Desk) and Market R&D engagements. Its initial operating-venture project, Corner Spa, is complete, and Oryx Institute is exiting the project and discontinuing its work there. Accredited training programmes, NQF credits, and public campus enrolment remain paused until formal regulatory confirmation.
 
 ## Key Institutional Facts
 - Identity: Oryx Polytechnic Institute (trading as Oryx Institute)
-- Locations: Office in Windhoek; planned training centre in Ongwediva currently in the process of registering with the Namibia Training Authority (no open public campus or tuition deposits before registration)
+- Locations: Office in Windhoek; pursuing training-provider registration with the Namibia Training Authority (no open public campus or tuition deposits before registration)
 - Founder: Tangi Iigonda (Founder of Oryx Institute; Founder & Director of Tangison Technologies)
-- Regulatory disclosure: Pursuing NTA training-provider registration for a planned Ongwediva centre; not yet registered or accredited by NTA or NQA; accepts zero tuition deposits
-- Analytics: Privacy-first optional Vercel Analytics, loaded only after cookie consent
+- Regulatory disclosure: Pursuing NTA training-provider registration; not yet registered or accredited by NTA or NQA; accepts zero tuition deposits
+- Analytics: Privacy-first analytics only; no advertising trackers
 - Office hours: Mon–Fri 08:00–17:00 CAT; replies within 2 working days
 - Last reviewed: December 2026
 - Contact: info@oryxinstitute.org | +264 83 676 4338 | https://wa.me/264836764338

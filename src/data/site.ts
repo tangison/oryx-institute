@@ -648,7 +648,7 @@ export const FAQ_ITEMS: Record<Locale, FaqItem[]> = {
     {
       question: "Where is the institute?",
       answer:
-        "Oryx operates an office in Windhoek and is in the process of registering with the Namibia Training Authority (NTA) for a planned centre in Ongwediva. No public street address or open campus visiting hours are published before registration is confirmed.",
+        "Oryx operates an office in Windhoek and is pursuing training-provider registration with the Namibia Training Authority (NTA). No public street address or open campus visiting hours are published before registration is confirmed.",
     },
     {
       question: "Is Oryx accredited?",
@@ -683,7 +683,7 @@ export const FAQ_ITEMS: Record<Locale, FaqItem[]> = {
     {
       question: "Where are future learning sites planned?",
       answer:
-        "Oryx is in the process of registering with the Namibia Training Authority (NTA) for a planned centre in Ongwediva, and notes the Untag Guest House directory record in Omatando Village (Oshana) as a possible future hospitality site. Neither site is open yet; Oryx does not offer courses, enrolment, qualifications or accredited programmes there.",
+        "Oryx is pursuing training-provider registration with the Namibia Training Authority (NTA), and notes the Untag Guest House directory record in Omatando Village (Oshana) as a possible future hospitality site. No training site is open yet; Oryx does not offer courses, enrolment, qualifications or accredited programmes there.",
     },
   ],
   af: [
@@ -710,7 +710,7 @@ export const FAQ_ITEMS: Record<Locale, FaqItem[]> = {
     {
       question: "Waar is die instituut?",
       answer:
-        "Oryx het 'n kantoor in Windhoek en is besig met NTA-registrasie vir 'n beplande sentrum in Ongwediva. Geen openbare straatadres of kampus-besoekure word gepubliseer voordat registrasie bevestig is nie.",
+        "Oryx bedryf 'n kantoor in Windhoek en is besig met registrasie as opleidingsverskaffer by die Namibia Training Authority (NTA). Geen openbare straatadres of kampus-besoekure word gepubliseer voordat registrasie bevestig is nie.",
     },
     {
       question: "Is Oryx geakkrediteer?",
@@ -745,7 +745,7 @@ export const FAQ_ITEMS: Record<Locale, FaqItem[]> = {
     {
       question: "Waar word toekomstige leerterreine beplan?",
       answer:
-        "Oryx is besig met registrasie by die Namibia Training Authority (NTA) vir 'n beplande sentrum in Ongwediva, en noem die Untag Guest House-gidsrekord in Omatando Village (Oshana) as 'n moontlike toekomstige gasvryheidsterrein. Geeneen van die terreine is nog oop nie; Oryx bied geen kursusse, inskrywings, kwalifikasies of geakkrediteerde programme daar aan nie.",
+        "Oryx is besig met registrasie as opleidingsverskaffer by die Namibia Training Authority (NTA), en noem die Untag Guest House-gidsrekord in Omatando Village (Oshana) as 'n moontlike toekomstige gasvryheidsterrein. Geen opleidingsterrein is nog oop nie; Oryx bied geen kursusse, inskrywings, kwalifikasies of geakkrediteerde programme daar aan nie.",
     },
   ],
 };
@@ -1486,8 +1486,8 @@ export const SEARCH_INDEX: SearchEntry[] = [
     locale: "en",
     group: "Institute",
     title: "About Oryx Institute",
-    excerpt: "Made for Namibia. Built to travel. Covers active work and planned future sites at Ongwediva and Untag Guest House.",
-    keywords: "about namibia windhoek ongwediva untag guest house omatando",
+    excerpt: "Made for Namibia. Built to travel. Covers active work from Windhoek and future NTA registration plans.",
+    keywords: "about namibia windhoek untag guest house omatando nta",
   },
   {
     id: "en-tangi",
@@ -1604,7 +1604,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     group: "Questions",
     title: "Questions and answers",
     excerpt: "Answers on active work, NTA registration, accreditation, Corner Spa, and planned sites.",
-    keywords: "faq questions answers accreditation untag ongwediva",
+    keywords: "faq questions answers accreditation untag windhoek",
   },
   {
     id: "en-privacy",
@@ -1722,7 +1722,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     group: "Instituut",
     title: "Oor Oryx Instituut",
     excerpt: "Vir Namibië gemaak. Gebou om te reis.",
-    keywords: "oor ons ongwediva untag",
+    keywords: "oor ons windhoek untag nta",
   },
   {
     id: "af-tangi",
