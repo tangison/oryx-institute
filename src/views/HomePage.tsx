@@ -134,8 +134,8 @@ export function HomePage() {
               src={STORY_MEDIA.oryxHeroLeadership}
               alt={
                 af
-                  ? "Gelaagde argiefkollage van Tangi Iigonda, Paulus en Johannes op oker-, maroen- en tealkleurige papierblokke met fyn hoogtelyne en ’n gegraveerde Namibiese oriks"
-                  : "Layered archival collage featuring Tangi Iigonda, Paulus, and Johannes over flat ochre, maroon, and teal paper blocks with fine topographic lines and a line-engraved Namibian oryx"
+                  ? "Silwergelatien-diptiekafdruk van Tangi Iigonda, Paulus en Johannes met ’n smal maroen skeidslyn en ’n fyn getekende boog op handgemaakte roompapier"
+                  : "Silver-gelatin diptych print of Tangi Iigonda, Paulus, and Johannes divided by a narrow maroon rule from handmade cream paper with a fine drafting arc"
               }
               className="w-full h-full object-cover object-center"
               loading="eager"
@@ -230,10 +230,10 @@ export function HomePage() {
                 src={STORY_MEDIA.oryxPaulusResearch}
                 alt={
                   af
-                    ? "Paulus hersien ’n notaboek en maroen linne-navorsingsband op ’n kalksteenlessenaar"
-                    : "Paulus reviewing an open notebook and maroon linen research volume on a sunlit limestone desk"
+                    ? "Silwergelatien-diptiekafdruk van Paulus wat ’n oop notaboek by ’n kliptafel bestudeer met ’n smal tealskeidslyn en fyn boog op roompapier"
+                    : "Silver-gelatin diptych print of Paulus studying an open notebook at a stone table, divided by a thin teal bar from handmade cream paper with a fine drafting arc"
                 }
-                className="w-full h-full object-cover object-[50%_18%]"
+                className="w-full h-full object-cover object-center"
                 sizes="(max-width: 1024px) 100vw, 52vw"
               />
             </figure>
@@ -310,10 +310,10 @@ export function HomePage() {
               src={STORY_MEDIA.oryxTeamRoundtable}
               alt={
                 af
-                  ? "Tangi Iigonda, Paulus en Johannes hersien room- en maroenkleurige dossiers rondom ’n travertyntafel in skuins sonlig"
-                  : "Tangi Iigonda, Paulus, and Johannes seated around a travertine table reviewing cream and maroon dossiers in angled sunlight"
+                  ? "Silwergelatienafdruk van Tangi Iigonda, Paulus en Johannes rondom ’n travertyntafel met ’n mat leisteenblou papierstrook onderaan"
+                  : "Silver-gelatin archival print of Tangi Iigonda, Paulus, and Johannes seated at a travertine table above a matte slate-blue paper band"
               }
-              objectPosition="50% 24%"
+              objectPosition="50% 60%"
               kicker={af ? "Windhoek-praktyk" : "Windhoek practice"}
               headline={
                 af
@@ -389,10 +389,10 @@ export function HomePage() {
                   src={STORY_MEDIA.oryxBrandedArchive}
                   alt={
                     af
-                      ? "Maroen linne-monografieë, roomkleurige argiefboks met maroen lint, leerlêer en geelkoperliniaal op travertyn"
-                      : "Maroon linen monographs, cream archival box tied with maroon grosgrain ribbon, leather folio, and brass ruler on travertine"
+                      ? "Silwergelatien-diptiekafdruk van twee gebonde navorsingsmonografieë, ’n geelkoperliniaal en beker met ’n maroen skeidslyn en fyn reghoekige buitelyn op roompapier"
+                      : "Silver-gelatin diptych print of two bound monographs, a brass ruler, and a ceramic cup, divided by a maroon bar from handmade cream paper with a fine rectangular outline"
                   }
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-center"
                   sizes="(max-width: 1024px) 100vw, 40vw"
                 />
               </figure>
@@ -509,12 +509,12 @@ export function HomePage() {
                 focalSrc={STORY_MEDIA.founderWindhoekStudio}
                 focalAlt={
                   af
-                    ? "Tangi Iigonda in ’n sonverligte Windhoek-argitektuurateljee met uitsig oor die Khomas Hochland-heuwels"
-                    : "Tangi Iigonda standing beside a travertine table in a sunlit Windhoek studio overlooking Khomas Hochland hills"
+                    ? "Silwergelatienafdruk van Tangi Iigonda in ’n Windhoek-ateljee bo ’n mat diepblou-groen papierstrook"
+                    : "Silver-gelatin archival print of Tangi Iigonda standing beside a travertine table in Windhoek above a matte deep teal-blue paper band"
                 }
-                focalPosition="62% 14%"
+                focalPosition="58% 45%"
                 tiles={[
-                  { src: STORY_MEDIA.oryxPaulusJohannesField, objectPosition: "50% 22%" },
+                  { src: STORY_MEDIA.oryxPaulusJohannesField, objectPosition: "50% 55%" },
                   { src: STORY_MEDIA.oryxBrandedArchive, objectPosition: "50% 50%" },
                 ]}
               />

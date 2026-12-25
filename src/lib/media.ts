@@ -82,8 +82,8 @@ export const HERO_SLIDES: HeroSlide[] = [
     id: "oryx-hero-leadership",
     src: STORY_MEDIA.oryxHeroLeadership,
     alt: {
-      en: "Layered archival collage featuring Tangi Iigonda, Paulus, and Johannes over flat ochre, maroon, and teal paper blocks with fine topographic lines and a line-engraved Namibian oryx",
-      af: "Gelaagde argiefkollage van Tangi Iigonda, Paulus en Johannes op oker-, maroen- en tealkleurige papierblokke met fyn hoogtelyne en ’n gegraveerde Namibiese oriks",
+      en: "Silver-gelatin diptych print of Tangi Iigonda, Paulus, and Johannes divided by a narrow maroon rule from handmade cream paper with a fine drafting arc",
+      af: "Silwergelatien-diptiekafdruk van Tangi Iigonda, Paulus en Johannes met ’n smal maroen skeidslyn en ’n fyn getekende boog op handgemaakte roompapier",
     },
     caption: {
       en: "Oryx research leadership",
