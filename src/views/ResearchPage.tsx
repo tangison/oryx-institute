@@ -60,7 +60,7 @@ export function ResearchPage() {
               }
               focalPosition="62% 20%"
               tiles={[
-                { src: STORY_MEDIA.katuturaFieldwork, objectPosition: "40% 35%" },
+                { src: STORY_MEDIA.oryxPaulusResearch, objectPosition: "50% 18%" },
                 { src: STORY_MEDIA.oryxFieldSurvey, objectPosition: "50% 45%" },
               ]}
             />

@@ -124,7 +124,7 @@
     linear-gradient(90deg, rgba(16, 13, 11, 0.76) 0%, rgba(16, 13, 11, 0.44) 48%, rgba(16, 13, 11, 0.12) 100%),
     linear-gradient(180deg, rgba(16, 13, 11, 0.38) 0%, rgba(16, 13, 11, 0.08) 40%, rgba(16, 13, 11, 0.56) 100%);
   --hero-scrim-mobile:
-    linear-gradient(180deg, rgba(16, 13, 11, 0.44) 0%, rgba(16, 13, 11, 0.24) 40%, rgba(16, 13, 11, 0.82) 100%);
+    linear-gradient(180deg, rgba(16, 13, 11, 0.52) 0%, rgba(16, 13, 11, 0.56) 52%, rgba(16, 13, 11, 0.88) 100%);
   --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23171310' stroke-width='1.5'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5'/%3E%3C/svg%3E");
 
   --font-display: "Radley", "NotoSerifSCLocal", Georgia, "Times New Roman", serif;
@@ -2381,13 +2381,13 @@ html[data-cookie-pending="true"] .foot-card-shell {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 68% 30%;
+  object-position: 72% 18%;
   filter: saturate(1.05) contrast(1.02);
 }
 
 @media (max-width: 767px) {
   .hero-media img {
-    object-position: 26% 32%;
+    object-position: 70% 18%;
   }
 }
 
@@ -3052,6 +3052,7 @@ html.dark .on-paper-2 .ledger-row {
 .faq-list {
   display: grid;
   gap: 0.75rem;
+  align-content: start;
 }
 
 .faq-item {
@@ -3896,12 +3897,12 @@ html.dark .on-paper-2 .ledger-row {
 [data-reveal-delay="3"] { transition-delay: 0.3s; }
 
 .glass-card {
-  background: rgba(251, 248, 241, 0.88);
-  -webkit-backdrop-filter: blur(20px) saturate(1.5);
-  backdrop-filter: blur(20px) saturate(1.5);
+  background: rgba(255, 253, 249, 0.96);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
   border: none;
   border-radius: 3px;
-  box-shadow: var(--sh-maroon), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  box-shadow: var(--sh-maroon), inset 0 1px 0 rgba(255, 255, 255, 0.85);
   color: var(--ink);
   transition:
     transform 0.4s var(--ease-out),
@@ -3910,9 +3911,9 @@ html.dark .on-paper-2 .ledger-row {
 }
 
 html.dark .glass-card {
-  background: rgba(34, 27, 24, 0.8);
+  background: rgba(31, 24, 22, 0.9);
   color: var(--on-dark);
-  box-shadow: var(--sh-maroon), inset 0 1px 0 rgba(251, 248, 241, 0.12);
+  box-shadow: var(--sh-maroon), inset 0 1px 0 rgba(251, 248, 241, 0.14);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -4273,6 +4274,93 @@ html.dark .checklist-btn {
   .editorial-band-strip {
     background: rgba(94, 31, 38, 0.88);
     padding: 28px 24px 32px;
+  }
+}
+
+/* ============================================================================
+   Human Documentary Portrait: Translucent Archival Glass-Globe Aura
+   ============================================================================ */
+.globe-aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.globe-aura--portrait .globe-aura-sphere {
+  width: 92%;
+  max-width: 310px;
+  aspect-ratio: 1 / 1;
+  transform: translateY(-6%);
+}
+
+.globe-aura--landscape .globe-aura-sphere {
+  width: 68%;
+  max-width: 360px;
+  aspect-ratio: 1 / 1;
+  transform: translate(-10%, -2%);
+}
+
+.globe-aura-sphere {
+  position: relative;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 30% 24%,
+    rgba(255, 253, 249, 0.2) 0%,
+    rgba(255, 253, 249, 0.05) 38%,
+    rgba(23, 19, 16, 0.02) 72%,
+    rgba(94, 31, 38, 0.12) 100%
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 253, 249, 0.46),
+    inset 0 -10px 26px rgba(94, 31, 38, 0.12),
+    0 16px 38px rgba(23, 19, 16, 0.16);
+  color: rgba(251, 248, 241, 0.88);
+  animation: globeBreathe 10s ease-in-out infinite;
+}
+
+.globe-aura-meridians {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  animation: globeOrbit 42s linear infinite;
+}
+
+.globe-aura-specular {
+  position: absolute;
+  top: 10%;
+  left: 14%;
+  width: 32%;
+  height: 18%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0) 75%
+  );
+  transform: rotate(-28deg);
+}
+
+@keyframes globeOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes globeBreathe {
+  0%, 100% {
+    opacity: 0.82;
+  }
+  50% {
+    opacity: 1;
   }
 }
 

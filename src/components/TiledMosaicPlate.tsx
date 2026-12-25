@@ -1,5 +1,6 @@
 "use client";
 
+import { HumanGlobeOverlay } from "./HumanGlobeOverlay";
 import { SafeImage } from "./SafeImage";
 
 export interface MosaicTile {
@@ -25,6 +26,8 @@ interface TiledMosaicPlateProps {
   surface?: "paper" | "paper2" | "ink";
   className?: string;
   priority?: boolean;
+  /** Optional translucent glass-globe aura gently orbiting human focal portraits */
+  globeAura?: boolean;
 }
 
 /**
@@ -41,6 +44,7 @@ export function TiledMosaicPlate({
   surface = "paper",
   className = "",
   priority = false,
+  globeAura = true,
 }: TiledMosaicPlateProps) {
   const gutterClass =
     surface === "ink"
@@ -110,6 +114,7 @@ export function TiledMosaicPlate({
             priority={priority}
             sizes="(max-width: 768px) 90vw, 50vw"
           />
+          {globeAura && <HumanGlobeOverlay variant="portrait" />}
         </div>
       </figure>
     );
@@ -155,6 +160,7 @@ export function TiledMosaicPlate({
           priority={priority}
           sizes="(max-width: 768px) 100vw, 60vw"
         />
+        {globeAura && <HumanGlobeOverlay variant="portrait" />}
       </div>
 
       {/* Right desaturated flank split vertically */}

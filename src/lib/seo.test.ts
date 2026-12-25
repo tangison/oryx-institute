@@ -324,6 +324,48 @@ test("retired torn-paper collage assets are deleted and unreferenced", () => {
   }
 });
 
+test("retired unbranded stock assets are deleted and unreferenced", () => {
+  const retiredStock = [
+    "public/images/stories/hero-windhoek-entrepreneur.webp",
+    "public/images/stories/owners-desk-review.webp",
+    "public/images/stories/katutura-fieldwork.webp",
+    "public/images/stories/trainee-workshop-solder.webp",
+  ];
+  const mediaValues = Object.values(STORY_MEDIA) as string[];
+  const srcRoot = path.join(process.cwd(), "src");
+  const srcFiles: string[] = [];
+  const walk = (dir: string) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (/\.(ts|tsx|css)$/i.test(entry.name)) srcFiles.push(full);
+    }
+  };
+  walk(srcRoot);
+  const combined = srcFiles
+    .filter((f) => !f.endsWith("seo.test.ts"))
+    .map((f) => fs.readFileSync(f, "utf8"))
+    .join("\n");
+  for (const relPath of retiredStock) {
+    const filename = path.basename(relPath);
+    assert.equal(
+      fs.existsSync(path.join(process.cwd(), relPath)),
+      false,
+      `Retired unbranded stock file still exists on disk: ${relPath}`
+    );
+    assert.equal(
+      mediaValues.some((v) => v.includes(filename)),
+      false,
+      `Retired unbranded stock file still in STORY_MEDIA: ${filename}`
+    );
+    assert.equal(
+      combined.includes(filename),
+      false,
+      `Retired unbranded stock filename still referenced in src/: ${filename}`
+    );
+  }
+});
+
 test("BrandPage letterhead HTML template and BRAND_DOWNLOADS follow the ultra-minimalist standard", () => {
   const brandPage = fs.readFileSync(path.join(process.cwd(), "src/views/BrandPage.tsx"), "utf8");
   const siteData = fs.readFileSync(path.join(process.cwd(), "src/data/site.ts"), "utf8");

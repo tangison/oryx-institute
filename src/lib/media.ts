@@ -16,23 +16,31 @@ export const STORY_MEDIA = {
   spaMinimalLinenStone: "/images/stories/spa-minimal-linen-stone.webp",
   oryxSpecimenSeal: "/images/oryx/oryx-specimen-seal.webp",
 
-  // Editorial documentary photography (featuring founder Tangi Iigonda & Namibian practice)
+  // Oryx-branded editorial photography starring Tangi, Paulus & Johannes
+  oryxHeroLeadership: "/images/editorial/oryx-hero-leadership.webp",
+  oryxPaulusResearch: "/images/editorial/oryx-paulus-research.webp",
+  oryxJohannesCounsel: "/images/editorial/oryx-johannes-counsel.webp",
+  oryxTeamRoundtable: "/images/editorial/oryx-team-roundtable.webp",
+  oryxBrandedArchive: "/images/editorial/oryx-branded-archive.webp",
+  oryxPaulusJohannesField: "/images/editorial/oryx-paulus-johannes-field.webp",
+
+  // Complementary founder & Namibian field documentary plates
   founderWindhoekStudio: "/images/editorial/founder-windhoek-studio.webp",
   founderOwnersDesk: "/images/editorial/founder-owners-desk.webp",
   founderFieldCampus: "/images/editorial/founder-field-campus.webp",
   namibianResearchTeam: "/images/editorial/namibian-research-team.webp",
   namibianCoastalSurvey: "/images/editorial/namibian-coastal-survey.webp",
   namibianCraftVentures: "/images/editorial/namibian-craft-ventures.webp",
-
-  // Priority full-natural-colour documentary plates
-  heroWindhoek: "/images/stories/hero-windhoek-entrepreneur.webp",
-  ownersDeskReview: "/images/stories/owners-desk-review.webp",
-  katuturaFieldwork: "/images/stories/katutura-fieldwork.webp",
-  traineeWorkshopSolder: "/images/stories/trainee-workshop-solder.webp",
 } as const;
 
 export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
   "/images/founder/tangi-founder-editorial-crop.webp": { width: 720, height: 917 },
+  "/images/editorial/oryx-hero-leadership.webp": { width: 1376, height: 768 },
+  "/images/editorial/oryx-paulus-research.webp": { width: 1200, height: 896 },
+  "/images/editorial/oryx-johannes-counsel.webp": { width: 1200, height: 896 },
+  "/images/editorial/oryx-team-roundtable.webp": { width: 1200, height: 896 },
+  "/images/editorial/oryx-branded-archive.webp": { width: 1200, height: 896 },
+  "/images/editorial/oryx-paulus-johannes-field.webp": { width: 1200, height: 896 },
   "/images/editorial/founder-windhoek-studio.webp": { width: 1376, height: 768 },
   "/images/editorial/founder-owners-desk.webp": { width: 1200, height: 896 },
   "/images/editorial/founder-field-campus.webp": { width: 1200, height: 896 },
@@ -53,11 +61,7 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
   "/images/oryx/oryx-specimen-seal.webp": { width: 1024, height: 1024 },
   "/images/oryx/oryx-twilight.webp": { width: 1376, height: 768 },
   "/images/oryx/oryx-ventures-space.webp": { width: 1200, height: 896 },
-  "/images/stories/hero-windhoek-entrepreneur.webp": { width: 1376, height: 768 },
-  "/images/stories/katutura-fieldwork.webp": { width: 1200, height: 896 },
-  "/images/stories/owners-desk-review.webp": { width: 1200, height: 896 },
   "/images/stories/spa-minimal-linen-stone.webp": { width: 1376, height: 768 },
-  "/images/stories/trainee-workshop-solder.webp": { width: 1200, height: 896 },
 };
 
 export interface HeroSlide {
@@ -74,6 +78,18 @@ export interface HeroSlide {
 }
 
 export const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: "oryx-hero-leadership",
+    src: STORY_MEDIA.oryxHeroLeadership,
+    alt: {
+      en: "Tangi Iigonda, Paulus, and Johannes standing inside a sunlit Windhoek architectural studio overlooking Khomas Hochland hills",
+      af: "Tangi Iigonda, Paulus en Johannes in ’n sonverligte Windhoek-argitektuurateljee met uitsig oor die Khomas Hochland-heuwels",
+    },
+    caption: {
+      en: "Oryx leadership in Windhoek",
+      af: "Oryx-leierskap in Windhoek",
+    },
+  },
   {
     id: "founder-windhoek-studio",
     src: STORY_MEDIA.founderWindhoekStudio,
@@ -96,18 +112,6 @@ export const HERO_SLIDES: HeroSlide[] = [
     caption: {
       en: "Oryx on open Namib plains",
       af: "Oriks op oop Namibvlaktes",
-    },
-  },
-  {
-    id: "oryx-twilight",
-    src: STORY_MEDIA.oryxTwilight,
-    alt: {
-      en: "A single Namibian oryx standing quietly at twilight before cool violet-slate desert mountains",
-      af: "'n Enkele Namibiese oriks wat stil teen skemer voor donker woestynberge staan",
-    },
-    caption: {
-      en: "Oryx at dusk across the gravel flats",
-      af: "Oriks teen skemer op die gruisvlakte",
     },
   },
   {

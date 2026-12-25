@@ -76,7 +76,7 @@ export function AboutPage() {
             </p>
           </div>
 
-          <figure className="plate aspect-[4/3]">
+          <figure className="plate aspect-[16/9]">
             <SafeImage
               src={STORY_MEDIA.oryxPavilion}
               alt={
@@ -191,7 +191,7 @@ export function AboutPage() {
             </div>
 
             <div className="panel p-7 grid gap-4">
-              <figure className="plate aspect-[4/3] w-full">
+              <figure className="plate aspect-[16/9] w-full">
                 <SafeImage
                   src={STORY_MEDIA.oryxPavilion}
                   alt={
@@ -284,7 +284,7 @@ export function AboutPage() {
               }
               focalPosition="50% 18%"
               tiles={[
-                { src: STORY_MEDIA.ownersDeskReview, objectPosition: "45% 30%" },
+                { src: STORY_MEDIA.oryxTeamRoundtable, objectPosition: "50% 24%" },
                 { src: STORY_MEDIA.oryxPracticeDesk, objectPosition: "50% 45%" },
               ]}
             />

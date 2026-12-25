@@ -106,11 +106,11 @@ export function HomePage() {
       <section className="hero">
         <div className="hero-media">
           <SafeImage
-            src={STORY_MEDIA.heroWindhoek}
+            src={STORY_MEDIA.oryxHeroLeadership}
             alt={
               af
-                ? "Namibiese entrepreneur in ’n sonverligte Windhoek-werkspasie met notaboeke en argiteklêers"
-                : "Namibian entrepreneur working in a sunlit Windhoek studio with plain kraft folders and notebook"
+                ? "Tangi Iigonda, Paulus en Johannes in ’n sonverligte Windhoek-argitektuurateljee met uitsig oor die Khomas Hochland-heuwels"
+                : "Tangi Iigonda, Paulus, and Johannes standing inside a sunlit Windhoek architectural studio overlooking Khomas Hochland hills"
             }
             className="w-full h-full object-cover"
             loading="eager"
@@ -177,7 +177,7 @@ export function HomePage() {
                     <h2 className="h-sub">{card.title}</h2>
                     <p className="text-sm text-[var(--ink)] leading-relaxed">{card.body}</p>
                   </div>
-                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[var(--ink)] mt-6">
+                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[var(--ink)] mt-auto pt-7">
                     <span>{card.cta}</span>
                     <ArrowRight className="btn-arr w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
                   </span>
@@ -190,7 +190,7 @@ export function HomePage() {
                   href={card.href}
                   data-reveal
                   data-reveal-delay={delay}
-                  className="glass-card p-8 flex flex-col justify-between group"
+                  className="glass-card p-8 sm:p-9 flex flex-col justify-between group"
                 >
                   {content}
                 </a>
@@ -200,7 +200,7 @@ export function HomePage() {
                   href={card.href}
                   data-reveal
                   data-reveal-delay={delay}
-                  className="glass-card p-8 flex flex-col justify-between group"
+                  className="glass-card p-8 sm:p-9 flex flex-col justify-between group"
                 >
                   {content}
                 </AppLink>
@@ -242,13 +242,13 @@ export function HomePage() {
             >
               <figure className="plate aspect-[4/3] w-full rounded-none shadow-none">
                 <SafeImage
-                  src={STORY_MEDIA.founderOwnersDesk}
+                  src={STORY_MEDIA.oryxJohannesCounsel}
                   alt={
                     af
-                      ? "Tangi Iigonda bespreek ’n skriftelike besluitrekord met ’n Namibiese sake-eienaar by ’n eikehouttafel"
-                      : "Tangi Iigonda reviewing a written decision record across an oak desk with a Namibian business owner"
+                      ? "Johannes bespreek ’n grootboek in ’n maroen leerlêer met ’n Namibiese sake-eienaar by ’n eikehouttafel"
+                      : "Johannes reviewing a written ledger in an open maroon leather folio across an oak table with a business owner"
                   }
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-full object-cover object-[50%_18%]"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
               </figure>
@@ -294,13 +294,13 @@ export function HomePage() {
             >
               <figure className="plate aspect-[4/3] w-full rounded-none shadow-none">
                 <SafeImage
-                  src={STORY_MEDIA.katuturaFieldwork}
+                  src={STORY_MEDIA.oryxPaulusResearch}
                   alt={
                     af
-                      ? "Veldnavorser in gesprek met ’n kleinhandelaar in Namibië"
-                      : "Field researcher conducting primary market interviews with a local shopkeeper in Namibia"
+                      ? "Paulus hersien ’n notaboek en maroen linne-navorsingsband op ’n kalksteenlessenaar"
+                      : "Paulus reviewing an open notebook and maroon linen research volume on a sunlit limestone desk"
                   }
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-[50%_18%]"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
               </figure>
@@ -375,13 +375,13 @@ export function HomePage() {
           {/* Editorial Band Plate — Full-bleed documentary photography with maroon translucent band */}
           <div data-reveal>
             <EditorialBandPlate
-              src={STORY_MEDIA.founderFieldCampus}
+              src={STORY_MEDIA.oryxTeamRoundtable}
               alt={
                 af
-                  ? "Tangi Iigonda stap onder ’n sonverligte kalksteen-kolonnade in Namibië met ’n donker leerlêer"
-                  : "Tangi Iigonda walking beneath a sunlit rammed-earth and sandstone colonnade in Namibia carrying a leather folio"
+                  ? "Tangi Iigonda, Paulus en Johannes hersien room- en maroenkleurige dossiers rondom ’n travertyntafel in skuins sonlig"
+                  : "Tangi Iigonda, Paulus, and Johannes seated around a travertine table reviewing cream and maroon dossiers in angled sunlight"
               }
-              objectPosition="50% 18%"
+              objectPosition="50% 24%"
               kicker={af ? "Windhoek-praktyk" : "Windhoek practice"}
               headline={
                 af
@@ -474,11 +474,11 @@ export function HomePage() {
             <div className="grid gap-5" data-reveal data-reveal-delay="2">
               <figure className="plate aspect-[4/3] w-full">
                 <SafeImage
-                  src={STORY_MEDIA.traineeWorkshopSolder}
+                  src={STORY_MEDIA.oryxBrandedArchive}
                   alt={
                     af
-                      ? "Tegniese vakleerling werk met elektronika en toetstoerusting in ’n sonverligte werkswinkel"
-                      : "Technical trainee working carefully with electronics instrumentation in a bright Namibian workshop"
+                      ? "Maroen linne-monografieë, roomkleurige argiefboks met maroen lint, leerlêer en geelkoperliniaal op travertyn"
+                      : "Maroon linen monographs, cream archival box tied with maroon grosgrain ribbon, leather folio, and brass ruler on travertine"
                   }
                   className="w-full h-full object-cover"
                   sizes="(max-width: 1024px) 100vw, 40vw"
@@ -602,8 +602,8 @@ export function HomePage() {
                 }
                 focalPosition="62% 14%"
                 tiles={[
-                  { src: STORY_MEDIA.namibianResearchTeam, objectPosition: "62% 16%" },
-                  { src: STORY_MEDIA.oryxPavilion, objectPosition: "50% 58%" },
+                  { src: STORY_MEDIA.oryxPaulusJohannesField, objectPosition: "50% 22%" },
+                  { src: STORY_MEDIA.oryxBrandedArchive, objectPosition: "50% 50%" },
                 ]}
               />
             </div>

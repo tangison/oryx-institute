@@ -2,6 +2,7 @@
 
 import { ArrowRight } from "lucide-react";
 import { PageHead } from "../components/PageHead";
+import { HumanGlobeOverlay } from "../components/HumanGlobeOverlay";
 import { SafeImage } from "../components/SafeImage";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { OFFICE_CONTACT } from "../data/site";
@@ -144,6 +145,7 @@ export function PracticePage() {
               }
               className="w-full h-full object-cover object-top"
             />
+            <HumanGlobeOverlay variant="landscape" />
             <div className="img-aperture" aria-hidden="true" />
           </figure>
           <div className="grid gap-5" data-reveal>
