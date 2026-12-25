@@ -140,8 +140,8 @@ export function HomePage() {
 
               <p className="hero-sub max-w-[50ch]">
                 {af
-                  ? "Skriftelike besigheidsadvies en primêre marknavorsing vanuit Windhoek — voor jy kapitaal verbind."
-                  : "Written business counsel and primary market research from Windhoek — before you commit capital."}
+                  ? "Skriftelike besigheidsadvies en primêre marknavorsing vanuit Windhoek, voor jy kapitaal verbind."
+                  : "Written business counsel and primary market research from Windhoek, before you commit capital."}
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -217,7 +217,6 @@ export function HomePage() {
         <div className="shell grid gap-16">
           <div className="grid gap-5 max-w-3xl" data-reveal>
             <span className="kicker">
-              <span className="kicker-rule" aria-hidden="true" />
               <span>{af ? "Beskikbaar vandag" : "Available today"}</span>
             </span>
             <h2 className="h-section">
@@ -395,7 +394,6 @@ export function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6" data-reveal>
             <div className="grid gap-4 max-w-2xl">
               <span className="kicker">
-                <span className="kicker-rule" aria-hidden="true" />
                 <span>{af ? "Oop navorsing" : "Open research"}</span>
               </span>
               <h2 className="h-section">
@@ -466,8 +464,8 @@ export function HomePage() {
               </figure>
               <p className="text-sm text-[var(--muted)] leading-relaxed">
                 {af
-                  ? "Alle vier notas noem hul primêre bronne — insluitend NSA, NTA, NQA en ILOSTAT — en is oop sonder ’n rekening."
-                  : "All four notes cite their primary sources — including NSA, NTA, NQA, and ILOSTAT — and stay open without an account."}
+                  ? "Alle vier notas noem hul primêre bronne (insluitend NSA, NTA, NQA en ILOSTAT) en is oop sonder ’n rekening."
+                  : "All four notes cite their primary sources (including NSA, NTA, NQA, and ILOSTAT) and stay open without an account."}
               </p>
             </div>
           </div>
@@ -484,7 +482,6 @@ export function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4" data-reveal>
             <div className="grid gap-4">
               <span className="kicker">
-                <span className="kicker-rule" aria-hidden="true" />
                 <span>{af ? "Gedateerde rekord" : "Dated record"}</span>
               </span>
               <h2 className="h-section">

@@ -104,7 +104,6 @@ export function ResearchTools({
       {!embedded && (
         <div className="max-w-3xl grid gap-4" data-reveal>
           <p className="kicker">
-            <span className="kicker-rule" aria-hidden="true" />
             <span>
               {af
                 ? "Gratis beplanningshulpmiddels"
@@ -130,7 +129,6 @@ export function ResearchTools({
           <div className="grid gap-6">
             <div className="grid gap-2">
               <p className="kicker">
-                <span className="kicker-rule" aria-hidden="true" />
                 <span>
                   {af ? "Gegrond op Navorsingsnota 3" : "Research Note 3"}
                 </span>
@@ -266,7 +264,6 @@ export function ResearchTools({
             <div className="grid gap-2">
               <div className="flex items-center justify-between gap-3">
                 <p className="kicker">
-                  <span className="kicker-rule" aria-hidden="true" />
                   <span>{af ? "Besluitgereedheid" : "Decision readiness"}</span>
                 </p>
                 <span className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--maroon)] tnum">

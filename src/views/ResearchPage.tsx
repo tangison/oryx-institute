@@ -217,7 +217,7 @@ export function ResearchPage() {
                 : "We will announce the first release here when ready."}
             </p>
             <p className="meta">
-              {af ? "Beplan — hersiening K1 2027" : "Planned — Q1 2027 review"}
+              {af ? "Beplan: hersiening K1 2027" : "Planned: Q1 2027 review"}
             </p>
           </div>
           <figure className="plate aspect-[4/3]">
