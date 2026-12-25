@@ -27,32 +27,32 @@ export function PortalPage() {
         <div className="portal-stage-scrim" />
       </div>
 
-      <div className="portal-stage-content pt-28 pb-24 sm:pb-16">
+      <div className="portal-stage-content">
         <div className="shell">
-          <div className="mx-auto max-w-3xl text-center grid justify-items-center gap-6">
+          <div className="mx-auto max-w-3xl text-center grid justify-items-center gap-3.5 sm:gap-5">
             <h1 className="portal-display text-[var(--on-dark)]">
               {af ? "Studenteportaal open binnekort." : "Student portal opening soon."}
             </h1>
 
-            <p className="text-lg sm:text-xl text-[var(--on-dark-75)] leading-relaxed max-w-[44ch]">
+            <p className="text-base sm:text-xl text-[var(--on-dark-75)] leading-relaxed max-w-[44ch]">
               {af
                 ? "Studierekords, kohortroosters en amptelike inskrywingsbriewe open sodra NTA-registrasie bevestig is."
                 : "Study records, cohort schedules and official enrolment letters open once NTA registration is confirmed."}
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
+            <div className="pt-1 sm:pt-2 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
               <AppLink href={`${prefix}/status`} className="btn btn--hero-primary">
                 {af ? "Bekyk registrasiestatus" : "Check registration status"}
               </AppLink>
               <AppLink
                 href={`${prefix}/contact`}
-                className="inline-flex items-center justify-center min-h-[2.75rem] px-6 text-sm font-medium tracking-[0.012em] border border-white/45 bg-transparent text-[var(--on-dark)] hover:bg-white/10 transition-colors"
+                className="inline-flex items-center justify-center min-h-[2.75rem] px-6 text-sm font-medium tracking-[0.012em] bg-white/12 backdrop-blur-sm text-[var(--on-dark)] hover:bg-white/20 transition-colors"
               >
                 {af ? "Kontak die kantoor" : "Contact the office"}
               </AppLink>
             </div>
 
-            <div className="mt-8 w-full max-w-4xl border-t border-white/15 pt-8 grid gap-6 sm:grid-cols-3 text-left">
+            <div className="mt-3 sm:mt-6 w-full max-w-4xl border-t border-white/15 pt-4 sm:pt-6 grid gap-3.5 sm:gap-5 sm:grid-cols-3 text-left">
               <div>
                 <h2 className="font-serif text-lg text-[var(--on-dark)]">
                   {af ? "Studierekords" : "Study records"}

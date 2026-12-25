@@ -5,7 +5,6 @@ import { AppLink, useRouter } from "../context/RouterContext";
 import { OFFICE_CONTACT, RESEARCH_NOTES } from "../data/site";
 import { SafeImage } from "../components/SafeImage";
 import { TiledMosaicPlate } from "../components/TiledMosaicPlate";
-import { ResearchTools } from "../components/ResearchTools";
 import { STORY_MEDIA } from "../lib/media";
 
 export function ResearchPage() {
@@ -223,9 +222,6 @@ export function ResearchPage() {
           </figure>
         </div>
       </section>
-
-      {/* Free interactive Shift-3 tools */}
-      <ResearchTools />
 
       {/* Research Notes 1 - 4 */}
       <section

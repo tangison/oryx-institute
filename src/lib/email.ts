@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import nodemailer from "nodemailer";
 import { OFFICE_CONTACT } from "../data/site";
 import type { FieldOfInterest, ReplyChannel } from "./enquiry";
 import type { Locale } from "./router";
@@ -34,14 +35,22 @@ export interface EmailMessageSpec {
   headers?: Record<string, string>;
 }
 
+export interface ContactFormEmailPayload {
+  name: string;
+  email: string;
+  phone?: string;
+  subject: string;
+  message: string;
+  locale: Locale;
+  referenceId: string;
+}
+
 const INTEREST_COPY: Record<Locale, Record<FieldOfInterest, string>> = {
   en: {
-    "owners-desk": "Owner's Desk (Business Counsel)",
     "market-rd": "Market R&D (Field Research)",
     "not-sure": "General / Scope to Confirm",
   },
   af: {
-    "owners-desk": "Die Eienaar se Lessenaar (Besigheidsadvies)",
     "market-rd": "Marknavorsing en Ontwikkeling",
     "not-sure": "Algemeen / Omvang om te bevestig",
   },
@@ -403,6 +412,126 @@ export function buildDispatchConfirmationEmail(
     : undefined;
 
   return { subject, htmlContent, textContent, headers };
+}
+
+export function buildContactFormEmail(
+  payload: ContactFormEmailPayload
+): EmailMessageSpec {
+  const cleanName = sanitizeHeaderValue(payload.name);
+  const cleanEmail = sanitizeHeaderValue(payload.email);
+  const cleanPhone = payload.phone ? sanitizeHeaderValue(payload.phone) : "";
+  const cleanSubject = sanitizeHeaderValue(payload.subject);
+  const heading = "New enquiry from oryxinstitute.org";
+  const subject = sanitizeHeaderValue(
+    `${heading} — ${cleanSubject} [${payload.referenceId}]`
+  );
+
+  const rows: Array<{ label: string; value: string }> = [
+    { label: "Reference", value: payload.referenceId },
+    { label: "Name", value: cleanName },
+    { label: "Email", value: cleanEmail },
+    { label: "Phone", value: cleanPhone || "Not provided" },
+    { label: "Subject", value: cleanSubject },
+    { label: "Language", value: payload.locale === "af" ? "Afrikaans (AF)" : "English (EN)" },
+  ];
+
+  const htmlContent = renderEmailShell({
+    locale: payload.locale,
+    kicker: "Oryx Polytechnic Institute · Contact Form",
+    title: heading,
+    intro: `A visitor submitted the contact form on oryxinstitute.org. Replying directly to this message will reach ${cleanEmail}.`,
+    rows,
+    bodyHeading: "Message",
+    bodyText: payload.message.trim(),
+    ctaLabel: "Reply to visitor",
+    ctaUrl: `mailto:${encodeURIComponent(cleanEmail)}?subject=${encodeURIComponent(`Re: ${cleanSubject}`)}`,
+    closingNote:
+      "Sent securely from oryxinstitute.org via Brevo SMTP (STARTTLS). Store or archive in accordance with the Privacy Policy.",
+  });
+
+  const textLines = [
+    heading,
+    "=".repeat(heading.length),
+    "",
+    `Reference: ${payload.referenceId}`,
+    `Name: ${cleanName}`,
+    `Email: ${cleanEmail}`,
+    `Phone: ${cleanPhone || "Not provided"}`,
+    `Subject: ${cleanSubject}`,
+    `Language: ${payload.locale.toUpperCase()}`,
+    "",
+    "Message:",
+    payload.message.trim(),
+  ];
+
+  return {
+    subject,
+    htmlContent,
+    textContent: textLines.join("\n"),
+  };
+}
+
+export async function sendBrevoSmtpEmail(params: {
+  toEmail: string;
+  toName?: string;
+  replyToEmail?: string;
+  replyToName?: string;
+  message: EmailMessageSpec;
+}): Promise<{ messageId?: string }> {
+  const smtpUser = process.env.BREVO_SMTP_LOGIN?.trim();
+  const smtpPass = process.env.BREVO_SMTP_KEY?.trim();
+
+  if (!smtpUser || !smtpPass) {
+    throw new Error("Missing server BREVO_SMTP_LOGIN or BREVO_SMTP_KEY configuration.");
+  }
+
+  const host = process.env.BREVO_SMTP_HOST?.trim() || "smtp-relay.brevo.com";
+  const parsedPort = Number(process.env.BREVO_SMTP_PORT || "587");
+  const port = Number.isFinite(parsedPort) && parsedPort > 0 ? parsedPort : 587;
+  const senderEmail =
+    process.env.BREVO_SENDER_EMAIL?.trim() ||
+    process.env.ORYX_SENDER_EMAIL?.trim() ||
+    "noreply@oryxinstitute.org";
+
+  const transporter = nodemailer.createTransport({
+    host,
+    port,
+    secure: port === 465,
+    requireTLS: port !== 465,
+    auth: {
+      user: smtpUser,
+      pass: smtpPass,
+    },
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 15_000,
+  });
+
+  const info = await transporter.sendMail({
+    from: {
+      name: "Oryx Polytechnic Institute",
+      address: sanitizeHeaderValue(senderEmail),
+    },
+    to: params.toName
+      ? { name: sanitizeHeaderValue(params.toName), address: sanitizeHeaderValue(params.toEmail) }
+      : sanitizeHeaderValue(params.toEmail),
+    ...(params.replyToEmail
+      ? {
+          replyTo: params.replyToName
+            ? {
+                name: sanitizeHeaderValue(params.replyToName),
+                address: sanitizeHeaderValue(params.replyToEmail),
+              }
+            : sanitizeHeaderValue(params.replyToEmail),
+        }
+      : {}),
+    subject: sanitizeHeaderValue(params.message.subject),
+    html: params.message.htmlContent,
+    text: params.message.textContent,
+    ...(params.message.headers ? { headers: params.message.headers } : {}),
+  });
+
+  return { messageId: info.messageId };
 }
 
 export async function sendBrevoEmail(params: {

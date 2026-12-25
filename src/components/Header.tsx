@@ -242,7 +242,7 @@ export function Header() {
   const portalHref = `${prefix}/portal`;
   const applyHref = `${prefix}/apply`;
 
-  const isDarkHeroRoute = basePath === "/" || basePath === "/portal";
+  const isDarkHeroRoute = basePath === "/portal";
   const overHero = isDarkHeroRoute && !scrolled;
 
   const isKnownRoute =
@@ -277,10 +277,10 @@ export function Header() {
         },
         {
           kicker: "Praktyk",
-          title: "Die Eienaar se Lessenaars en Marknavorsing",
+          title: "Marknavorsing en Veldstudies",
           path: "/af/practice",
           image: STORY_MEDIA.oryxJohannesCounsel,
-          alt: "Johannes bespreek ’n grootboek in ’n maroen leerlêer met ’n sake-eienaar",
+          alt: "Johannes hersien ’n grootboek in ’n maroen leerlêer saam met ’n navorsingsvennoot",
         },
         {
           kicker: "Ondernemings",
@@ -300,7 +300,7 @@ export function Header() {
         },
         {
           kicker: "Practice",
-          title: "Owner's Desk & Market R&D",
+          title: "Market R&D & Field Studies",
           path: "/practice",
           image: STORY_MEDIA.oryxJohannesCounsel,
           alt: "Johannes reviewing a ledger in a maroon leather folio across an oak table",

@@ -628,7 +628,7 @@ export const FAQ_ITEMS: Record<Locale, FaqItem[]> = {
     {
       question: "What work is available now?",
       answer:
-        "Oryx takes on business counselling through the Owner's Desk and market research and development engagements. The Oryx office confirms scope and fees for each enquiry.",
+        "Oryx takes on primary market research and development engagements. The Oryx office confirms scope and fees for each enquiry.",
     },
     {
       question: "When will accredited learning begin?",
@@ -690,7 +690,7 @@ export const FAQ_ITEMS: Record<Locale, FaqItem[]> = {
     {
       question: "Watter werk is nou beskikbaar?",
       answer:
-        "Oryx neem besigheidsadvies deur Die Eienaar se Lessenaars en marknavorsings- en ontwikkelingsopdragte aan. Omvang en fooie word deur die Oryx-kantoor vir elke navraag bevestig.",
+        "Oryx neem primêre marknavorsings- en ontwikkelingsopdragte aan. Omvang en fooie word deur die Oryx-kantoor vir elke navraag bevestig.",
     },
     {
       question: "Wanneer begin geakkrediteerde leer?",
@@ -1111,7 +1111,7 @@ export const TERMS_SECTIONS: Record<Locale, LegalSection[]> = {
     {
       title: "2. Quotes, pricing and scoped engagements",
       paragraphs: [
-        "Sending an enquiry opens a scope conversation; it does not bind either party into a paid mandate. Fees, deliverables, payment schedules and timelines for Owner's Desk counsel or Market R&D studies are confirmed in Namibian dollars (NAD) in a written agreement or invoice before work starts.",
+        "Sending an enquiry opens a scope conversation; it does not bind either party into a paid mandate. Fees, deliverables, payment schedules and timelines for Market R&D studies are confirmed in Namibian dollars (NAD) in a written agreement or invoice before work starts.",
         "The Corner Spa operating project is now complete and Oryx Institute is exiting the project and discontinuing its work there; archived treatment pricing remains on the record solely as historical documentation.",
       ],
     },
@@ -1157,7 +1157,7 @@ export const TERMS_SECTIONS: Record<Locale, LegalSection[]> = {
     {
       title: "2. Kwotasies, pryse en skriftelike opdragte",
       paragraphs: [
-        "'n Navraag open 'n gesprek oor omvang en skep op sigself geen betaalde verpligting nie. Fooie in Namibiese dollar (N$), lewerbares en tydlyne vir Die Eienaar se Lessenaars of Marknavorsing word vooraf skriftelik bevestig voordat werk begin.",
+        "'n Navraag open 'n gesprek oor omvang en skep op sigself geen betaalde verpligting nie. Fooie in Namibiese dollar (N$), lewerbares en tydlyne vir Marknavorsing word vooraf skriftelik bevestig voordat werk begin.",
         "Die Corner Spa-projek is nou voltooi en Oryx Instituut verlaat die projek en staak sy werk daar; geargiveerde pryse word slegs as historiese rekord getoon.",
       ],
     },
@@ -1271,11 +1271,11 @@ export const REFUND_SECTIONS: Record<Locale, LegalSection[]> = {
     {
       title: "1. Scope of this policy",
       paragraphs: [
-        "This policy governs cancellations, rescheduling, modifications, disputes and refunds across Oryx Institute's active services: Owner's Desk business counselling and Market R&D engagements.",
+        "This policy governs cancellations, rescheduling, modifications, disputes and refunds across Oryx Institute's active Market R&D engagements.",
       ],
     },
     {
-      title: "2. Owner's Desk advisory sessions",
+      title: "2. Scheduled advisory and briefing sessions",
       paragraphs: [
         "Once a date, scope and fee in Namibian dollars are confirmed in writing, you may reschedule or cancel free of charge with at least 24 hours' notice by emailing info@oryxinstitute.org or messaging +264 83 676 4338.",
         "If an advance fee has been paid and cancellation occurs at least 24 hours ahead of the session, you may choose either a rescheduled slot within 30 days or a 100% refund. Cancellations inside 24 hours or missed sessions without prior notice may forfeit up to 50% of the session fee to cover reserved advisor time, unless exceptional verified circumstances apply.",
@@ -1312,11 +1312,11 @@ export const REFUND_SECTIONS: Record<Locale, LegalSection[]> = {
     {
       title: "1. Omvang van hierdie beleid",
       paragraphs: [
-        "Hierdie beleid dek kansellasies, verskuiwings, wysigings, geskille en terugbetalings vir Oryx Instituut se aktiewe dienste: Die Eienaar se Lessenaars en Marknavorsingsopdragte.",
+        "Hierdie beleid dek kansellasies, verskuiwings, wysigings, geskille en terugbetalings vir Oryx Instituut se aktiewe Marknavorsingsopdragte.",
       ],
     },
     {
-      title: "2. Die Eienaar se Lessenaars-sessies",
+      title: "2. Geskeduleerde sessies en inligtingsessies",
       paragraphs: [
         "Nadat 'n datum en N$-fooi skriftelik bevestig is, kan jy gratis kanselleer of verskuif met minstens 24 uur kennisgewing via info@oryxinstitute.org of +264 83 676 4338.",
         "Waar vooruitbetaling gemaak is en kansellasie minstens 24 uur vooraf geskied, kan jy kies tussen 'n nuwe datum binne 30 dae of 'n volle terugbetaling. Kansellasies binne 24 uur sonder buitengewone rede kan tot 50% van die sessiefooi behou.",
@@ -1415,7 +1415,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     group: "Institute",
     title: "Oryx Institute.",
     excerpt: "A new polytechnic for Namibia that works through research, practice and ventures.",
-    keywords: "home overview owners desk market r&d corner spa register",
+    keywords: "home overview market r&d research corner spa register",
   },
   {
     id: "en-research",
@@ -1424,16 +1424,16 @@ export const SEARCH_INDEX: SearchEntry[] = [
     group: "Research",
     title: "Namibian Market Research and Research Notes",
     excerpt: "Published notes with sources on polytechnic education, 38.05 percent youth unemployment, the VET levy, and ventures.",
-    keywords: "research note 1 2 3 4 market r&d nta levy youth unemployment",
+    keywords: "research note 1 2 3 4 market r&d nta youth unemployment",
   },
   {
     id: "en-practice",
     path: "/practice",
     locale: "en",
     group: "Practice",
-    title: "Business Counselling and Market Research",
-    excerpt: "Owner's Desk one-on-one counselling and Market Research and Development engagements with written outcomes.",
-    keywords: "owners desk counselling feasibility sizing route to market",
+    title: "Market Research and Practice",
+    excerpt: "Market Research and Development engagements with written, source-cited outcomes.",
+    keywords: "practice research feasibility sizing route to market",
   },
   {
     id: "en-ventures",
@@ -1513,7 +1513,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     locale: "en",
     group: "Office",
     title: "Enquire About Oryx Practice and Research",
-    excerpt: "Prepare an email to info@oryxinstitute.org for Owner's Desk or Market Research and Development.",
+    excerpt: "Prepare an email to info@oryxinstitute.org for Market Research and Development.",
     keywords: "enquire apply form mailto office",
   },
   {
@@ -1650,7 +1650,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     group: "Instituut",
     title: "Oryx Instituut.",
     excerpt: "'n Nuwe politegniese instituut vir Namibië wat deur navorsing, praktyk en ondernemings werk.",
-    keywords: "tuis oorsig eienaar lessenaars marknavorsing corner spa register",
+    keywords: "tuis oorsig marknavorsing corner spa register",
   },
   {
     id: "af-research",
@@ -1666,9 +1666,9 @@ export const SEARCH_INDEX: SearchEntry[] = [
     path: "/af/practice",
     locale: "af",
     group: "Praktyk",
-    title: "Besigheidsadvies en Marknavorsing",
-    excerpt: "Die Eienaar se Lessenaars en Marknavorsing en ontwikkeling met skriftelike uitkomste.",
-    keywords: "praktyk besigheidsadvies uitvoerbaarheid",
+    title: "Marknavorsing en Praktyk",
+    excerpt: "Marknavorsing en ontwikkeling met skriftelike, brongebaseerde uitkomste.",
+    keywords: "praktyk marknavorsing uitvoerbaarheid",
   },
   {
     id: "af-ventures",

@@ -2,7 +2,7 @@ import type { Locale } from "./router";
 import { STRICT_EMAIL_RE } from "./requestGuard";
 
 export type ReplyChannel = "email" | "phone";
-export type FieldOfInterest = "owners-desk" | "market-rd" | "not-sure";
+export type FieldOfInterest = "market-rd" | "not-sure";
 
 export interface EnquiryInput {
   name: string;
@@ -27,12 +27,10 @@ const PHONE_RE = /^[+\d][\d\s().-]{7,20}$/;
 
 const INTEREST_LABELS: Record<Locale, Record<FieldOfInterest, string>> = {
   en: {
-    "owners-desk": "Owner's Desk",
     "market-rd": "Market R&D",
     "not-sure": "Not sure yet",
   },
   af: {
-    "owners-desk": "Die Eienaar se Lessenaars",
     "market-rd": "Marknavorsing en ontwikkeling",
     "not-sure": "Nog nie seker nie",
   },

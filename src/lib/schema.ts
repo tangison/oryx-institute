@@ -39,7 +39,7 @@ export function buildOrganizationSchema() {
         email: OFFICE_CONTACT.email,
         telephone: OFFICE_CONTACT.phoneHref.replace(/^tel:/, ""),
         description:
-          "Namibian polytechnic in preparation with an office in Windhoek, offering Owner's Desk business counselling and primary market research while pursuing training-provider registration with the Namibia Training Authority.",
+          "Namibian polytechnic in preparation with an office in Windhoek, conducting primary market research while pursuing training-provider registration with the Namibia Training Authority.",
         founder: {
           "@id": `${SITE_ORIGIN}/#founder`,
         },
@@ -330,17 +330,6 @@ export function buildPageSchema(
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: locale === "af" ? "Die Eienaar se Lessenaar" : "Owner's Desk",
-              description:
-                locale === "af"
-                  ? "Een-tot-een besigheidsadvies vir Namibiese stigters en operateurs oor prysbepaling, aanstelling en bedryfsmodelle."
-                  : "One-to-one business counselling for Namibian owners covering pricing, hiring, capital allocation and commercial structure.",
-            },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
               name: locale === "af" ? "Marknavorsing (Market R&D)" : "Market R&D",
               description:
                 locale === "af"
@@ -417,18 +406,6 @@ export function buildPageSchema(
       "@id": `${pageUrl}#enquiry-scope`,
       name: locale === "af" ? "Huidige werk en dienste" : "Current work and desks",
       itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: locale === "af" ? "Die Eienaar se Lessenaars" : "Owner's Desk",
-            provider: { "@id": `${SITE_ORIGIN}/#organization` },
-            description:
-              locale === "af"
-                ? "Een-tot-een besigheidsadvies vir Namibiese eienaars oor begin, registrasie, aanstelling, prysbepaling, draai of afsluiting."
-                : "One-on-one business counsel for Namibian owners deciding on starting, registering, hiring, pricing, pivoting or closing.",
-          },
-        },
         {
           "@type": "Offer",
           itemOffered: {

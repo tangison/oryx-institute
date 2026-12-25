@@ -35,7 +35,7 @@ export const STORY_MEDIA = {
 
 export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
   "/images/founder/tangi-founder-editorial-crop.webp": { width: 720, height: 917 },
-  "/images/editorial/oryx-hero-leadership.webp": { width: 1376, height: 768 },
+  "/images/editorial/oryx-hero-leadership.webp": { width: 1200, height: 900 },
   "/images/editorial/oryx-paulus-research.webp": { width: 1200, height: 896 },
   "/images/editorial/oryx-johannes-counsel.webp": { width: 1200, height: 896 },
   "/images/editorial/oryx-team-roundtable.webp": { width: 1200, height: 896 },
@@ -82,12 +82,12 @@ export const HERO_SLIDES: HeroSlide[] = [
     id: "oryx-hero-leadership",
     src: STORY_MEDIA.oryxHeroLeadership,
     alt: {
-      en: "Tangi Iigonda, Paulus, and Johannes standing inside a sunlit Windhoek architectural studio overlooking Khomas Hochland hills",
-      af: "Tangi Iigonda, Paulus en Johannes in ’n sonverligte Windhoek-argitektuurateljee met uitsig oor die Khomas Hochland-heuwels",
+      en: "Layered archival collage featuring Tangi Iigonda, Paulus, and Johannes over flat ochre, maroon, and teal paper blocks with fine topographic lines and a line-engraved Namibian oryx",
+      af: "Gelaagde argiefkollage van Tangi Iigonda, Paulus en Johannes op oker-, maroen- en tealkleurige papierblokke met fyn hoogtelyne en ’n gegraveerde Namibiese oriks",
     },
     caption: {
-      en: "Oryx leadership in Windhoek",
-      af: "Oryx-leierskap in Windhoek",
+      en: "Oryx research leadership",
+      af: "Oryx-navorsingsleierskap",
     },
   },
   {

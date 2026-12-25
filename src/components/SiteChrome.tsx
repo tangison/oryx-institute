@@ -10,12 +10,14 @@ import { CookieBanner } from "./CookieBanner";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { JsonLd } from "./JsonLd";
+import { PageTransition } from "./PageTransition";
 import { ScrollTopButton } from "./ScrollTopButton";
 import { SectionIndexNav } from "./SectionIndexNav";
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const { fullPath, basePath, locale } = useRouter();
   const mainRef = useRef<HTMLElement>(null);
+  const isComingSoonRoute = basePath === "/portal";
 
   useEditorialScroll(mainRef, fullPath);
 
@@ -45,11 +47,12 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         >
           {children}
         </main>
-        <Footer />
+        {!isComingSoonRoute && <Footer />}
       </div>
-      <SectionIndexNav />
-      <ScrollTopButton />
+      {!isComingSoonRoute && <SectionIndexNav />}
+      {!isComingSoonRoute && <ScrollTopButton />}
       <CookieBanner />
+      <PageTransition />
     </div>
   );
 }

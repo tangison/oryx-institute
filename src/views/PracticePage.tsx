@@ -56,42 +56,6 @@ export function PracticePage() {
             <div className="offer">
               <div className="offer-main">
                 <h3 className="offer-name">
-                  {af ? "Die Eienaar se Lessenaars" : "Owner’s Desk"}
-                </h3>
-                <p className="offer-line">
-                  {af
-                    ? "Een-tot-een besigheidsadvies. Jy verlaat die sessie met 'n skriftelike besluitrekord."
-                    : "One-on-one business counselling. You leave each session with a written decision record."}
-                </p>
-                <p className="text-[var(--ink)] text-sm leading-relaxed mt-1">
-                  {af
-                    ? "Vir Namibiese eienaars wat oor aanstelling, pryse of registrasie besluit."
-                    : "For Namibian owners deciding on hiring, pricing, or registration."}
-                </p>
-                <p className="meta">
-                  {af ? "Praktykafdeling" : "Practice division"}
-                </p>
-              </div>
-              <div className="pt-2">
-                <AppLink
-                  href={`${prefix}/apply?interest=owners-desk`}
-                  className="btn--quiet"
-                >
-                  <span>
-                    {af
-                      ? "Vra Eienaarslessenaar-omvang aan"
-                      : "Request Owner’s Desk scope"}
-                  </span>
-                  <span className="arr" aria-hidden="true">
-                    <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.75} />
-                  </span>
-                </AppLink>
-              </div>
-            </div>
-
-            <div className="offer">
-              <div className="offer-main">
-                <h3 className="offer-name">
                   {af ? "Marknavorsing en ontwikkeling" : "Market R&D"}
                 </h3>
                 <p className="offer-line">
@@ -140,8 +104,8 @@ export function PracticePage() {
               src={STORY_MEDIA.founderOwnersDesk}
               alt={
                 af
-                  ? "Tangi Iigonda bespreek skriftelike prys- en besluitnotas met ’n Namibiese sake-eienaar by ’n eikehouttafel"
-                  : "Tangi Iigonda reviewing pricing tables and a linen notebook across an oak desk with a Namibian business owner"
+                  ? "Tangi Iigonda bespreek marknavorsing en veldnotas by ’n eikehouttafel"
+                  : "Tangi Iigonda reviewing market research tables and a linen notebook across an oak desk"
               }
               className="w-full h-full object-cover object-top"
             />

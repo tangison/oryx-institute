@@ -2,8 +2,8 @@
 
 import { ArrowRight } from "lucide-react";
 import { EditorialBandPlate } from "../components/EditorialBandPlate";
+import { HumanGlobeOverlay } from "../components/HumanGlobeOverlay";
 import { PartnerStrip } from "../components/PartnerStrip";
-import { ResearchTools } from "../components/ResearchTools";
 import { SafeImage } from "../components/SafeImage";
 import { TiledMosaicPlate } from "../components/TiledMosaicPlate";
 import { AppLink, useRouter } from "../context/RouterContext";
@@ -19,48 +19,48 @@ export function HomePage() {
   const findPathCards = af
     ? [
         {
-          kicker: "01 · Praktyk",
-          title: "Die Eienaar se Lessenaar",
-          body: "Skriftelike besluitrekord oor pryse, aanstelling of opstelling.",
-          href: `${prefix}/practice`,
-          cta: "Bekyk praktyk",
-        },
-        {
-          kicker: "02 · Navorsing",
+          kicker: "01 · Navorsing",
           title: "Marknavorsing",
           body: "Brongebaseerde markgrootte en mededingers voor jy spandeer.",
           href: `${prefix}/research`,
           cta: "Bekyk studies",
         },
         {
-          kicker: "03 · Gereedskap",
-          title: "VET-heffingberamer",
-          body: "Bereken Namibië se 1%-heffing en gereedheidslys gratis.",
-          href: "#tools",
-          cta: "Open beramer",
+          kicker: "02 · Argief",
+          title: "Navorsingsnotas",
+          body: "Vier gepubliseerde notas met elke primêre bron genoem.",
+          href: `${prefix}/research#notes`,
+          cta: "Lees notas",
+        },
+        {
+          kicker: "03 · Kontak",
+          title: "Bestel ’n studie",
+          body: "Bespreek omvang, tydlyn en vaste NAD-kwotasie met die kantoor.",
+          href: `${prefix}/contact`,
+          cta: "Kontak kantoor",
         },
       ]
     : [
         {
-          kicker: "01 · Practice",
-          title: "Owner’s Desk",
-          body: "Written decision record for pricing, hiring, or setup.",
-          href: `${prefix}/practice`,
-          cta: "Explore practice",
-        },
-        {
-          kicker: "02 · Research",
+          kicker: "01 · Research",
           title: "Market R&D",
           body: "Source-cited demand sizing and benchmarks before you spend.",
           href: `${prefix}/research`,
           cta: "Explore studies",
         },
         {
-          kicker: "03 · Tool",
-          title: "VET levy estimator",
-          body: "Estimate Namibia’s 1% payroll levy and readiness checklist.",
-          href: "#tools",
-          cta: "Open estimator",
+          kicker: "02 · Notes",
+          title: "Research Notes",
+          body: "Four published notes citing every primary Namibian source.",
+          href: `${prefix}/research#notes`,
+          cta: "Read notes",
+        },
+        {
+          kicker: "03 · Contact",
+          title: "Commission a study",
+          body: "Agree scope, timeline, and a fixed NAD quote with the office.",
+          href: `${prefix}/contact`,
+          cta: "Contact office",
         },
       ];
 
@@ -69,7 +69,7 @@ export function HomePage() {
         {
           num: "01",
           title: "Stuur die vraag",
-          body: "Beskryf die besluit of markvraag in een kort nota aan die kantoor.",
+          body: "Beskryf die markvraag in een kort nota aan die kantoor.",
         },
         {
           num: "02",
@@ -78,15 +78,15 @@ export function HomePage() {
         },
         {
           num: "03",
-          title: "Ontvang die rekord",
-          body: "Jy kry ’n gedateerde besluitrekord of brongebaseerde verslag.",
+          title: "Ontvang die verslag",
+          body: "Jy kry ’n gedateerde, brongebaseerde navorsingsverslag.",
         },
       ]
     : [
         {
           num: "01",
           title: "Send question",
-          body: "Write the business decision or market question in one short brief.",
+          body: "Write the market research question in one short brief.",
         },
         {
           num: "02",
@@ -95,68 +95,55 @@ export function HomePage() {
         },
         {
           num: "03",
-          title: "Receive the record",
-          body: "You leave with a dated decision record or source-cited brief.",
+          title: "Receive the brief",
+          body: "You leave with a dated, source-cited research report.",
         },
       ];
 
   return (
     <div>
-      {/* 1. Static Full-Colour Windhoek Hero (NO autoplay carousel, NO Ken Burns) */}
+      {/* 1. Layered Archival Collage Hero (research-only copy, zero overlap, theme-aware) */}
       <section className="hero">
-        <div className="hero-media">
-          <SafeImage
-            src={STORY_MEDIA.oryxHeroLeadership}
-            alt={
-              af
-                ? "Tangi Iigonda, Paulus en Johannes in ’n sonverligte Windhoek-argitektuurateljee met uitsig oor die Khomas Hochland-heuwels"
-                : "Tangi Iigonda, Paulus, and Johannes standing inside a sunlit Windhoek architectural studio overlooking Khomas Hochland hills"
-            }
-            className="w-full h-full object-cover"
-            loading="eager"
-            priority
-            sizes="100vw"
-          />
-        </div>
-        <div className="hero-scrim" aria-hidden="true" />
+        <div className="shell hero-grid">
+          <div className="hero-copy">
+            <h1 className="hero-title">
+              {af
+                ? "Primêre navorsing vir Namibië."
+                : "Primary research for Namibia."}
+            </h1>
 
-        <div className="hero-content">
-          <div className="shell">
-            <div className="max-w-3xl grid gap-6">
-              <div className="w-fit">
-                <span className="hero-status-pill">
-                  <span className="status-dot-ochre" aria-hidden="true" />
-                  <span>
-                    {af
-                      ? "Nog nie NTA-geregistreer nie · kursusse gepouseer"
-                      : "Not yet NTA-registered · courses paused"}
-                  </span>
-                </span>
-              </div>
+            <p className="hero-sub">
+              {af
+                ? "Brongebaseerde markstudies, uitvoerbaarheidsontleding en oop veldnotas vanuit Windhoek."
+                : "Source-cited market studies, feasibility analysis, and open field notes from Windhoek."}
+            </p>
 
-              <h1 className="hero-title">
-                {af
-                  ? "Hou op raai in Namibië."
-                  : "Stop guessing in Namibia."}
-              </h1>
-
-              <p className="hero-sub max-w-[50ch]">
-                {af
-                  ? "Skriftelike besigheidsadvies en primêre marknavorsing vanuit Windhoek, voor jy kapitaal verbind."
-                  : "Written business counsel and primary market research from Windhoek, before you commit capital."}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <AppLink href={`${prefix}/apply`} className="btn btn--hero-primary">
-                  <span>{af ? "Kry ’n kwotasie" : "Get a quote"}</span>
-                  <ArrowRight className="btn-arr w-4 h-4" strokeWidth={2} aria-hidden="true" />
-                </AppLink>
-                <a href="#tools" className="btn btn--cream">
-                  <span>{af ? "VET-heffingberamer" : "VET levy estimator"}</span>
-                </a>
-              </div>
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <AppLink href={`${prefix}/research`} className="btn btn--maroon">
+                <span>{af ? "Lees navorsingsnotas" : "Read research notes"}</span>
+                <ArrowRight className="btn-arr w-4 h-4" strokeWidth={2} aria-hidden="true" />
+              </AppLink>
+              <AppLink href={`${prefix}/contact`} className="btn btn--outline">
+                <span>{af ? "Vra oor ’n studie" : "Ask about a study"}</span>
+              </AppLink>
             </div>
           </div>
+
+          <figure className="hero-collage-frame">
+            <SafeImage
+              src={STORY_MEDIA.oryxHeroLeadership}
+              alt={
+                af
+                  ? "Gelaagde argiefkollage van Tangi Iigonda, Paulus en Johannes op oker-, maroen- en tealkleurige papierblokke met fyn hoogtelyne en ’n gegraveerde Namibiese oriks"
+                  : "Layered archival collage featuring Tangi Iigonda, Paulus, and Johannes over flat ochre, maroon, and teal paper blocks with fine topographic lines and a line-engraved Namibian oryx"
+              }
+              className="w-full h-full object-cover object-center"
+              loading="eager"
+              priority
+              sizes="(max-width: 1024px) 100vw, 54vw"
+            />
+            <HumanGlobeOverlay variant="landscape" className="globe-aura--collage" />
+          </figure>
         </div>
       </section>
 
@@ -223,119 +210,64 @@ export function HomePage() {
             </span>
             <h2 className="h-section">
               {af
-                ? "Twee lessenaars. Vaste skriftelike omvang."
-                : "Two desks. Fixed written scope."}
+                ? "Een navorsingslessenaar. Vaste skriftelike omvang."
+                : "One research desk. Fixed written scope."}
             </h2>
             <p className="measure text-[var(--ink)] leading-relaxed">
               {af
-                ? "Werk een-tot-een op ’n besluit of bestel ’n Namibiese markstudie. Geakkrediteerde kursusse bly gepouseer tot NTA-registrasie."
-                : "Work through a live decision one-on-one or commission a Namibian market study. Accredited courses stay paused until NTA registration."}
+                ? "Bestel ’n Namibiese markstudie met duidelike aflewerbares en bronne. Geakkrediteerde kursusse bly gepouseer tot NTA-registrasie."
+                : "Commission a Namibian market study with clear deliverables and named sources. Accredited courses stay paused until NTA registration."}
             </p>
           </div>
 
-          <div className="grid gap-8 lg:grid-cols-2">
-            {/* Owner's Desk */}
-            <article
-              data-reveal
-              data-reveal-delay="1"
-              className="glass-card overflow-hidden flex flex-col"
-            >
-              <figure className="plate aspect-[4/3] w-full rounded-none shadow-none">
-                <SafeImage
-                  src={STORY_MEDIA.oryxJohannesCounsel}
-                  alt={
-                    af
-                      ? "Johannes bespreek ’n grootboek in ’n maroen leerlêer met ’n Namibiese sake-eienaar by ’n eikehouttafel"
-                      : "Johannes reviewing a written ledger in an open maroon leather folio across an oak table with a business owner"
-                  }
-                  className="w-full h-full object-cover object-[50%_18%]"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-              </figure>
-              <div className="p-8 sm:p-10 flex flex-col justify-between gap-6 flex-1">
-                <div className="grid gap-3">
-                  <span className="micro-label text-[var(--maroon)]">
-                    {af ? "Praktykafdeling" : "Practice division"}
-                  </span>
-                  <h3 className="h-sub">
-                    {af ? "Die Eienaar se Lessenaar" : "Owner’s Desk"}
-                  </h3>
-                  <p className="text-[var(--ink)] leading-relaxed">
-                    {af
-                      ? "Een-tot-een advies oor pryse, aanstelling, koste of opstelling. Jy verlaat die sessie met ’n skriftelike besluitrekord."
-                      : "One-on-one counsel on pricing, hiring, unit costs, or setup. You leave with a written decision record."}
-                  </p>
-                </div>
-                <div className="flex flex-wrap items-center gap-4">
-                  <AppLink
-                    href={`${prefix}/apply?interest=owners-desk`}
-                    className="btn"
-                  >
-                    <span>{af ? "Vra omvang aan" : "Request scope"}</span>
-                    <ArrowRight className="btn-arr w-4 h-4" strokeWidth={2} aria-hidden="true" />
-                  </AppLink>
-                  <a
-                    href="/downloads/oryx-sample-decision-record.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="nav-sweep-link text-sm font-semibold py-2"
-                  >
-                    {af ? "Voorbeeld-PDF" : "Sample record PDF"}
-                  </a>
-                </div>
+          <article
+            data-reveal
+            data-reveal-delay="1"
+            className="glass-card overflow-hidden grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] items-stretch"
+          >
+            <figure className="plate aspect-[4/3] lg:aspect-auto w-full rounded-none shadow-none">
+              <SafeImage
+                src={STORY_MEDIA.oryxPaulusResearch}
+                alt={
+                  af
+                    ? "Paulus hersien ’n notaboek en maroen linne-navorsingsband op ’n kalksteenlessenaar"
+                    : "Paulus reviewing an open notebook and maroon linen research volume on a sunlit limestone desk"
+                }
+                className="w-full h-full object-cover object-[50%_18%]"
+                sizes="(max-width: 1024px) 100vw, 52vw"
+              />
+            </figure>
+            <div className="p-8 sm:p-10 lg:p-12 flex flex-col justify-between gap-6">
+              <div className="grid gap-3">
+                <span className="micro-label text-[var(--maroon)]">
+                  {af ? "Navorsingsafdeling" : "Research division"}
+                </span>
+                <h3 className="h-sub">
+                  {af ? "Marknavorsing (Market R&D)" : "Market R&D"}
+                </h3>
+                <p className="text-[var(--ink)] leading-relaxed">
+                  {af
+                    ? "Uitvoerbaarheid, markgrootte en mededinger-ondersoeke gegrond op primêre Namibiese bewyse."
+                    : "Feasibility, demand sizing, and competitor benchmarks grounded in primary Namibian evidence."}
+                </p>
               </div>
-            </article>
-
-            {/* Market R&D */}
-            <article
-              data-reveal
-              data-reveal-delay="2"
-              className="glass-card overflow-hidden flex flex-col"
-            >
-              <figure className="plate aspect-[4/3] w-full rounded-none shadow-none">
-                <SafeImage
-                  src={STORY_MEDIA.oryxPaulusResearch}
-                  alt={
-                    af
-                      ? "Paulus hersien ’n notaboek en maroen linne-navorsingsband op ’n kalksteenlessenaar"
-                      : "Paulus reviewing an open notebook and maroon linen research volume on a sunlit limestone desk"
-                  }
-                  className="w-full h-full object-cover object-[50%_18%]"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-              </figure>
-              <div className="p-8 sm:p-10 flex flex-col justify-between gap-6 flex-1">
-                <div className="grid gap-3">
-                  <span className="micro-label text-[var(--maroon)]">
-                    {af ? "Navorsingsafdeling" : "Research division"}
-                  </span>
-                  <h3 className="h-sub">
-                    {af ? "Marknavorsing" : "Market R&D"}
-                  </h3>
-                  <p className="text-[var(--ink)] leading-relaxed">
-                    {af
-                      ? "Uitvoerbaarheid, markgrootte en mededinger-ondersoeke gegrond op primêre Namibiese bewyse."
-                      : "Feasibility, demand sizing, and competitor benchmarks grounded in primary Namibian evidence."}
-                  </p>
-                </div>
-                <div className="flex flex-wrap items-center gap-4">
-                  <AppLink
-                    href={`${prefix}/apply?interest=market-rd`}
-                    className="btn"
-                  >
-                    <span>{af ? "Bespreek markstudie" : "Scope a study"}</span>
-                    <ArrowRight className="btn-arr w-4 h-4" strokeWidth={2} aria-hidden="true" />
-                  </AppLink>
-                  <AppLink
-                    href={`${prefix}/research`}
-                    className="nav-sweep-link text-sm font-semibold py-2"
-                  >
-                    {af ? "Sien notas 1–4" : "Read notes 1–4"}
-                  </AppLink>
-                </div>
+              <div className="flex flex-wrap items-center gap-4">
+                <AppLink
+                  href={`${prefix}/apply?interest=market-rd`}
+                  className="btn"
+                >
+                  <span>{af ? "Bespreek markstudie" : "Scope a study"}</span>
+                  <ArrowRight className="btn-arr w-4 h-4" strokeWidth={2} aria-hidden="true" />
+                </AppLink>
+                <AppLink
+                  href={`${prefix}/research`}
+                  className="nav-sweep-link text-sm font-semibold py-2"
+                >
+                  {af ? "Sien notas 1–4" : "Read notes 1–4"}
+                </AppLink>
               </div>
-            </article>
-          </div>
+            </div>
+          </article>
 
           {/* 3 Numbered Steps */}
           <div className="grid gap-8 md:grid-cols-3 pt-4" data-reveal>
@@ -395,22 +327,11 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. Embedded Live VET Levy Estimator & Readiness Checklist */}
-      <section
-        id="tools"
-        data-chapter={af ? "Beplanningsgereedskap" : "Planning tools"}
-        className="on-paper-2 section"
-      >
-        <div className="shell">
-          <ResearchTools embedded />
-        </div>
-      </section>
-
-      {/* 5. Research Notes 1–4 + Workshop Documentary Plate */}
+      {/* 4. Research Notes 1–4 + Workshop Documentary Plate */}
       <section
         id="research-notes"
         data-chapter={af ? "Navorsingsnotas" : "Research Notes"}
-        className="on-paper section"
+        className="on-paper-2 section"
       >
         <div className="shell grid gap-14">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6" data-reveal>
@@ -430,45 +351,36 @@ export function HomePage() {
 
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] items-start">
             <div className="grid gap-6 sm:grid-cols-2">
-              {RESEARCH_NOTES.map((note, idx) => {
-                const isLevyNote = note.id === "note-3";
-                return (
-                  <article
-                    key={note.id}
-                    data-reveal
-                    data-reveal-delay={String((idx % 3) + 1)}
-                    className="glass-card p-8 flex flex-col justify-between gap-5"
-                  >
-                    <div className="grid gap-2.5">
-                      <span className="micro-label text-[var(--maroon)] tnum">
-                        {note.number} · {note.year}
-                      </span>
-                      <h3 className="h-sub">{note.title}</h3>
-                      <p className="text-sm text-[var(--ink)] leading-relaxed">
-                        {note.lede}
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-                      {isLevyNote ? (
-                        <a href="#tools" className="nav-sweep-link text-xs font-bold uppercase tracking-[0.14em]">
-                          {af ? "Open heffingberamer" : "Open levy estimator"}
-                        </a>
-                      ) : (
-                        <AppLink
-                          href={`${prefix}/research#notes`}
-                          className="nav-sweep-link text-xs font-bold uppercase tracking-[0.14em]"
-                        >
-                          {af ? "Lees nota" : "Read note"}
-                        </AppLink>
-                      )}
-                      <span className="text-xs text-[var(--muted)]">
-                        {note.sources.length}{" "}
-                        {af ? "bronne" : note.sources.length === 1 ? "source" : "sources"}
-                      </span>
-                    </div>
-                  </article>
-                );
-              })}
+              {RESEARCH_NOTES.map((note, idx) => (
+                <article
+                  key={note.id}
+                  data-reveal
+                  data-reveal-delay={String((idx % 3) + 1)}
+                  className="glass-card p-8 flex flex-col justify-between gap-5"
+                >
+                  <div className="grid gap-2.5">
+                    <span className="micro-label text-[var(--maroon)] tnum">
+                      {note.number} · {note.year}
+                    </span>
+                    <h3 className="h-sub">{note.title}</h3>
+                    <p className="text-sm text-[var(--ink)] leading-relaxed">
+                      {note.lede}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <AppLink
+                      href={`${prefix}/research#notes`}
+                      className="nav-sweep-link text-xs font-bold uppercase tracking-[0.14em]"
+                    >
+                      {af ? "Lees nota" : "Read note"}
+                    </AppLink>
+                    <span className="text-xs text-[var(--muted)]">
+                      {note.sources.length}{" "}
+                      {af ? "bronne" : note.sources.length === 1 ? "source" : "sources"}
+                    </span>
+                  </div>
+                </article>
+              ))}
             </div>
 
             <div className="grid gap-5" data-reveal data-reveal-delay="2">

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  buildContactFormEmail,
   buildDispatchConfirmationEmail,
   buildDispatchOfficeEmail,
   buildEnquiryConfirmationEmail,
@@ -30,7 +31,7 @@ test("enquiry emails include official Oryx branding, escaped input, square CTA, 
     name: "Tangi <Tester>",
     replyChannel: "email" as const,
     contact: "tester@example.com",
-    interest: "owners-desk" as const,
+    interest: "market-rd" as const,
     message: "Need help sizing Windhoek retail.\nSecond line.",
     locale: "en" as const,
     referenceId: "ORYX-ENQ-20261217-ABCD",
@@ -70,3 +71,28 @@ test("dispatch emails render bilingual confirmation without CC number and includ
   assert.ok(confirm.htmlContent.includes("/api/unsubscribe?token=abc.def"));
   assert.equal(confirm.headers?.["List-Unsubscribe-Post"], "List-Unsubscribe=One-Click");
 });
+
+test("buildContactFormEmail includes maroon/cream branding, Oryx logo, required heading, and escaped fields", () => {
+  const email = buildContactFormEmail({
+    name: "Nadia <Applicant>",
+    email: "nadia@example.na\r\nBcc:evil@example.com",
+    phone: "+264 81 555 0101",
+    subject: "Feasibility Study",
+    message: "We need primary research in Windhoek.\n<b>Thank you</b>",
+    locale: "en",
+    referenceId: "ORYX-CNT-20261225-A1B2C3",
+  });
+
+  assert.ok(email.subject.includes("New enquiry from oryxinstitute.org"));
+  assert.equal(/[\r\n]/.test(email.subject), false);
+  assert.ok(email.htmlContent.includes("New enquiry from oryxinstitute.org"));
+  assert.ok(email.htmlContent.includes("https://www.oryxinstitute.org/brand/icon-192.png"));
+  assert.ok(email.htmlContent.includes("Nadia &lt;Applicant&gt;"));
+  assert.ok(email.htmlContent.includes("+264 81 555 0101"));
+  assert.ok(email.htmlContent.includes("Feasibility Study"));
+  assert.ok(email.htmlContent.includes("ORYX-CNT-20261225-A1B2C3"));
+  assert.equal(email.htmlContent.includes("<b>Thank you</b>"), false);
+  assert.ok(email.htmlContent.includes("#64232C"));
+  assert.ok(email.textContent.includes("New enquiry from oryxinstitute.org"));
+});
+

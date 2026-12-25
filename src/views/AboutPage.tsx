@@ -154,12 +154,12 @@ export function AboutPage() {
             <div className="grid gap-4">
               <div className="panel p-7 grid gap-1.5">
                 <h3 className="h-sub">
-                  {af ? "Die Eienaar se Lessenaars" : "Owner's Desk"}
+                  {af ? "Navorsingsnotas en veldwerk" : "Research notes & fieldwork"}
                 </h3>
                 <p className="text-[var(--ink)] text-sm">
                   {af
-                    ? "Werk een-tot-een deur prysbepaling, aanstelling of opstelling en stap uit met 'n skriftelike besluitrekord."
-                    : "Work through pricing, hiring or setup one-on-one and leave with a written decision record."}
+                    ? "Oop gepubliseerde notas met elke primêre Namibiese bron duidelik genoem."
+                    : "Open published notes naming every primary Namibian source."}
                 </p>
               </div>
               <div className="panel p-7 grid gap-1.5">

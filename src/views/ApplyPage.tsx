@@ -23,7 +23,7 @@ import { STORY_MEDIA } from "../lib/media";
 const APPLY_DRAFT_STORAGE_KEY = "oryx-apply-draft-v1";
 
 function parseInterestParam(raw: string | null): FieldOfInterest | null {
-  if (raw === "owners-desk" || raw === "market-rd" || raw === "not-sure") {
+  if (raw === "market-rd" || raw === "not-sure") {
     return raw;
   }
   return null;
@@ -51,7 +51,7 @@ export function ApplyPage() {
   const [name, setName] = useState("");
   const [replyChannel, setReplyChannel] = useState<ReplyChannel>("email");
   const [contact, setContact] = useState("");
-  const [interest, setInterest] = useState<FieldOfInterest>("owners-desk");
+  const [interest, setInterest] = useState<FieldOfInterest>("market-rd");
   const [message, setMessage] = useState("");
   const [consentAccepted, setConsentAccepted] = useState(false);
   const [website, setWebsite] = useState("");
@@ -105,7 +105,7 @@ export function ApplyPage() {
   useEffect(() => {
     if (!storageReady) return;
     try {
-      if (!name && !contact && !message && replyChannel === "email" && interest === "owners-desk") {
+      if (!name && !contact && !message && replyChannel === "email" && interest === "market-rd") {
         window.sessionStorage.removeItem(APPLY_DRAFT_STORAGE_KEY);
       } else {
         window.sessionStorage.setItem(
@@ -172,7 +172,7 @@ export function ApplyPage() {
       typeof window !== "undefined"
         ? new URLSearchParams(window.location.search).get("interest")
         : null;
-    setInterest(parseInterestParam(currentParam) ?? "owners-desk");
+    setInterest(parseInterestParam(currentParam) ?? "market-rd");
     setMessage("");
     setConsentAccepted(false);
     setWebsite("");
@@ -277,8 +277,8 @@ export function ApplyPage() {
         }
         standfirst={
           af
-            ? "Dien 'n navraag vir Eienaar se Lessenaar-besigheidsadvies, Marknavorsing en Ontwikkeling of vrae oor toekomstige opleidingsareas regstreeks aan die Oryx-kantoor in."
-            : "Submit an enquiry for Owner's Desk business counsel, Market R&D studies or future programme questions directly to the Oryx office."
+            ? "Dien 'n navraag vir Marknavorsing en Ontwikkeling of vrae oor toekomstige opleidingsareas regstreeks aan die Oryx-kantoor in."
+            : "Submit an enquiry for Market R&D studies or future programme questions directly to the Oryx office."
         }
       />
 
@@ -342,17 +342,7 @@ export function ApplyPage() {
             </p>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-2" data-reveal>
-            <div className="panel p-7 grid gap-2.5 content-start">
-              <h3 className="h-sub">
-                {af ? "Die Eienaar se Lessenaars" : "Owner's Desk"}
-              </h3>
-              <p className="text-[var(--ink)] text-sm leading-relaxed">
-                {af
-                  ? "Een-tot-een besigheidsadvies vir Namibiese eienaars oor begin, registrasie, aanstelling, prysbepaling, draai of afsluiting. Stem saam oor omvang met die Oryx-kantoor en verlaat elke sessie met 'n skriftelike besluitrekord."
-                  : "One-on-one business counsel for Namibian owners deciding on starting, registering, hiring, pricing, pivoting or closing. Agree on scope with the Oryx office and leave each session with a written decision record."}
-              </p>
-            </div>
+          <div className="grid gap-8 md:grid-cols-1 max-w-2xl" data-reveal>
             <div className="panel p-7 grid gap-2.5 content-start">
               <h3 className="h-sub">
                 {af ? "Marknavorsing en ontwikkeling" : "Market R&D"}
@@ -529,9 +519,6 @@ export function ApplyPage() {
                       if (draft) setDraft(null);
                     }}
                   >
-                    <option value="owners-desk">
-                      {af ? "Die Eienaar se Lessenaars" : "Owner's Desk"}
-                    </option>
                     <option value="market-rd">
                       {af ? "Marknavorsing en ontwikkeling" : "Market R&D"}
                     </option>

@@ -112,10 +112,10 @@ export function LegalPage({ kind }: { kind: LegalDocumentKind }) {
       title: af ? "Terugbetalings- en kansellasiebeleid." : "Refund and cancellation policy.",
       standfirst: af
         ? "Duidelike reëls vir verskuiwing, kansellasie, pro-rata navorsingsmylpale en terugbetalings binne 7 tot 14 werksdae."
-        : "Clear windows for rescheduling, Owner's Desk cancellations, pro-rata Market R&D settlement and 7-to-14-day EFT refunds.",
+        : "Clear windows for rescheduling, cancellations, pro-rata Market R&D settlement and 7-to-14-day EFT refunds.",
       glance: af
-        ? "Gratis verskuiwing of kansellasie vanaf 24 uur voor 'n Eienaarslessenaar-sessie. Geen klasgelde voor NTA-registrasie."
-        : "Free rescheduling or full refund with at least 24 hours' notice for Owner's Desk sessions. Zero tuition deposits pre-NTA registration.",
+        ? "Gratis verskuiwing of kansellasie vanaf 24 uur voor 'n geskeduleerde sessie. Geen klasgelde voor NTA-registrasie."
+        : "Free rescheduling or full refund with at least 24 hours' notice before scheduled sessions. Zero tuition deposits pre-NTA registration.",
       closing: af
         ? "Rig enige terugbetaling- of dispuutnavraag aan info@oryxinstitute.org."
         : "Send any billing question, cancellation or dispute notice to info@oryxinstitute.org.",

@@ -10,8 +10,8 @@ export interface RouteMeta {
 }
 
 export const DEFAULT_DESCRIPTION: Record<Locale, string> = {
-  en: "Oryx Polytechnic Institute offers Owner's Desk business counsel, primary market research and independent ventures across Namibia at oryxinstitute.org.",
-  af: "Oryx Polytechnic Institute bied een-tot-een besigheidsadvies, primêre marknavorsing en onafhanklike ondernemings in Namibië by oryxinstitute.org.",
+  en: "Oryx Polytechnic Institute conducts primary market research and independent ventures across Namibia at oryxinstitute.org.",
+  af: "Oryx Polytechnic Institute doen primêre marknavorsing en onafhanklike ondernemings in Namibië by oryxinstitute.org.",
 };
 
 export const ROUTE_META: Record<string, RouteMeta> = {
@@ -41,8 +41,8 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       af: "Besigheidsadvies en Marknavorsing | Oryx Instituut",
     },
     description: {
-      en: "Book Owner's Desk advisory sessions or Market R&D feasibility studies in Namibia. Written decisions on setup, hiring, pricing and route to market.",
-      af: "Bespreek Die Eienaar se Lessenaars of Marknavorsing in Namibië. Skriftelike besluite oor stigting, aanstelling, prysbepaling en markroetes.",
+      en: "Commission Market R&D feasibility studies and primary research in Namibia. Source-cited evidence on demand, pricing and route to market.",
+      af: "Bestel Marknavorsing en uitvoerbaarheidstudies in Namibië. Brongebaseerde bewyse oor vraag, pryse en markroetes.",
     },
   },
   "/ventures": {
@@ -152,8 +152,8 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       af: "Doen Navraag oor Praktyk en Navorsing | Oryx Instituut",
     },
     description: {
-      en: "Send a brief to Oryx Institute for Owner's Desk business counselling, Market R&D feasibility studies, venture work or press enquiries via oryxinstitute.org.",
-      af: "Stuur 'n opdrag aan Oryx Instituut vir een-tot-een besigheidsadvies, marknavorsing, ondernemingswerk of persnavrae via oryxinstitute.org.",
+      en: "Send a brief to Oryx Institute for Market R&D feasibility studies, venture work or press enquiries via oryxinstitute.org.",
+      af: "Stuur 'n opdrag aan Oryx Instituut vir marknavorsing, ondernemingswerk of persnavrae via oryxinstitute.org.",
     },
   },
   "/portal": {
@@ -202,8 +202,8 @@ export const ROUTE_META: Record<string, RouteMeta> = {
       af: "Gereelde Vrae en Antwoorde | Oryx Instituut",
     },
     description: {
-      en: "Direct answers on Oryx Institute's NTA registration timeline, Owner's Desk fees, Namibian market research, Corner Spa and official contact routes.",
-      af: "Duidelike antwoorde oor Oryx Instituut se NTA-registrasietydlyn, adviesfooie, Namibiese marknavorsing, Corner Spa en amptelike kontakkanale.",
+      en: "Direct answers on Oryx Institute's NTA registration timeline, Namibian market research, Corner Spa and official contact routes.",
+      af: "Duidelike antwoorde oor Oryx Instituut se NTA-registrasietydlyn, Namibiese marknavorsing, Corner Spa en amptelike kontakkanale.",
     },
   },
   "/announcements": {

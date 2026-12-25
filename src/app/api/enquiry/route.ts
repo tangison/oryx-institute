@@ -28,10 +28,10 @@ function parseReplyChannel(value: unknown): ReplyChannel {
 }
 
 function parseInterest(value: unknown): FieldOfInterest {
-  if (value === "owners-desk" || value === "market-rd" || value === "not-sure") {
+  if (value === "market-rd" || value === "not-sure") {
     return value;
   }
-  return "owners-desk";
+  return "market-rd";
 }
 
 export async function POST(request: Request) {
