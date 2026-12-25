@@ -4,6 +4,7 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { OFFICE_CONTACT, RESEARCH_NOTES } from "../data/site";
 import { SafeImage } from "../components/SafeImage";
+import { TiledMosaicPlate } from "../components/TiledMosaicPlate";
 import { ResearchTools } from "../components/ResearchTools";
 import { STORY_MEDIA } from "../lib/media";
 
@@ -46,35 +47,23 @@ export function ResearchPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-[repeat(2,minmax(0,1fr))] gap-5">
-            <figure className="plate aspect-[4/5]">
-              <SafeImage
-                src={STORY_MEDIA.studentMarketFieldwork}
-                alt={
-                  af
-                    ? "Twee jong Namibiese studentenavorsers wat onderhoude met 'n winkeleienaar voer op geskeurde seruleum- en ruitjespapier"
-                    : "Two Namibian student researchers interviewing a shopkeeper beside torn cerulean paper and ochre sun disc"
-                }
-                sizes="(max-width: 1024px) 50vw, 25vw"
-                className="w-full h-full object-cover"
-                loading="eager"
-              />
-              <div className="img-aperture" aria-hidden="true" />
-            </figure>
-            <figure className="plate aspect-[4/5]">
-              <SafeImage
-                src={STORY_MEDIA.oryxFieldSurvey}
-                alt={
-                  af
-                    ? "Veldnotaboek en mineraalklip op 'n vensterbank wat oor die Namibiese berge uitkyk"
-                    : "Bound field survey notebook and rounded stone resting on a concrete sill overlooking Namibian desert peaks"
-                }
-                sizes="(max-width: 1024px) 50vw, 25vw"
-                className="w-full h-full object-cover"
-                loading="eager"
-              />
-              <div className="img-aperture" aria-hidden="true" />
-            </figure>
+          <div className="grid grid-cols-1 gap-5">
+            <TiledMosaicPlate
+              variant="right-focal"
+              surface="paper"
+              priority
+              focalSrc={STORY_MEDIA.namibianResearchTeam}
+              focalAlt={
+                af
+                  ? "Drie jong Namibiese navorsers in ’n sonverligte Windhoek-binnehof met notaboek en knipbord"
+                  : "Three young Namibian graduate researchers standing in a sunlit Windhoek courtyard holding a clipboard and notebook"
+              }
+              focalPosition="62% 20%"
+              tiles={[
+                { src: STORY_MEDIA.katuturaFieldwork, objectPosition: "40% 35%" },
+                { src: STORY_MEDIA.oryxFieldSurvey, objectPosition: "50% 45%" },
+              ]}
+            />
           </div>
         </div>
       </section>
@@ -158,11 +147,11 @@ export function ResearchPage() {
         <div className="shell grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center">
           <figure className="plate aspect-[4/3]">
             <SafeImage
-              src={STORY_MEDIA.skeletonCoastShipwreck}
+              src={STORY_MEDIA.namibianCoastalSurvey}
               alt={
                 af
-                  ? "Skedelkus-skip en argitektoniese fasade op warm roompapier met geskeurde oker"
-                  : "Skeleton Coast maritime survey paired with architectural elevations on warm cream paper and ochre"
+                  ? "Minimalistiese navorsingspos aan die Namibiese kus met uitsig oor ligte duine en Atlantiese mis"
+                  : "Minimalist lime-plastered research outpost overlooking Namibia’s pale coastal dunes and misty Atlantic horizon"
               }
               className="w-full h-full object-cover"
             />

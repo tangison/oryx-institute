@@ -284,6 +284,46 @@ test("retired wrong-emblem legacy assets are removed from STORY_MEDIA, BrandPage
   }
 });
 
+test("retired torn-paper collage assets are deleted and unreferenced", () => {
+  const retiredCollages = [
+    "public/images/studio/oryx-institute-plate.webp",
+    "public/images/studio/namibia-horizon-collage.webp",
+    "public/images/studio/oryx-studio-showreel.webp",
+    "public/images/studio/namibian-architecture-staff.webp",
+    "public/images/studio/desert-lodge-monograph.webp",
+    "public/images/studio/skeleton-coast-shipwreck.webp",
+    "public/images/stories/counsel-roundtable-study.webp",
+    "public/images/stories/student-market-fieldwork.webp",
+    "public/images/stories/student-venture-workshop.webp",
+  ];
+  const mediaValues = Object.values(STORY_MEDIA) as string[];
+  const siteData = fs.readFileSync(path.join(process.cwd(), "src/data/site.ts"), "utf8");
+  const docPreview = fs.readFileSync(path.join(process.cwd(), "public/documents-preview.html"), "utf8");
+  for (const relPath of retiredCollages) {
+    const filename = path.basename(relPath);
+    assert.equal(
+      fs.existsSync(path.join(process.cwd(), relPath)),
+      false,
+      `Retired collage still exists on disk: ${relPath}`
+    );
+    assert.equal(
+      mediaValues.some((v) => v.includes(filename)),
+      false,
+      `Retired collage still in STORY_MEDIA: ${filename}`
+    );
+    assert.equal(
+      siteData.includes(filename),
+      false,
+      `Retired collage still in site.ts: ${filename}`
+    );
+    assert.equal(
+      docPreview.includes(filename),
+      false,
+      `Retired collage still in documents-preview.html: ${filename}`
+    );
+  }
+});
+
 test("BrandPage letterhead HTML template and BRAND_DOWNLOADS follow the ultra-minimalist standard", () => {
   const brandPage = fs.readFileSync(path.join(process.cwd(), "src/views/BrandPage.tsx"), "utf8");
   const siteData = fs.readFileSync(path.join(process.cwd(), "src/data/site.ts"), "utf8");

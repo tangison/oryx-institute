@@ -136,13 +136,13 @@ export function PracticePage() {
         <div className="shell grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center">
           <figure className="plate aspect-[4/3]">
             <SafeImage
-              src={STORY_MEDIA.counselRoundtableStudy}
+              src={STORY_MEDIA.founderOwnersDesk}
               alt={
                 af
-                  ? "Twee Namibiese sake-eienaars wat finansiële notas oor 'n houttafel bespreek met geskeurde terracotta-papier"
-                  : "Two Namibian business founders reviewing pricing sheets across a wooden table framed in torn terracotta and blueprint grid paper"
+                  ? "Tangi Iigonda bespreek skriftelike prys- en besluitnotas met ’n Namibiese sake-eienaar by ’n eikehouttafel"
+                  : "Tangi Iigonda reviewing pricing tables and a linen notebook across an oak desk with a Namibian business owner"
               }
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-top"
             />
             <div className="img-aperture" aria-hidden="true" />
           </figure>

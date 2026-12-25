@@ -1,9 +1,11 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
+import { EditorialBandPlate } from "../components/EditorialBandPlate";
 import { PartnerStrip } from "../components/PartnerStrip";
 import { ResearchTools } from "../components/ResearchTools";
 import { SafeImage } from "../components/SafeImage";
+import { TiledMosaicPlate } from "../components/TiledMosaicPlate";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { REGISTER_ENTRIES, RESEARCH_NOTES } from "../data/site";
 import { STORY_MEDIA } from "../lib/media";
@@ -240,13 +242,13 @@ export function HomePage() {
             >
               <figure className="plate aspect-[4/3] w-full rounded-none shadow-none">
                 <SafeImage
-                  src={STORY_MEDIA.ownersDeskReview}
+                  src={STORY_MEDIA.founderOwnersDesk}
                   alt={
                     af
-                      ? "Twee Namibiese sake-eienaars bespreek ’n skriftelike besluitrekord by ’n houtlessenaar"
-                      : "Two Namibian business operators reviewing a written decision record at a timber desk"
+                      ? "Tangi Iigonda bespreek ’n skriftelike besluitrekord met ’n Namibiese sake-eienaar by ’n eikehouttafel"
+                      : "Tangi Iigonda reviewing a written decision record across an oak desk with a Namibian business owner"
                   }
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
               </figure>
@@ -369,6 +371,26 @@ export function HomePage() {
               <span>{af ? "Begin jou opdrag" : "Start your brief"}</span>
               <ArrowRight className="btn-arr w-4 h-4" strokeWidth={2} aria-hidden="true" />
             </AppLink>
+          </div>
+          {/* Editorial Band Plate — Full-bleed documentary photography with maroon translucent band */}
+          <div data-reveal>
+            <EditorialBandPlate
+              src={STORY_MEDIA.founderFieldCampus}
+              alt={
+                af
+                  ? "Tangi Iigonda stap onder ’n sonverligte kalksteen-kolonnade in Namibië met ’n donker leerlêer"
+                  : "Tangi Iigonda walking beneath a sunlit rammed-earth and sandstone colonnade in Namibia carrying a leather folio"
+              }
+              objectPosition="50% 18%"
+              kicker={af ? "Windhoek-praktyk" : "Windhoek practice"}
+              headline={
+                af
+                  ? "Duidelike besluite voor kapitaal beweeg."
+                  : "Evidence before capital moves."
+              }
+              ctaLabel={af ? "Lees oor Oryx" : "About Oryx"}
+              ctaHref={`${prefix}/about`}
+            />
           </div>
         </div>
       </section>
@@ -568,18 +590,23 @@ export function HomePage() {
               </div>
             </div>
 
-            <figure className="plate aspect-[16/9] w-full" data-reveal data-reveal-delay="3">
-              <SafeImage
-                src={STORY_MEDIA.oryxInstitutePlate}
-                alt={
+            <div data-reveal data-reveal-delay="3">
+              <TiledMosaicPlate
+                variant="center-founder"
+                surface="ink"
+                focalSrc={STORY_MEDIA.founderWindhoekStudio}
+                focalAlt={
                   af
-                    ? "Gegraveerde Namibiese oriksemblem op warm katoenpapier"
-                    : "Engraved Namibian oryx emblem plate printed on warm cotton paper"
+                    ? "Tangi Iigonda in ’n sonverligte Windhoek-argitektuurateljee met uitsig oor die Khomas Hochland-heuwels"
+                    : "Tangi Iigonda standing beside a travertine table in a sunlit Windhoek studio overlooking Khomas Hochland hills"
                 }
-                className="w-full h-full object-cover"
-                sizes="(max-width: 1024px) 100vw, 48vw"
+                focalPosition="62% 14%"
+                tiles={[
+                  { src: STORY_MEDIA.namibianResearchTeam, objectPosition: "62% 16%" },
+                  { src: STORY_MEDIA.oryxPavilion, objectPosition: "50% 58%" },
+                ]}
               />
-            </figure>
+            </div>
           </div>
         </div>
       </section>

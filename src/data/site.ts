@@ -965,9 +965,9 @@ export const BRAND_SPECIMENS = [
     terracotta: false,
   },
   {
-    src: "/images/studio/oryx-institute-plate.webp",
-    alt: "Engraved Namibian oryx head on handmade deckle cotton paper layered over terracotta and deep teal geometric circles",
-    caption: "Oryx plate specimen",
+    src: "/images/oryx/oryx-practice-desk.webp",
+    alt: "Sunlit limestone practice studio table overlooking Namibian desert hills",
+    caption: "Practice desk specimen",
     terracotta: false,
   },
   {

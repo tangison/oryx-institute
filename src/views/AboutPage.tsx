@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { PageHead } from "../components/PageHead";
 import { AppLink, useRouter } from "../context/RouterContext";
 import { SafeImage } from "../components/SafeImage";
+import { TiledMosaicPlate } from "../components/TiledMosaicPlate";
 import { OFFICE_CONTACT } from "../data/site";
 import { ScrollTrigger } from "../lib/gsap";
 import { STORY_MEDIA } from "../lib/media";
@@ -192,11 +193,11 @@ export function AboutPage() {
             <div className="panel p-7 grid gap-4">
               <figure className="plate aspect-[4/3] w-full">
                 <SafeImage
-                  src={STORY_MEDIA.desertLodgeMonograph}
+                  src={STORY_MEDIA.oryxPavilion}
                   alt={
                     af
-                      ? "Namibiese woestynlodge-monografie en topografiese argiefcollage op warm katoenpapier"
-                      : "Namibian desert lodge monograph plate with topographical contours and warm ledger paper"
+                      ? "Lae kalksteen-woestynpaviljoen tussen Namibiese bosveld en sonverligte heuwels"
+                      : "Low-slung limestone desert pavilion set cleanly inside quiet Namibian bushland and sunlit hills"
                   }
                   className="w-full h-full object-cover"
                   loading="eager"
@@ -271,18 +272,22 @@ export function AboutPage() {
                 ? "Die oriks in die instituut se merk dui op 'n wakker, afgemete teenwoordigheid op eie grond."
                 : "The oryx in the institute's mark suggests an alert, measured presence on its own ground."}
             </p>
-            <figure className="plate aspect-[4/3] mt-2">
-              <SafeImage
-                src={STORY_MEDIA.namibianArchitectureStaff}
-                alt={
-                  af
-                    ? "Namibiese argitektuurspan by 'n klipboog en die Oryx-skildembleem met vlootblou en oker geometriese skywe"
-                    : "Architectural project team gathered beside a masonry desert archway beneath the Oryx shield emblem and ochre geometry"
-                }
-                className="w-full h-full object-cover"
-              />
-              <div className="img-aperture" aria-hidden="true" />
-            </figure>
+            <TiledMosaicPlate
+              variant="right-focal"
+              surface="paper"
+              className="mt-2"
+              focalSrc={STORY_MEDIA.founderFieldCampus}
+              focalAlt={
+                af
+                  ? "Tangi Iigonda stap onder ’n sonverligte kalksteen-kolonnade in Namibië met ’n donker leerlêer"
+                  : "Tangi Iigonda walking beneath a sunlit rammed-earth and sandstone colonnade in Namibia carrying a leather folio"
+              }
+              focalPosition="50% 18%"
+              tiles={[
+                { src: STORY_MEDIA.ownersDeskReview, objectPosition: "45% 30%" },
+                { src: STORY_MEDIA.oryxPracticeDesk, objectPosition: "50% 45%" },
+              ]}
+            />
           </div>
 
           <div className="faq-list">

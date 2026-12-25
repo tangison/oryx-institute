@@ -272,8 +272,8 @@ export function Header() {
           kicker: "Navorsing",
           title: "Navorsingsnotas 1 tot 4",
           path: "/af/research",
-          image: STORY_MEDIA.studentMarketFieldwork,
-          alt: "Studente-navorsers voer veldwerk-onderhoude",
+          image: STORY_MEDIA.namibianResearchTeam,
+          alt: "Drie Namibiese navorsers in ’n sonverligte Windhoek-binnehof",
         },
         {
           kicker: "Praktyk",
@@ -295,8 +295,8 @@ export function Header() {
           kicker: "Research",
           title: "Research Notes 1 to 4",
           path: "/research",
-          image: STORY_MEDIA.studentMarketFieldwork,
-          alt: "Namibian researchers conducting field interviews",
+          image: STORY_MEDIA.namibianResearchTeam,
+          alt: "Three Namibian graduate researchers standing in a sunlit Windhoek courtyard",
         },
         {
           kicker: "Practice",

@@ -36,11 +36,11 @@ export function VenturesPage() {
         <div className="shell grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center">
           <figure className="plate aspect-[4/3]">
             <SafeImage
-              src={STORY_MEDIA.studentVentureWorkshop}
+              src={STORY_MEDIA.namibianCraftVentures}
               alt={
                 af
-                  ? "Illustratiewe collage van handgemaakte balsemhouers by 'n houtwerkbank met terracotta- en saliepapiervorms"
-                  : "Editorial collage illustrating handmade botanical jars at a sunlit timber bench framed in torn terracotta paper and sage shapes"
+                  ? "Twee Namibiese entrepreneurs pak amber glasbottels en gevoude roomkleurige linnebokse op ’n houtwerkbank"
+                  : "Two Namibian entrepreneurs packing amber glass bottles and cream linen boxes along a sunlit timber workbench"
               }
               className="w-full h-full object-cover"
               loading="eager"

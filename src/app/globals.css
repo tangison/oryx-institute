@@ -4074,6 +4074,208 @@ html.dark .checklist-btn {
   transform: scaleX(1);
 }
 
+/* ============================================================================
+   Editorial Tiled Mosaic & Horizontal Maroon Band Plates
+   ============================================================================ */
+.editorial-mosaic {
+  position: relative;
+  display: grid;
+  gap: 5px;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--sh-maroon);
+}
+
+.editorial-mosaic--paper {
+  background: var(--paper);
+}
+
+.editorial-mosaic--paper2 {
+  background: var(--paper-2);
+}
+
+.editorial-mosaic--ink {
+  background: #171310;
+}
+
+.editorial-mosaic--center {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr) minmax(0, 0.85fr);
+}
+
+.editorial-mosaic--right {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+}
+
+.editorial-mosaic-col {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 5px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.editorial-mosaic-flank--left {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 5px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.editorial-mosaic-cell {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+}
+
+.editorial-mosaic-muted {
+  filter: saturate(0.18) contrast(0.94) brightness(0.95);
+  transition: transform 0.6s var(--ease-out);
+}
+
+.editorial-mosaic-muted-soft {
+  filter: saturate(0.12) contrast(0.92) brightness(0.98) blur(0.4px);
+  transform: scale(1.02);
+  transition: transform 0.6s var(--ease-out);
+}
+
+.editorial-mosaic-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 34%;
+  height: 30%;
+  background: rgba(94, 31, 38, 0.84);
+  -webkit-backdrop-filter: blur(1px);
+  backdrop-filter: blur(1px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.editorial-mosaic-focal {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+  z-index: 3;
+}
+
+.editorial-mosaic-focal img {
+  transition: transform 0.65s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .editorial-mosaic:hover .editorial-mosaic-focal img {
+    transform: scale(1.025);
+  }
+}
+
+/* Full-bleed editorial portrait with sharp horizontal translucent deep-maroon band */
+.editorial-band-plate {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 380px;
+  max-height: 540px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--sh-maroon-lg);
+  background: #171310;
+  display: flex;
+  align-items: center;
+}
+
+.editorial-band-img {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.7s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .editorial-band-plate:hover .editorial-band-img {
+    transform: scale(1.02);
+  }
+}
+
+.editorial-band-strip {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(94, 31, 38, 0.9) 0%,
+    rgba(94, 31, 38, 0.82) 56%,
+    rgba(94, 31, 38, 0.42) 100%
+  );
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  padding: clamp(28px, 4vw, 48px) clamp(28px, 5vw, 64px);
+}
+
+.editorial-band-content {
+  width: 100%;
+}
+
+.editorial-band-kicker {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(251, 248, 241, 0.92);
+}
+
+.editorial-band-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: #fbf8f1;
+  text-wrap: balance;
+}
+
+.editorial-band-btn {
+  background: #fbf8f1;
+  color: #171310;
+  box-shadow: 0 12px 28px -12px rgba(23, 19, 16, 0.45);
+}
+
+@media (hover: hover) {
+  .editorial-band-btn:hover {
+    background: #ffffff;
+    color: var(--maroon);
+  }
+}
+
+@media (max-width: 639px) {
+  .editorial-mosaic {
+    aspect-ratio: 4 / 3;
+    gap: 4px;
+  }
+  .editorial-mosaic-col,
+  .editorial-mosaic-flank--left {
+    gap: 4px;
+  }
+  .editorial-band-plate {
+    aspect-ratio: 4 / 5;
+    min-height: 420px;
+    align-items: flex-end;
+  }
+  .editorial-band-strip {
+    background: rgba(94, 31, 38, 0.88);
+    padding: 28px 24px 32px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

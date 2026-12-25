@@ -16,16 +16,13 @@ export const STORY_MEDIA = {
   spaMinimalLinenStone: "/images/stories/spa-minimal-linen-stone.webp",
   oryxSpecimenSeal: "/images/oryx/oryx-specimen-seal.webp",
 
-  // Tangison archival craft collages & human/student storytelling plates
-  oryxStudioShowreel: "/images/studio/oryx-studio-showreel.webp",
-  oryxInstitutePlate: "/images/studio/oryx-institute-plate.webp",
-  namibiaHorizonCollage: "/images/studio/namibia-horizon-collage.webp",
-  skeletonCoastShipwreck: "/images/studio/skeleton-coast-shipwreck.webp",
-  namibianArchitectureStaff: "/images/studio/namibian-architecture-staff.webp",
-  desertLodgeMonograph: "/images/studio/desert-lodge-monograph.webp",
-  studentVentureWorkshop: "/images/stories/student-venture-workshop.webp",
-  studentMarketFieldwork: "/images/stories/student-market-fieldwork.webp",
-  counselRoundtableStudy: "/images/stories/counsel-roundtable-study.webp",
+  // Editorial documentary photography (featuring founder Tangi Iigonda & Namibian practice)
+  founderWindhoekStudio: "/images/editorial/founder-windhoek-studio.webp",
+  founderOwnersDesk: "/images/editorial/founder-owners-desk.webp",
+  founderFieldCampus: "/images/editorial/founder-field-campus.webp",
+  namibianResearchTeam: "/images/editorial/namibian-research-team.webp",
+  namibianCoastalSurvey: "/images/editorial/namibian-coastal-survey.webp",
+  namibianCraftVentures: "/images/editorial/namibian-craft-ventures.webp",
 
   // Priority full-natural-colour documentary plates
   heroWindhoek: "/images/stories/hero-windhoek-entrepreneur.webp",
@@ -36,6 +33,12 @@ export const STORY_MEDIA = {
 
 export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
   "/images/founder/tangi-founder-editorial-crop.webp": { width: 720, height: 917 },
+  "/images/editorial/founder-windhoek-studio.webp": { width: 1376, height: 768 },
+  "/images/editorial/founder-owners-desk.webp": { width: 1200, height: 896 },
+  "/images/editorial/founder-field-campus.webp": { width: 1200, height: 896 },
+  "/images/editorial/namibian-research-team.webp": { width: 1200, height: 896 },
+  "/images/editorial/namibian-coastal-survey.webp": { width: 1200, height: 896 },
+  "/images/editorial/namibian-craft-ventures.webp": { width: 1200, height: 896 },
   "/images/oryx/oryx-archive-folio.webp": { width: 1200, height: 896 },
   "/images/oryx/oryx-correspondence-tray.webp": { width: 1200, height: 896 },
   "/images/oryx/oryx-sossusvlei-crest.webp": { width: 1376, height: 593 },
@@ -50,20 +53,11 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
   "/images/oryx/oryx-specimen-seal.webp": { width: 1024, height: 1024 },
   "/images/oryx/oryx-twilight.webp": { width: 1376, height: 768 },
   "/images/oryx/oryx-ventures-space.webp": { width: 1200, height: 896 },
-  "/images/stories/counsel-roundtable-study.webp": { width: 1200, height: 896 },
   "/images/stories/hero-windhoek-entrepreneur.webp": { width: 1376, height: 768 },
   "/images/stories/katutura-fieldwork.webp": { width: 1200, height: 896 },
   "/images/stories/owners-desk-review.webp": { width: 1200, height: 896 },
   "/images/stories/spa-minimal-linen-stone.webp": { width: 1376, height: 768 },
-  "/images/stories/student-market-fieldwork.webp": { width: 1200, height: 896 },
-  "/images/stories/student-venture-workshop.webp": { width: 1200, height: 896 },
   "/images/stories/trainee-workshop-solder.webp": { width: 1200, height: 896 },
-  "/images/studio/desert-lodge-monograph.webp": { width: 1200, height: 896 },
-  "/images/studio/namibia-horizon-collage.webp": { width: 1200, height: 896 },
-  "/images/studio/namibian-architecture-staff.webp": { width: 1200, height: 896 },
-  "/images/studio/oryx-institute-plate.webp": { width: 1200, height: 896 },
-  "/images/studio/oryx-studio-showreel.webp": { width: 1280, height: 714 },
-  "/images/studio/skeleton-coast-shipwreck.webp": { width: 1280, height: 714 },
 };
 
 export interface HeroSlide {
@@ -81,6 +75,18 @@ export interface HeroSlide {
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
+    id: "founder-windhoek-studio",
+    src: STORY_MEDIA.founderWindhoekStudio,
+    alt: {
+      en: "Tangi Iigonda standing beside a travertine desk inside a sunlit Windhoek architectural studio overlooking Khomas Hochland hills",
+      af: "Tangi Iigonda by ’n travertyntafel in ’n sonverligte Windhoek-argitektuurateljee met uitsig oor die Khomas Hochland-heuwels",
+    },
+    caption: {
+      en: "Windhoek practice studio",
+      af: "Windhoek-praktykateljee",
+    },
+  },
+  {
     id: "oryx-plains",
     src: STORY_MEDIA.oryxPlains,
     alt: {
@@ -93,18 +99,6 @@ export const HERO_SLIDES: HeroSlide[] = [
     },
   },
   {
-    id: "oryx-studio-showreel",
-    src: STORY_MEDIA.oryxStudioShowreel,
-    alt: {
-      en: "Archival collage of a Namibian oryx crossing torn cerulean blue paper onto grid ledger beneath terracotta and celadon discs",
-      af: "Argiefcollage van 'n Namibiese oriks wat oor geskeurde seruleumblou papier na 'n grafiekrooster stap met terracotta- en seladonvorms",
-    },
-    caption: {
-      en: "Oryx archival geometry plate",
-      af: "Oriks-argiefplaat",
-    },
-  },
-  {
     id: "oryx-twilight",
     src: STORY_MEDIA.oryxTwilight,
     alt: {
@@ -114,18 +108,6 @@ export const HERO_SLIDES: HeroSlide[] = [
     caption: {
       en: "Oryx at dusk across the gravel flats",
       af: "Oriks teen skemer op die gruisvlakte",
-    },
-  },
-  {
-    id: "namibia-horizon-collage",
-    src: STORY_MEDIA.namibiaHorizonCollage,
-    alt: {
-      en: "Warm Namib desert dune horizon layered with torn ochre contour paper, an antique compass rose, distant oryx silhouette and burnt sienna sun",
-      af: "Warm Namib-woestynduinhorison op geskeurde oker kontoerpapier met 'n kompasroos, versteekte oriks en gebrande sienna-son",
-    },
-    caption: {
-      en: "Namib dune horizon and compass plate",
-      af: "Namibduin-horison en kompasplaat",
     },
   },
   {
