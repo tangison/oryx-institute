@@ -35,10 +35,10 @@ export const STORY_MEDIA = {
 
 export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
   "/images/founder/tangi-founder-editorial-crop.webp": { width: 720, height: 917 },
-  "/images/editorial/oryx-hero-leadership.webp": { width: 1200, height: 900 },
+  "/images/editorial/oryx-hero-leadership.webp": { width: 1376, height: 768 },
   "/images/editorial/oryx-paulus-research.webp": { width: 1200, height: 896 },
   "/images/editorial/oryx-johannes-counsel.webp": { width: 1200, height: 896 },
-  "/images/editorial/oryx-team-roundtable.webp": { width: 1200, height: 896 },
+  "/images/editorial/oryx-team-roundtable.webp": { width: 1376, height: 768 },
   "/images/editorial/oryx-branded-archive.webp": { width: 1200, height: 896 },
   "/images/editorial/oryx-paulus-johannes-field.webp": { width: 1200, height: 896 },
   "/images/editorial/founder-windhoek-studio.webp": { width: 1376, height: 768 },
@@ -82,20 +82,20 @@ export const HERO_SLIDES: HeroSlide[] = [
     id: "oryx-hero-leadership",
     src: STORY_MEDIA.oryxHeroLeadership,
     alt: {
-      en: "Silver-gelatin diptych print of Tangi Iigonda, Paulus, and Johannes divided by a narrow maroon rule from handmade cream paper with a fine drafting arc",
-      af: "Silwergelatien-diptiekafdruk van Tangi Iigonda, Paulus en Johannes met ’n smal maroen skeidslyn en ’n fyn getekende boog op handgemaakte roompapier",
+      en: "Limestone and concrete research institute colonnade in Windhoek with a deep oxblood doorway recessed beneath late-afternoon sunlight and distant Khomas Hochland hills",
+      af: "Kalksteen- en betonsuilgang van ’n navorsingsinstituut in Windhoek met ’n diep maroen deur in laatmiddagson voor die Khomas Hochland-heuwels",
     },
     caption: {
-      en: "Oryx research leadership",
-      af: "Oryx-navorsingsleierskap",
+      en: "Windhoek institute architecture",
+      af: "Windhoek-instituutargitektuur",
     },
   },
   {
     id: "founder-windhoek-studio",
     src: STORY_MEDIA.founderWindhoekStudio,
     alt: {
-      en: "Tangi Iigonda standing beside a travertine desk inside a sunlit Windhoek architectural studio overlooking Khomas Hochland hills",
-      af: "Tangi Iigonda by ’n travertyntafel in ’n sonverligte Windhoek-argitektuurateljee met uitsig oor die Khomas Hochland-heuwels",
+      en: "Minimalist Windhoek studio interior with wide steel-framed windows overlooking arid Namibian hills, a natural oak bench, ceramic vessel, and cream folder",
+      af: "Minimalistiese Windhoek-ateljee-interieur met wye staalvensters oor droë Namibiese heuwels, ’n eikebank, keramiekvaas en roomkleurige omslag",
     },
     caption: {
       en: "Windhoek practice studio",

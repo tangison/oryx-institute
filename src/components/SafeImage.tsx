@@ -61,7 +61,7 @@ export function SafeImage({
   const svgDims = SVG_DIMENSIONS[src];
   const resolvedSrc =
     src.startsWith("/images/editorial/") && !src.includes("?")
-      ? `${src}?v=20261226`
+      ? `${src}?v=20261226d`
       : src === "/images/oryx/oryx-sossusvlei-crest.webp"
       ? `${src}?v=20261226c`
       : src;

@@ -1,6 +1,5 @@
 "use client";
 
-import { HumanGlobeOverlay } from "../components/HumanGlobeOverlay";
 import { PartnerStrip } from "../components/PartnerStrip";
 import { SafeImage } from "../components/SafeImage";
 import { AppLink, useRouter } from "../context/RouterContext";
@@ -121,15 +120,14 @@ export function HomePage() {
               src={STORY_MEDIA.oryxHeroLeadership}
               alt={
                 af
-                  ? "Silwergelatien-diptiekafdruk van Tangi Iigonda, Paulus en Johannes met ’n smal maroen skeidslyn en ’n fyn getekende boog op handgemaakte roompapier"
-                  : "Silver-gelatin diptych print of Tangi Iigonda, Paulus, and Johannes divided by a narrow oxblood rule from handmade cream paper with a fine drafting arc"
+                  ? "Kalksteen- en betonsuilgang van ’n navorsingsinstituut in Windhoek met ’n diep maroen deur in laatmiddagson voor die Khomas Hochland-heuwels"
+                  : "Limestone and concrete research institute colonnade in Windhoek with a deep oxblood doorway recessed beneath late-afternoon sunlight and distant Khomas Hochland hills"
               }
               className="hero-stage-img"
               loading="eager"
               priority
               sizes="(max-width: 768px) 100vw, 960px"
             />
-            <HumanGlobeOverlay variant="landscape" className="globe-aura--collage" />
           </figure>
         </div>
       </section>
@@ -190,8 +188,8 @@ export function HomePage() {
                 src={STORY_MEDIA.oryxPaulusResearch}
                 alt={
                   af
-                    ? "Silwergelatien-diptiekafdruk van Paulus wat ’n oop notaboek by ’n kliptafel bestudeer met ’n smal tealskeidslyn en fyn boog op roompapier"
-                    : "Silver-gelatin diptych print of Paulus studying an open notebook at a stone table, divided by a thin teal bar from handmade cream paper with a fine drafting arc"
+                    ? "Oop linne-notaboek met ’n maroen boekmerk, twee donkergrys monografieë, geelkoperpasser, swart pen en klipwarekoppie op ’n travertyntafel"
+                    : "Open linen-bound notebook with an oxblood ribbon bookmark, two charcoal monographs, brass dividers, black pen, and ceramic cup on a honed travertine desk"
                 }
                 className="w-full h-full object-cover object-center"
                 sizes="(max-width: 1024px) 100vw, 54vw"
@@ -259,11 +257,11 @@ export function HomePage() {
                 src={STORY_MEDIA.oryxTeamRoundtable}
                 alt={
                   af
-                    ? "Silwergelatienafdruk van Tangi Iigonda, Paulus en Johannes rondom ’n travertyntafel met ’n mat leisteenblou papierstrook onderaan"
-                    : "Silver-gelatin archival print of Tangi Iigonda, Paulus, and Johannes seated at a travertine table above a matte slate-blue paper band"
+                    ? "Leë seminaar- en leeskamer in Windhoek met ’n lang eike- en travertyntafel, gebonde maroen omslae en uitsig op die Khomas Hochland-heuwels"
+                    : "Quiet sunlit seminar and reading room in Windhoek with a long oak and travertine table, cloth-bound oxblood dossiers, and views of the Khomas Hochland hills"
                 }
                 className="w-full h-full object-cover"
-                style={{ objectPosition: "50% 60%" }}
+                style={{ objectPosition: "50% 50%" }}
                 sizes="(max-width: 1024px) 100vw, 1320px"
               />
             </div>
@@ -341,8 +339,8 @@ export function HomePage() {
                   src={STORY_MEDIA.oryxBrandedArchive}
                   alt={
                     af
-                      ? "Silwergelatien-diptiekafdruk van twee gebonde navorsingsmonografieë, ’n geelkoperliniaal en beker met ’n maroen skeidslyn en fyn reghoekige buitelyn op roompapier"
-                      : "Silver-gelatin diptych print of two bound monographs, a brass ruler, and a ceramic cup, divided by a maroon bar from handmade cream paper with a fine rectangular outline"
+                      ? "Stapel linnegebonde navorsingsverslae met een diep maroen omslag, argiefboks en geelkoperliniaal op ’n travertynrak"
+                      : "Stack of linen-bound research monographs including one deep oxblood volume beside an archival box and brass ruler on a travertine ledge"
                   }
                   className="w-full h-full object-cover object-center"
                   sizes="(max-width: 1024px) 100vw, 38vw"
@@ -447,11 +445,11 @@ export function HomePage() {
                   src={STORY_MEDIA.founderWindhoekStudio}
                   alt={
                     af
-                      ? "Silwergelatienafdruk van Tangi Iigonda in ’n Windhoek-ateljee bo ’n mat diepblou-groen papierstrook"
-                      : "Silver-gelatin archival print of Tangi Iigonda standing beside a travertine table in Windhoek above a matte deep teal-blue paper band"
+                      ? "Minimalistiese Windhoek-ateljee-interieur met wye staalvensters oor droë Namibiese heuwels, ’n eikebank, keramiekvaas en roomkleurige omslag"
+                      : "Minimalist Windhoek studio interior with wide steel-framed windows overlooking arid Namibian hills, a natural oak bench, ceramic vessel, and cream folder"
                   }
                   className="w-full h-full object-cover"
-                  style={{ objectPosition: "58% 35%" }}
+                  style={{ objectPosition: "50% 50%" }}
                   sizes="(max-width: 640px) 100vw, 32vw"
                 />
               </figure>
@@ -460,11 +458,11 @@ export function HomePage() {
                   src={STORY_MEDIA.oryxPaulusJohannesField}
                   alt={
                     af
-                      ? "Silwergelatien-veldafdruk van Paulus en Johannes in Windhoek"
-                      : "Silver-gelatin archival field photograph of Paulus and Johannes in Windhoek"
+                      ? "Alleen verweerde betonopmetingsbaken op ’n droë Namibiese gruisvlakte onder verre bergreekse"
+                      : "Solitary weathered concrete survey beacon standing on an expansive dry Namib gravel plain beneath distant slate mountain ridges"
                   }
                   className="w-full h-full object-cover"
-                  style={{ objectPosition: "50% 40%" }}
+                  style={{ objectPosition: "50% 50%" }}
                   sizes="(max-width: 640px) 100vw, 26vw"
                 />
               </figure>
