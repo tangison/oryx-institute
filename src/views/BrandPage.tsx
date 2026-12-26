@@ -18,12 +18,12 @@ import { ScrollTrigger } from "../lib/gsap";
 import { STORY_MEDIA } from "../lib/media";
 
 const CSS_TOKENS_SNIPPET = `:root {
-  --oryx-ink: #181713;
-  --oryx-maroon: #71111f;
-  --oryx-cream: #f7f3eb;
-  --oryx-ivory: #fff8ee;
-  --oryx-terracotta: #b5533a;
-  --oryx-sand: #d8c6a8;
+  --oryx-ink: #11100f;
+  --oryx-maroon: #750014;
+  --oryx-cream: #f7f6f3;
+  --oryx-ivory: #fbfaf8;
+  --oryx-terracotta: #8c1a27;
+  --oryx-sand: #d9d5cc;
   --oryx-font-display: "Radley", "Noto Serif SC", Georgia, serif;
   --oryx-font-body: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
   --oryx-shell-max: 78rem;
@@ -183,7 +183,7 @@ export function BrandPage() {
       {/* Full-width lockup specimen */}
       <section className="on-paper section-sm">
         <div className="shell">
-          <div className="bg-[#b5533a] p-12 md:p-20 flex items-center justify-center rounded-[var(--radius-md)]">
+          <div className="bg-[#750014] p-12 md:p-20 flex items-center justify-center rounded-[var(--radius-md)]">
             <SafeImage
               src="/brand/oryx-lockup-ivory.svg"
               alt="The Oryx Institute lockup"
@@ -307,8 +307,8 @@ export function BrandPage() {
             </h2>
             <p className="text-[var(--ink)] measure leading-relaxed">
               {af
-                ? "Die slotmerk het drie dele. ORYX en INSTITUTE gebruik 'n klassieke serif in ink #181713. 理工 beteken wetenskap en ingenieurswese. Dit staan waar Polytechnic in die regte naam verskyn en gebruik maroen #71111F."
-                : "The lockup has three parts. ORYX and INSTITUTE use a classic serif in ink #181713. 理工 means science and engineering. It stands where Polytechnic appears in the legal name and uses maroon #71111F."}
+                ? "Die slotmerk het drie dele. ORYX en INSTITUTE gebruik 'n klassieke serif in ink #11100F. 理工 beteken wetenskap en ingenieurswese. Dit staan waar Polytechnic in die regte naam verskyn en gebruik maroen #750014."
+                : "The lockup has three parts. ORYX and INSTITUTE use a classic serif in ink #11100F. 理工 means science and engineering. It stands where Polytechnic appears in the legal name and uses oxblood maroon #750014."}
             </p>
             <p className="text-[var(--ink)] measure leading-relaxed">
               {af

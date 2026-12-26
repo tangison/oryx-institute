@@ -58,8 +58,8 @@ export function HumanGlobeOverlay({
             cx="166"
             cy="34"
             r="2.4"
-            fill="#d9a176"
-            fillOpacity="0.88"
+            fill="#750014"
+            fillOpacity="0.86"
           />
         </svg>
         <div className="globe-aura-specular" />

@@ -69,11 +69,11 @@ export function PartnerStrip({
 
   if (minimal) {
     return (
-      <div className="grid gap-4" data-reveal>
+      <div className="grid gap-4">
         {PARTNERS.map((partner) => (
           <article
             key={partner.id}
-            className="panel px-6 py-5 sm:px-8 sm:py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+            className="border-t border-[var(--rule)] pt-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
           >
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <a
@@ -102,7 +102,7 @@ export function PartnerStrip({
                   className="hidden dark:block h-6 sm:h-7 w-auto object-contain"
                 />
               </a>
-              <span className="meta">
+              <span className="text-sm text-[var(--muted)]">
                 {af ? "Tegnologievennoot" : "Technology partner"}
               </span>
             </div>
@@ -112,7 +112,7 @@ export function PartnerStrip({
                 href={partner.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn--quiet"
+                className="btn--quiet text-sm"
               >
                 <span>tangison.com</span>
                 <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

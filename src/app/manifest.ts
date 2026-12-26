@@ -11,8 +11,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Oryx Polytechnic Institute: business counselling, primary market research and independent ventures across Namibia.",
     start_url: "/",
     display: "standalone",
-    background_color: "#F7F3EB",
-    theme_color: "#71111F",
+    background_color: "#F7F6F3",
+    theme_color: "#750014",
     categories: ["education", "business", "research"],
     icons: [
       {

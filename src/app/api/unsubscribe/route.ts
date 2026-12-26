@@ -19,9 +19,9 @@ function renderStatusHtml(options: {
       ? `<form method="POST" action="/api/unsubscribe?token=${encodeURIComponent(
           options.token
         )}" style="margin-top:20px;">
-           <button type="submit" style="padding:12px 22px;background:#181713;color:#fff8ee;border:0;font:600 14px/1.2 'Plus Jakarta Sans',Helvetica,Arial,sans-serif;cursor:pointer;">Confirm unsubscribe</button>
+           <button type="submit" style="padding:12px 22px;background:#11100f;color:#fbfaf8;border:0;font:600 14px/1.2 'Plus Jakarta Sans',Helvetica,Arial,sans-serif;cursor:pointer;">Confirm unsubscribe</button>
          </form>`
-      : `<p style="margin-top:20px;"><a href="/" style="color:#64232c;font-weight:600;text-decoration:underline;">Return to oryxinstitute.org</a></p>`;
+      : `<p style="margin-top:20px;"><a href="/" style="color:#750014;font-weight:600;text-decoration:underline;">Return to oryxinstitute.org</a></p>`;
 
   return `<!doctype html>
 <html lang="en">
@@ -31,9 +31,9 @@ function renderStatusHtml(options: {
     <meta name="robots" content="noindex,nofollow" />
     <title>${options.title} | Oryx Institute</title>
   </head>
-  <body style="margin:0;padding:32px 16px;background:#f7f3eb;color:#181713;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;line-height:1.6;">
-    <main style="max-width:520px;margin:48px auto;padding:32px;background:#fcf9f2;border:1px solid #ddd4c2;">
-      <p style="margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#64232c;">Oryx Institute Dispatch</p>
+  <body style="margin:0;padding:32px 16px;background:#f7f6f3;color:#11100f;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;line-height:1.6;">
+    <main style="max-width:520px;margin:48px auto;padding:32px;background:#fbfaf8;border:1px solid #d9d5cc;">
+      <p style="margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#750014;">Oryx Institute Dispatch</p>
       <h1 style="margin:0 0 12px;font-family:Georgia,serif;font-weight:400;font-size:28px;line-height:1.2;">${options.title}</h1>
       <p style="margin:0;font-size:15px;color:#221f1a;">${options.body}</p>
       ${formHtml}

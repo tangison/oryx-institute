@@ -136,7 +136,7 @@ export function ContactPage() {
               <div
                 role="status"
                 aria-live="polite"
-                className="p-5 rounded-[3px] bg-[#f4efe4] dark:bg-white/[0.08] border border-[var(--maroon)]/30 flex items-start gap-3"
+                className="p-5 rounded-[3px] bg-[var(--paper-2)] dark:bg-white/[0.08] border border-[var(--maroon)]/30 flex items-start gap-3"
               >
                 <CheckCircle2
                   className="w-5 h-5 text-[var(--maroon)] shrink-0 mt-0.5"
@@ -158,7 +158,7 @@ export function ContactPage() {
             {submitError && (
               <div
                 role="alert"
-                className="p-5 rounded-[3px] bg-[#5e1f26]/10 border border-[var(--maroon)]/40 flex items-start gap-3"
+                className="p-5 rounded-[3px] bg-[var(--maroon)]/10 border border-[var(--maroon)]/40 flex items-start gap-3"
               >
                 <AlertCircle
                   className="w-5 h-5 text-[var(--maroon)] shrink-0 mt-0.5"
