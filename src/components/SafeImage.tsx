@@ -59,10 +59,14 @@ export function SafeImage({
 
   const dims = IMAGE_DIMENSIONS[src];
   const svgDims = SVG_DIMENSIONS[src];
+  const resolvedSrc =
+    src.startsWith("/images/editorial/") && !src.includes("?")
+      ? `${src}?v=20261226`
+      : src;
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       width={svgDims?.width ?? dims?.width}
       height={svgDims?.height ?? dims?.height}
