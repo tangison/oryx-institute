@@ -63,7 +63,7 @@ export function SafeImage({
     src.startsWith("/images/editorial/") && !src.includes("?")
       ? `${src}?v=20261226d`
       : src === "/images/oryx/oryx-sossusvlei-crest.webp"
-      ? `${src}?v=20261226c`
+      ? `${src}?v=20261226e`
       : src;
 
   return (

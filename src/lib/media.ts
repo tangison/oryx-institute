@@ -49,7 +49,7 @@ export const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }>
   "/images/editorial/namibian-craft-ventures.webp": { width: 1200, height: 896 },
   "/images/oryx/oryx-archive-folio.webp": { width: 1200, height: 896 },
   "/images/oryx/oryx-correspondence-tray.webp": { width: 1200, height: 896 },
-  "/images/oryx/oryx-sossusvlei-crest.webp": { width: 1376, height: 593 },
+  "/images/oryx/oryx-sossusvlei-crest.webp": { width: 1455, height: 663 },
   "/images/oryx/oryx-field-survey.webp": { width: 1200, height: 896 },
   "/images/oryx/oryx-minimal-arch.webp": { width: 896, height: 1200 },
   "/images/oryx/oryx-minimal-bowl.webp": { width: 896, height: 1200 },
